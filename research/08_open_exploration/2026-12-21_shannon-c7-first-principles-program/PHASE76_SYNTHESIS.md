@@ -17,8 +17,9 @@ D7633 structural code gives:
 `Rfull=−.494143490134383`, `Ea=7.539485984017253`,
 target `4.43972136265206`, `Cfull=.0193400370639718`.
 
-rank7, pivots [0,1,2,3,4,5,13] (or equivalent [0..5,12]), all 823,542
-nonzero words hitting, D7633.  This beats `.9606797317418057` by
+rank7, pivots [0,1,2,3,4,5,13] (equivalent RREF presentations [0..5,12], [0..5,10], [0..5,14] are the same code), all 823,542
+nonzero words hitting, D7633.  R_phi/R2/Rfull are order/gauge-invariant
+at this level; R_J is order-sensitive (observed `.43516–.43528`).  This beats `.9606797317418057` by
 `.00126823884123`, and **also lowers R2 by `.010002184014` and RJ by
 `.001072434327`**, strictly dominating the previous structural record
 on R_phi/R2/RJ (other metrics equal).  R2 is now also below the

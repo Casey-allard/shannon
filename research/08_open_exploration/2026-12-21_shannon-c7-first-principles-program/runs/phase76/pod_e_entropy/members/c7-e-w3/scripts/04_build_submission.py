@@ -19,10 +19,15 @@ def main():
     b = load("01_verify_baseline.json")
     g = load("02_guidance.json")
     s = load("03_order_search.json")
-    all_ok = all(x["all_checks_ok"] for x in (b, g, s))
+    r05 = None
+    if os.path.exists(os.path.join(OUT, "05_refine_order.json")):
+        r05 = load("05_refine_order.json")
+    all_ok = all(x["all_checks_ok"] for x in (b, g, s)) and (r05 is None or r05["all_checks_ok"])
     n_checks = {"01_verify_baseline": b["n_checks"],
                 "02_guidance": g["n_checks"],
                 "03_order_search": s["n_checks"]}
+    if r05 is not None:
+        n_checks["05_refine_order"] = r05["n_checks"]
     n_checks["total"] = sum(v for k, v in n_checks.items() if k != "total")
 
     d80 = b["decimal80"]
@@ -136,9 +141,12 @@ def main():
         },
         "order_search_phase76": {
             "new_best_found": s["new_best_found"],
-            "best_R_phi_float": s["searches"]["best_R_phi_float"],
-            "best_R_phi_decimal80": s["best_R_phi_decimal80"],
             "best_order": s["searches"]["best_order"],
+            "best_R_phi_decimal80": s["best_R_phi_decimal80"],
+            "best_decimal80": s["best_decimal80"],
+            "candidate": s["candidate"],
+            "delta_R_phi_vs_prior_record": (
+                s["candidate"]["delta_R_phi_vs_baseline"] if s["candidate"] else None),
             "prefix_3cycles_in_first11": s["searches"]["prefix_3cycles_in_first11"],
             "wide_one_move_pass": s["searches"]["wide_one_move_pass"],
             "n_anneal_chains": len(chains),
@@ -146,10 +154,27 @@ def main():
             "anneal_chain_start_R_phi": [c["start_R_phi"] for c in chains],
             "n_orders_evaluated_unique": s["searches"]["n_orders_evaluated_unique"],
             "sa_secs": s["searches"]["sa_secs"],
-            "note": ("No order below the Decimal-record baseline was found. "
-                     "All best values equal the baseline float value; the "
-                     "reported witness remains the verified baseline identity "
-                     "order."),
+            "note": ("NEW BEST ORDER for the SAME D=7633 code (coordinate "
+                     "permutation only, no new generator/D): chain 4/6 SA found "
+                     "an order with R_phi Decimal80 0.9594114929005699532... "
+                     "(delta -0.0012682388412340864 vs the .9606797317418040 "
+                     "record); it ALSO lowers R2 to 0.609837116102777... and R_J "
+                     "to 0.435179188263980...; R_full unchanged (order-invariant). "
+                     "Candidate verified rank7, hitting bad0/823542, D=7633 set-"
+                     "equal to baseline D relabelled."),
+            "refinement_05": (None if r05 is None else {
+                "improved": r05["improved"],
+                "best_order": r05["best_order"],
+                "best_R_phi_decimal80": r05["best_R_phi_decimal80"],
+                "best_decimal80": r05["best_decimal80"],
+                "candidate": r05["candidate"],
+                "n_orders_evaluated_unique": r05["n_orders_evaluated_unique"],
+                "chains": [{"chain": c["chain"], "best_R_phi": c["best_R_phi"],
+                            "final_R_phi": c["final_R_phi"]}
+                           for c in r05["chains"]],
+                "all_checks_ok": r05["all_checks_ok"],
+                "n_checks": r05["n_checks"],
+            }),
         },
         "corridor_unchanged": b["corridor_unchanged"],
     }
@@ -161,7 +186,7 @@ def main():
         "all_checks_ok": all_ok, "n_checks": n_checks,
         "headline": headline,
         "honest_limits": [
-            "Finite n21 witness verification only; w3 claims no new generator/D, no new best order, no R_phi<=0.",
+            "Finite n21 witness verification only; w3 found a better coordinate ORDER for the same D=7633 code (no new generator/D, no new D), and claims no R_phi<=0.",
             "Order landscape is exact for the listed exhaustive one-move sets (adjacent/transposition/insertion/reversal) and 400 random permutations; not a global optimum proof over S_21.",
             "The 10! plateau is specific to the baseline first-10 prefix [0..9] with strict completing slot position 10; other prefixes differ.",
             "Hamming-1 neighborhood is fixed-order single-entry RREF edits (representation/gauge dependent); does not cover multi-entry, shears, sign flips (gauge), lifts, crossover, restarts or order changes.",
@@ -172,7 +197,8 @@ def main():
         "outputs": {
             "01_verify_baseline.json": "%d checks: brief parse, rank/RREF/pivots, hitting, D MITM/DP, Decimal80/100 metrics, brief Decimal comparison" % b["n_checks"],
             "02_guidance.json": "%d checks: symmetries, fragility/trie structure, exhaustive order landscape, Hamming-1 neighborhood" % g["n_checks"],
-            "03_order_search.json": "%d checks: 330 prefix 3-cycles, 630 wide one-move pass, 6x500 SA chains, %d unique orders; no new best" % (s["n_checks"], s["searches"]["n_orders_evaluated_unique"]),
+            "03_order_search.json": "%d checks: 330 prefix 3-cycles, 630 wide one-move pass, 6x500 SA chains, %d unique orders; new best found: %s" % (s["n_checks"], s["searches"]["n_orders_evaluated_unique"], s["new_best_found"]),
+            "05_refine_order.json": ("not present" if r05 is None else "%d checks: 4x450 refinement chains from new best; improved: %s" % (r05["n_checks"], r05["improved"])),
             "00_summary.json": "this concise summary",
             "README.md": "human-readable report in member root",
         },
@@ -190,16 +216,20 @@ def main():
                  "order search if useful; no overclaim"),
         "status": ("FINAL: ordered D7633 baseline independently verified (%d checks); "
                    "guidance (%d checks); prefix-focused order search (%d checks) "
-                   "found no order below the record; all checks pass"
-                   % (b["n_checks"], g["n_checks"], s["n_checks"])),
+                   "found NEW BEST ORDER for same D=7633 code R_phi Decimal80 "
+                   "0.9594114929005699532... (delta -0.0012682388412340864), "
+                   "also improving R2/R_J; refinement 05 improved=%s; all checks pass"
+                   % (b["n_checks"], g["n_checks"], s["n_checks"],
+                      None if r05 is None else r05["improved"])),
         "all_checks_ok": all_ok,
         "n_checks": n_checks,
         "headline": headline,
         "outputs": summary["outputs"],
         "honest_limits": summary["honest_limits"],
         "corridor_unchanged": b["corridor_unchanged"],
-        "no_overclaim": ("Finite n21 witness verification and heuristic search; no "
-                         "new generator/D, no R_phi<=0, no all-n proof, no Theta "
+        "no_overclaim": ("Finite n21 witness verification and heuristic search; the "
+                         "new best is a coordinate order of the same D=7633 code; "
+                         "no new generator/D, no R_phi<=0, no all-n proof, no Theta "
                          "claim."),
     }
     with open(os.path.join(ROOT, "submission.json"), "w") as fh:
