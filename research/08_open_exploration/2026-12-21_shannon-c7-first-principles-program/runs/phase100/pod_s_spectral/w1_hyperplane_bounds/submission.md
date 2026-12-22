@@ -1,0 +1,8 @@
+# Phase 100 submission — `c7-s-w1`: rigorous hyperplane outside>Bmax for B=n21,n24new,n30new; rank≥2 no-go outer A=n21
+
+**Scope:** Phase 100, Pod S. Write scope only this directory.
+**Verdict:** Bmax=.004995645777792601. Rigorous certificates all three: n24new/n21 forced weights0,3,4,5,6 (rank12/14,11/13; wt6 k1 subsets27/21 robust), residual dim2 all48 functionals min outside .09091898002647505/.09091898002647508 >Bmax; outside residual outside>Bmax by forced induction (weight≤5 mass≥.005008644/.00672075). n30new forced weights0,3,4,5 (rank9); weight6 30rows k3 branch support T size≤3 lowering rank:146 branches(empty dim3 342,5 size2+140 size3 dim4 2400 each)=348342 functionals; weight7 budget filter48 survivors; full eval min outside .09091898002647508>Bmax; rigorous True (4.28s). Hence every nonzero functional on span(D_B) outside mass>Bmax; rigorous max zero upper bound<.9950043542222073 (observed .9090810199735 residual/search, exact global min not claimed). Consequence: no rank≥2 linear F2 map U with outer A=n21 can beat single-column gamma=.04507545880914533; if image lacks ±t* A=0 E≥R0; else β vanishing t* gives β∘U nonzero, outside mass>Bmax maps bad cosets B>Bmax, E≥R0−δ+(δ+c)B>R0−δp*=Eff* strictly. Covers rank2 and rank≥3. No new candidate/rate/record; rank1 separate; outer A=n12 Bmax12=.032312056174085 not covered by this bound; arbitrary nonlinear ideal not linear F2. No Θ overclaim.
+
+## 1. Files
+
+`scripts/{01_exact_hyperplane.py,02_n30_certificate.py}`; outputs `{01_exact_hyperplane.json,02_n30_certificate.json,summary.json}`; README/submission. No files outside scope; no __pycache__.
