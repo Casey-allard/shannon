@@ -68,13 +68,16 @@ def main():
              f"rank 7, pivots `{base.get('pivots')}`, staged hitting bad **{base.get('hit_bad')}**, independent int16 brute + zero-shared w3 brute **bad 0 / 823542**, D **{base.get('D')}** (MITM == independent 3^14 enumeration set+weights).")
     L.append(f"- **Baseline metrics:** R_phi `{base.get('R_phi_stats_fastpath')!r}` (stats_from_D on buildD_fast D; L.buildD path `{base.get('R_phi_L_buildD_path')!r}`), R2 `{base.get('R2')!r}`, R_J `{base.get('R_J')!r}`, R_full `{base.get('R_full')!r}`, D `{base.get('D')}`. "
              f"Decimal70 R_phi `{base.get('decimal70_R_phi')}`.")
-    L.append(f"- **Search coverage:** {len(workers_tbl)} worker state files (2 waves + extra workers), {S['search']['queue_lines_total']} exact queue records, "
+    kicks_txt = f", kicks `{counts.get('kicks')}`" if counts.get("kicks") is not None else ""
+    L.append(f"- **Search coverage:** 4 waves, {len(workers_tbl)} worker state files, {S['search']['queue_lines_total']} exact queue records, "
              f"order evals `{counts.get('order_evals')}`, proposals `{counts.get('proposals')}`, feasible structural evals `{counts.get('feasible_evals')}`, "
-             f"chains `{counts.get('chains')}`, repairs `{counts.get('repairs')}`, crossovers `{counts.get('crossover')}`, kicks `{counts.get('kicks')}` (see per-worker table).")
-    L.append(f"- **Wide neighbourhoods:** exhaustive super-neighbourhood audit of the preferred ordered code over **23,367 orders** "
-             f"(210 swaps + 420 insertions + 190 reversals + 1,932 block transpositions + 2,660 3-cycles + 17,955 double transpositions) found **0 improving moves**; "
+             f"chains `{counts.get('chains')}`, repairs `{counts.get('repairs')}`, crossovers `{counts.get('crossover')}`{kicks_txt} (see per-worker table).")
+    L.append("- **Provenance note:** the exact value `0.9468978101681192084840799038566473868923996867782800273216202237524624` was first discovered in wave 1 by `anneal1:wideorder` (`anneal1` structural candidate + Phase77 wide-order polish, R_phi `.9468978101681209`); the collector-selected representative is a later gauge-equivalent matrix from `annealk4:xover` whose zero-shared Decimal80 is identical to all 70 digits.")
+    L.append(f"- **Wide neighbourhoods:** exhaustive super-neighbourhood audits over **23,367 orders each** "
+             f"(210 swaps + 420 insertions + 190 reversals + 1,932 block transpositions + 2,660 3-cycles + 17,955 double transpositions) found **0 improving moves** both around the preferred baseline order (wideA) and around the final D7721 ordered best (wideB); "
              f"the exhaustive single-entry/scale/shear sweeps and column-replacement enumeration tested every feasible candidate reached (see below).")
-    L.append(f"- **Best record found / validated:** R_phi `{best['R_phi']!r}`, R2 `{best['R2']!r}`, R_J `{best['R_J']!r}`, R_full `{best['R_full']!r}`, D `{best['D']}`, rank 7, pivots `{best['pivots']}`, hitting bad 0 / 823542, source `{best.get('src')}`. "
+    srcnote = best.get("src_match") or best.get("src") or "queue record (see outputs/queue)"
+    L.append(f"- **Best record found / validated:** R_phi `{best['R_phi']!r}`, R2 `{best['R2']!r}`, R_J `{best['R_J']!r}`, R_full `{best['R_full']!r}`, D `{best['D']}`, rank 7, pivots `{best['pivots']}`, hitting bad 0 / 823542, source `{srcnote}`. "
              f"Exact validation **{val.get('n_pass')}/{val.get('n_checks')} PASS** (`all_pass={val.get('all_pass')}`); independent zero-shared crosscheck **{cr.get('n_pass')}/{cr.get('n_checks')} PASS** (`all_pass={cr.get('all_pass')}`).")
     L.append(f"- **Genuine improvement below baseline:** `{improved}`; exact/delta info below. No `R_phi <= 0`; no negative R2. "
              f"Corridor unchanged `3.2588407547461085 <= Theta(C7) <= 3.3176672073940954`.")
@@ -100,6 +103,8 @@ def main():
     L.append(f"| strictly improved (exact Decimal) | - | **{improved}** |")
     if best.get("delta_vs_baseline"):
         L.append(f"| delta R_phi/R2/R_J/R_full | - | `{best['delta_vs_baseline']}` |")
+    if best.get("exact_decimal_improvement"):
+        L.append(f"| exact Decimal70 improvement (baseline - best) | - | `{best['exact_decimal_improvement']}` |")
     L.append("")
     L.append("## Search design and new operators")
     L.append("")

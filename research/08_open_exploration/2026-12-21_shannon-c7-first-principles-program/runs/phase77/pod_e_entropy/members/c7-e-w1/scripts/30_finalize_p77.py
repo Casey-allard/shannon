@@ -66,6 +66,8 @@ def main():
     bv = json.loads(bv_path.read_text()) if bv_path.exists() else {}
     bstats = bv.get("stats", {})
     bdec = bv.get("decimal80", {})
+    # fast-path baseline metrics (M.eval_K -> buildD_fast -> stats_from_D)
+    brec = M.eval_K(M.ORDERED_BASELINE)
 
     # ---- collector best ----
     bo = None
@@ -131,8 +133,30 @@ def main():
     if exact_improved is None:
         exact_improved = float_improved
     improved = bool(exact_improved)
+    exact_impr_s = None
+    if base_Decimal is not None and best_Decimal is not None:
+        exact_impr_s = str(base_Decimal - best_Decimal)
     if not improved and not args.allow_no_improvement:
         pass  # report honestly; no failure
+
+    # provenance: find the queue record matching final best K
+    best_src = rec.get("src") or rec.get("source")
+    if not best_src:
+        for fp in glob.glob(str(OUT / "queue" / "*.jsonl")):
+            try:
+                with open(fp) as _f:
+                    for ln in _f:
+                        try:
+                            r = json.loads(ln)
+                        except Exception:
+                            continue
+                        if isinstance(r, dict) and r.get("K") == rec["K"] and abs(r.get("R_phi", -1) - rec["R_phi"]) < 1e-15:
+                            best_src = f"{os.path.basename(fp)}:{r.get('src')}"
+                            break
+            except Exception:
+                pass
+            if best_src:
+                break
 
     # ---- counts ----
     counts_total = dict(bo.get("counts_total", {})) if bo else {}
@@ -220,10 +244,12 @@ def main():
         "baseline": {
             "label": "Phase77 preferred w1-stateK n21 D7633",
             "pivots": bv.get("pivots"),
-            "R_phi_stats_fastpath": bstats.get("R_phi"),
-            "R_phi_L_buildD_path": 0.9594114929005704,
-            "R2": bstats.get("R2"), "R_J": bstats.get("R_J"),
-            "R_full": bstats.get("R_full"),
+            "R_phi_stats_fastpath": brec["R_phi"],
+            "R_phi_L_buildD_path": bstats.get("R_phi"),
+            "R2": brec["R2"], "R_J": brec["R_J"],
+            "R_full": brec["R_full"],
+            "verification_stats_R_J": bstats.get("R_J"),
+            "verification_stats_R_full": bstats.get("R_full"),
             "D": bv.get("D"), "rank": bv.get("rank"),
             "hit_bad": bv.get("hit_bad_staged"),
             "decimal70_R_phi": bdec.get("R_phi"),
@@ -241,6 +267,8 @@ def main():
             "decimal70_R_phi": best_dec_s,
             "strictly_improved_vs_baseline": bool(improved),
             "delta_vs_baseline": delta,
+            "exact_decimal_improvement": exact_impr_s,
+            "src_match": best_src,
         },
         "validation": {
             "all_pass": val.get("all_pass"), "n_pass": val.get("n_pass"),
@@ -288,7 +316,7 @@ def main():
                  f"verify={bv.get('n_pass')}/{bv.get('n_checks')}")
     lines.append(f"best:     R_phi={rec['R_phi']!r} R2={rec['R2']!r} R_J={rec['R_J']!r} "
                  f"R_full={rec['R_full']!r} D={rec['D']} piv={rec['pivots']} bad0/823542")
-    lines.append(f"exact_improved_vs_baseline: {improved}  delta_R_phi_float={delta.get('R_phi') if delta else None!r}")
+    lines.append(f"exact_improved_vs_baseline: {improved}  delta_R_phi_float={delta.get('R_phi') if delta else None!r} exact_decimal_improvement={exact_impr_s}")
     lines.append(f"validation: {val.get('n_pass')}/{val.get('n_checks')} all_pass={val.get('all_pass')}; "
                  f"crosscheck: {cr.get('n_pass')}/{cr.get('n_checks')} all_pass={cr.get('all_pass')}")
     lines.append("workers:")
