@@ -1,0 +1,17 @@
+# Pod E — Phase 77 brief (goal round76; timeline solve-phase77, team board full): deep multi-start anneal/evolution/order from CURRENT n21 .9594114929005704–.9594114929008537 D7633 rank7 (w1-stateK preferred for RJ; equivalent RREF pivots [0..5,13]/[0..5,12]/[0..5,10]/[0..5,14] same code); seek lower Rphi or ≤0; verify candidates
+
+Write ONLY under `runs/phase77/pod_e_entropy/` (workers members/<name>/). Pinned Python `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error`. Corridor unchanged; no unconditional Theta; EOH out of scope.
+
+## CURRENT n21 record D7633 (Phase76 w2 validation31/31 PASS, w5 checkpoint audit PASS; w1-stateK preferred for RJ)
+
+Preferred w1-stateK = phase76 w1 `state_order1.json` best (canonical RREF, rank7,pivots[0,1,2,3,4,5,13],hitting bad0/823542,D7633):
+`[[1,0,0,0,0,0,3,0,2,0,4,1,5,0,1,0,0,0,0,0,0],[0,1,0,0,0,0,2,0,0,0,0,3,0,0,6,0,0,3,0,0,0],[0,0,1,0,0,0,0,0,5,0,0,0,0,0,0,0,5,0,0,0,3],[0,0,0,1,0,0,0,4,0,3,0,0,0,0,6,2,0,6,0,1,4],[0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,2,2,0,0],[0,0,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,4,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,0,0,3,0,0,0]]`
+Rphi float .9594114929005713 (range .9594114929005704–.9594114929008537; exact Decimal70 .959411492900569953226176982030284551824448951862245609225569080629745–…6293326), R2 .6098371161027787,RJ .43516182021390915 (preferred lower RJ),Rfull−.49414349013438263,D7633,rank7,bad0/823542. Ea7.5394859840172535,target4.439721362652061,Cfull .019340037063971798,Z7.832192218161073. Positive above n9 .429682791149; R2 now BETTER original baseline .6110491316828526; Rphi/R2/Rfull Pareto over original D7317 baseline. Equivalent RREF coordinate-order presentations: piv[0,1,2,3,4,5,10] w2 validated K R2 .6098371161027778,RJ .43527607750535324,Rfull−.4941434901343831; piv[0..5,12] earlier best_overall R2 .6098371161027787,RJ .43517918826398105,Rfull−.4941434901343835; piv[0..5,14] w5 audited K; same code gauge: Rphi/R2/Rfull invariant, R_J order-sensitive. w2 wave1 8workers×360s,275k order evals,2339 structural,563k beam expansions found .9594114929005704; strict local optimum under all820 wide order neighbours. w3 independent order [0,1,2,3,4,5,19,8,17,9,15,11,14,6,10,16,13,12,18,7,20] same value.
+
+## Task
+
+Deep multi-start annealing/evolution/order/wide neighborhoods on rank7 hitting K≤F7^21 from preferred w1-stateK D7633 record (or report which equivalent coordinate order used). Reuse phase76 w1/w2/w3/w5 scripts/evaluators (`runs/phase76/pod_e_entropy/members/...`, p74/p76 libs, fast/C++ order eval). Verify baseline exact first. Moves: order SA/ILS/beam/hillclimb swaps/insertions/reversals; hitting-safe column shears/swaps/signs; structural single/multi-entry edits,column edits/sparse row adds,crossover+re-RREF,wide-kick repairs,random restarts,peer lifts. Note w2 wave2 was running from new best; poll peers. Exact Rphi/R2/RJ/Rfull/D; maintain rank7,bad0/823542; checkpoint/archive. Seek below .9594114929005704 (Decimal .95941149290056995322…) or Rphi≤0. Substantial completed multi-worker budgets/checkpoints; report proposals/valid evals/chains/order evals/time/best exact; validate any new best rank7,hitting,D,Rphi/R2; independent audit. No global proof; corridor unchanged.
+
+## Deliverables
+
+Root PHASE77_RESULTS.md/json,BLOCKER.md,LEDGER.md,ROSTER.json,POD_REPORT.md/json,brief; members README.md,submission.json,scripts/,outputs/. w1 deep anneal/evolution; w2 independent deep search/order/lifts; w3 baseline/theory/order guidance; w5 PTC audit.
