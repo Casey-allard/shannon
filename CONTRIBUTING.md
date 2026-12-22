@@ -24,7 +24,7 @@ For every contributor, human or AI. Agent entry guides: [`CLAUDE.md`](CLAUDE.md)
 ├── external/c7_proof_bundle/                certificate bundle with MANIFEST.sha256
 ├── search/                                  original lower/upper search code (verify/ depends on this path)
 ├── verify/                                  tiered end-to-end audit harness
-├── scripts/                                 archive search/index, calibration suite, repo health, research index
+├── scripts/                                 archive search/index, calibration suite, repo health, research index, layout check
 └── scratch/                                 TMPDIR for big jobs (gitignored, keep it empty)
 ```
 
@@ -33,7 +33,7 @@ For every contributor, human or AI. Agent entry guides: [`CLAUDE.md`](CLAUDE.md)
 1. **Search first.** `scripts/archive_search.py "<idea>"` and again with the idea's underlying primitives. Read the hits that matter and note which hidden assumption failed before.
 2. **Create the folder.** `python -B scripts/research_index.py --new <phase> <slug> "<question>"` makes `research/<phase>/<YYYY-MM-DD>_<slug>/` from `_template/` and registers it. New work goes in `08_open_exploration` unless you open a new phase (add it to `research/campaigns.json`, then rerun the script).
 3. **Fill in the README header**: the question, what it builds on (paths), and which assumption from the diagnostic map (`memory/WORKING_STATE.md` §2) it breaks.
-4. **Keep everything for the campaign inside its folder.** Verifiers go in `checks/`, data next to the code that made it, big intermediate files in `scratch/` or outside git.
+4. **Keep everything for the campaign inside its folder**, using the standard interior that `_template/` documents in its "Folder layout" table: `checks/` for standalone verifiers, `data/` for small curated inputs, `runs/` for agent/compute output, `artifacts/` for preserved certificate blobs. Commit the result and a pointer to it — a short `runs/SUMMARY.md` and the claims in the campaign README — not the raw exhaust. Big intermediates go in `scratch/` (the gitignored TMPDIR) or outside git. Since 2026-12-22 the repo guardrails (`.gitignore`, `.gitattributes`) already block **new** `*.npz`/`*.npy`/`*.stdout`/`*.stderr`/`*.err`/`*.out`/`*.log`; use `git add -f` (or a narrow negation) only for a genuine artifact you mean to preserve.
 5. **Log as you go**, negative results included.
 6. **After any real finding, refutation or finished step**, update `memory/WORKING_STATE.md`: §4 (current frontier) and §5 (dated log, newest at the bottom).
 7. **When the campaign ends**, write its closing summary and set its status to `closed` in `research/campaigns.json`.
@@ -45,7 +45,8 @@ For every contributor, human or AI. Agent entry guides: [`CLAUDE.md`](CLAUDE.md)
   `ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml").exists())`.
   Avoid `parents[k]` counting and absolute `/home/...` paths; they break when anything moves.
 - **One campaign, one folder.** Cross-campaign syntheses belong in `docs/`.
-- **Before committing**, run `python -B scripts/research_index.py --check` and `python -B scripts/repo_health.py`, leave `scratch/` empty, and commit no compiled binaries or `__pycache__` (run Python with `PYTHONDONTWRITEBYTECODE=1 ... python -B`).
+- **Campaign interior is conventional, not free-form.** New campaigns start from `_template/` (README, `checks/`, `data/`) and follow its "Folder layout" table. Compute output belongs in `runs/` with a committed summary, preserved blobs in `artifacts/`, and never as loose `.npz`/`.log`/`.stdout` files at the campaign root.
+- **Before committing**, run `python -B scripts/research_index.py --check` (the correctness gate: registry ↔ folders ↔ generated READMEs) and `python -B scripts/repo_health.py`, leave `scratch/` empty, and commit no compiled binaries or `__pycache__` (run Python with `PYTHONDONTWRITEBYTECODE=1 ... python -B`). `python -B scripts/repo_layout_check.py` is a non-blocking bloat/naming report — run it when you change research layout or after large agent runs.
 - **Read-only:** `ShannonC7/`, `papers/`, `RESULTS.md`, `/mnt/nvme2tb/`, the gitignored nested clone `shannon/`, and every campaign marked `read-only` in `research/campaigns.json`.
 
 ## What counts as a result
