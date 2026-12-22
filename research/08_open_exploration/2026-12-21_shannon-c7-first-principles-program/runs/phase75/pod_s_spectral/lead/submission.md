@@ -1,0 +1,87 @@
+# Pod S lead submission — Phase 75 (timeline solve-phase75)
+
+- Same five workers under runs/phase75/pod_s_spectral/.
+- **NEW n24 RECORD = CURRENT n21new(D7633 .9606797317418057)⊕L3, Rphi
+  `1.113170394695472` w1 direct (w5 independent `1.1131703946954623`; w4
+  `.4827`; w3 `.4552`; w2 `.6941842` rounding), D22899, rank8, hitting all
+  5764800 nonzero bad0 direct (w1/w4 full), Z10.509473441956604; R2
+  `.7010905112052273` (w5 `.7010905112052095`),RJ `.5174854656284005` (w5
+  `.5174854656284653`),Rfull−.412892279045729,Ea8.303733947128453,target
+  4.8897584096577775,Cfull.011368986302899894.** K24 identity = first7 K21new
+  rows padded3 zeros+line row[0^21|1,2,3]; full rows in w1
+  outputs/01_n24_from_n21new.json,w4 outputs/01_n24_verify_D7633.json,w5
+  verification. **Beats previous n24 `1.1169961080013877` by `.003825713306`;
+  beats B+C `1.117167747200` by .003997352505,A² `1.118176560579` by
+  .005006165884. Still above n9 `.429682791149`/n12; Rphi positive,R2
+  positive,no Rphi≤0. ONLY n24 improves among tested additive variants;
+  n27/n30 stay current.** K21new rows: [[1,0,0,0,0,0,0,1,0,0,4,0,2,0,1,5,0,0,
+  0,3,0],[0,1,0,0,0,0,0,3,0,0,0,0,0,0,6,0,0,0,3,2,0],[0,0,1,0,0,0,0,0,0,0,0,3,
+  5,0,0,0,0,5,0,0,0],[0,0,0,1,0,0,0,0,4,3,0,4,0,0,6,0,2,0,6,0,1],[0,0,0,0,1,0,
+  2,0,0,0,0,0,0,0,0,3,0,0,2,0,0],[0,0,0,0,0,1,0,0,2,0,0,2,0,0,0,0,0,0,0,0,4],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,0,0,0,3,0,0]];rank7,pivots[0,1,2,3,4,5,13],
+  hitting823542bad0,D7633,Z7.832192218161072;Rphi.9606797317418057,R2
+  .6198393001165323,RJ.43623425454101294,Rfull−.4941434901343822,Ea
+  7.539485984017253,target4.43972136265206,Cfull.01934003706397179.
+- w1 direct/full validation: factor-exact hitting5764800 good_all,bad_nonzero0,
+  bad_all_incl_zero1; D MITM12+12=22899, MITM13+11=22899, cartesian22899,
+  expected22899 all match; Z10.509473441956603/.604/.604/expected.601; actual
+  product Z10.509473441956604 (lead guess~9.873 wrong). Rphi direct .695472,
+  13+11 .6954712, cartesian .695481; additivity Rphi diff7.1e−15,R2
+  5.08e−14,RJ4.15e−13,Rfull1.9e−15; seconds23.14; all8 lines equal D3,Z
+  1.3418303776543588,Rphi.1524906629536505. w1 docs/README/submission present.
+- w4 independent: direct full hitting5764800bad0;rank8,D22899,Z10.509473441956604,
+  Rphi1.1131703946954827,R2.7010905112052228,RJ.5174854656283356,Rfull
+  −.412892279045729,E8.303733947128453,target4.8897584096577775,Cfull
+  .01136898630289989;all8 lines identical;order polish15 tested no improve
+  identity;wall22.63s;docs present.
+- w2 additive lattice: N full MITM rank7,hitting823542bad0,D7633,Z
+  7.832192218161073,Rphi.9606797317417337;n24 direct compact
+  Rphi1.1131703946941842,R2.7010905112046713,RJ.51748546562954,Rfull
+  −.412892279045729,Cfull.011368986302899894,additivity diff−2.79e−13.
+  **Other variants:** n27=N⊕K6min D83963,Rphi1.2575271360882292,R2
+  .7917940900664697,RJ.5821252739911515,Rfull−.4459723790558363,Ea
+  9.309877541623132,target5.482238748482337,Cfull.35532512642382247 > current
+  n27 1.2465732363406032 by.010953899742; n30=N⊕n9C1 D312953,Rphi
+  1.3903625228806569,R2.8812907877683867,RJ.6388638276787562,Rfull
+  −.5412879326549407,Ea10.44077384227096,target6.148181290928061,Cfull
+  .20922905649151388 > current n30 1.3749699121019736 by.015392610789;
+  n33=N⊕n12new D1,167,849,Rphi1.5197680120313501>min n33 n18new+n15final
+  1.5076336597110167;n36=N⊕n15final D4,297,379,Rphi1.6481646877927205>min n36
+  n18new²1.6402974073200598;n39 N+n18new1.7808284354017636;n42=N² D58,262,689,
+  Rphi1.9213594634834674,R2 1.2396786002338125,RJ.8724685090821751,Rfull
+  −.9882869802687662,Ea15.078971968034507,target8.879442725304122,Cfull
+  .03868007412794359.** Lattice minima: n15 .6874849560509868,n18
+  .8201487036600299,n21 .9606797317417337,n24 1.1131703946941842 NEW,n27
+  1.2465732363406032 current,n30 1.3749699121019736 current,n33
+  1.5076336597110167,n36 1.6402974073200598,n39 1.7808284354017636,n42
+  1.9213594634834674. Only n24 improves. w2 script2.5s,N MITM2.1s;docs present.
+- w3 structure/bounds: new n24 rank8,D22899,Z10.509473441956604,Rphi
+  1.1131703946954552,R2.7010905112051855,RJ.5174854656296652,Rfull
+  −.412892279045729,Ea8.303733947128453,target4.889758409657778,Cfull
+  .011368986302899892=M Cfull.01934003706397179×L.5878471827791364;gap
+  .412079883490270;per-symbol.046382099778977;b* margin additive
+  1.055315879176>0(M.902830752884+L.152485126292);M gap.340840431625273,b*
+  margin.902830752884,Iq20.744778276529 ratio21.593854425259;n24 Iq≈23.892526892268
+  ratio≈21.46;EC concat;negative h levels8,10–21,23,24 positives1–7,9,22;MI
+  product0;Rphi≥R2 strict;no Rphi≤0;below n9 needs .683487603546(~61.4%) cut;
+  per-symbol ranking N.045563816870<M.045746653892<B.045832330403<A
+  .046590690024<C.047742532350<F.049474567390<L.050830220985;no all-n;docs
+  present.
+- w5 final **pass:true,audit_complete:true**: n21new baseline full-kernel
+  verified rank7,hitting823542bad0,D7633,Z7.832192218161072,Rphi
+  .9606797317418199,R2.6198393001165217,Rfull−.4941434901343831;new n24
+  independently verified rank8,hitting all5764800bad0,D22899,Z
+  10.509473441956604,Rphi1.1131703946954623,R2.7010905112052095,RJ
+  .5174854656284653,Rfull−.412892279045729,Ea8.303733947128453,target
+  4.8897584096577775,Cfull.011368986302899894;beats previous n24
+  1.1169961080013877 by.003825713306;Rphi positive,R2 positive,no≤0;w1/w4/w2/
+  w3 confirm within~1e−12;other variants worse current minima;Z corrected;
+  semi-audit only no full independent huge enumeration beyond n21/n24;n27/n30
+  etc additive only;docs present.
+- Open: NEW n24 `1.11317039469546`(w5 .4623),D22899,rank8,hitting5764800bad0;
+  beats old n24 1.1169961080013877 by.003825713306;still above n9/n12;Rphi/R2
+  positive,no Rphi≤0;only n24 improves additive lattice;n27 current
+  1.2465732363406032 stays;n30 current1.3749699121019736 stays;n33/n36/n39/n42
+  minima above;all8 lines equal;w4 order15 no improve;global min not proven;no
+  all-n proof;Rphi positivity proof absent;float64 only;no exact/interval cert;
+  no finite-only Θ claim;corridor unchanged.

@@ -1,0 +1,14 @@
+# Pod E — Phase 75 brief (goal round74; timeline solve-phase75, team board full): propagate current n21 D7633 .9606797317418048–.9606797317420659 with line(1,2,3) to n24; verify expected Rphi ~1.1131703946948, rank8,D=7633*3=22899,hitting all5764800; compare old n24 1.116996108001
+
+Write ONLY under `runs/phase75/pod_e_entropy/` (workers members/<name>/). Pinned Python `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error`. Corridor unchanged; no unconditional Theta; EOH out of scope.
+
+## Current n21 record D7633 (Phase74 w2 FINAL; w5 FINAL PASS; canonical RREF identity rows, rank7,pivots[0,1,2,3,4,5,13],hitting bad0/823542,D7633)
+
+`[[1,0,0,0,0,0,0,1,0,0,4,0,2,0,1,5,0,0,0,3,0],[0,1,0,0,0,0,0,3,0,0,0,0,0,0,6,0,0,0,3,2,0],[0,0,1,0,0,0,0,0,0,0,0,3,5,0,0,0,0,5,0,0,0],[0,0,0,1,0,0,0,0,4,3,0,4,0,0,6,0,2,0,6,0,1],[0,0,0,0,1,0,2,0,0,0,0,0,0,0,0,3,0,0,2,0,0],[0,0,0,0,0,1,0,0,2,0,0,2,0,0,0,0,0,0,0,0,4],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,0,0,0,3,0,0]]`
+Decimal80 Rphi .9606797317418040396411121408238187008414296847184380401800204474696411; w5 Decimal70 .960679731741804039641112140823818700841429684718438040180020447470052; float .9606797317418057; R2 .6198393001165323,RJ .43623425454101294,Rfull−.4941434901343822,Ea7.539485984017253,target4.43972136265206,Cfull .01934003706397179,Z7.832192218161073. Positive above n9 .429682791149; R2 worse original baseline.
+
+**line L=(1,2,3)** rank1,D3: Rphi .1524906629536505,R2 .08125121108865302,RJ=Rfull .08125121108865302,H−L .2940346353704522,Z1.341830377654359.
+
+## Task
+
+Construct **n24 = n21 D7633 ⊕ line(1,2,3)** by block_diag (7 n21 rows padded [+0,0,0], plus row `[0^21,1,2,3]`); reuse phase74 w2/w5 scripts or phase70 w1 tensor scripts. Verify rank8 (7+1), pivots[0,1,2,3,4,5,13,21],hitting brute all7^8−1=5764800 nonzero bad0, D=7633×3=22899 exact Cartesian/MITM/DP, full product D-trie Rphi/R2/RJ/Rfull/H−L/Ea/target/Z/Cfull and additivity. Expected Rphi .9606797317418048+.1524906629536505≈1.1131703946948–.1.113170394695; R2 .6198393001165323+.08125121108865302=.7010905112051853; RJ .43623425454101294+.08125121108865219=.5174854656296651; Rfull−.4941434901343822+.08125121108865302=−.4128922790457292; H−L2.3522770829636175;Ea8.30373394712845;target4.88975840965778;Cfull .01934003706397179*.5878471827791362≈.01136835;Z10.50947344195660. Compare old n24 record1.1169961080014525–1.1169961080013862 (D22759,rank8): expected NEW n24 Rphi record improvement ~.003825713306; R2 new .7010905112 is WORSE old .69296314645 by+.00813 => Rphi/Rfull record not Pareto all; report trade-offs. Deliver root PHASE75_RESULTS.md/json,BLOCKER.md,LEDGER.md,ROSTER.json,POD_REPORT.md/json,brief; members README/submission/scripts/outputs. w1 construct/full verification, w2 independent validation, w3 baseline/theory, w5 PTC audit.

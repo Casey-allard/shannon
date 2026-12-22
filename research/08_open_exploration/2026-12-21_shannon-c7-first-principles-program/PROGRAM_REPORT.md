@@ -63,7 +63,7 @@ Positivity history:
 | 15 | .687484956051 | .425035448063 | .045832330 |
 | 18 | .839975619005 | .506286659152 | .046665312 |
 | 21 | .960679731742 | .619839300117 | .045746654 |
-| 24 | 1.116996108001 | .692963146455 | .046541505 |
+| 24 | 1.113170394695 | .701090511205 | .046382100 |
 
 These are finite candidates, not global lower bounds.  n12 has the lowest
 tested per-coordinate value.  R_phi can be lowered appreciably by
