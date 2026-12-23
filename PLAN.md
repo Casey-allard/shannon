@@ -10,9 +10,11 @@ This plan focuses strictly on the **6 genuinely unresolved seams (`S1`–`S6`)**
 
 ## 1. Priority Portfolio (Ordered by Proof Leverage & Novelty)
 
-### Priority 1 — `S1` (Non-2-Point `B_1` / S-Curve Inflection) vs. `S4` JSR vs. `S3` New Functional
-- **Why here:** **Move 3a–3c + Move 4 (`OVERALL: PASS`)** established: (i) `R_lin_avg^{(2 ln 2)} > 0` survives all tested crystals (`n<=24`), coset mixtures, `I_10`/`I_33` projections, and off-face `s in [u1, 0.90]` (`C_7^3`: `rho/crit` grows `1.270 -> 9.475`, `R_lin/R_phi -> 0.998`); (ii) 2-pt `Lambda_min = 0` (`X_1^{\otimes n}`) and pairwise `k=0->1` tangent fails on `n>=6` S-curves (`15.6–25.7%` overshoot); (iii) on crystals `E1/nonDC` and `B1/E1` collapse to `0.059/0.022` at `n=12`.
-- **Next experiments (pick one):** (a) **`S4` JSR (Blueprint Move 3b):** extract actual row-transition switching matrices from the audited `d=700` `C23` construction and compute certified `JSR` bounds; (b) **`S1`:** attack `B_1/(2u_1 n) < 1 - c` or the `k/n = 0.17..0.25` inflection of `f_p(k)` using non-2-point constraints; (c) **`S3`:** invent a brand-new global Vrana functional breaking Buckets 16 + 38 + 39 simultaneously.
+### Priority 1 — `S1` (Non-2-Point `B_1` / S-Curve Inflection) vs. `S4` (`G_{C5}` JSR Push) vs. `S3` New Functional
+- **Why here:**
+  - **Move 3a–3c + Move 4 (`OVERALL: PASS`):** `R_lin_avg^{(2 ln 2)} > 0` survives all tested crystals (`n<=24`), coset mixtures, `I_10`/`I_33` projections, and off-face `s in [u1, 0.90]` (`C_7^3`: `rho/crit: 1.270 -> 9.475`); 2-pt `Lambda_min = 0` and pairwise `k=0->1` tangent fails on `n>=6` S-curves (`15.6–25.7%` overshoot); crystal `E1/nonDC` & `B1/E1` collapse to `0.059/0.022` (`n=12`).
+  - **Move 5 (`S4` JSR, `OVERALL: PASS`, `25/25`):** `th_w(H_7; R170)^{1/170} = 3.25884409` (`4.02e-6` above `C_2`) caps the $(\Sigma_7, \sep)$ orbit and `Cycle24A` `hetGao` is asymptotically capped at $\lambda_J$, **but** `G_{C5} = C_5 ⊠ C_5bar ⊠ C_7` (`k=1`) **refuted `stage22`'s `JSR=3.0` claim** via explicit 0-conflict `L=2` switching (`3.073471` saved / `3.162278 = sqrt(10)` `Aut`-closed, `lyap_ub = 3.268738`).
+- **Next experiments (pick one):** (a) **`S1`:** attack `B_1/(2u_1 n) < 1 - c` or the `k/n = 0.17..0.25` inflection of `f_p(k)` using non-2-point constraints; (b) **`S4` (`G_{C5}` JSR lower-bound engine):** run deeper `G_{C5}` harvesting + `L <= 8` / invariant-polytope JSR (and `k=2` `C_5 ⊠ C_5bar ⊠ C_7^2` on `wick`) to test whether `JSR(M(C_5))` beats `3.258841`; (c) **`S3`:** invent a brand-new global Vrana functional breaking Buckets 16 + 38 + 39 simultaneously.
 - **Logical falsifier:** Any exact $p \in \mathcal{P}_n$ with $\overline{\rho}(p) \le 0.424775$ (kills $\overline{R}_{\mathrm{lin}}$ only, not $\overline{R}_{\mathrm{conv}}$ or $\overline{R}_\varphi$).
 
 ### Priority 2 — `S2` (Deprioritized After Move 2 `S2_COLLAPSE`): `exp206`/`exp211` Resolution
