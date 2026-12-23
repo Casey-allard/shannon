@@ -10,16 +10,11 @@ This plan focuses strictly on the **6 genuinely unresolved seams (`S1`–`S6`)**
 
 ## 1. Priority Portfolio (Ordered by Proof Leverage & Novelty)
 
-### Priority 1 — Convocation 2 Ranked Blueprint (`Move 6a / 6b / 6c`, `< 60 s` Local)
-- **Why here (2026-12-23 Convocation 2, [`README.md`](research/08_open_exploration/2026-12-23_convocation2-first-principles-invention/README.md)):**
-  - **Moves 1–5** closed `S2` (`r_{2->3}=0.4142<3/7`, `Z_b,Y_2,Y_3,Y_4 <= 4e-9`) and capped `(\Sigma_7, \sep)` at `3.25884409`.
-  - **Deepest blind spot:** upper attacks stay `C_5`-blind (constant-order / generic `B_0=0`, missing `u_1+u_1^2=0.862937<1` & `(7)=(1+2u_1)^3`); lower attacks stay stuck on fixed finite boundary alphabets.
-  - **Red-team kills:** `T1-C2-U` (`2+2` `pr`) **KILLED** by `Stage 41 Thm CS41-Class1-2x`; `T1-C2-L`'s `sum<=11` LP **fails `C_5`** (`sqrt(8)>sqrt(5)`); `T2-C2-2`'s `W^*_{ii}=x_i^{-1}` **false** (repaired to exact dual `W^*_{ii}=x_i/P_i`); `eta_n^{KKT}(s) >= c` alone does NOT block `g_n(s) = e^{-\beta n} -> 0`.
-- **Ranked executable moves (`< 60 s` each, single-threaded, `N <= 343`, `< 40 MB` RAM):**
-  1. **Move 6a (`S1`, `SD-KKT`) — CLOSED (`OVERALL: PASS`, `13/13`):** **KILLED / REFRAMED on `[0.65, 0.95]`** (`g_3(0.70)=0.006984<0.015`, `g_3/g_2=0.371..0.410<=0.55`; global mins are `O(1)`-cluster surgery: `C_7^2: 9+K_4`, `m_2=1/(9+4/(1+s)^2)`; `C_7^3: 31+5v`; `G_27: g_1=0` for `s>=0.70`). Transition pinned to `[u_1, 0.65]` (`Lam_3/Lam_2=1.014->1.005->0.628`).
-  2. **Move 6b (`S4`, repaired `T1-C2-L`) — CLOSED (`OVERALL: PASS`, `19/19`):** `G_{C5}` (405 valid `D_5+tw` mats, zero LP) climbs `L1=3.0000->L2=3.163509->L4=3.168483` (beats `sqrt(10)`, 0-conflict in `C_7^4`), `< 3.2075/3.2237` promote bars (`lyap=4.808` loose); `C_5;Q_H` (425 LS mats) `L1=4.0000->L2=4.015320` (`< 4.50`). Not promoted to Move 7 yet.
-  3. **Move 6c (`S6×S1`, repaired `T2-C2-2`) — CLOSED (`OVERALL: PASS`, `11/11`, `err=0`):** **PARK** (pure finite-size excess: `s=1` `Unif Del_adj=+0.144..+0.244` even on `U_5, P_5_deg`; for `s>=1.25` `Del_adj<0` everywhere; `P_6` hits exact zero-defect `I_45` with `Del=R_lin=0` for `s>=1.40`; `P_7` `-0.0668..-0.0829`).
-- **Narrowed frontier after Move 6a–6c:** (1) `S1` phase-transition window **`s in [u_1, 0.65]`** (where Move 6a pinned `Lam_3/Lam_2 = 1.014 -> 1.005 -> 0.628 -> 0.398`); (2) higher-memory catalytic switching (`k=2` `C_5 ⊠ C_5bar ⊠ C_7^2` or growing alphabet) beyond `G_{C5} L4 = 3.168483`; (3) a fresh `S3` mechanism breaking `C_5`-blindness without `pr`/`CS41` collapse.
+### Priority 1 — Convocation 3 Ranked Blueprint (`Move 7a / 7b / 7c`, `< 60 s` Local)
+- **State after 6 Moves + 3 Convocations ([`Convocation 3 README`](research/08_open_exploration/2026-12-23_convocation3-radical-mechanism-invention/README.md)):** Zero cheap upper bounds survived (`S2`, `SD-KKT [0.65,0.95]`, `Class #1..all-s pr`, local-clique/`sum(M)` LP, `P_6/P_7` Track W, `Z[u_1]` non-saturation, and Voronoi `I_V`/`E_p` are all closed/parked). Three narrow empirical pockets remain:
+  1. **Move 7a (`S1`, diagnostic → primal UB seed, `< 60 s`):** Exact KKT at matched `s/u_1 in {1.00, 1.04, 1.08116, 1.12, 1.17}` on `C_7^{2,3}` + `C_5^{2,4}`; decompose `supp_3(0.60)=69` overlap vs `orb 467/928/0/503` (testing for an extensive multi-defect gas vs `C_5` zero gain at `s_5=0.66820`).
+  2. **Move 7b (`S4`, diagnostic / LB only, `< 60 s`):** `deg1/deg2/min_h(0.6)` on `I_108, I_367`, 1-swap isolation of `orb 467/928`, and `d=6` (`3+3`) cavity packings (`orb 467/928` vs `orb 0/503`, record `1,120`).
+  3. **Move 7c (`S4`, LB only, `< 60 s`):** Exact coordinated half-grid twists `{0, 0.5}^2` on `I_10 × I_10` (`C_5` control `<= 25`).
 - **Logical falsifier:** Any exact $p \in \mathcal{P}_n$ with $\overline{\rho}(p) \le 0.424775$ (kills $\overline{R}_{\mathrm{lin}}$ only, not $\overline{R}_{\mathrm{conv}}$ or $\overline{R}_\varphi$).
 
 ### Priority 2 — `S2` (Deprioritized After Move 2 `S2_COLLAPSE`): `exp206`/`exp211` Resolution
