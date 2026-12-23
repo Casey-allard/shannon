@@ -56,7 +56,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 ### `S4` — $\vartheta$-Tightness of the 49-Vertex Quotient Graph $Q_H$ & High-$d$ Lower Bounds
 - **Branch:** Equality / Lower ($\Theta(C_7) = \vartheta(C_7)$)
 - **Exact statement:** $Q_H$ has $\vartheta(Q_H) = \vartheta(C_7)^3/7 \approx 5.216755$ and exact $\alpha(Q_H^2) = 21$. Determine whether $\Theta(Q_H) = \vartheta(Q_H)$ (which proves $\Theta(C_7) = \vartheta(C_7)$ one-way). Separately, verify or extend row-dependent substitutions beyond `d=700` (`3.2588407547461085`).
-- **Least falsifier:** Any sub-$\vartheta(Q_H)$ multiplicative bound kills $\Theta(Q_H) = \vartheta(Q_H)$ (and proves $\Theta(C_7) < \vartheta(C_7)$!); conversely, $\alpha(Q_H^k)^{1/k} \to \vartheta(Q_H)$ settles $\Theta(C_7) = \vartheta(C_7)$ outright.
+- **Least falsifier:** Any sub-$\vartheta(Q_H)$ multiplicative bound kills $\Theta(Q_H) = \vartheta(Q_H)$ **only** (it does **not** prove $\Theta(C_7) < \vartheta(C_7)$, because the implication is strictly one-way: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$); conversely, $\alpha(Q_H^k)^{1/k} \to \vartheta(Q_H)$ settles $\Theta(C_7) = \vartheta(C_7)$ outright.
 - **Starter artifacts:** [`PHASE9_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) · [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md).
 
 ### `S5` — Coupled $\vartheta_3^{S_3}$ Asymptotics & Unrestricted $\alpha^*(C_7^{\boxtimes 2}) \in \{10, 11\}$
