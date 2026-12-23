@@ -14,7 +14,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path("/home/callard/shannon").resolve()
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml").exists())
 DB_PATH = REPO_ROOT / "memory" / "ARCHIVE_INDEX.sqlite"
 
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -63,6 +63,11 @@ RECALL_CLUSTERS = [
     {"baser5", "floor-snap", "continuous", "torus", "helical", "helix", "nonperron", "perron", "automaton", "transfer"},
     {"liftedgpi", "gpi", "u-erasure", "edmonds", "densev", "th_219", "nullstellensatz", "macwilliams"},
     {"fano", "octonion", "clifford", "hopf", "e8", "eisenstein", "mersenne", "heegner", "fibonacci", "golden"},
+    {"vrana", "corner", "p_lambda", "7th-vertex", "h_8", "paley", "c_schur", "anti-blocking", "polar", "pullback", "pushforward", "homotopy"},
+    {"u1", "r_phi", "r_2", "r_j", "r_full", "trmi", "hitting-plane", "crystal", "phi_d", "phi_box", "q_d", "b_0", "booleanity", "idempotence"},
+    {"galois", "cyclotomic", "s42", "liouville", "unit-flatness", "s_3", "lemma_c1", "algebraic", "perron", "non-perron"},
+    {"q_h", "quotient", "theta-tight", "row-dependent", "c23", "d700", "m1119", "m1120", "m12143", "m134753"},
+    {"alpha_q", "alpha_qc", "alpha_star", "tracial", "pvm", "povm", "3-color", "24-cell", "g_24", "positive-map", "terwilliger"},
 ]
 
 # Domain signal lexicon for zero-noise automatic PreInvocation recall ONLY.

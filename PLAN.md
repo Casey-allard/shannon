@@ -1,123 +1,41 @@
-# PLAN — research strategy after 2026-12-18
+# PLAN — $\Theta(C_7)$ Research Strategy (2026-12-23 Reset)
 
-> **Post-wave-2 reset (2026-12-18).** W-01 closed the type-refined fractional-Haemers
-> relaxation (uniform-C5 calibration failure). The 24-field pan-mathematics synthesis
-> was an audit-first negative screen (99 agents, no all-n mechanism), and its F04-C1
-> "finite decider" was withdrawn in wave 2 (the inertia bound is only
-> supermultiplicative; bracket restored to `10<=nu_2(C7^2)<=12`). Both are archived as
-> negative results. The active next-session **design** is the invention-first
-> blackboard in
-> `research/08_open_exploration/2026-12-18_invention-first-blackboard/`: generate
-> without prior-art gates, develop a lead across multiple rounds, and only then run
-> adversarial and prior-art checks. Do not run another field-coverage swarm. The track
-> list below is retained as background; do not restart a closed family without a new
-> object.
+_Previous strategy archived verbatim at [`docs/archive/PLAN_2026-12-18.md`](docs/archive/PLAN_2026-12-18.md). Live corridor and verified benchmarks live in [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md). Detailed seam equations, cross-angle combinations, and invention rules live in [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)._
 
-> **Session 1 update (2026-12-18).** The invention-first blackboard session 1 is
-> complete (Rounds 0–4; 3 persistent inventors + calculator + librarian + examiner).
-> It generated and checked new small statements: proximity–Fourier transform, A-I3
-> refuted, n=2 threshold theorem, `p_i<=2/3`, `q=(16,16)` all 980 max n=2 codes,
-> `q=(73,70,81)` and P/q variation over the 1,016 33-code orbits, nonuniform umbrella
-> `U(C10)=1`, `U({(0,2)})=1/4`. Prior-art and independent checks are recorded; no lead
-> was promoted and the corridor did not move. The session design below was executed;
-> see `research/08_open_exploration/2026-12-18_invention-first-blackboard/session1/round4/BOARD_DECISION.md`
-> for the outcome and the three best leaves for a next loop.
+## 0. Why This Reset Matters
 
-This is the working strategy for the next open-ended session. It replaces the priority ordering in the 2026-12-17 `docs/DISCOVERY_GUIDE.md`. Read [`HANDOFF.md`](HANDOFF.md) first for the state and traps; this file says where to bet and what would make each bet lose.
+Across 100+ campaigns and **50 documented obstruction buckets** ([`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)), repeating finite-level relaxations, `F_p` Haemers `minrk`, PSD/positive-map cones, Galois-norm AM–GM checks, and linear $P_\lambda$ curve-fitting yields zero corridor movement. Recent campaigns (Chunks 21–27, late `u1`-face scans) confirmed that **without querying the concept atlas and stating which closed assumption is broken first, agents rediscover closed results**.
 
-## 0. Diagnosis: why a reset is needed
+This plan focuses strictly on the **6 genuinely unresolved seams (`S1`–`S6`)** and cross-pollinating the strongest untouched artifacts already inside the repo.
 
-The corridor is unchanged: $3.2588407547461085<\Theta(C_7)\le\vartheta(C_7)=3.3176672073940954$. Forty-one stages, 23 Socratic steps and seven 2026-12-18 campaigns have left a very thick map of what fails, but no all-n mechanism. The main reason is structural: most upper-bound methods are constant-degree relaxations or submultiplicative scalar invariants that are forced up to $\vartheta$ (or above 3.2721), and many hard-looking sentences reduce to $\Theta(C_7)<\vartheta$ again.
+## 1. Priority Portfolio (Ordered by Proof Leverage & Novelty)
 
-Recent outcomes sharpen the point:
+### Priority 1 — Cross-Angle `S2 × S1`: Extract the Exact-$\mathbb{Q}$ 3-Color Tracial Dual Structure (`exp206`/`exp211`)
+- **Why first:** Bucket 49 ([`2026-12-21_quantum-alphaq-c7-exact-certs/`](research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md)) is the **strongest genuinely new positive certificate** in the repo: exact-$\mathbb{Q}$ proofs that $\alpha_{qc}(C_7^{\boxtimes 2}) = 10$ and $\alpha_{qc}(C_7^{\boxtimes 3}) \le 35 < \vartheta(C_7^{\boxtimes 3})$, with **all 35 (`d=2`) and all 406 (`d=3`) free 3-color $t$-coefficients identically zero**.
+- **First experiment:** Analyze the exact rational dual blocks $(Z_a, Z_b, Y_j)$ from `exp206` and `exp211`. Test (a) whether they survive Bucket 44's `F_del` test on `Circ(45;{1,13})` and `Circ(47;{1,13})`, (b) whether their constraint structure restricts $\mathcal{P}_n$ (`u1` face) tighter than $R_\varphi$, and (c) whether an algebraic ansatz extends the dual to $d=4$ (`k=121` or `120`).
+- **Logical falsifier:** A proof that synchronous 3-color tracial NPA-2 obeys an asymptotic conditioning sandwich tending to $\vartheta(C_7)$.
 
-- The theta variable-split closure was the last promoted all-n candidate. It is strictly below $\vartheta^n$ at $n=2,3$ ($10.936722$, $36.512219$), but the relative gap fell 46× from $n=2$ to $n=3$ and the closure is not submultiplicative (C5 is a counterexample), so it is not a route without a new product theorem. Closed.
-- The level-2 Lasserre moment bound for $m_3(3/5)$ is .02751686 against the exact target .02843799: it closes 12.58% of the 0.0010537 gap. Level 2 is not enough; the problem is a finite $n=3$ certificate, not a path to $\Theta$ by itself.
-- C1 at global minimizers, SP and G2 remain the only proved implication $\Rightarrow\Theta<\vartheta$. Every hypothesis is still open. Local below-line C1<0 KKT points exist only above the product line; the global-minimizer C1 inequality fits all data.
-- Exchangeable consistency is vacuous, Galois-silent finite certificates are impossible, one-gadget finite certificates are closed, all fixed-order rank/partition-rank paths are closed, and finite-state periodic packings are trapped at the C23 scale.
+### Priority 2 — `S1`: Analytic All-$n$ Proof Attack on $H(p) - n\ln\vartheta$ / Surviving $R_\varphi$
+- **Why second:** Proving $H(p) - n\ln\vartheta \ge cn$ or $R_\varphi(p) \ge cn$ on $\mathcal{P}_n = \Delta \cap \ker(A_n)$ **unconditionally implies $\Theta(C_7) < \vartheta(C_7)$**. Phases 14–102 exhausted finite crystal searches (`R_full, R_J, R_2` refuted; **`R_\varphi` has zero counterexamples**).
+- **First experiment:** Stop searching finite hitting-plane crystals for counterexamples. Attempt an all-$n$ analytic proof (reverse-hypercontractivity, Fourier uncertainty on $\ker(A_n)$, or tracial strengthening from Priority 1) — OR test Track M (`S6`: $L_{u_1}^{\otimes(d-k)} \otimes Q_{C_7}^{\otimes k}$) directly against $\mathcal{P}_n$.
+- **Logical falsifier:** An exact $p \in \mathcal{P}_n$ with $R_\varphi(p) \le 0$ (kills $R_\varphi$ only, not $H - L_n$).
 
-Therefore the next session should stop adding finite-level relaxations whose only justification is that a small number moved, and should instead open **new structural fronts that are capable of producing either a strict spectral point or a genuine equality theorem**. The portfolio below mixes one recognised open problem, one large untouched variational family, one tensor boundary, one equality-side construction, and the continuing C1 architecture.
+### Priority 3 — `S4`: $\vartheta$-Tightness of the 49-Vertex Quotient $Q_H$ (Equality / Lower Side)
+- **Why third:** $\Theta(Q_H) = \vartheta(Q_H) \approx 5.216755$ implies $\Theta(C_7) = \vartheta(C_7)$ one-way, and `alpha(Q_H^2) = 21` is exact.
+- **First experiment:** Apply the exact-$\mathbb{Q}$ 3-color tracial toolset (Bucket 49) to $Q_H$ and $Q_H^2$ (`alpha_q(Q_H^2)` vs `21` vs `27.21`), while checking whether $H_8 \le C_7$ constrains $Q_H$.
+- **Logical falsifier:** Any multiplicative bound below $\vartheta(Q_H)$ refutes $\Theta(Q_H) = \vartheta(Q_H)$ and proves $\Theta(C_7) < \vartheta(C_7)$.
 
-## 1. The four funded tracks and one swing
+### Priority 4 — `S3` & `S6` (High-Upside Structural Swings)
+- **`S3` (Global Vrana point):** Do **not** launch numeric sweeps unless a written definition explicitly breaks **all three** of Bucket 16 (submodular rank), Bucket 38 (sub/super-PSD sandwich), and Bucket 39 (finite positive-map factorization), then immediately passes `scripts/calibration_suite.py` + `P_6 = 3` + `H_8 = 3.301694`.
+- **`S6` (Track W × Bucket 49):** Test whether weighted/type-restricted synchronous 3-color tracial NPA-2 drops below Marton's $\lambda(C_5, P)$ on any non-uniform rational $P$ on $C_5$.
 
-### Track W — Weighted C₅ / type-adaptive spectral point (flagship)
+### Priority 5 — `S5` (Boundary Closures)
+- Resolve Bucket 44's coupled $\vartheta_3^{S_3}$ proof gap (`d=4: 119.5367`), and keep unrestricted $\alpha^*(C_7^{\boxtimes 2}) \in \{10, 11\}$ scoped cleanly as a degree-4 NPA / $m=11$ POVM boundary problem.
 
-**Formal target.** For a non-uniform full-support probability $P$ on $C_5$, compare the fixed-type capacity $C(C_5,P)$ with Marton's theta-corner entropy $\lambda(C_5,P)$. The recorded reduction (Step 19 Thm D2) says a strict inequality for one $P$ gives $\Theta(C_7)<\vartheta$. Work at the recorded weighted blow-up $C_5[q]$, $q=(359,19,8,8,348)$: $\alpha_w=367$, $\alpha_w^2=134753$, $\alpha_w^3=49475407$, $\vartheta_w\approx367.58856$ (99.87% finite attainment).
+## 2. How Every New Campaign Must Start
 
-**Why this is the best first bet.** Weighted odd cycles are a smaller open problem than $C_7$ itself; no sub-$\vartheta$ bound is known for any weighted odd cycle. This is a type-adaptive spectral point, not another scalar Delsarte invariant. It is not covered by the fixed-type linear/SDP collapses, and the reduction to $C_7$ is recorded as a theorem. The literature still leaves weighted/fixed-type capacity open.
-
-**First experiment (next session).** Re-derive the exact definitions and constants from `research/06_socratic_steps/socratic_step21_breakthrough/spectral_synth/README.md` (S1). Build the $n=2,3$ symmetry-reduced weighted type LPs/SDPs and the type-refined fractional-Haemers bounds $H_f^{\mathbb F}(C_5^{\boxtimes n}[T_p])$ at types approaching $P^*$, for $\mathbb F=\mathbb F_2,\mathbb F_3,\mathbb R$. Calibrate the uniform case to $5^{n/2}$ first. Do **not** rerun HTS, θ*, minrank* or the ordinary Delsarte type-LP: those are proved θ_w-tight.
-
-**Logical kill conditions.** A proposed relaxation equals the theta corner or is dominated by a known θ_w-tight bound; or a proof that $C(C_5,P)=\lambda(C_5,P)$ for all $P$ kills the route. A finite equality is only a negative screen, not a proof. **Success:** any rigorous value $<\lambda(C_5,P)$ at one type. Then rationalise the witness and feed it into the Step-19 reduction.
-
-### Track M — Mixed Lovász–Motzkin proportional-rank kernel
-
-**Definition (Cycle 21 / Stage 26).** For $d\ge k$, $\Psi_{d,k}(C_7)$ is the upper bound from the mixed kernel $M_{d,k}=L_{u_1}^{\otimes(d-k)}\otimes Q_{C_7}^{\otimes k}$, where $L_{u_1}$ is the Lovász-optimal Motzkin–Straus matrix and $Q_{C_7}$ the Lovász matrix. Set $\Theta_{\rm mix}(\theta)=\lim_{k/d\to\theta}\Psi_{d,k}(C_7)^{1/d}$. Then
-
-$$\Theta(C_7)\le\Theta_{\rm COP}(\alpha_\theta)\le\Theta_{\rm mix}(\theta)\le\vartheta, \qquad \Theta_{\rm mix}(\theta)\ge\vartheta^{1-\theta}\Theta(C_7)^\theta,$$
-
-and $\Theta(C_7)<\vartheta$ iff some $\theta$ has $\Theta_{\rm mix}(\theta)<\vartheta$. Fixed-$k$ seals do not apply because the only surviving regime is proportional rank $k/d\to\theta$.
-
-**Why it is alive.** This is a non-conic, proportional-rank family; it is not in the fixed-order conic, rank, or tensor-rank classifications. The question “is $\theta\mapsto\log\Theta_{\rm mix}(\theta)$ affine?” appears never to have been asked. If affine, the family is determined by its endpoints and gives only $\Theta$.
-
-**First experiment.** Compute $\Psi_{d,k}$ for $d=4,5,6$ at $\theta=1/2,1/3,2/3$ (LP/SDP), validate the known C5 identity $\Psi_{d,k}(C_5)=5^{d/2}$, and test whether the log-value is affine or has a strictly concave gap above the line determined by $\Theta_{\rm lo}$ and $\vartheta$. Also try a transfer-matrix recurrence for $\Psi_{2r,r}$ at $\theta=1/2$.
-
-**Logical kill.** Affineness or all computed $\theta$ at or above $\vartheta$ is a negative screen. A $\theta$ with a certified all-$d$ value $<\vartheta$ settles the strict branch. This is a high-upside, mathematically concrete track; the risk is that the family is θ-tight or undefined beyond small $d$.
-
-### Track T — A true sub-partition-rank tensor invariant
-
-**Formal target.** Every all-$s$ partition-rank and crossing-sum invariant is at least 3.5 on $C_7$ (Stage 41). The remaining border-tensor opening is a strictly sub-partition-rank border invariant $\widetilde Q<\widetilde{\rm pr}$ (or a genuinely non-crossing functional $F_S$). If such a ⊠-sound invariant evaluates below $\vartheta(C_7)$ on the fitting tensor, it gives an all-n bound.
-
-**First experiment.** Do definition and calibration before any large compute: write one scalar invariant with (i) monotonicity and tensor multiplicativity, (ii) an explicit relation $\alpha(C_7^n)\le \text{inv}(T^{\otimes n})^{1/n}$, and (iii) values on $C_5,C_7,C_{27}$ in the Calibration Compass. Correct the naming confusion: the true CR$_{0,2}$/non-crossing $F_S$ object is not the old CR$_{0,1}$; if the only expression factors through partition rank, discard it. Evaluate only when the object is defined.
-
-**Status.** This is the “swing for the fences” direction: highest structural payoff if a genuine scalar exists; no defined route yet. Do not substitute old tensor-rank vocabulary for a definition.
-
-### Track C1 — The all-n C1/SP/G2 architecture (keep, but demand global structure)
-
-**Target.** At all global minimizers, $C_1=2\mathrm{Var}_p(h)+E_q[a]-\mathrm{Var}_q(r)\ge0$; the entropy floor SP ($\exists s_0,c>0$: $\Delta_n(s_0)=\min_{p\in\arg\min m_n}(H(p)+\log m_n(s_0))/n\ge c$ for all $n$); and G2. These imply $\Theta<\vartheta$.
-
-**First experiment.** Write one explicit nonlinear entropy inequality on global minimizers (the current info-theory target is a two-replica inequality such as $\Delta_n\ge\beta I_q(X;Y)$ at a stated $\beta$), and test it exactly at the saved $n=1,2,3$ exact minimizers. Use only global optimality: local KKT C1<0 counterexamples are real and are not violations. Do not resume finite local searches; keep them only as calibration.
-
-**Current finite bench.** The live campaign `research/08_open_exploration/2026-12-18_m3-global-certificate/` is in the `gap-close` step: Lasserre-2 gives .0275168605 vs target $m^*=$.0284379907. It is legitimate to continue certification of $m_3(3/5)$ (e.g. non-SOS copositive inequalities or branch-and-bound) as a finite calibration/testbed, but **it cannot prove all-n C1, SP or G2 by itself**. The first proof attempt should be an actual inequality, not another enumeration.
-
-### Track H — PSD sign-rank / box secant (optional high-upside swing)
-
-For $r_+(G)=\min\{\operatorname{rank}X:X\succeq0,\ X_{uv}<0\text{ on non-edges}\}$, $\Phi_{\rm Box}=1+r_+$. The recorded finite beat is $\Phi_{\rm Box}(C_7^2)\le11<\vartheta^2=11.006915699$, while the $n=3$ bound is far above $\vartheta^3$. This is a non-conic, non-tensor-rank invariant, so it is genuinely outside the closed families. **First test:** decide whether a rank-10 PSD matrix with negative entries on every non-edge of $C_7^2$ exists (is $\Phi_{\rm Box}(C_7^2)=10$ or 11?), then look for a certified $n=3$ value below $\vartheta^3$ and an all-n lower-bound mechanism. A rank-10 witness kills the finite bait; an all-n proof $r_+(C_7^n)\ge\vartheta^n-o(\vartheta^n)$ kills the track.
-
-## 2. Small probes worth doing (not main lines)
-
-- **Topological connectivity diagnostic (equality side).** $\eta_1=1,\eta_2=6$ for $\mathrm{Ind}(C_7^n)$; compute the Meshulam game value $\psi(C_7^2)$ and compare with 6. If the game does not even recover $\eta_2$, close this line. A proof $\eta_n\ge(\vartheta-\varepsilon)^n$ would prove $\Theta=\vartheta$; no join inequality is known for the strong-product independence complex.
-- **HOC $k$-shell construction probe only.** The high-order-conflict HOC route is largely a restatement of the original gap in the random-set ghost range; do not treat it as an independent upper-bound mechanism. The concrete object is the $[[23,14]]_7$ code with 14 bad edges of weights 3–10 and rate 3.268944: try exact conflict repair. This is a lower-bound construction probe only, not a proof of $\Theta<\vartheta$.
-- **Type-adaptive $O_p$** is only a sub-question of Track W after a sound weighted definition; uniform $O_p$ locks at 3.5 and is not worth repeating.
-- **Do not restart:** theta split closure at n≥4 without a product theorem; fixed-order type-LP; fixed-level Lasserre; uniform $O_p$; ordinary rank/partition rank; entropy-only Shearer; non-associative/octonion rank without a defined invariant; generic asymptotic-spectrum LP without a construction (W32.3 kills most points).
-
-## 3. Rejected candidate list from the strategy review (for the next session's memory)
-
-| Candidate | Verdict | Reason |
-| :--- | :--- | :--- |
-| Level-3 type-limit SDP by 25 pair /172 triple types | **Do not use as stated** | Those are local $B_1$ orbit counts, not the n-level Lasserre variable set (compositions grow with n). Actual Las3 n=3 has 15,444 states; the quoted 35.1275 is a different three-point bound. Only restate after fixing definitions; expensive and likely θ-tight. |
-| HOC k-shell containers | **Not a main track** | G_{n,<β} keeps low-weight edges; the ghost has rate θ. Containers would need to use rare exact conflict—currently restatement. Keep only the [[23,14]]_7 cleaning probe. |
-| Topological connectivity | **Diagnostic only** | η≤α can only prove equality, not strictness; no product/join inequality known. |
-| Uniform O_p on C₇ | **Closed numerically** | Locks at 3.5 (archive). Weighted version needs definition. |
-| PSD sign-rank | **Swing** | finite n=2 beat exists, but no all-n lower engine and n=3 is far above θ³. |
-| Octonion associator cocycle rank | **Speculation only** | no defined invariant, no C5/G27 calibration, no multiplicity; do not fund before a definition. |
-| Modular Loewy/Jordan valuation | **Low priority** | earlier characteristic-7 rank signals were weak; no extensive-defect inequality. |
-| Nonstationary JSR/substitution | **Equality-side, low near-term** | valid escape from single-matrix Perron barrier, but no compatible switching family has been exhibited (C5 probe saturated at 3.0). |
-| FST/cohomomorphism etc. | **Unfunded now** | read the Step-19/Step-21 archives before reviving; no explicit new object is yet written. |
-
-## 4. How the next session should run
-
-1. Run the premise check in `PICKUP.md`; read `HANDOFF.md`, this file, and `memory/WORKING_STATE.md`. Use `scripts/archive_search.py` before naming a mechanism. Do not read the giant archive whole.
-2. Start **Track W** and **Track M** as independent campaigns in parallel (or two agents). Use the existing `research_index.py --new` flow; keep one owner per file. The first useful outputs are *definitions and small exact/LP checks*, not big numbers.
-3. Keep a **track ledger** in the campaign README: `claim → exact target → least falsifier → calibration → status`. A negative screen = kill only the tested relaxation, not the field.
-4. Run heavy SDP/SAT on wick (`/home/callard/shannon`, `.venv`), local only for small symbolic work. Use two solvers or exact rational certificates; mark finite one-shot numerical outputs as numerical, never as Θ bounds.
-5. If a route gives a numerical gap: try to extract an all-n structural certificate before spending more compute. If all show θ-tight, return to `HANDOFF.md` and choose the next track; do not drift back to the split-closure hierarchy.
-6. The final deliverables of a session are: a campaign README with claims statuses, a short state update in `memory/WORKING_STATE.md` (state only, no diary), and a new `HANDOFF.md`/plan if the frontier changed.
-
-## 5. Immediate first moves (short list)
-
-1. Verify the weighted-C5 reduction and constants from Step 21; write the exact finite LP/SDP definitions before coding.
-2. Compute the smallest type-refined weighted bounds at P* (n=2 first); calibrate uniform C5 and W32.3/G27 where applicable.
-3. Pull the Cycle-21 mixed-LM definition and check its convexity/affineness at d=4..6; do not confuse Ψ with ordinary θ.
-4. If neither gives a new signal, read the exact Stage-41 tensor-boundary statements and start Track T with one written scalar candidate; don't hand-wave about ‘border rank’.
-5. In parallel, if you touch the C1 route, attempt one all-n inequality — not another multistart.
+1. Query `python3 -B scripts/atlas_query.py --search "<primitives>"` and `python3 -B scripts/archive_search.py "<concepts AND primitives>"`.
+2. Create the folder via `python3 -B scripts/research_index.py --new 08_open_exploration <slug> "<question>"`.
+3. Name in the README **which closed Bucket(s) and assumption(s) it breaks**.
+4. Verify locally single-threaded (light compute, `< 40 MB` RAM; send heavy SDP/SAT jobs to remote `wick` if authorized) and verify independently with zero shared code (`python3 -B -W error`).
+5. Update [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) (one concise state change, never a diary), [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) (if a bucket/seam changes), commit, and push to `origin/main`.

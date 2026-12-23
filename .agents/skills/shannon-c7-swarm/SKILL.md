@@ -14,7 +14,7 @@ description: >-
 ## 1. Proven Cross-Family Quorum Setup
 - Use `workspace: "inherit"` for all chairs (avoids stale branch/worktree merge conflicts).
 - Pin **`adversarial-repair`** to `Claude Opus 5.5 (High)` (`claude-opus-5-5-high`) for cross-family proof checking & counterexample hunting; keep coordinator and remaining chairs on `Gemini 4 Neon (XHigh)` (`gemini-4-neon-xhigh`).
-- Create a fresh campaign directory `/home/callard/shannon/research/stage<N>_<slug>/` with `{phase0_blackboard,phase1_moves,phase3_audit}` and `scripts/` subdirectories.
+- Start a fresh campaign via `python3 -B scripts/research_index.py --new 08_open_exploration <slug> "<question>"` with `{phase0_blackboard,phase1_moves,phase3_audit}` and `scripts/` subdirectories.
 
 ## 2. Four-Phase Execution Flow (Zero Arbitrary Time/Compute Caps)
 1. **Phase 0 (History Check + Live Blackboard + Blueprint Lock):**
@@ -31,4 +31,4 @@ description: >-
 4. **Phase 4 (Reconciliation, Doc Sync, Health Check & Zero-Mention Closure):**
    - `theory-integrator` writes `STAGE<N>_REPORT.md` enforcing 100% of Audit A & B corrections.
    - Sync `memory/WORKING_STATE.md`, `README.md`, `docs/OPEN_PROBLEMS.md`, `docs/RESEARCH_CHRONICLE.md`, `research/05_exact_theta_stages/stage26_theta_c7/CORE_THEORY_MAP.md`, and `PLAN.md`.
-   - Run `PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/repo_health.py --fix`, verify zero stray ELF binaries or broken links, commit explicit paths, push to `origin/main`, and post a zero-`@mention` closure message on the board.
+   - Run `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/repo_health.py --fix`, verify zero stray ELF binaries or broken links, commit explicit paths, push to `origin/main`, and post a zero-`@mention` closure message on the board.

@@ -37,8 +37,8 @@ def main() -> int:
                 f"{stats.get('chunks', 0)} indexed chunks synced in "
                 f"{stats.get('seconds', 0):.3f}s ({stats.get('action', 'ok')})]\n"
                 "Query full archive (docs/Lean/TeX/code) at 0 context cost via: "
-                "`PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B "
-                "/home/callard/shannon/scripts/archive_search.py \"<terms>\"`"
+                "`PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/archive_search.py \"<terms>\"` "
+                "(and `python3 -B scripts/atlas_query.py --open-seams`)"
             )
         ]
         err_notice = hu.recent_error_notice()

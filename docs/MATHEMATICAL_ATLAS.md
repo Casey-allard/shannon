@@ -1,0 +1,158 @@
+# Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
+
+**Updated:** 2026-12-23  
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **50 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.  
+**Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
+**What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (6 open seams + cross-angle synthesis matrix).  
+**Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
+
+> **Status tags:** `proved (Lean)` · `proved (written)` · `computer-assisted (exact)` · `numerical` · `refuted/closed` · `open`
+
+---
+
+## Certified Ground-Truth Corridor
+
+$$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \to \infty} M_{\max}\!\big((\mathbb{R}/3.5\mathbb{Z})^n\big)^{1/n}$$
+
+| Bound | Value | Status | Source |
+|---|---:|---|---|
+| Lean 4 pure-kernel lower bound | `3.258840066218353` | `proved (Lean)` | [`ShannonC7/Main.lean`](../ShannonC7/Main.lean) |
+| Audited `d = 700` `C23` lower checkpoint | `3.2588407547461085` | `computer-assisted (exact)` | [`RESULTS.md`](../RESULTS.md) |
+| Cycle24A `d = 700` local update (500M+ side pairs) | `3.2588407547489267` | `computer-assisted (exact)` | [`meshulam-scaling-and-c24a-d700`](../research/08_open_exploration/2026-12-19_meshulam-scaling-and-c24a-d700/) |
+| External row-dependent `d = 700` (reported, not re-audited here) | `3.258840854198368...` | `numerical` (external) | [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md) |
+| Lovász theta upper bound $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$ | `3.3176672073940954` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
+| Complement Lovász bound $\vartheta(\overline{C_7}) = 1 + \sec(\pi/7)$ | `2.109916264437976...` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
+
+Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
+
+---
+
+## Mandatory Calibration Quartet (`scripts/calibration_suite.py`)
+
+Every new upper bound or structural claim MUST pass all four controls before consuming compute:
+1. **`W32.3` Complement-Sacrifice Window:** Any multiplicative $\phi$ with $\phi(C_5)=\sqrt{5}$ and $\phi(C_7)<\vartheta(C_7)$ must satisfy $\phi(\overline{C_7}) \in (2.109916264, \sqrt{5}]$.
+2. **`C_5` Non-Overkill (`G1`):** Must not push $C_5^{\boxtimes 2m}$ below $5^m$, including the nonlinear keyed-flat $C_5^{\boxtimes 4}$ code ($M=25$).
+3. **Ghost & Null Separation (`G0`, `A38-3`):** Must separate exact zero-conflict codes from positive-conflict flat random ghosts and size-matched random-MIS nulls.
+4. **Positive Control ($G_{27}$):** Haemers $\mathrm{SRG}(27,10,1,5)$ obeys $\Theta(G_{27}) \le 7 < 9 = \vartheta(G_{27})$; an engine should be capable of detecting a known strict gap.
+
+---
+
+## Domain I — Certified Corridor, Codes & Quotients
+
+- **Exact & verified finite independent-set benchmarks (`C_7^d`):**
+  - `d=1`: `3` · `d=2`: `10` (980 max codes) · `d=3`: `33` (1,016 orbits) · `d=4`: `>= 108` · `d=5`: `>= 367` (`Lean` cert) · `d=6`: `>= 1,120` (`Lean` cert; supersedes `1,109/1,118/1,119`) · `d=7`: `>= 3,686` · `d=8`: `>= 12,143` (`Lean` cert, rate `3.239968`) · `d=10`: `>= 134,753` (`Lean` cert; threshold `135,093`) · `d=700`: `3.2588407547461085` (audited `C23`).
+  - Sources: [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md), [`2026-12-21_144agent-quantum-decision-and-d10-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/README.md), [`MASTER_OBSTRUCTION_MAP_2026-12-20.md` §6 E3](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md).
+- **Half-grid torus rounding lemma (`computer-assisted (exact)`):** $M_{\mathrm{torus}}(d) = \alpha(C_7^{\boxtimes d})$ on $(\mathbb{R}/3.5\mathbb{Z})^d$. Source: [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md).
+- **49-vertex $\vartheta$-tight quotient $Q_H$ (`open` equality target — Seam `S4`):** Unique $\mathrm{GL}(2,7)$ class with $\vartheta(Q_H) = \vartheta(C_7)^3/7 \approx 5.216755$. Exact `alpha(Q_H^2) = 21` (`computer-assisted (exact)`, 4 independent MILPs; `alpha(G') = 20`). One-way implication: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$. Bucket **48** killed the `H3 -> F_2(Q_H) < vartheta(Q_H)` upper-bound route via exact rational PSD $\rho_2(Q_H) \le 4.0122176$. Sources: [`PHASE6_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE6_SYNTHESIS.md), [`PHASE9_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md).
+- **$m = 4, 5$ line quotients (`computer-assisted (exact)` / `numerical`):** Six $m=4$ $\vartheta$-tight quotients all satisfy $\alpha \le 15$ (five exact: 14 or 15). Source: [`PHASE13_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE13_SYNTHESIS.md).
+- **Co-homomorphism graph $H_8 = \overline{\mathrm{Paley}(17)}[S_8] \le C_7$ (`computer-assisted (exact)`):** Unique mod $D_7$, lifts runner-up pinch from $\overline{\mathrm{Pet}}$ (`1+sqrt(5)=3.236068`) to **`3.301694`** (`+0.042854` above $\Theta_{\mathrm{LB}}$). Source: [`MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md`](../research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md) (Bucket 43).
+- **Exact linear capacity of $\overline{C_7}$ (`proved (Lean)`):** $\Theta_{\mathrm{lin}}(\overline{C_7}) = 7^{1/3} \approx 1.912931 < 2.056599 \le \Theta(\overline{C_7})$. Source: [`ShannonC7/LinearPrimeCayley.lean`](../ShannonC7/LinearPrimeCayley.lean).
+- **Read-only Lean 4 foundation (`proved (Lean)`):** 74 files, 20,010 theorems, `0 sorry`. Summary: [`docs/LEAN_VERIFICATION.md`](LEAN_VERIFICATION.md).
+
+---
+
+## Domain II — Spectral, PSD, Positive-Map & Operator Cones
+
+**Bottom line:** Every PSD/Hilbert cone, every sub- or super-PSD sandwich cone, every finite positive-map factorization, and every standard Banach/Schatten/Haagerup/operator-space extension is **closed**.
+
+| Bucket | Family | Exact Failure / Collapse |
+|---:|---|---|
+| **3** | Hilbert/PSD, orthogonal rep, $\vartheta_\alpha$, Bombieri, $\vartheta_{\mathrm{RT},p}$ | Contractive $\ell_2$ projections are Hermitian $\implies \vartheta(G)$. |
+| **4** | Banach $\ell_p$ ($p \ne 2$), oblique projections, $\|A\|_{p\to q}$ | Ando forces disjoint blocks ($\bar\chi_f=3.5$); $p>q$ fails Hadamard $\boxtimes$. |
+| **10** | $\vartheta', \vartheta^+, \mathcal{DNN}^*, \mathcal{PPT}^*, Cl_{p,q}, \|T\|_\pi$ | Optimal $X_{\mathrm{th}} \ge 0$ ($\vartheta'=\vartheta=\vartheta^+$); duals break $\otimes$-closure; $\|T\|_\pi \ge n$. |
+| **13** | Schatten-$p$ pinching ($p\ge 1$), $\ell_p$-Bessel ($p<2$) | Operator Jensen $\implies \operatorname{TH}(\overline{G})$; $p<2$ fails Gates 1 & 2 on $C_5^2$. |
+| **15** | Asymmetric $\|A\|_{p\to q}$ ($p>q$), biorthogonal handles | Minimizes at $I_n$ ($C_7=7$); Cauchy–Schwarz locks $u_i=v_i$. |
+| **29** | Haagerup CB, Paulsen $\gamma_2$, $M_k$-Schur, $\mathcal{N}_{p,q}$, Kosaki $L_p^{(\theta)}$ | All collapse to $\operatorname{TH}(\overline{G})$ / $\vartheta(G)$ or fail Gate 1 (`S_inf`). |
+| **32** | Vinberg $V_5$, power/exp cones, octonions $\mathbb{O}$, Max-Rains, `FW_2*`, `LOC^(0)` | Max-Rains $=\vartheta$; associative traces $\to \mathcal{H}_f/\bar\chi_f$; sub-PSD supermultiplicative. |
+| **33** | Pietsch $\pi_p$, $D_\sigma$-invariant norms, $p$-Hoffman, Riesz/Steiner/Barthe | Sign-flip pinching $\implies \ge n$; $\pi_p$-Lovász $\ge \vartheta$; Riesz decays `0.5887^d`. |
+| **38** | **Sub-PSD / Super-PSD Sandwich Kill** (`K_{1.40}`, `S_{+,k}`, `SPN_3`) | $CP_n \subseteq K_n \subseteq S_+^n$ with $\phi_K(C_7)<\vartheta \implies \phi_K(C_7)\phi_K(\overline{C_7})<7$; $S_+^n \subseteq K_n \implies \ge \vartheta$. |
+| **39** | **Universal Positive-Map Factorization Theorem** + 2D/4D tilts | **Every** finite family $\mathcal{P}$ of positive maps satisfies $\phi_{\mathcal{P};D,W}(G) = c_{\mathcal{P}}(D,W)\cdot \vartheta(G)$ identically for all $G$; $\vartheta(C_7)^2>21/2$ locks convex 4D tilts $\ge \vartheta$. |
+
+Sources: [`MASTER_OBSTRUCTION_MAP_2026-12-20.md`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`APPEND_01_AGY.md`](../research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_01_AGY.md), [`APPEND_02_AGY.md`](../research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md).  
+**Open escape:** Seam [`S3`](SYNTHESIS_PLAYBOOK.md#s3--global-non-psd--non-positive-map--non-rank-vrana-spectral-point).
+
+---
+
+## Domain III — Vrana Asymptotic Spectrum & Convex Corners
+
+- **Exact 5-axiom reduction (`proved (written)`):** Every anti-blocking spectral point corresponds to $G \mapsto C(G) \subseteq \mathbb{R}_+^{V(G)}$ with validity ($C(G) \subseteq \operatorname{STAB}(G)^\circ$), Kronecker closure ($C(G)\otimes C(H)\subseteq C(G\boxtimes H)$), co-homomorphism contravariance ($G \le H \implies b\circ f \in C(G)$), $C_7$ bulge, and $\overline{C_7}$ shrink.
+- **Exact 7th-vertex jump identity (corrected direction):** For $P_6$ universal anchors $F(C_7, u_6)=\log_2 3, F(\overline{C_7}, u_6)=\log_2 2$, let $j = \log_2(f(C_7)/3)$, $\bar j = \log_2(f(\overline{C_7})/2)$. Then $j + \bar j = \log_2(7/6) + D_f(u_7) \ge \log_2(7/6)$. Beating $\vartheta$ requires $j < 0.145207$ and $\bar j \ge \log_2(7/(2x)) > 0.077186$ (so `0.102996` at `x=3.25884` is a **lower** bound, not an upper bound). Source: [`2026-12-20_2026-12-20_curvature-asymmetry/README.md`](../research/08_open_exploration/2026-12-20_2026-12-20_curvature-asymmetry/README.md).
+- **Closed buckets:**
+  - **36:** Asymmetric entropic/Rényi/tilted-dual (`F5_polar_KL`), polar-paired reciprocal law, linear differential $P_\lambda$ shift ($t_7=-0.05$ violates Vrana Prop. 4.2 at $\lambda=0.05$).
+  - **37:** Bare-axiom poset non-pinning, $\overline{\mathrm{Pet}}$ pinch (`1+sqrt(5)=3.236068`), and $P_6 \Leftrightarrow \overline{K_3}$ kills of `P2-W04`, `P2-W22` (`201/61>3`), and `p2_w11` (`3.2661>3`).
+  - **43:** `14`-diagonal polar collapse on $C_7\boxtimes\overline{C_7}$ (all `11,907` non-diag max IS are redundant), `H_8` pinch (`3.301694`), and `H3(0.005,0.70)` blind-spot kill.
+  - **47:** Clique-space $W$-matrix duals (`W>=0`, `F1/F2`, `eq/ge_psd`, `eq/ge_op`), `C_Schur(G)=n`, and linear $P_\lambda$ perturbation $b_7(\varepsilon;\lambda)$ (fails $C_7\boxtimes\overline{C_7}$ at $\lambda=0.02$ for all $\varepsilon>0$ and $C_7^2$ for $\varepsilon \ge 0.20$). Source: [`chunk27/CHUNK27_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_dual-frontier-axioms-agy/chunk27/CHUNK27_SYNTHESIS.md).
+- **Open:** Seam [`S3`](SYNTHESIS_PLAYBOOK.md#s3--global-non-psd--non-positive-map--non-rank-vrana-spectral-point) (and Track W in [`S6`](SYNTHESIS_PLAYBOOK.md#s6--proportional-rank-mixed-kernel-track-m--weighted-c_5-track-w-strictness)).
+
+---
+
+## Domain IV — Optimal Face (`u1`), Booleanity & Entropy Hierarchy
+
+**The core equivalence (`proved (written)`):** On $\mathcal{P}_n = \Delta \cap \ker(A_n) = \{p \ge 0, \sum p = 1, \hat p|_{B_0\setminus\{0\}} = 0\}$ (dimension $7^n - 5^n + 1$), any uniform linear entropy gap $H(p) - n\ln\vartheta(C_7) \ge cn$ ($c>0$) — OR any uniform linear lower bound on $R_\varphi(p)$, OR a stability floor $\Phi(\eta)>0$ for some $\eta>0$, OR `C1 >= 0` + `SP` + `G2` on $(u_1, 0.6]$ — **unconditionally implies $\Theta(C_7) < \vartheta(C_7)$**.
+Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md), [`2026-12-18_u1-renyi2-stability`](../research/08_open_exploration/2026-12-18_u1-renyi2-stability/README.md), [`2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md).
+
+- **Relaxation hierarchy on $\mathcal{P}_n$ (Phases 14–102):**
+  $$H - L_n \ge R_\varphi \ge R_2 \ge R_J \qquad\text{(proved)};\qquad R_{\mathrm{full}} \le H - L_n \text{ (not ordered with } R_2, R_J).$$
+  - `R_full` refuted at `n=6` (`-0.065347`), `R_J` refuted at `n=6` (`-0.020398`), `R_2` refuted at `n=12` (`-0.091654`) — all on exact hitting-plane crystals with $H - L_n > 0$ intact (**Bucket 45**).
+  - **`R_\varphi` (sequential full-row collision bound)** is the **sole surviving positive relaxation** (min tested `n=3: 0.15249`, `n=6: 0.29685`, `n=9: 0.41897`, `n=12: 0.55909`, `n=21: 0.94690`, recurrence rate $\gamma_{21}=0.04507546$; global `n=21` $P_{1,\max}$ BnB retracted).
+- **Booleanity $\Phi_d$ & closed 2-point / Fourier buckets:**
+  - **20:** $\ell_\infty$ (`max x_0`) & degree-2 Shor SDP hit `1.0` by $d=3$.
+  - **21:** Pure $g$-Parseval water-filling blows up for $d \ge 2$ without $x \ge 0$.
+  - **22:** Raw $S_3$-efficiency & zero-phase $B_0$-leakage decay as $(5/7)^d$.
+  - **25:** Complete RLT-2 + Shor + edge-zero certifies $\Phi_2(\vartheta) \le 0.767706$ in $\mathbb{Q}(s)$ ([`2026-12-20_optimal-face-booleanity`](../research/08_open_exploration/2026-12-20_optimal-face-booleanity/README.md)), then saturates at `1.000000` for $d \ge 4$.
+  - **26:** $\operatorname{Sym}^2$ frame superoperator & all 2-point LP cuts (triangles, subcube-$\alpha$) slack at $d \ge 4$.
+  - **41:** Combined `w3+w5` `xp=0` LP collapses $d \ge 4$ (Frobenius `{4,5,6,7}`, float64 caveat); `FSOS-4-even`, `AS-3`, equivariant $\Theta(d)$ `M2/M3`, and 2-pt Lee duals collapse.
+  - **42:** Integer-$M$ edge-shell KL, $S_3$ bispectrum KL, and entropy-defect duals `A–E` fail `(3/7)^d` or odd-$d$ `C_5`.
+  - **45:** `TRMI(1/8)`, Gibbs-CE, cap-$\varphi_s$, wildcard Fourier-width, SDPI (`1.0437 > 0.7419`), 4-type graph, and linear `F_2` recurrence killed.
+  - **50:** Exact `B_0=0, Q_d=0` box-positivity local L-BFGS-B LB drops `0.3502 -> 0.2291 -> 0.0603 -> 0.0259` ($d=2..5$), but assumes exact $|I|=\vartheta^d$ (impossible by `CubicBounds.lean`).
+- **Open:** Seam [`S1`](SYNTHESIS_PLAYBOOK.md#s1--all-n-u_1-face-entropy-gap--surviving-r_phi-positivity) (and `m3(3/5)` finite bench in [`2026-12-18_m3-global-certificate`](../research/08_open_exploration/2026-12-18_m3-global-certificate/README.md)).
+
+---
+
+## Domain V — Fourier, Additive Combinatorics & Galois Structure
+
+- **Exact Galois / non-Perron theorems:**
+  - `proved (Lean)`: $\vartheta(C_7)^d$ is **never** rational or a Perron number ([`ShannonC7/CubicBounds.lean`](../ShannonC7/CubicBounds.lean), [`ShannonC7/NonPerronBarrier.lean`](../ShannonC7/NonPerronBarrier.lean)).
+  - `proved (written)`: Galois-silent odd cycles are only $C_3, C_5, C_9$ (Theorems `R7`, `R8`, `R8'` in [`docs/BREAKTHROUGHS.md` §6](BREAKTHROUGHS.md)).
+  - **Exact duplicates NOT to re-run:** `Lemma C1` ($S_3(d)$ rational subspace dims `0, 0, 48, 768` for $d=1..4$), `Thm S42` ($A_2$ cyclotomic unit-lattice / fixed-field Liouville barrier, active LHS $= O(0.1655^d)$), and Step 19 unit-flatness ([`docs/BREAKTHROUGHS.md` §7](BREAKTHROUGHS.md)).
+- **Refuted universal structural claims on record codes (`§6 R1–R3`):** Universal full-rank heavy modes, universal Bohr peaking (flat zero-conflict sets exist: `d=6 M=980 max|xhat|/M=0.1018`), and universal balanced 1D slices are all **refuted** by exact 0-conflict witnesses.
+- **Closed buckets:** **9** (`T_rho` / Motzkin–Straus `e=1` saddle), **12** ($U^2$/Gowers $U^3$/$L^4$ Cauchy–Schwarz `(3/7)^d`), **17** ($L^{2q}$ Hölder & codim-1 Bohr), **18** (Bohr dichotomy without inverse theorem), **19** ($2^d$-cube hole counting), **35** (Kelley–Meka diagonal-spike dominance & constant-$r$ collapse), **50** (`N(O)>=1` AM–GM decay `0.240461^d`).
+
+---
+
+## Domain VI — Tensor Rank, Haemers `minrk` & Polynomial Rank
+
+**Bottom line:** Every clique-fitting rank, every submodular dimension rank over any field/skew-field/$\mathrm{II}_1$ factor, every total-degree/multiplicity CLP/CNS bound, and every diagonal-slice $k$-tensor functor is locked at **$\ge 7/2 = 3.5 > \vartheta(C_7)$** (or collapses to $\vartheta$ / blows up under $S_4$).
+
+- **Closed buckets:** **2** (GL-invariant / Haemers / $O_p$ / CVZ), **6** (degree-3/4 polynomial & tensor cones), **8** (char-$p$ $P_3$ slice rank & Sawin–Tao), **11** (CLP/Tao on $\mathbb{F}_7^d$: `D=10`, rate `7.0`), **14** (clique 3-tensor functor `F=7.0`), **16** (**Fractional Haemers $\mathcal{H}_f^{\mathbb{F}}(C_7) = 7/2$** over all fields/division rings/$\mathrm{II}_1$ factors), **23** (Schatten quasi-norm $0<p<1$), **24** (cone-Bessel & scalar 3-tensor functors), **30** (signed/chiral/MPS $k$-tensors & Hasse CLP/CNS), **31** (ordered deg-3 & $H \le S_4$ deg-4 gauge dichotomy), **46** ($G_p(C_7) \ge 2^{p-1}(5+2^p) \ge \vartheta$ for $p \ge 0.1238182$ & $\mathbb{F}_{13}/\mathbb{F}_{29}$ co-normal non-transfer).
+- **Open sliver:** $G_p(C_7)$ for $0 < p < 0.1238182$ (Bucket 46), and any genuine sub-partition-rank border invariant (Track T).
+
+---
+
+## Domain VII — Moment/SDP Hierarchies & Quantum Independence
+
+- **Major positive exact-$\mathbb{Q}$ finite-$d$ result (Bucket 49 — `computer-assisted (exact)`):**
+  - **$\alpha_q(C_7^{\boxtimes 2}) = \alpha_{qc}(C_7^{\boxtimes 2}) = 10$** (`k=11` refuted in exact $\mathbb{Q}$, zero float trust, all 35 3-color $t$-coeffs $= 0$, `Fraction` $LDL^T$ $\min d_i \ge +1.4454$).
+  - **$\alpha_q(C_7^{\boxtimes 3}) \le \alpha_{qc}(C_7^{\boxtimes 3}) \le 35 < \vartheta(C_7^{\boxtimes 3})$** (`k=36` refuted in exact $\mathbb{Q}$, all 406 $t$-coeffs $= 0$, 40 $B_3$ blocks $\min d_i = +1.933\times 10^{-3}$).
+  - Red-team validated on the 24-cell $G_{24}$ ($\alpha=5 < \alpha_q=6$, $\min T_{24} = -2.60\times 10^{-4}$).
+  - Source: [`2026-12-21_quantum-alphaq-c7-exact-certs/README.md`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md).
+- **Unrestricted entanglement-assisted $\alpha^*$ (`open` — Seam `S5`):** $\alpha^*(C_7) \le 3$; **$10 \le \alpha^*(C_7^{\boxtimes 2}) \le 11$ remains open** (degree-3 NPA-2 found near-feasible SCS $m=11$ point `-1.92e-9`; clique localizers redundant at degree 3). Sources: [`2026-12-20_alpha-star-c7-sq-close`](../research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md), [`2026-12-21_144agent-quantum-decision-and-d10-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/README.md).
+- **Classical Lasserre / Terwilliger hierarchies (Buckets 27, 44):**
+  - **27:** Pure uncoupled conditioning forces $k(d) \ge (1-o(1))(7/3)^d$ for $\vartheta_k(C_7^d)/\vartheta(C_7)^d < 1$.
+  - **44 (erratum + open gap):** `theta_3(C_7^4) ≈ 119.5367` (`0.986665×vartheta^4`, root `3.306552`, not `1.0000`); `F_del` fails on 2/11 circulants, leaving coupled $\vartheta_3^{S_3}$ asymptotics strictly open (**Seam `S5`**).
+- **Open:** Seam [`S2`](SYNTHESIS_PLAYBOOK.md#s2--asymptotic-scaling-of-exact-q-3-color-tracial-npa-2-alpha_qc) (does `exp206`/`exp211`'s 3-color tracial dual lift asymptotically?) & Seam [`S5`](SYNTHESIS_PLAYBOOK.md#s5--coupled-theta_3s_3-asymptotics--unrestricted-alpha_c_72-in-1011).
+
+---
+
+## Domain VIII — Stat-Mech, Cluster Expansions & Topological Barriers
+
+- **Closed buckets:** **1** (volume/nonnegative packing $\to \bar\chi_f$), **5** (Krein space null-cone blow-up), **7** (Shannon/Zhang–Yeung/Ingleton LP $\to 3.5$), **28** (catalytic Haemers, UPB bound entanglement, signed tropical rank $\mathrm{rk}_{\mathbb{T}\mathbb{S}}(I_4) \le 3$, Lee–Yang real-rootedness), **34** (KP/Dob/FP/Shearer, Pirogov–Sinai neutral flips $5^d-3^d$, Bethe/Kikuchi/TRW/GTZ, Bethe–Hessian), **40** (`p2_w12` odd power-sum closure for **all $k \ge 1$** + continuous-torus $(\mathbb{R}/3.5\mathbb{Z})^d$ discrete-embedding lock).
+- **Topological chromatic bounds (`proved (Lean)`):** Box complexes, `Hom(T, C_n^d)`, and $\mathbb{Z}_7$ Fadell–Husseini index capped at $\le 2 < \vartheta(\overline{C_7})$. Source: [`ShannonC7/Stage21C2Records.lean`](../ShannonC7/Stage21C2Records.lean).
+
+---
+
+## Where the 100+ Campaigns Live (Quick Links)
+
+- **Generated complete registry (all phases):** [`research/README.md`](../research/README.md) (from [`research/campaigns.json`](../research/campaigns.json))
+- **Core syntheses:** [`docs/BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · [`docs/OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) · [`docs/DISCOVERY_GUIDE.md`](DISCOVERY_GUIDE.md) · [`docs/LEAN_VERIFICATION.md`](LEAN_VERIFICATION.md)
+- **Raw historical logs (query via `scripts/archive_search.py`, do NOT read whole):** [`docs/RESEARCH_CHRONICLE.md`](RESEARCH_CHRONICLE.md) · [`memory/WORKING_STATE_HISTORY.md`](../memory/WORKING_STATE_HISTORY.md) · [`memory/archive/`](../memory/archive/) · [`docs/archive/`](archive/)

@@ -1,47 +1,48 @@
-# Shannon capacity of the 7-cycle
+# Shannon Capacity of the 7-Cycle ($\Theta(C_7)$)
 
-Research repository for the exact value of
+Research repository attacking the exact asymptotic Shannon capacity of $C_7$:
 
-$$\Theta(C_7)=\lim_{n\to\infty}\alpha(C_7^{\boxtimes n})^{1/n}.$$
+$$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \to \infty} M_{\max}\!\big((\mathbb{R}/3.5\mathbb{Z})^n\big)^{1/n}.$$
 
-The certified bounds are
+**Certified corridor:** $3.2588407547461085 < \Theta(C_7) \le \vartheta(C_7) = 3.3176672073940954$ (Lean 4 pure-kernel lower bound: `3.258840066218353`). Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
-$$3.2588407547461085<\Theta(C_7)\le\vartheta(C_7)=3.3176672073940954,$$
+---
 
-with the Lean-certified floor $3.258840066218353$. Both $\Theta(C_7)<\vartheta(C_7)$ and $\Theta(C_7)=\vartheta(C_7)$ remain open.
+## Start Here (Humans & AI Agents)
 
-**New agent: start with [`PICKUP.md`](PICKUP.md)** — premise check, read order, and standing rules. For the full state and strategy see [`HANDOFF.md`](HANDOFF.md) and [`PLAN.md`](PLAN.md). [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) is the short live state sheet; the generated campaign index is [`research/README.md`](research/README.md).
+| If you want to… | Go to… |
+|---|---|
+| Resume a session in 60 seconds | [`PICKUP.md`](PICKUP.md) → [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) |
+| Understand **everything** learned & closed (by math domain, not dates) | [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) |
+| See the **6 open seams** & untried cross-angle ideas to invent new math | [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md) · [`PLAN.md`](PLAN.md) |
+| Avoid repeating prior work (50 buckets, queryable JSON) | [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) · [`MASTER_OBSTRUCTION_MAP_2026-12-20.md`](research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md) |
+| Browse all campaigns & results | [`research/README.md`](research/README.md) (generated from [`research/campaigns.json`](research/campaigns.json)) |
+| Check certified Lean 4 theorems & exact-$\mathbb{Q}$ certificates | [`ShannonC7/`](ShannonC7/) · [`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md) · [`2026-12-21_quantum-alphaq-c7-exact-certs/`](research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md) |
+| Know the rules & traps before editing or computing | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`HANDOFF.md`](HANDOFF.md) · [`AGENTS.md`](AGENTS.md) |
 
-## What is here
+---
 
-| Path | Contents |
-| :--- | :--- |
-| [`PICKUP.md`](PICKUP.md) | Starting prompt for the next session: premise check, read order, off-limits, standing rules |
-| [`HANDOFF.md`](HANDOFF.md) | Navigation and durable traps; live state lives in `memory/WORKING_STATE.md` |
-| [`PLAN.md`](PLAN.md) | Strategy and prioritized research plan for the next session |
-| [`DECISIONS.md`](DECISIONS.md) | Durable decisions from the 2026-12-18 cleanup/strategy reset |
-| [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) | Compact state: bounds, current frontier, pointers |
-| [`research/README.md`](research/README.md) | Index of every campaign, generated from `research/campaigns.json` |
-| [`research/08_open_exploration/`](research/08_open_exploration/) | Newest work, 2026-12-18 onward |
-| [`docs/DISCOVERY_GUIDE.md`](docs/DISCOVERY_GUIDE.md) | Prior long-form guide to methods and pitfalls (2026-12-17) |
-| [`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md) | Historical briefing through Stages 41 / Socratic Step 18 |
-| [`docs/archive/README_2026-12-18.md`](docs/archive/README_2026-12-18.md) | Previous root README, archived verbatim |
-| [`memory/archive/WORKING_STATE_2026-12-18.md`](memory/archive/WORKING_STATE_2026-12-18.md) | Full pre-cleanup working-state log, archived verbatim |
-| [`ShannonC7/`](ShannonC7/) | Read-only pure-kernel Lean 4 library: 74 files, 20,010 theorems, 0 `sorry` |
-| `papers/`, `external/`, `verify/`, `search/` | Papers, external certificates, audit harness, original search code |
+## Four-Layer Architecture
 
-Search the archive without reading it whole:
+1. **Certified Core (Read-Only):** [`ShannonC7/`](ShannonC7/) (74 Lean 4 files, 20,010 theorems, `0 sorry`), [`RESULTS.md`](RESULTS.md), [`papers/`](papers/), [`external/`](external/), [`verify/`](verify/), [`search/`](search/).
+2. **Synthesis Hub (Concept-Indexed Knowledge Graph):** [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) (8 mathematical domains), [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md) (6 open seams + cross-angle synthesis matrix), [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) (all 50 buckets).
+3. **Portable Search & Validation Tools (`scripts/`):**
+   ```bash
+   python3 -B scripts/atlas_query.py --open-seams           # list the 6 open seams & cross-angle hooks
+   python3 -B scripts/atlas_query.py --search "positive-map" # search all 50 obstruction buckets
+   python3 -B scripts/archive_search.py "<concepts>"        # full-text FTS5 recall over docs/Lean/TeX/code
+   python3 -B scripts/calibration_suite.py --selftest       # W32.3, C_5, G_27 calibration quartet
+   python3 -B scripts/research_index.py --check             # validate campaign registry ↔ folders ↔ READMEs
+   python3 -B scripts/repo_health.py                        # health check (index, syntax, git, solvers)
+   ```
+   *(All scripts auto-detect the repo root via `lakefile.toml` — works on macOS and Linux. Rebuild local search index anytime with `python3 -B scripts/archive_index.py --rebuild`.)*
+4. **Campaign Archive (`research/`):** 8 phase folders (`01_spectral_and_upper_atlas` … `08_open_exploration`), never renamed/moved. New work starts with `python3 -B scripts/research_index.py --new 08_open_exploration <slug> "<question>"`.
 
-```
-python3 -B scripts/archive_search.py "<concepts>"
-python3 -B scripts/research_index.py --check    # validate the campaign index
-```
+---
 
-On wick (the 32-CPU remote used for heavy computation), the repository is `/home/callard/shannon` and its Python is `/home/callard/shannon/.venv/bin/python`. The local iCloud checkout is not the machine for large SDPs.
+## Historical Archives (Do Not Read Whole — Query via `archive_search.py`)
 
-## Current state at a glance (snapshot 2026-12-18 — for live state see [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md))
+- [`docs/BREAKTHROUGHS.md`](docs/BREAKTHROUGHS.md) · [`docs/OPEN_PROBLEMS.md`](docs/OPEN_PROBLEMS.md) · [`docs/DISCOVERY_GUIDE.md`](docs/DISCOVERY_GUIDE.md) · [`docs/RESEARCH_CHRONICLE.md`](docs/RESEARCH_CHRONICLE.md)
+- Previous snapshots: [`docs/archive/`](docs/archive/) · [`memory/archive/`](memory/archive/) · [`memory/WORKING_STATE_HISTORY.md`](memory/WORKING_STATE_HISTORY.md)
 
-- **Closed / no live all-n mechanism yet**: constant-degree positivity/quantum relaxations, rank and partition-rank bounds, local/marginal entropy, unsigned-Fourier, finite-state periodic codes, and the theta split-closure candidate (it gives only shrinking finite-level gaps).
-- **Last session (2026-12-18)**: exact root-identity identity and negative separator test; variable-split closure on $C_7^2$ and $C_7^3$ (`10.936722 < theta^2`, `36.512219 < theta^3`) with no all-n implication; first symmetry-reduced Lasserre-2 bound for $m_3(3/5)$: `0.02751686` vs target `0.02843799`.
-- **Live lead**: the conditional $C_1$ architecture (`C1≥0` at global minimizers for all $n$, plus SP and G2) implies $\Theta<\vartheta$. All premises are open. Its finite bottleneck is certifying the global minimizer of $m_3(3/5)$ (current Lasserre-2 lower bound still far short).
-- **Current strategic reset**: see [`PLAN.md`](PLAN.md) for the new multi-track attack portfolio; do not rerun a closed family without explaining which hypothesis is broken.
+On remote `wick` (32-CPU server for heavy SDPs/SAT), the checkout is `/home/callard/shannon` with `/home/callard/shannon/.venv/bin/python`. Local macOS work runs strictly single-threaded with light RAM (`< 40 MB`).

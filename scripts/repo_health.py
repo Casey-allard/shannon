@@ -2,7 +2,7 @@
 """On-demand repository, archive, hook, and solver health check (diagnostic ONLY — never blocks).
 
 Run anytime via:
-  PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/repo_health.py
+  PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/repo_health.py
 Pass --fix to self-heal archive sync, sweep stray __pycache__/*.pyc, and clear old hook error log.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path("/home/callard/shannon").resolve()
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml").exists())
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import archive_index  # noqa: E402
 

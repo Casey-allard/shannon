@@ -19,8 +19,7 @@ description: >-
 Always point `TMPDIR` to NVMe scratch (avoiding Linux's 30 GB `/tmp` tmpfs):
 
 ```bash
-export TMPDIR=/home/callard/shannon/scratch
-cd /home/callard/shannon
+export TMPDIR="$PWD/scratch"
 lake build
 bash scripts/verify_axioms.sh
 bash verify/run_e2e.sh

@@ -20,11 +20,13 @@ description: >-
 Query the zero-context full-repo SQLite FTS5 index (all `.md`, `.lean`, `.tex`, and code across 50+ stages) using both your candidate phrasing AND underlying mathematical primitives:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/archive_search.py "<concepts>"
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/archive_search.py "<concepts>"
 # Search code implementations specifically:
-PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/archive_search.py "<symbol>" --code
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/archive_search.py "<symbol>" --code
 # Exact raw FTS5 phrase/boolean query:
-PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/archive_search.py '"exact phrase" AND C_7' --raw
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/archive_search.py '"exact phrase" AND C_7' --raw
+# Query structured obstruction buckets & open seams:
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/atlas_query.py --open-seams
 ```
 
 Prior hits are **diagnostic, never a ban** — read only the matched line ranges (`StartLine`/`EndLine`) to see *which hidden assumption collapsed before* so your new mechanism explicitly breaks a new assumption.
@@ -38,13 +40,13 @@ Import canonical, self-verifying benchmarks from `scripts/calibration_suite.py`:
 
 Self-test the suite anytime:
 ```bash
-PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/calibration_suite.py --selftest
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/calibration_suite.py --selftest
 ```
 
 ## 4. Numerical & Compute Discipline (Zero Single-Solver Traps)
 - **Dual-Solver Verification:** Never rely on a single low-accuracy SDP/ADMM solve (`SCS` `1e-5` residual overshoots bit Stage 40). Cross-check with exact `CLARABEL` (`1e-9+`), exact rational/symbolic `sympy` receipts, or certified primal-dual brackets (exact matrix eigenvalue margin + affine residual margin).
 - **Zero Artificial Caps:** Never impose arbitrary wall-clock cutoffs, premature kill gates, or silent shortcuts. Emit unbuffered milestone output for long runs.
-- **Compute Hygiene:** Default `CUDA_VISIBLE_DEVICES=""` unless RTX 4090 is explicitly authorized; use `TMPDIR=/home/callard/shannon/scratch` for large builds; for discrete exponential searches on CPU, compile C++ (`g++ -O3 -march=native -fopenmp`) using bit-sliced balanced-ternary `(pos_bits, neg_bits)` `XOR + POPCOUNT` (`__builtin_popcountll` / AVX-512), and delete compiled binaries before commits.
+- **Compute Hygiene:** Default `CUDA_VISIBLE_DEVICES=""` unless RTX 4090 is explicitly authorized; use `TMPDIR=$PWD/scratch` (on remote `wick`, `/home/callard/shannon/scratch` with `.venv/bin/python`) for large builds; for discrete exponential searches on CPU, compile C++ (`g++ -O3 -march=native -fopenmp`) using bit-sliced balanced-ternary `(pos_bits, neg_bits)` `XOR + POPCOUNT` (`__builtin_popcountll` / AVX-512), and delete compiled binaries before commits.
 
 ## 5. Living Continuity
 Whenever a real finding, refutation, or active Socratic step changes, update [memory/WORKING_STATE.md](../../../memory/WORKING_STATE.md) so fresh sessions and post-compaction turns resume seamlessly.

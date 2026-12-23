@@ -12,7 +12,7 @@ import json
 import traceback
 from pathlib import Path
 
-REPO_ROOT = Path("/home/callard/shannon").resolve()
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml").exists())
 WORKING_STATE = REPO_ROOT / "memory" / "WORKING_STATE.md"
 STATE_DIR = REPO_ROOT / ".agents" / "state"
 ERROR_LOG = STATE_DIR / "hook_errors.log"

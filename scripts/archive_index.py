@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-healing, lock-safe, zero-cap SQLite FTS5 archive indexer for /home/callard/shannon.
+"""Self-healing, lock-safe, zero-cap SQLite FTS5 archive indexer for the Shannon C7 repo.
 
 Indexes 100% of research prose (.md), Lean 4 proofs (.lean), LaTeX papers (.tex),
 and research code (.py, .cpp, .cu) across the entire repository (excluding build
@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 from typing import Iterator
 
-REPO_ROOT = Path("/home/callard/shannon").resolve()
+REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml").exists())
 DB_PATH = REPO_ROOT / "memory" / "ARCHIVE_INDEX.sqlite"
 LOCK_PATH = REPO_ROOT / ".agents" / "state" / "archive_index.lock"
 SCHEMA_VERSION = "4"
@@ -44,6 +44,10 @@ EXCLUDED_DIRS = {
     "shannon",
     "node_modules",
     "scratch",
+    # Exclude raw multi-agent worker exhaust and duplicated Lean staging copies;
+    # all campaign READMEs, SYNC_*, PHASE*_SYNTHESIS, CHUNK*_SYNTHESIS, checks/, docs/, and ShannonC7/ remain indexed.
+    "runs",
+    "staging",
 }
 
 SCAN_ROOTS = [
@@ -61,6 +65,12 @@ EXTRA_FILES = [
     REPO_ROOT / "README.md",
     REPO_ROOT / "RESULTS.md",
     REPO_ROOT / "AGENTS.md",
+    REPO_ROOT / "CLAUDE.md",
+    REPO_ROOT / "CONTRIBUTING.md",
+    REPO_ROOT / "PICKUP.md",
+    REPO_ROOT / "HANDOFF.md",
+    REPO_ROOT / "PLAN.md",
+    REPO_ROOT / "DECISIONS.md",
 ]
 
 EXT_TO_KIND = {
@@ -295,6 +305,14 @@ def init_schema(conn: sqlite3.Connection) -> None:
     )
 
 
+SF_DATALESS = 0x40000000
+
+
+def _is_icloud_dataless(st: os.stat_result) -> bool:
+    """True for macOS iCloud Drive evicted stub files (reading them triggers downloads)."""
+    return bool(getattr(st, "st_flags", 0) & SF_DATALESS)
+
+
 def index_one_file(conn: sqlite3.Connection, fpath: Path) -> int:
     rel = str(fpath.relative_to(REPO_ROOT))
     ext = fpath.suffix.lower()
@@ -302,7 +320,12 @@ def index_one_file(conn: sqlite3.Connection, fpath: Path) -> int:
     if not kind:
         return 0
     stage = classify_stage(rel)
-    st = fpath.stat()
+    try:
+        st = fpath.lstat()
+    except OSError:
+        return 0
+    if _is_icloud_dataless(st):
+        return 0
     try:
         text = fpath.read_text(encoding="utf-8", errors="replace")
     except OSError:
@@ -426,11 +449,15 @@ def ensure_synced(quiet: bool = False) -> dict:
 
         t0 = time.monotonic()
         disk_files = iter_target_files()
-        disk_map: dict[str, tuple[Path, int, int]] = {}
+        disk_map: dict[str, tuple[Path, int, int, bool]] = {}
+        dataless_skipped = 0
         for fp in disk_files:
             try:
-                st = fp.stat()
-                disk_map[str(fp.relative_to(REPO_ROOT))] = (fp, st.st_mtime_ns, st.st_size)
+                st = fp.lstat()
+                dl = _is_icloud_dataless(st)
+                if dl:
+                    dataless_skipped += 1
+                disk_map[str(fp.relative_to(REPO_ROOT))] = (fp, st.st_mtime_ns, st.st_size, dl)
             except OSError:
                 continue
 
@@ -442,10 +469,16 @@ def ensure_synced(quiet: bool = False) -> dict:
             }
             to_add = [
                 fp
-                for rel, (fp, mt, sz) in disk_map.items()
-                if rel not in db_rows or db_rows[rel] != (mt, sz)
+                for rel, (fp, mt, sz, dl) in disk_map.items()
+                if (not dl) and (rel not in db_rows or db_rows[rel] != (mt, sz))
             ]
-            to_del = [rel for rel in db_rows if rel not in disk_map]
+            # Only delete rows whose file actually disappeared from disk (skip excluded dirs & dataless stubs).
+            to_del = [
+                rel for rel in db_rows
+                if rel not in disk_map
+                and not any(seg in EXCLUDED_DIRS for seg in Path(rel).parts)
+                and not (REPO_ROOT / rel).exists()
+            ]
             if to_add or to_del:
                 with conn:
                     for rel in to_del:
@@ -453,7 +486,7 @@ def ensure_synced(quiet: bool = False) -> dict:
                         conn.execute("DELETE FROM files WHERE rel_path = ?", (rel,))
                     for fp in to_add:
                         index_one_file(conn, fp)
-            total_files = len(disk_map)
+            total_files = conn.execute("SELECT COUNT(*) FROM files").fetchone()[0]
             total_chunks = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         except sqlite3.Error:
             try:
@@ -472,6 +505,7 @@ def ensure_synced(quiet: bool = False) -> dict:
             "action": "incremental_sync" if (to_add or to_del) else "up_to_date",
             "updated": len(to_add),
             "deleted": len(to_del),
+            "dataless_skipped": dataless_skipped,
             "files": total_files,
             "chunks": total_chunks,
             "seconds": round(dt, 3),
@@ -479,7 +513,7 @@ def ensure_synced(quiet: bool = False) -> dict:
         if not quiet:
             print(
                 f"[archive_index] {stats['action']}: +{len(to_add)}/-{len(to_del)} "
-                f"({total_files} files, {total_chunks} chunks, {dt*1000:.1f} ms)"
+                f"(skipped {dataless_skipped} dataless; {total_files} files, {total_chunks} chunks, {dt*1000:.1f} ms)"
             )
         return stats
 
