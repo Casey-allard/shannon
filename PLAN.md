@@ -10,11 +10,15 @@ This plan focuses strictly on the **6 genuinely unresolved seams (`S1`–`S6`)**
 
 ## 1. Priority Portfolio (Ordered by Proof Leverage & Novelty)
 
-### Priority 1 — `S1` (Non-2-Point `B_1` / S-Curve Inflection) vs. `S4` (`G_{C5}` JSR Push) vs. `S3` New Functional
-- **Why here:**
-  - **Move 3a–3c + Move 4 (`OVERALL: PASS`):** `R_lin_avg^{(2 ln 2)} > 0` survives all tested crystals (`n<=24`), coset mixtures, `I_10`/`I_33` projections, and off-face `s in [u1, 0.90]` (`C_7^3`: `rho/crit: 1.270 -> 9.475`); 2-pt `Lambda_min = 0` and pairwise `k=0->1` tangent fails on `n>=6` S-curves (`15.6–25.7%` overshoot); crystal `E1/nonDC` & `B1/E1` collapse to `0.059/0.022` (`n=12`).
-  - **Move 5 (`S4` JSR, `OVERALL: PASS`, `25/25`):** `th_w(H_7; R170)^{1/170} = 3.25884409` (`4.02e-6` above `C_2`) caps the $(\Sigma_7, \sep)$ orbit and `Cycle24A` `hetGao` is asymptotically capped at $\lambda_J$, **but** `G_{C5} = C_5 ⊠ C_5bar ⊠ C_7` (`k=1`) **refuted `stage22`'s `JSR=3.0` claim** via explicit 0-conflict `L=2` switching (`3.073471` saved / `3.162278 = sqrt(10)` `Aut`-closed, `lyap_ub = 3.268738`).
-- **Next experiments (pick one):** (a) **`S1`:** attack `B_1/(2u_1 n) < 1 - c` or the `k/n = 0.17..0.25` inflection of `f_p(k)` using non-2-point constraints; (b) **`S4` (`G_{C5}` JSR lower-bound engine):** run deeper `G_{C5}` harvesting + `L <= 8` / invariant-polytope JSR (and `k=2` `C_5 ⊠ C_5bar ⊠ C_7^2` on `wick`) to test whether `JSR(M(C_5))` beats `3.258841`; (c) **`S3`:** invent a brand-new global Vrana functional breaking Buckets 16 + 38 + 39 simultaneously.
+### Priority 1 — Convocation 2 Ranked Blueprint (`Move 6a / 6b / 6c`, `< 60 s` Local)
+- **Why here (2026-12-23 Convocation 2, [`README.md`](research/08_open_exploration/2026-12-23_convocation2-first-principles-invention/README.md)):**
+  - **Moves 1–5** closed `S2` (`r_{2->3}=0.4142<3/7`, `Z_b,Y_2,Y_3,Y_4 <= 4e-9`) and capped `(\Sigma_7, \sep)` at `3.25884409`.
+  - **Deepest blind spot:** upper attacks stay `C_5`-blind (constant-order / generic `B_0=0`, missing `u_1+u_1^2=0.862937<1` & `(7)=(1+2u_1)^3`); lower attacks stay stuck on fixed finite boundary alphabets.
+  - **Red-team kills:** `T1-C2-U` (`2+2` `pr`) **KILLED** by `Stage 41 Thm CS41-Class1-2x`; `T1-C2-L`'s `sum<=11` LP **fails `C_5`** (`sqrt(8)>sqrt(5)`); `T2-C2-2`'s `W^*_{ii}=x_i^{-1}` **false** (repaired to exact dual `W^*_{ii}=x_i/P_i`); `eta_n^{KKT}(s) >= c` alone does NOT block `g_n(s) = e^{-\beta n} -> 0`.
+- **Ranked executable moves (`< 60 s` each, single-threaded, `N <= 343`, `< 40 MB` RAM):**
+  1. **Move 6a (`S1`, `#1` `SD-KKT`):** Exact KKT $W_s^{\otimes n}$ at `s in {0.60,0.70,0.80,0.90,0.95}` on `C_7^2 (49)`, `C_7^3 (343)` + `G_27` & `C_5^2` controls; log `g_n(s) = (1/n)ln(1/(alpha_n m_n(s))) = int_s^1 Lambda_n(t) dt/t`, `R_lin_avg`, `eta_n^{KKT}(s)`, and `I_33` deg-1/deg-2 shadow histogram. Branch: `g_3(0.70) >= 0.015` → Move 7 (`wick` `C_7^4`); `g_3/g_2 <= 0.55` → kill/reframe.
+  2. **Move 6b (`S4`, repaired `T1-C2-L`):** Valid-matrix-only `G_{C5}` (`L=3->3.2075`, `L=4->3.2237`, `lyap_ub`, zero LP) + `C_5 ⊠ C_5bar ⊠ Q_H` (`L=2 > 4.0`, target `4.5826`, record `4.9441`). Pass → Move 7 (`wick` `k=2`, `L<=8`).
+  3. **Move 6c (`S6×S1`, repaired `T2-C2-2`):** Exact dual `W^* = D_{1:,1:}/(dd^T)` on `P_6` (`|T|=360`) / `P_5` (`60`) minus `eps_fs(n, P)` (`0.1459/coord` on `P_6`). Pass → Move 7 (`wick` `n=12`).
 - **Logical falsifier:** Any exact $p \in \mathcal{P}_n$ with $\overline{\rho}(p) \le 0.424775$ (kills $\overline{R}_{\mathrm{lin}}$ only, not $\overline{R}_{\mathrm{conv}}$ or $\overline{R}_\varphi$).
 
 ### Priority 2 — `S2` (Deprioritized After Move 2 `S2_COLLAPSE`): `exp206`/`exp211` Resolution
