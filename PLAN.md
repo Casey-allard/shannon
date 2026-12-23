@@ -23,7 +23,7 @@ This plan focuses strictly on the **6 genuinely unresolved seams (`S1`–`S6`)**
 
 ### Priority 3 — `S4`: $\vartheta$-Tightness of the 49-Vertex Quotient $Q_H$ (Equality / Lower Side)
 - **Why third:** $\Theta(Q_H) = \vartheta(Q_H) \approx 5.216755$ implies $\Theta(C_7) = \vartheta(C_7)$ one-way, and `alpha(Q_H^2) = 21` is exact.
-- **First experiment:** Apply the exact-$\mathbb{Q}$ 3-color tracial toolset (Bucket 49) to $Q_H$ and $Q_H^2$ (`alpha_q(Q_H^2)` vs `21` vs `27.21`), while checking whether $H_8 \le C_7$ constrains $Q_H$.
+- **First experiment (`CLOSED PASS 8/8`, Move 9):** [`Move 9 README`](research/08_open_exploration/2026-12-23_move9-s2s4-qh-sq-tracial-npa2/README.md) — `Q_H^2` (`17` irrep blocks of `(C_6×C_6)wrZ_2`, max dim `106`, `SCS v3.4.0`): `core in [22.8, 24.0]` (`dual_ub(24) = -4.20e-5`, `SCS 23.5: -2.0e-5`) and `cl in [22.0, 24.0]` (**rigorous `RIG_UB(24) = -4.96e-5 < 0`** via `sum(t) <= 1/12`!). `r_{1->2}`: `core ~0.601`, `cl ~0.664` (vs `C_7` `0.414/0.441`). Next for `Q_H`: check `H_8 -> Q_H` homomorphism (`sum_v x_{u,v} == 1`) or `Q_H^3` on `wick`.
 - **Logical falsifier:** Any multiplicative bound below $\vartheta(Q_H)$ refutes $\Theta(Q_H) = \vartheta(Q_H)$ **only** — it does **not** prove $\Theta(C_7) < \vartheta(C_7)$ (the implication is strictly one-way: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$).
 
 ### Priority 4 — `S3` & `S6` (High-Upside Structural Swings)
