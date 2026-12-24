@@ -50,12 +50,14 @@ def validate_matrix(data: dict[str, Any]) -> list[str]:
     domain_set = set(domains)
 
     buckets = data.get("buckets", [])
-    expected_ids = list(range(1, 51))
+    expected_ids = list(range(1, len(buckets) + 1))
     actual_ids = sorted(b.get("id", -1) for b in buckets)
+    if len(buckets) < 50:
+        errs.append(f"Expected >= 50 buckets, found {len(buckets)}")
     if actual_ids != expected_ids:
         missing = sorted(set(expected_ids) - set(actual_ids))
         extra = sorted(set(actual_ids) - set(expected_ids))
-        errs.append(f"Bucket IDs not contiguous 1..50 (missing={missing}, extra={extra})")
+        errs.append(f"Bucket IDs not contiguous 1..{len(buckets)} (missing={missing}, extra={extra})")
     if meta.get("total_buckets") != len(buckets):
         errs.append(f"metadata.total_buckets={meta.get('total_buckets')} != len(buckets)={len(buckets)}")
 
