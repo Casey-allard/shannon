@@ -40,6 +40,8 @@
 | **`RLT-4` (`B_n×S_4`)** | **`C_7^2`** | **0.0695075281** | **0.2636428** | **0.7650635** | **0.930742** | **1.333160** | 891 / 2,003 |
 
 - **New Exact Phenomenon:** Fixed-degree **`RLT-3`** breaks degree-2 Shor cleanly at `n=1,2,3` (`0.8261 -> 0.8263 -> 0.9086`), **then collapses EXACTLY to $\vartheta(C_7)^{-4} = 0.0082540809$ at `n = 4`** (`duality_gap = 1.73e-18`, `eq_res = 3.79e-16`)! **`RLT-4`** pushes strictly below `7^{-4/3}` at `n = 2` (`0.7651x` of `vt^-2`, `0.9307x` of `7^{-4/3}`), mirroring how `IDel_k` collapses once `n` exceeds the degree-dependent threshold.
+
+> **Erratum (2026-12-24, caught and fixed in [Move 28](../2026-12-24_move28-u1-chernoff-circpsd-and-h9-schrijver-dual-alpha4/README.md)):** Move 27A's `b_eq[0] = 1/N` scaling combined with HiGHS's default `primal_feasibility_tolerance = 1e-7` allowed negative-`x` leakage against large dual norms (`~1.6e4`), inflating `RLT-3 C_7^3`, `RLT-4 C_7^2`, and **falsely collapsing `RLT-3 C_7^4` to `1.000000`**. With exact full-row-rank normalization (`b_eq[0]=1`, `tol=1e-9`, verified dual certificates), true values are **`RLT-3 C_7^3 = 0.89738109`**, **`RLT-4 C_7^2 = 0.75853224`** (`val_n2 = 0.06891415`), and **`RLT-3 C_7^4 = 0.98718605`** (rigorously dual-bounded **`<= 0.991104 < 1.0`**; `CircPSD = 0.98692567`).
 - **Fourier norms on $\mathbb{Z}_7^n \setminus B_0$:** `H_3` saturates `M_2^{1/3} = 7^{1/3} = 1.91293`, `l_4^4 = 7.0`, `l_inf^{1/3} = 1.0`, `M_2/l_1 = 1.0`; `Lean35_optL2` gives `M_2^{1/5} = 1.65430`, `full_C7_4` (`H_3 ⊗ p_1`) gives `M_2^{1/4} = 1.83393`.
 
 ## Track 27B — Results ([`move27b_h9_schrijver_npa2_and_pow4_wick.py`](move27b_h9_schrijver_npa2_and_pow4_wick.py))
