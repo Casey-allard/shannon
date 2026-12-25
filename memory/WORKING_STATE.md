@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-24 (post-Move 45). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 46). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M45 (`21/21`, `WICK_CLEAN`, `0` AST, [`README`](../research/08_open_exploration/2026-12-24_move45-frey-phish-fiber-and-h9pow4-polish/README.md)):** `psi_n(beta)` `beta_c=1..2`; fiber MILP **KILLED** `d>=4`; **NEW `H_9^4`: `119.984915` (`rt=3.30965, 4*gap=0.01557`)**.
+- **M46 (`21/21`, `WICK_CLEAN`, `0` AST, [`README`](../research/08_open_exploration/2026-12-25_move46-frey-legendre-fekete-and-h9-h12-wedderburn/README.md)):** `C_7^{1..6}` Fekete `1.33e-14`; `H_12 min H_0[E]=+0.0115>0`, `H_12^2=10.9652`; `H_9^4` all-`F_1` `raw=119.9596` (`ub=120.0091`).
+- **M45 (`21/21`, `72fceb721`, [`README`](../research/08_open_exploration/2026-12-24_move45-frey-phish-fiber-and-h9pow4-polish/README.md)):** `psi_n(beta)` `beta_c=1..2`; fiber MILP **KILLED** `d>=4`; **BEST `H_9^4`: `119.984915` (`rt=3.30965`)**.
 - **M44 (`26/26`, `0c721675e`, [`README`](../research/08_open_exploration/2026-12-24_move44-frey-contradiction-push/README.md)):** `Phi_R2`/`Phi_flat(eta>0)` **KILLED**, `Phi_Sh n<=5`; `H_9^4 odd-F_1=120.0933`.
 - **M43 (`23/23`, `e4d03b697`, [`README`](../research/08_open_exploration/2026-12-24_move43-frey-cert-synthesis/README.md)):** `I_5/H_3` sup-hyp `t*=1`, `Ribet-1<=0.146`; `M_k(1/k)>=J`, `Cbar_7^2=2.0591415`; 9 Lean specs.
 - **M42 (`13/13`, `919d73ba4`, [`README`](../research/08_open_exploration/2026-12-24_move42-frey-contradiction-sharpening/README.md)):** `B46 p*=0.1238`; `Track M` **KILLED**; Karp `M_1=2.0`; `T4-2/3A` retired.
