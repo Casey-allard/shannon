@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 59). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 60). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,8 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M59 (`20/20`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move59-galois-u1-cone-c7cube-milp-and-irred-anatomy/README.md)):** Fixed M58B erratum (`p_1*^3=0.234`); **PROVED `Thm 59-A1`** (`K_3^Gal` LP `max u(0)=1/49`, `dual_ok`, MILP `M=35,42` `INFEAS`, `K_6^Gal` holds); irred gap `+0.020->+0.036->+0.056`.
-- **M58 (`33/33`, `22720a216`):** **PROVED `Thm 58-A1`** (all-$c$ fiber towers); `34,031` tight `0` cex; `avg_d0` **KILL**; *(58B fixed in M59)*.
+- **M60 (`15/15`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move60-k4-k6-galois-cone-maxu0-and-n15-irred-coset-towers/README.md)):** `Thm 60-A1` exact `K_3^Gal` axis proof; **`K_4^Gal` LP `max u(0)=5/1029<7^{-8/3}` (`|J|>=206`)**, PGA `=H^⊥xV_1`; `n=15` irred `+0.084`; **`Thm 60-B1`** `56/56` `L_6`-towers.
+- **M59 (`20/20`, `1fc4e035d`):** Fixed 58B erratum; `K_3^Gal` `M=35,42` `INFEAS`; irred gap `+0.020->+0.056`.
 - **M56 (`65/65`, `87af2f304`):** `n=12,c=4` `6,668/6,668` `R_k<=0` + `n=7` `5,247/5,247`; `rho_{S_2/1}` & `e58_k1/k0` **KILL**.
 - **M55 (`31/31`, `8e0c91c43`):** **PROVED `Thm 55-A1`** (`n=6,c=2`, `207/207`); `n=9` `400/400` `R_k<=0`; `Cov(Y_Lov)` **KILL**.
 - **M54 (`28/28`, `fa386b28e`):** **PROVED** `Thm 54-A1/A2` (`T1-C1` uniq **REFUTED**: `16` twists); `54-B` void-escape **KILL** (`g<=1.013`).
