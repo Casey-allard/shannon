@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 56). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 57). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M56 (`65/65`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move56-t1c1-n12-e1-proof-and-rho-s2-falsifier/README.md)):** **56-A** `R_k<=0` survives `6,668/6,668` `n=12,c=4` (`329` polys, `E_1>=81`, `min_mu=0.254749`) + `5,247/5,247` `n=7,c=2` + `20/20` NL `n=6`; `LP-4` lifts `n=9:0.24222, n=12:0.22002`; **56-B** `e58_k1/k0` & `rho_{S_2/1}` **KILL** (`I_n<SA<RAND`, `z=-25.33`).
+- **M57 (`38/38`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move57-conj55a2-n15-macwilliams-flux-and-candidate-audit/README.md)):** `Thm 57-A1` line formula (`1.07e-14`); `m_3+m_4<=c` closes `n=9`; **`n=15,c=5` MITM `6,137/6,137`** `R_k<=0, R(u_1,u_2)<=0` (`18,659` tot) + `20/20` NL `q<=0`; flux id `1.85e-15`; 4/5 cands in-corr, `(198/7)^{1/3}` out.
+- **M56 (`65/65`, `87af2f304`):** `n=12,c=4` `6,668/6,668` `R_k<=0` + `n=7` `5,247/5,247`; `rho_{S_2/1}` & `e58_k1/k0` **KILL**.
 - **M55 (`31/31`, `8e0c91c43`):** **PROVED `Thm 55-A1`** (`n=6,c=2`, `207/207`); `n=9` `400/400` `R_k<=0`; `Cov(Y_Lov)` **KILL**.
 - **M54 (`28/28`, `fa386b28e`):** **PROVED** `Thm 54-A1/A2` (`T1-C1` uniq **REFUTED**: `16` twists); `54-B` void-escape **KILL** (`g<=1.013`).
 - **M53 (`43/43`, `0f0fda36b`):** `T1-C1` `0` cex `n<=10`; `V_Q`, `S_n`-carve (`k=n`), & non-prod `I+T` **KILL**.
