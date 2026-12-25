@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 61). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 62). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M61 (`97/97`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move61-galois-lee-orbit-lp-and-autocorr-t1c1-all-n/README.md)):** **`Thm 61-A1`** 8 exact `Fraction` certs (`good_nz=0`): `1/49,5/1029,5/2401,13/21609` (`|J|>=49,206,481,1663`); **`Barrier 61-A2`** `LP-A=B1->vt7` (`3.3193@n=15`) & `LP-B2 mu` `0.1258@n=5->0.0170@n=12` (`~n^-3`, CS slack); `C_5^2..10` cal exact.
+- **M62 (`27/27`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move62-u-nonneg-realizability-and-lee-orbit-integrality-milp/README.md)):** `LP-B2` sqrt neg (`31%/56%`); **`u>=0` `K_n^Gal` HOLDS** (`C_7^5=0.363269=H^⊥xV_2`, `C_7^6=0.254749=(H^⊥)^2`; `C_5` cal exact); **`49|M` exact $\mathbb{Z}[c_1]$ MILP still dips** (`C_7^5 M=490: 0.1322→M=2401: 0.3633`).
+- **M61 (`97/97`, `145d358c3`):** `Thm 61-A1` 8 `Fraction` certs (`1/49,5/1029,5/2401,13/21609`); `Barrier 61-A2` `LP-A=B1->vt7`, `LP-B2 mu~n^-3`; `C_5` cal exact.
 - **M60 (`15/15`, `350ff999d`):** `Thm 60-A1` `K_3^Gal` axis proof; `K_4^Gal` `5/1029`, PGA `=H^⊥xV_1`; `n=15` irred `+0.084`; `Thm 60-B1` `56/56` `L_6`-towers.
 - **M59 (`20/20`, `1fc4e035d`):** Fixed 58B erratum; `K_3^Gal` `M=35,42` `INFEAS`; irred `+0.020->+0.056`.
 - **M56 (`65/65`, `87af2f304`):** `n=12,c=4` `6,668/6,668` `R_k<=0` + `n=7` `5,247/5,247`; `rho_{S_2/1}`/`e58` **KILL**.
