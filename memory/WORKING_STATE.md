@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Conv 11). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 47). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **Conv 11 (`6/7/5/4`, `AST=0`, [`README`](../research/08_open_exploration/2026-12-25_convocation11-post-move46-contradiction-trajectory-review/README.md)):** **HALT** `H_9^k/H_12^k` polish & weaker `B49` (`S29-A1.2`: `C_7^2=10.063, Cbar_7^2=4.054`); **`T4-KILL-1`** kills `Phi_Sh/psi_n/T2-1/M-T3-1`; `C_5 KF_chiral/I_3(f)` bug caught; `H_0^perp==H_3` (`17/32` DFT); **M47–49**: A `30%` (`s>u_1`), B `30%` (`T1-1/T2-2`), `S4` `40%`.
+- **M47 (`47/47`, `AST=0`, [`README`](../research/08_open_exploration/2026-12-25_move47-calibration-repair-cg-gate-and-b49-fourier/README.md)):** `47A` true `p=1` `KF_chiral`/`I_3^ch(f)`, `T4-KILL-1` receipt (`S1` updated), `Q_{H_0}≅Q_H`; `47B` `CLOSE_T4_C11_1`; `47C` `OUTCOME_B` (`Za_B0` keeps `99.997%`, `Y1_B0` loses `100%`; `G_27=7.000001`; **flag M48A:** `C_7^2=10.3013`, `C_7^3=35.2434`, `r_{2->3}=0.5442` vs M2 `0.4142`).
+- **Conv 11 (`6/7/5/4`, `efab448b8`, [`README`](../research/08_open_exploration/2026-12-25_convocation11-post-move46-contradiction-trajectory-review/README.md)):** **HALT** `H_9^k/H_12^k` polish & weaker `B49` (`S29-A1.2`: `C_7^2=10.063, Cbar_7^2=4.054`); **`T4-KILL-1`** kills `Phi_Sh/psi_n/T2-1/M-T3-1`; `H_0^perp==H_3` (`17/32` DFT); **M48–49**: A `30%` (`s>u_1`), B `30%` (`T1-1/T2-2`), `S4` `40%`.
 - **M46 (`21/21`, `43c46a775`, [`README`](../research/08_open_exploration/2026-12-25_move46-frey-legendre-fekete-and-h9-h12-wedderburn/README.md)):** `C_7^{1..6}` Fekete `1.33e-14` (`psi_n` later killed `T4-KILL-1`); `H_12 min H_0[E]=+0.0115`, `H_12^2=10.9652`; `H_9^4 raw=119.9596`.
 - **M45 (`21/21`, `72fceb721`):** fiber MILP **KILLED** `d>=4`; **BEST `H_9^4`: `119.984915` (`rt=3.30965`)**.
 - **M44 (`26/26`, `0c721675e`):** `Phi_R2`/`Phi_flat` **KILLED**; `H_9^4 odd-F_1=120.0933`.
