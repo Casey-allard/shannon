@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 60). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 61). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,22 +16,20 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M60 (`15/15`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move60-k4-k6-galois-cone-maxu0-and-n15-irred-coset-towers/README.md)):** `Thm 60-A1` exact `K_3^Gal` axis proof; **`K_4^Gal` LP `max u(0)=5/1029<7^{-8/3}` (`|J|>=206`)**, PGA `=H^⊥xV_1`; `n=15` irred `+0.084`; **`Thm 60-B1`** `56/56` `L_6`-towers.
-- **M59 (`20/20`, `1fc4e035d`):** Fixed 58B erratum; `K_3^Gal` `M=35,42` `INFEAS`; irred gap `+0.020->+0.056`.
-- **M56 (`65/65`, `87af2f304`):** `n=12,c=4` `6,668/6,668` `R_k<=0` + `n=7` `5,247/5,247`; `rho_{S_2/1}` & `e58_k1/k0` **KILL**.
-- **M55 (`31/31`, `8e0c91c43`):** **PROVED `Thm 55-A1`** (`n=6,c=2`, `207/207`); `n=9` `400/400` `R_k<=0`; `Cov(Y_Lov)` **KILL**.
-- **M54 (`28/28`, `fa386b28e`):** **PROVED** `Thm 54-A1/A2` (`T1-C1` uniq **REFUTED**: `16` twists); `54-B` void-escape **KILL** (`g<=1.013`).
-- **M53 (`43/43`, `0f0fda36b`):** `T1-C1` `0` cex `n<=10`; `V_Q`, `S_n`-carve (`k=n`), & non-prod `I+T` **KILL**.
-- **M51 (`39/39`, `AST=0`, `4d0704fd8`):** `S87^2=0.0008087` (`C_7^6@0.60`), Galois `u_2=2.247>1`, `k=1` `O(1)` sat., crossover `s_0~0.62`; `51-A/B` neg; `51-D` `C_7^2=10.769@0.58/10.258@1.0`.
+- **M61 (`97/97`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move61-galois-lee-orbit-lp-and-autocorr-t1c1-all-n/README.md)):** **`Thm 61-A1`** 8 exact `Fraction` certs (`good_nz=0`): `1/49,5/1029,5/2401,13/21609` (`|J|>=49,206,481,1663`); **`Barrier 61-A2`** `LP-A=B1->vt7` (`3.3193@n=15`) & `LP-B2 mu` `0.1258@n=5->0.0170@n=12` (`~n^-3`, CS slack); `C_5^2..10` cal exact.
+- **M60 (`15/15`, `350ff999d`):** `Thm 60-A1` `K_3^Gal` axis proof; `K_4^Gal` `5/1029`, PGA `=H^⊥xV_1`; `n=15` irred `+0.084`; `Thm 60-B1` `56/56` `L_6`-towers.
+- **M59 (`20/20`, `1fc4e035d`):** Fixed 58B erratum; `K_3^Gal` `M=35,42` `INFEAS`; irred `+0.020->+0.056`.
+- **M56 (`65/65`, `87af2f304`):** `n=12,c=4` `6,668/6,668` `R_k<=0` + `n=7` `5,247/5,247`; `rho_{S_2/1}`/`e58` **KILL**.
+- **M55 (`31/31`, `8e0c91c43`):** `Thm 55-A1` (`n=6,207/207`); `n=9` `400/400` `R_k<=0`; `Cov(Y_Lov)` **KILL**.
+- **M54 (`28/28`, `fa386b28e`):** `Thm 54-A1/A2` (`T1-C1` uniq **REFUTED**: `16` twists); `54-B` **KILL**.
+- **M53 (`43/43`, `0f0fda36b`):** `T1-C1` `0` cex `n<=10`; `V_Q`, `S_n`-carve, non-prod `I+T` **KILL**.
+- **M51 (`39/39`, `4d0704fd8`):** `S87^2=0.000809`, Galois `u_2=2.247>1`, `s_0~0.62`; `51-D` `C_7^2=10.769@0.58`.
 - **M50 (`23/23`, `6776ff24d`):** `M-T4-1 s_0=0.580 bar_mu=0.163–0.172`; `CLOSE_NAIVE_T1_RII`.
-- **Conv 12 (`8/5/7/2`, `50723b2c7`):** `M-T4-1a` proved (zero `C_1/G2`); killed naive `W_B0_frac->0` & `M-T4-2 >=80% w_2/n`.
-- **M49 (`35/35`, `486daa4d8`):** `49A` `DEP_QHP_COSET_LIFT` (`(Q_H^+)^2 in [17,20]`, `Q_H^+xC_7^2=43`, `Q_H^3=84`); `49B` `C_1>=0` `s>u_1`, `CLOSE_T1_2_WY_U3`.
-- **M48 (`63/63`, `3d3c9acdd`, [`README`](../research/08_open_exploration/2026-12-25_move48-s29-tracial-npa2-d3-and-qhp-sq-compression/README.md)):** `48A` `d=2` `S29-A1.2` certified, `Cbar_7^3` SCS wall; **`48B`:** `(Q_H^+)^2 in [20.25,20.5]` (`RIG_UB<0`, `r_{1->2}=1.0775`) `=>` `alpha<=20<21`.
-- **M47 (`47/47`, `f1654a7fb`):** `47A` `p=1` `KF_chiral`, `T4-KILL-1`, `Q_{H_0}≅Q_H`; `47B` `CLOSE_T4_C11_1`; `47C` `OUTCOME_B`.
-- **Conv 11 (`6/7/5/4`, `efab448b8`):** **HALT** `H_9^k/H_12^k` polish & weaker `B49`; **`T4-KILL-1`** kills `Phi_Sh/psi_n/T2-1/M-T3-1`; `H_0^perp==H_3` (`17/32` DFT).
-- **M46 (`21/21`, `43c46a775`) · M45 (`21/21`, `72fceb721`):** `H_9^4` best `119.984915`; `S_1/S_2` MILP killed `d>=4`.
-- **M41–44 · Conv 10 (`270b77785`):** `Phi_R2`/`Phi_flat`/`Track M`/`RLT-3 A2`/`Cay(S_7)` killed; `Q_H^+` (`32`-reg); `B46 p*=0.1238`.
-- **M38–40 · Conv 9 · M31–37 · Conv 8 · M24–30:** `H_9^{2,3}=3.3087/3.3089`, `Q_H^3>=84`, `C_7^2xQ_H>=48`, **B51** (`IDel`), PZ refuted.
+- **Conv 12 (`8/5/7/2`, `50723b2c7`):** `M-T4-1a` proved; killed naive `W_B0_frac->0` & `M-T4-2`.
+- **M49 (`35/35`, `486daa4d8`):** `(Q_H^+)^2 in [17,20]`, `Q_H^3=84`; `C_1>=0` `s>u_1`, `CLOSE_T1_2_WY_U3`.
+- **M48 (`63/63`, `3d3c9acdd`):** `S29-A1.2` `d=2` cert, `Cbar_7^3` wall; `(Q_H^+)^2<=20`.
+- **M47 (`47/47`, `f1654a7fb`):** `KF_chiral`/`I_3^ch`, `T4-KILL-1`, `CLOSE_T4_C11_1`, `OUTCOME_B`.
+- **Conv 11 (`efab448b8`) · M45–46 · Conv 10 (`270b77785`) · M38–44 · M24–37:** **HALT** `H_9/H_12` polish; `T4-KILL-1`; `H_0^perp==H_3`; `Q_H^+`; `B46`/`B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
 - **Obstruction matrix:** `49 closed + B49 (pos finite-d) + B50 (closed-dup-diag) = 51` ([`MAP`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`MATRIX`](../docs/OBSTRUCTION_MATRIX.json)).
 
