@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Convocation 13). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 53). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,8 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **Conv 13 (`16/6/5/3=30`, `AST=0`, [`README`](../research/08_open_exploration/2026-12-25_convocation13-closing-open-lemma-t41-bin/README.md)):** **KILLED** `PROOF_NOTE` §3 L53 (`Psi<=vt_7^n`), bare `I+{0,1}^n`, & `m52a` argmin claims (**`H^\perp` `49v`** `s_*=0.59241>C23` beats `18/18`@`0.58`; `KF_ch×V_1` `7/9` `C_5^5`; `M-T4-1a-BIN` stays proved). **Caught** `m52b` L269 `is_b0=S_1` (`doth=S_2>0`). **Proved** `r_1^oxn` kill, `0.09058` slice floor, `T1-E` `R_I`, `M-T4-13B` `H_2`, `17-B3`/`bimodal-D`. `M53-1..5` ready (`100%` contradiction).
-- **M52 (`22/22`, `AST=0`, `65c6a1a9b`):** `52-A` `M-T4-1a-BIN` proved (`35/35`, `0` mono viol; `m52a` argmins superseded by Conv 13); `52-B` `I+T` (`C_5/KF_ch/I_3^ch=1.0`, `C_7^{3..8}` `74–86%` of `eps_n`); `52-C` `B_3 P_0`-loc `C_7^3=35.126` (`r_{2→3}=0.886..0.560<1`, `S29-A1.5`).
+- **M53 (`43/43`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move53-hperp-t1c1-dft6-carving-nonprod-cov/README.md)):** `T1-C1` **PASS** (`0` cex `n<=10`, `2.37M+` linear, `605` NL); `S_2=0.81–0.91`, `distL2(V_Q)/M` **KILL** (`0.067→0.012`), `S_{0.5}=191,959@d=8`; `S_n`-carve (`k=n`) & non-prod `I+T` (`0.60^n: sz=1`) **KILL**; `C_7^6` `Cov(Y_Lov)` `z=+14.20`.
+- **Conv 13 (`16/6/5/3=30`, `949082833`):** Killed `PROOF_NOTE` §3 L53, bare `I+{0,1}^n`, `m52a` argmins (`H^\perp 49v` `s_*=0.59241`); caught `m52b` L269 `is_b0=S_1`; proved `r_1^oxn`, `0.09058` slice, `R_I`, `17-B3`.
+- **M52 (`22/22`, `65c6a1a9b`):** `M-T4-1a-BIN` proved (`35/35`); `52-C` `B_3 P_0`-loc `C_7^3=35.126` (`r_{2→3}<1`, `S29-A1.5`).
 - **M51 (`39/39`, `AST=0`, `4d0704fd8`):** `S87^2=0.0008087` (`C_7^6@0.60`), Galois `u_2=2.247>1`, `k=1` `O(1)` sat., crossover `s_0~0.62`; `51-A/B` neg; `51-D` `C_7^2=10.769@0.58/10.258@1.0`.
 - **M50 (`23/23`, `6776ff24d`):** `M-T4-1 s_0=0.580 bar_mu=0.163–0.172`; `CLOSE_NAIVE_T1_RII`.
 - **Conv 12 (`8/5/7/2`, `50723b2c7`):** `M-T4-1a` proved (zero `C_1/G2`); killed naive `W_B0_frac->0` & `M-T4-2 >=80% w_2/n`.
