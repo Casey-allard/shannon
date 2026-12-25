@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 49). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Convocation 12). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M49 (`35/35`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move49-qhp-exact-alpha-graphop-and-s-gt-u1-audit/README.md)):** `49A` `DEP_QHP_COSET_LIFT`: `(Q_H^+)^2 in [17,20]`, `Q_H^+xC_7^2=43` (`301` lift), `Q_H^3=84`, `loc_sadd 0.276->0.245`; `49B` **`C_1>=0` survives `s>u_1`** (`C_7^{1..6}`, `s_c=1.0`) + **`CLOSE_T1_2_WY_U3`** (`<=0.436 < P_4/P_5 < 0.472`).
+- **Conv 12 (`8/5/7/2`, `AST=0`, [`README`](../research/08_open_exploration/2026-12-25_convocation12-all-n-contradiction-theorem-design/README.md)):** **KILLED** naive `W_B0_frac->0` (`rho_7/2=1.0325>1`) & `M-T4-2 >=80% w_2/n` (`10.3–47.2%`); **PROVED `M-T4-1a`** kink-safe staircase (`Theta<vt` <= `Open Lemma T4-1` on `(u_1,0.58]`, zero `C_1/G2`), `6/6` `m49b` catches, `a=1 s_c=1.0` holes; deferred 48A `d=3` ADMM; Moves 50–51 blueprint ready.
+- **M49 (`35/35`, `486daa4d8`):** `49A` `DEP_QHP_COSET_LIFT` (`(Q_H^+)^2 in [17,20]`, `Q_H^+xC_7^2=43`, `Q_H^3=84`); `49B` `C_1>=0` `s>u_1`, `CLOSE_T1_2_WY_U3`.
 - **M48 (`63/63`, `3d3c9acdd`, [`README`](../research/08_open_exploration/2026-12-25_move48-s29-tracial-npa2-d3-and-qhp-sq-compression/README.md)):** `48A` `d=2` `S29-A1.2` certified, `Cbar_7^3` SCS wall; **`48B`:** `(Q_H^+)^2 in [20.25,20.5]` (`RIG_UB<0`, `r_{1->2}=1.0775`) `=>` `alpha<=20<21`.
 - **M47 (`47/47`, `f1654a7fb`):** `47A` `p=1` `KF_chiral`, `T4-KILL-1`, `Q_{H_0}≅Q_H`; `47B` `CLOSE_T4_C11_1`; `47C` `OUTCOME_B`.
 - **Conv 11 (`6/7/5/4`, `efab448b8`):** **HALT** `H_9^k/H_12^k` polish & weaker `B49`; **`T4-KILL-1`** kills `Phi_Sh/psi_n/T2-1/M-T3-1`; `H_0^perp==H_3` (`17/32` DFT).
@@ -24,7 +25,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M41–44 · Conv 10 (`270b77785`):** `Phi_R2`/`Phi_flat`/`Track M`/`RLT-3 A2`/`Cay(S_7)` killed; `Q_H^+` (`32`-reg); `B46 p*=0.1238`.
 - **M38–40 · Conv 9 · M31–37 · Conv 8 · M24–30:** `H_9^{2,3}=3.3087/3.3089`, `Q_H^3>=84`, `C_7^2xQ_H>=48`, **B51** (`IDel`), PZ refuted.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Closed buckets:** **51** ([`MAP`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`MATRIX`](../docs/OBSTRUCTION_MATRIX.json)).
+- **Obstruction matrix:** `49 closed + B49 (pos finite-d) + B50 (closed-dup-diag) = 51` ([`MAP`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`MATRIX`](../docs/OBSTRUCTION_MATRIX.json)).
 
 ## Current 6 Open Seams (Active Portfolio)
 
