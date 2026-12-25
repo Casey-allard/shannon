@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-24 (post-Move 38). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-24 (post-Move 39). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,9 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M38 (`53/53`, `WICK_CLEAN`, ZERO-MATMUL `33,278` AST/`0` viol, [`README`](../research/08_open_exploration/2026-12-24_move38-zero-matmul-bitwise-trackm-trackw-qh-and-thetalin/README.md)):** **38A:** Fekete `0.00e+00`, `b=1 (6,1)=1273.33, (6,3)=1223.14, (7,1)=4224.49`; `b=100 (6,3)=1217.58, (7,3)=4039.54`. **38B (2 bugs fixed):** `TH(C_5bar)` `4,185`v **`strict_below=0`**, `min_exp_h=1.2258`; `C5_5=25` exact, `C5_7_31111>=59 (vt'=63<vt=67.2)`, `C5_7_22111>=76 (vt=105)`. **38C:** `C_7^2xQ_H>=48 (lift=336)`, `Q_H^3>=84`. **38D:** `T4_R2MIN_Bstar_r8` locks `C_7*=0.853356 ([0.853262,0.853405])`; all 7 `B_4` beat `S41_x2`, `anti_1111=[0.9863,0.9882]`.
-- **Conv 9 ([`README`](../research/08_open_exploration/2026-12-24_convocation9-post-move37-review-board-and-blackboard/README.md), `16,961` AST/`0` viol):** `17` proved, `11` surv, `2` wound (`T4-3`, `M37B-1`), `0` kill; blueprint M38–M40.
-- **M34–M37 (`WICK_CLEAN`):** **M37** (`43/43`, `211333341`, `T1-1*-NoGo`, `H_9 k*gap=-0.0229`, `B4_diag_r8=[0.9855,0.9878]`) · **M36** (`16/16`, `9b2df9cb9`) · **M35** (`30/30`, `2c4ea10ea`, `H_9^4 ub=119.9887`, `T4-1` Case A refuted) · **M34** (`124/124`, `78a11202e`, `C_7^6 C001=0.4613`).
+- **M39 (`26/26`, `WICK_CLEAN`, ZERO-MATMUL `24,930` AST/`0` viol, [`README`](../research/08_open_exploration/2026-12-24_move39-zero-matmul-caysq-h9-parity-and-k2-radon-cones/README.md)):** **39A:** `C_5^5[(1^5)]` shift-isolation (`full`: `25, vt'=29.005`; `noshift`: `27, vt'=30.001`), `C_5^5^2>=632>625`, `C_7^7>=578 (vt_ub=630, res=0)`. **39B:** `Delta_2` indef (`[-2.54,2.86]`, `E0_F2_O0=0`), `H_9^2` `odd-F_1=3.308699 (<T1-1*)`. **39C:** `I_1109` spike unique; `C100<0.0011`, `C101/C111` `0.454/0.425/0.210`.
+- **M38 (`53/53`, `ebefb9765`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-24_move38-zero-matmul-bitwise-trackm-trackw-qh-and-thetalin/README.md)):** **38A:** Fekete `0.00e+00`, `(6,1)=1273.33, (7,1)=4224.49`. **38B:** `TH(C_5bar)` `strict_below=0`, `C5_5=25`, `C5_7_31111>=59 (vt'=63<67.2)`. **38C:** `C_7^2xQ_H>=48 (lift=336)`, `Q_H^3>=84`. **38D:** `T4` locks `C_7*=0.853356`; `anti_1111=[0.9863,0.9882]`.
+- **Conv 9 (`08713fb0f`, `17/11/2/0`, [`README`](../research/08_open_exploration/2026-12-24_convocation9-post-move37-review-board-and-blackboard/README.md)):** blueprint M38–M40. **M34–M37 (`WICK_CLEAN`):** `M37` (`43/43`, `211333341`, `T1-1*-NoGo`) · `M36` (`16/16`) · `M35` (`30/30`, `H_9^4 ub=119.9887`) · `M34` (`124/124`).
 - **Conv 8 (`a8775b9b1`):** [`README`](../research/08_open_exploration/2026-12-24_convocation8-post-move33-review-board-and-blackboard/README.md) (`15/5/4/0`; `T1-1` `k>=3` -> `T1-1*`; `>=53` single-val bug retired by Conv 9).
 - **Conv 7 moves (`WICK_CLEAN`):** **M31** (`1fd1c7543`, `35/35`, `RLT-3+off_0=0`, `R_U3` killed by `C_5^4` KF) · **M32** (`322dd701d`, `35/35`, **`S2` DEPRIORITIZED**) · **M33** (`83506f062`, `42/42`, `H_9^{1..3}`, `T3-1`, `BT r=8`).
 - **Prior:** **Conv 7** (`a716e7f37`) · **M30** · **M29** · **M28** · **M27** (PZ refuted) · **M24** (**B51**). **Note:** `Thm U20-2/U22-2` already proved `P_4` Track M fiber.
