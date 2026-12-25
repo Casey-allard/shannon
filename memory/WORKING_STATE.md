@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 51). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 52). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,8 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M51 (`39/39`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move51-open-lemma-t41-s4-pivots-and-m2qc/README.md)):** **`51-C`:** `S87` exact KKT (`S87^2=0.00080872` beats M50 `C_7^6@0.60`, `Phi_3=+2.0334`), `0` mono viol (`30/30`), Galois `u_2=2.2470>1` (`0` sols all $n$), `k=1` saturates `O(1)` (`0.9938@0.58`), crossover `s_0~0.620`; **`51-A/B`:** neg (`rot Q_26 JSR=0`; `p=1 Q_F E=490/576, sadd=53/0` drops `Q_F^2=10, Q_FxC7^2=33`; `S_add` ILS no boost); **`51-D` `[EXT-CONIC]`:** binary `P_0`-loc `C_7^2: 11.0069->10.7687@0.58->10.2578@1.0`, `Cbar_7^2: 4.4517->4.0031`, `Q_H: 5.2168->4.0`, `G_27: 9.0->6.7082`.
-- **M50 (`23/23`, `AST=0`, `6776ff24d`):** `CAL PASS`; `M-T4-1 s_0=0.580 bar_mu=0.163–0.172`; `loc_sadd z=-106.6/-95.7` (closed in M51B); `CLOSE_NAIVE_T1_RII`.
+- **M52 (`22/22`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move52-binary-staircase-inflation-and-c7cube-p0loc/README.md)):** **`52-A` `M-T4-1-BIN`:** breaks `p_2^*` mask (`C_7^2@0.58=3.247<C23`), `0` mono viol (`35/35`), `C_7^{5,6} B_half=0.143/0.145`; **`52-B` `I+T`:** `C_5/KF_ch/I_3^ch=1.0`, `C_7^{3..8} I+{0,1}^n@u_1` recovers `74%–86%` of `eps_n`; **`52-C` `[EXT-CONIC] B_3 P_0`-loc:** `C_7^3 hz=35.126` (`<core 35.55`), **dilutes `d=2→3`** (`r_{2→3}=0.886..0.560<1`, `S29-A1.5`).
+- **M51 (`39/39`, `AST=0`, `4d0704fd8`):** `S87^2=0.0008087` (`C_7^6@0.60`), Galois `u_2=2.247>1`, `k=1` `O(1)` sat., crossover `s_0~0.62`; `51-A/B` neg; `51-D` `C_7^2=10.769@0.58/10.258@1.0`.
+- **M50 (`23/23`, `6776ff24d`):** `M-T4-1 s_0=0.580 bar_mu=0.163–0.172`; `CLOSE_NAIVE_T1_RII`.
 - **Conv 12 (`8/5/7/2`, `50723b2c7`):** `M-T4-1a` proved (zero `C_1/G2`); killed naive `W_B0_frac->0` & `M-T4-2 >=80% w_2/n`.
 - **M49 (`35/35`, `486daa4d8`):** `49A` `DEP_QHP_COSET_LIFT` (`(Q_H^+)^2 in [17,20]`, `Q_H^+xC_7^2=43`, `Q_H^3=84`); `49B` `C_1>=0` `s>u_1`, `CLOSE_T1_2_WY_U3`.
 - **M48 (`63/63`, `3d3c9acdd`, [`README`](../research/08_open_exploration/2026-12-25_move48-s29-tracial-npa2-d3-and-qhp-sq-compression/README.md)):** `48A` `d=2` `S29-A1.2` certified, `Cbar_7^3` SCS wall; **`48B`:** `(Q_H^+)^2 in [20.25,20.5]` (`RIG_UB<0`, `r_{1->2}=1.0775`) `=>` `alpha<=20<21`.
