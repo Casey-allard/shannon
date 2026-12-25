@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 63). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 64). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M63 (`45/45`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move63-max-l2-galois-cone-and-marginal-l2-inheritance/README.md)):** **`L2_EQ_7_CEIL` (`8/8`, `1.0000`):** `C_5^{2..5}` `5^ceil(n/2)`, **`C_7^{3..6}` `49,343,2401,2401=7^ceil(2n/3)`** (Parseval `7,7,7,49`); tri slack `<0.160`; Marginal-$L^2$ closes `C_7^5=0.3633`, `n=12: 0.0940`; `C_5` cal exact.
+- **M64 (`17/17`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move64-c5cube-exact-milp-fw-and-c7-n4-n7-parseval-stress/README.md)):** **`Thm 64-A1`** `C_5^3` binary MILP `M=10,15,20 INFEAS` (`|J|>=25`); **refuted continuous `Conj 63-A`** (`C_5^3` FW `29/625`, `H=3.108<2log5`), `min_mu=0.1843` holds; `C_7^4` Dyk/`1D`/ `C_7^7` `1.0000`.
+- **M63 (`45/45`, `c0fae6080`):** `C_5^{2..5}`/`C_7^{3..6}` Dyk `L^2=q^-ceil` (local max trap); Marginal-$L^2$ `C_7^5=0.3633, n=12: 0.0940`.
 - **M62 (`27/27`, `d1e2108fc`):** `LP-B2` sqrt neg (`31%/56%`); `u>=0` `K_n^Gal` holds (`0.3633/0.2547`); `49|M` MILP dips (`0.1322@M490`).
 - **M61 (`97/97`, `145d358c3`):** `Thm 61-A1` 8 `Fraction` certs (`1/49,5/1029,5/2401,13/21609`); `Barrier 61-A2` `LP-A=B1->vt7`, `LP-B2 mu~n^-3`; `C_5` cal exact.
 - **M60 (`15/15`, `350ff999d`):** `Thm 60-A1` `K_3^Gal` axis proof; `K_4^Gal` `5/1029`, PGA `=H^⊥xV_1`; `n=15` irred `+0.084`; `Thm 60-B1` `56/56` `L_6`-towers.
