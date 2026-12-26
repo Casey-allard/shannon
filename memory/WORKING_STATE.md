@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 82). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 83). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,9 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M82 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move82-wiles-coupled-b0-b1-pareto-unconstrained-eb1-ceiling-and-cyclic-bochner/README.md)):** **`Thm 82-1a`** `cyc_UB=1.2284` (`C_5` `2k∈B_1`); **`82-1b`** exact `I_3` **`(3+u_1)/7=.507851`** (`gap=.0182`), 3-shell `I_{10}/I_{33}` `E_{B_2}≈.055`; **`82-2a/b`** **`M82-CEIL`**: tilted `I_3..I_12143` & uncon `C_7^{1..6}≤.507851`; `d_couple: +.012→+.041 @δ=.02`.
-- **M81 (`5/5`, `91e58d205`):** Zero-float $\mathbb{Q}(c)$ KKT (`+.595141`); `I_3..I_12143` `nu≈(.918,.042,.040)`; `ν_2≤1-e^{-nδ}`; `dgap>0` `n≤7 @δ≤.01`.
-- **M80 (`5/5`, `64aaa141c`):** `J_n(β;u_1)` `T4-KILL-1` immune `@u_1`; `C_7^8` `s_cross∈(.600,.610)`; exact $\mathbb{Q}(c)$ `P_2^*` `μ=.194034`.
+- **M83 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move83-wiles-m82ceil-copositive-kkt-1rescue-c7n10-and-3shell-eb2-c7n8/README.md)):** **`Thm 83-1a`** zero-float $\mathbb{Q}(c)$ all-$n$ KKT (`I_{3,opt}^{⊗n}` strict ∀$n$, `n=2` neg-def); **`83-1b`** `C_5` `+.0292` vs `C_{7,9,11}` `0`, `0/520` adv; **`83-2a`** `I_{134705}` `opt=.4900`, `|S_3|/S_2≈.178`; **`83-2b`** `I_{12143} EB2=1.018`, `C_7^7 dc=+.0458`.
+- **M82 (`5/5`, `f3c42cde0`):** `I_{3,opt}` **`(3+u_1)/7=.507851`**; `M82-CEIL` `C_7^{1..6}` & `I_3..I_12143`; `d_couple: +.012→+.041 @δ=.02`.
+- **M81 (`5/5`, `91e58d205`):** Zero-float $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`; `dgap>0` `n≤7 @δ≤.01`.
 - **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
 - **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
 - **M77 (`6/6`, `36f0cbfd7`):** `Thm 77-1/2` (`τ→0` drives `E_b0,p2_lk,gal2_0` UP; `1/φ` slope `1.380309`).
