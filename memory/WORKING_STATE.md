@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 79). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 80). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,9 +16,10 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M79 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move79-wiles-jn-beta-large-n-c7n7-n8-n10-and-p2-u1-face-optimality/README.md)):** **`Thm 79-1/2`** (`C_7^7/8/10`: `hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J(25..100)=.180–.196` locked on `P_2^{*⊗4}`; `C_7^{10} S_{10}: .42–1.60, mass_H≤5.7%`; exact $B_1$-id `3e-17..6e-16`; chiral 21v `P_2^*` `.1940/.2031` beats `D_4` `.2341` by `-17.1%`; `C_7^6` snaps to `21^3=9,261`).
-- **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, rand `1.58–2.27`, `C_5=0`, `Cbar_7^2>.05`, `G_27>.30`); `J_2,4,6(100)=.1958`; `C_7^{1..5} mu^P(.58)=.537,.203,.232,.203,.220`.
-- **M77 (`6/6`, `36f0cbfd7`):** `Thm 77-1/2` (`56/56`, `bf=0`); `C_7` `τ→0` drives `E_b0,p2_lk,gal2_0` UP; `1/φ` slope `1.380309`; `I_3686` `hole(.58)=52.9%`.
+- **M80 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move80-wiles-jn-cop-sandwich-exact-cubic-p2-and-c7n8-spinodal/README.md)):** **`Thm 80-1/2/3`** (`sh2≤1.4e-15, 0/14` sandwich viols): 2-shell $J_n(\beta; u_1)$ **`T4-KILL-1` immune `@u_1`** (`1.58–1.89`); `C_7^8` **`s_cross(8)∈(.600,.610)`**; exact zero-float $\mathbb{Q}(c)$ $C_4$-pinwheel `P_2^*` (`24/24 B_0=0`, `mu=.194034`, KKT `+.497`); `C_5 B0_neg=0`, `C_7` IS `B0_pos=+.013..+.040`.
+- **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
+- **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
+- **M77 (`6/6`, `36f0cbfd7`):** `Thm 77-1/2` (`τ→0` drives `E_b0,p2_lk,gal2_0` UP; `1/φ` slope `1.380309`).
 - **M76 (`9/9`, `3957ddf6e`):** `Thm 76-1/2` (`0` viol/`142`); `gal2_0`: `1.0` vs `.086–.219` (fluid `.003–.005`); `C_7^7` `s_cross∈(.600,.618)`.
 - **M75 (`18/18`, `c75f64637`):** `Thm 75-1/2/3` (`0` viol/`104`); `C_7^5` melts; `C_7^{3..6}` crystallize `@.618`; `sl2=1.14–1.78`.
 - **M74 (`23/23`, `932650eb3`):** `S_6` proves `T*` ordering artifact; `Thm 74-1/2`; `rk<=1e-9` ALM (`C_7^{2..5}@.58:.165,.147,.165,.120`).
