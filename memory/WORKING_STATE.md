@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 80). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 81). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M80 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move80-wiles-jn-cop-sandwich-exact-cubic-p2-and-c7n8-spinodal/README.md)):** **`Thm 80-1/2/3`** (`sh2≤1.4e-15, 0/14` sandwich viols): 2-shell $J_n(\beta; u_1)$ **`T4-KILL-1` immune `@u_1`** (`1.58–1.89`); `C_7^8` **`s_cross(8)∈(.600,.610)`**; exact zero-float $\mathbb{Q}(c)$ $C_4$-pinwheel `P_2^*` (`24/24 B_0=0`, `mu=.194034`, KKT `+.497`); `C_5 B0_neg=0`, `C_7` IS `B0_pos=+.013..+.040`.
+- **M81 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move81-wiles-exact-qc-kkt-p2-frame-bound-and-tensor-invariant-b0-b1-frontier/README.md)):** **`Thm 81-1a`** zero-float $\mathbb{Q}(c)$ KKT (`21/21==0, 28/28>0`, `+.595141`, `0/120` beat `P_2^*`); **`81-1b`** frames (`1.718` vs `.526`; `C_5` `1.377` sound); **`81-2a/b`** (`0/288` viols, drift `≤3.9e-15`): `I_3..I_12143` `nu≈(.918,.042,.040), B0t≈.487`; `ν_2≤1-e^{-nδ}` (5dp `n≤4`); `√δ` cusp; `dgap>0` `n≤7 @δ≤.01`.
+- **M80 (`5/5`, `64aaa141c`):** `Thm 80-1/2/3`: `J_n(β;u_1)` `T4-KILL-1` immune `@u_1`; `C_7^8` `s_cross∈(.600,.610)`; exact $\mathbb{Q}(c)$ `P_2^*` `μ=.194034` (`24/24 B_0=0`); `C_5 B0_neg=0`.
 - **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
 - **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
 - **M77 (`6/6`, `36f0cbfd7`):** `Thm 77-1/2` (`τ→0` drives `E_b0,p2_lk,gal2_0` UP; `1/φ` slope `1.380309`).
