@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 65). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 66). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M65 (`18/18`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move65-c7-n4-exact-hyperplane-fw-and-binary-milp-245-294/README.md)):** `C_5^3` `Z_2` catches `29/625`; `H^⊥×V_1` pinned; `C_7^4` FW `F_7*/Z_2^4/D_4` hold `1/343, 0.3226`; `65-B` MILP `494k`-nnz wall.
+- **M66 (`23/23`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move66-c99-bitwise-c7n4-binary-search-and-shell-mu-z2-probe/README.md)):** C99 bitwise `M=343` nonlin `252/210` nz (`0.4296`), `M=245,294` fiber floor (`3430/1470,2058/882`); `C_5^3` 3-shell `LP-B2` viol; `C_7^4 Z_2` holds `1/343, 0.3226`.
+- **M65 (`18/18`, `82f98a545`):** `C_5^3 Z_2` catches `29/625`; `C_7^4` FW `F_7*/Z_2^4/D_4` hold `1/343, 0.3226`; MILP `494k`-nnz wall.
 - **M64 (`17/17`, `06076386b`):** `Thm 64-A1` `C_5^3` `|J|>=25`; FW `29/625` refuted cont. `Conj 63-A`; `min_mu=0.1843`; `C_7^7` `49`.
 - **M63 (`45/45`, `c0fae6080`):** `C_5^{2..5}`/`C_7^{3..6}` Dyk `L^2=q^-ceil` (local max trap); Marginal-$L^2$ `C_7^5=0.3633, n=12: 0.0940`.
 - **M62 (`27/27`, `d1e2108fc`):** `LP-B2` sqrt neg (`31%/56%`); `u>=0` `K_n^Gal` holds (`0.3633/0.2547`); `49|M` MILP dips (`0.1322@M490`).
