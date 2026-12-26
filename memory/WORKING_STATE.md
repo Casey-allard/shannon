@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 74). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 75). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,8 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M74 (`23/23`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move74-wiles-exact-kkt-hole-obstruction-and-tilted-rphi/README.md)):** **`74-B2`:** `720/720` $S_6$-avg proves M73 `T*` (`-2.67%`) is a **pure ordering artifact** (`avg=.3538, +16% > (H^⊥)^2=.3050`; loses all perms `@.58,.60`). **`74-B1` (`Thm 74-1`):** KKT-exact $s_0$-tilted $R_φ$, `0` viol/`<=0` (`tight=.980–.991`). **`74-A1`:** strict `rk<=1e-9` ALM (`C_7^{2..5}@.58: .165,.147,.165,.120`; `0<.05`; `@.65:.021`). **`74-A2` (`Thm 74-2`):** exact $s_0^{\mathrm{lin,crit}}$, $\nu_{\mathrm{LSE}}^*$ `41–89%`.
-- **M73 (`23/23`, `d24b4e37a`):** `73-B2` `T*` `min R_φ=.296847` (ordering artifact, see M74); `P_5 R_2=.3918`; `s_0^{IS}=[1,.755,1,1]`.
+- **M75 (`18/18`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move75-wiles-spinodal-continuation-c7n6-and-kkt-slack-fourier/README.md)):** **`Thm 75-1/2/3`** (`0` viol/`104` wits, `60/60 np.fft`, `0 rp<=0`); `C_7^5 I_367` melts smoothly (`iso:88%→1%`); all fluid `C_7^{3..6}` crystallize `@.6180` (`C_7^6: 1→169`); `M_{B_0\setminus 0}` `-.0075/+.0020` (`M_{k_3}[1]` sole stabilizer), flat slack `sl2=1.14–1.78`, `ex/ceil→.101`.
+- **M74 (`23/23`, `932650eb3`):** `720/720 S_6` proves M73 `T*` ordering artifact (`+16%`); `Thm 74-1` (`tight=.98–.99`); `rk<=1e-9` ALM (`C_7^{2..5}@.58:.165,.147,.165,.120`); `Thm 74-2` `s_0^{lin,crit}`.
+- **M73 (`23/23`, `d24b4e37a`):** `T*` `min R_φ=.296847` (artifact); `P_5 R_2=.3918`; `s_0^{IS}=[1,.755,1,1]`.
 - **M72 (`29/29`, `db97e8a15`):** `Thm 72-1` Thinned-`C_5` (`G->.2472>0`); `Thm 72-2/3` (`O(n·7^n) R_φ`); `C_7^5 s_c^cont∈(.580,.5924)`; `P_2=.4317`, `P_3=H^⊥`, `P_4=.4804`, `P_5=.5842`.
 - **M71 (`32/32`, `b15dae1d7`):** Fixed M70 `Γ_{ij}` (`94%` DC); LNS `C_7^4 M=108` (`G=.0740`), `0` cex `<.05`; `99.5%` `@d_H≤4` (`53%@2`).
 - **M70 (`32/32`, `74dd5dbc9`):** `C_7^{10} I_{134705}` `G=.0676, Δ3=-.0034`; `chiral` `.135–.239`; `G_n(1)=63–74%` `ε_n`.
