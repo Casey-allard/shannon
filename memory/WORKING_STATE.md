@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 72). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 73). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M72 (`29/29`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move72-cont-kkt-phase-transition-and-exact-rphi-p4-p5/README.md)):** `Thm 72-1` Thinned-`C_5` (`G->.2472>0`, retires M71 1-axis LP); `Thm 72-2` (`0` viol); `Thm 72-3` $O(n\cdot 7^n)$ `R_φ` (`<=2.2e-15`). `72-A`: `C_7^5` `s_c^cont∈(.580,.5924)`, `J_low` escapes (`+0.36..1.77%`, `7/9`); `72-B`: `R_φ>0` `P_2..P_5` (`P_2=.4317` `kkt_.58`, `P_3=H^⊥`, `P_4=.4804`, `P_5=.5842`, `R_2 -9.8e-5`).
+- **M73 (`23/23`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move73-wiles-kkt-min-barmu-and-p6-twists-rphi/README.md)):** **NEW LOW `R_φ/n` (`73-B2`):** `42/48` `n=6` twists `T*` hit **`0.296847` (`.049475/c`, `-2.67%`<`H^⊥/3`)** & **`R_2=0.055173` (`-66%`!)**; `P_5 R_2=.391826`; `R_φ>0` all `P_5..P_6`. **`73-A`:** `s_0^{IS}=[1.0,.75488,1.0,1.0]`, `0` low-`μ` KKT `<.618` (`C_7^{3..5}@.58:.2807,.2686,.2669` vs `.65:.0321`).
+- **M72 (`29/29`, `db97e8a15`):** `Thm 72-1` Thinned-`C_5` (`G->.2472>0`); `Thm 72-2/3` (`O(n·7^n) R_φ`); `C_7^5 s_c^cont∈(.580,.5924)`; `P_2=.4317`, `P_3=H^⊥`, `P_4=.4804`, `P_5=.5842`.
 - **M71 (`32/32`, `b15dae1d7`):** Fixed M70 `Γ_{ij}` (`94%` DC); LNS `C_7^4 M=108` (`G=.0740`), `0` cex `<.05`; `99.5%` `@d_H≤4` (`53%@2`).
 - **M70 (`32/32`, `74dd5dbc9`):** `C_7^{10} I_{134705}` `G=.0676, Δ3=-.0034`; `chiral` `.135–.239`; `G_n(1)=63–74%` `ε_n`.
 - **M69 (`33/33`, `4e00b4830`):** `E1` `0/560` beat `I_367`; `P1 H_MIS` **KILL**; `P2` mixed; `P3 M^(j)` `PASS`.
