@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 69). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Move 70). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,8 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M69 (`33/33`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move69-dual-track-hmis-schur-gibbs-and-sparse-mj-scaling/README.md)):** `E1` `0/560` `H^⊥×V_2` beat `I_367@.58`, `s_c^{lock}=(.580,.596,.594,.591)`; `P1 H_MIS` **KILL** (`5/16` `J_low` locked); `P2` mixed (`EMD` collapses `.20→.004`); **`P3 M^(j)` `PASS` (`C_7^{2..8}` `G∈[.063,.094]`, `P1≤.940`, `V2/Δ3` rebound `@n=7,8`)**.
-- **M68 (`15/15`, `a7c04b181`):** Fixed M67-A; `0` misses `C_7^{2..7}`; `C_7^7` `8/8` `(H^⊥)^2×V_1`; locked `I_n∪H*` `6/6` `@.58`; `R_φ=.50n`.
+- **M70 (`32/32`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move70-p3-multiaxis-lift-adversarial-ming-and-d10-scaling/README.md)):** `C_7^{10} I_{134705}` `G=.0676, P1=.9395, Δ3=-.0034` (`be=7.6e-14`); `chiral` `.135–.239`; `C_7^3 min-G≥.058`; **coherent `Γ_{ij}>0` (`+.029–.051`, `0` on `C_5`); `G_n(1.0)` = `63.5%–73.7%` of `ε_n`!**
+- **M69 (`33/33`, `4e00b4830`):** `E1` `0/560` beat `I_367`; `P1 H_MIS` **KILL**; `P2` mixed; **`P3 M^(j)` `PASS` (`C_7^{2..8}` rebound)**.
+- **M68 (`15/15`, `a7c04b181`):** `0` misses `C_7^{2..7}`; `C_7^7` `8/8` `(H^⊥)^2×V_1`; `I_n∪H*` `6/6` `@.58`; `R_φ=.50n`.
 - **M65–67 (`82f98a545`..`1df5b4acd`):** `K_n^Gal` **SEALED** (`0.3633`); `C_5^3 Z_2` `29/625`; `C_7^4` `1/343`; 8-chir `M=343`; `Conv 14` (`6db54d698`).
 - **M64 (`17/17`, `06076386b`):** `Thm 64-A1` `C_5^3` `|J|>=25`; FW `29/625` refuted cont. `Conj 63-A`; `min_mu=0.1843`; `C_7^7` `49`.
 - **M63 (`45/45`, `c0fae6080`):** `C_5^{2..5}`/`C_7^{3..6}` Dyk `L^2=q^-ceil` (local max trap); Marginal-$L^2$ `C_7^5=0.3633, n=12: 0.0940`.
