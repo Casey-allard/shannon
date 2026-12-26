@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-25 (post-Move 66). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-25 (post-Conv 14). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,7 +16,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M66 (`23/23`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-25_move66-c99-bitwise-c7n4-binary-search-and-shell-mu-z2-probe/README.md)):** C99 bitwise `M=343` nonlin `252/210` nz (`0.4296`), `M=245,294` fiber floor (`3430/1470,2058/882`); `C_5^3` 3-shell `LP-B2` viol; `C_7^4 Z_2` holds `1/343, 0.3226`.
+- **Conv 14 (6-chair audit, [`REPORT`](../research/08_open_exploration/2026-12-25_convocation14-post-move66-council-trajectory-and-unlocked-tracks/CONVOCATION14_REPORT.md)):** **HALT** `M=245,294`/Galois-only `K_n^Gal`; A1 killed `8/11` (`1.1588^n`, `1.0108^n`, `0/343`, `B49` dup); pivot to `M-T4-1a-BIN`/`I_n+T` C99 + `R_φ(s_0)` + `<2m` `C_7^5` tombstone.
+- **M66 (`23/23`, `33efb7919`):** C99 bitwise `M=343` nonlin (`0.4296`), `M=245,294` fiber floor; `C_5^3` 3-shell; `C_7^4 Z_2` holds `1/343, 0.3226`.
 - **M65 (`18/18`, `82f98a545`):** `C_5^3 Z_2` catches `29/625`; `C_7^4` FW `F_7*/Z_2^4/D_4` hold `1/343, 0.3226`; MILP `494k`-nnz wall.
 - **M64 (`17/17`, `06076386b`):** `Thm 64-A1` `C_5^3` `|J|>=25`; FW `29/625` refuted cont. `Conj 63-A`; `min_mu=0.1843`; `C_7^7` `49`.
 - **M63 (`45/45`, `c0fae6080`):** `C_5^{2..5}`/`C_7^{3..6}` Dyk `L^2=q^-ceil` (local max trap); Marginal-$L^2$ `C_7^5=0.3633, n=12: 0.0940`.
@@ -31,10 +32,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M51 (`39/39`, `4d0704fd8`):** `S87^2=0.000809`, Galois `u_2=2.247>1`, `s_0~0.62`; `51-D` `C_7^2=10.769@0.58`.
 - **M50 (`23/23`, `6776ff24d`):** `M-T4-1 s_0=0.580 bar_mu=0.163–0.172`; `CLOSE_NAIVE_T1_RII`.
 - **Conv 12 (`8/5/7/2`, `50723b2c7`):** `M-T4-1a` proved; killed naive `W_B0_frac->0` & `M-T4-2`.
-- **M49 (`35/35`, `486daa4d8`):** `(Q_H^+)^2 in [17,20]`, `Q_H^3=84`; `C_1>=0` `s>u_1`, `CLOSE_T1_2_WY_U3`.
-- **M48 (`63/63`, `3d3c9acdd`):** `S29-A1.2` `d=2` cert, `Cbar_7^3` wall; `(Q_H^+)^2<=20`.
-- **M47 (`47/47`, `f1654a7fb`):** `KF_chiral`/`I_3^ch`, `T4-KILL-1`, `CLOSE_T4_C11_1`, `OUTCOME_B`.
-- **Conv 11 (`efab448b8`) · M45–46 · Conv 10 (`270b77785`) · M38–44 · M24–37:** **HALT** `H_9/H_12` polish; `T4-KILL-1`; `H_0^perp==H_3`; `Q_H^+`; `B46`/`B51`.
+- **Conv 11 (`efab448b8`) · M45–49 · Conv 10 (`270b77785`) · M24–44:** **HALT** `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0` `s>u_1`; `B46`/`B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
 - **Obstruction matrix:** `49 closed + B49 (pos finite-d) + B50 (closed-dup-diag) = 51` ([`MAP`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`MATRIX`](../docs/OBSTRUCTION_MATRIX.json)).
 
