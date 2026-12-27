@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-27 (post-Move 93). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-27 (post-Move 95). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -14,27 +14,25 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 ## Key Verified Benchmarks (Snapshot)
 
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
-- **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
+- **Quantum (`B49`):** finite-$d$ `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; **M95 refuted asymptotically on $G_{27}$** (`k*(G_27^3)>=505` -> `>=7.9634>7`, `k*(C_7^3)>=35.24` -> `>=3.2785>C23`); `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779`.
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
+- **M95 ([`README`](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md)):** Thm 95-1 supermult $k^*(G\boxtimes H)\ge k^*(G)k^*(H)$; Thm 95-2 **`G_27^3 >= 505` (`7.9634 > 7`) refutes `B49/S2`**, `G_27^2 >= 56.90`; Thm 95-3 `C_7^3 >= 35.24` (`3.2785 > C23`), `C_7^2 >= 10.30`, `C_5^2 >= 4.9999`, Schur lift `(P∘P², D_p P_WW D_p)` full `C_7^{1..3}` + LP `C_7^{1..8}` (`3.1045`).
 - **M94 (`5/5`, `0-relax`, [`README`](../research/08_open_exploration/2026-12-27_move94-wiles-cubic-galois-tensor-s0123-sandwich-and-c5-4-switched-census/README.md)):** `T_Gal` `{-1:49,±1/3:42,0:210}` (`C_5=-J_5`), `S_{01}/S_{02}/S_{03}`, `-K2K3` PSD `d3=0`; `C_7^8`: `N_tr/dc=202`, `W+=.716`, `E/M^2=258` (`BSG=.59`); **`C_5^4` `2330/2330` `v_1=v_2=1,S_2col`, `2180/2330` chiral (`max=.144 > 5×C_7^4`)**.
 - **M93 (`5/5`, `0-relax`, `0123fc36d`):** Möbius `Z(C_7)`, Sturm `5/5,10/10`, `tau_7=.6920`, `rk_F7=rk_F8=5`, `C_5^6 min_dual=3`; `C_7^8` `k_3=1` (`77–100%`), `2xi=46–64%`, `g7→.141`, `g8→.106`; **`C_5^4` exh `p1=0`, `p2=2330` `max|F|=15`**.
 - **M92 (`5/5`, `0-relax`):** $\mathbb{Z}[\zeta_7]$ `1+2+4=7`, Galois 3-col, `K1K2K3=-J7`, `T_s=7`; `C_7^8`: `S_03→.0056`, `S_3col→.805`, `c(u2)=9350`.
-- **M91 (`5/5`, `32afbcb49`):** 3/3 $\mathbb{Q}(c)$ `COP_49\(PSD+NN)`; `K_1` `r=.555→.302`; `G_7` `mu=.146`.
-- **M84–90 (`5/5`):** `M90` `rho_{1,1}≤3.19`; `M89` `S15=11+4z`; `M88` `CP_7`; `M86` No-Go `Phi_n`.
-- **M81 (`5/5`):** $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`. **M79:** `hole→2.8%`; `P_2^* .194/.203`. **M78:** `T4-KILL-1` immune. **M77:** `τ→0` `gal2_0↑`. **M76:** `gal2_0:.086–.219`. **M75:** `C_7^{3..6}@.618`. **M74:** `Thm 74-1/2`. **M73–70:** `P_5 R_2=.392`; `G=.068`; `E1 0/560`.
-- **M65–67:** `K_n^Gal` SEALED; `C_5^3 Z_2` `29/625`; `C_7^4` `1/343`; `Conv 14`.
-- **M59–64:** `Thm 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
-- **M50–56:** `Thm 54-A1/A2, 55-A1`; `M-T4-1` `.580`; `S87^2=.000809`; `Conv 12`.
+- **M91–84 (`5/5`):** `M91` `COP_49\(PSD+NN)`; `M90` `rho_{1,1}≤3.19`; `M89` `S15=11+4z`; `M88` `CP_7`; `M86` No-Go `Phi_n`.
+- **M81–70:** $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`; `hole→2.8%`; `T4-KILL-1` immune; `C_7^{3..6}@.618`; `Thm 74-1/2`; `E1 0/560`.
+- **M67–50:** `K_n^Gal` SEALED; `Conv 12/14`; `Thm 54-A1/A2, 55-A1, 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **Conv 10–11 · M24–49:** HALT `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0`; `B46/B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Obstruction matrix:** `49 closed + B49 (pos finite-d) + B50 (closed-dup-diag) = 51` ([`MAP`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`MATRIX`](../docs/OBSTRUCTION_MATRIX.json)).
+- **Obstruction matrix:** `49 closed + B49 (pos finite-d; asymp-refuted M95) + B50 (closed-dup-diag) = 51` ([`MAP`](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md), [`MATRIX`](../docs/OBSTRUCTION_MATRIX.json)).
 
 ## Current 6 Open Seams (Active Portfolio)
 
 | Seam | Target | Branch / Status |
 |---|---|---|
 | **`S1`** | All-$n$ $u_1$-face `mu/n` floor (`RLT-3+off_0=0`, `T2-2`) or keying-inv Case B (`max|phat|^2`, `1D`) | **Active** ($\Theta < \vartheta$) |
-| **`S2`** | Coupled localizer $V_d(C_7)^{1/d}$ & `core_NPA2` (`r_{3->4}<=0.00195` in Move 32) | **Deprioritized** |
+| **`S2`** | Exact-Q 3-color tracial NPA-2 (`B49`, `G_27^3>=505 -> 7.9634>7`, `C_7^3>=35.24 -> 3.2785>C23`) | **Refuted on $G_{27}$ (M95)** |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **`S4`** | $Q_H$ $\vartheta$-tightness (one-way) & `H_9^4` Schrijver asymptotic limit (`33A`) | Equality / Pinch |
 | **`S5`** | Coupled $\vartheta_3^{S_3}$ asymptotics (B44) & unrestricted $\alpha^*(C_7^2)\in\{10,11\}$ | Moment / Quantum |
