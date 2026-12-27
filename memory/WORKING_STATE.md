@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 90). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 91). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,9 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M90 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move90-wiles-exact-qc-k1-copositive-cert-fiber-pf-d10-and-d3-collapse/README.md)):** **`Thm 90-1a`** **zero-float $\mathbb{Q}(c)$ `rho_{1,1}(C7)<=319/100<vt7`** (`49/49` `LDL^T`, `1225` `3sums>=1e-6`, `wit=-.00364<0`, `H_θ∉K_1`); **`90-1b`** fiber-PF `I_12143=110.704` (`99.87%` M89), `I_134705 (5,5)=366.623` (`max c=363`); **`90-2a/b`** `K_1`: `(1,1)<=3.185, (2,1)<=3.2898, (1,2)<=10.796`, decay `r=.210/.282`.
-- **M89 (`5/5`, `131749043`):** `M_1(2+2u_1)` `LDL^T` `S15=11+4z`; `k=1→3.1919`, `k=2→3.2006`, `(4,4)` `rho^{1/4}=3.2448` (`implied 3.2810`).
-- **M84–88 (`5/5`):** `M88` `CP_7` obs; `M87` `wave13`; `M86` No-Go `Phi_n`; `q2*` KKT (`1.4694`); PF `.9288`.
+- **M91 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move91-wiles-fiber-gram-bridge-exact-qc-fluid-k1-and-gm-u1-face/README.md)):** **`Thm 91-1a`** 3/3 zero-float $\mathbb{Q}(c)$ `COP_49\(PSD+NN)`: `COP_2(29/50)<=1088/100` (`rt=3.2985`), `COP_2(14/25)<=10982/1000` (`rt=3.3139`), **`mu_2^P(u1)>=mu_{G1}^face>=7/100`** (`M90 cor=.0499`); **`91-1b`** Bridge `err=1e-16`, Han `1.8→8.4`; **`91-2a`** `K_1` `r_{2→3}=.555@.56→.302@1.0`; **`91-2b`** `G_0..7` `mu_face→.14606` (`RG .13712`), `frob_H→.00554`.
+- **M90 (`5/5`, `082c2516b`):** `Thm 90-1a` zero-float $\mathbb{Q}(c)$ `rho_{1,1}<=319/100<vt7` (`49/49` `LDL^T`, `wit=-.00364`); `90-1b` `I_134705 (5,5)=366.62`; `90-2` `K_1` `(2,1)<=3.2898`, `r=.210/.282`.
+- **M84–89 (`5/5`):** `M89` `M_1` `S15=11+4z`, `(4,4)` `3.2448`; `M88` `CP_7` obs; `M86` No-Go `Phi_n`; `q2*` `1.4694`.
 - **M81 (`5/5`, `91e58d205`):** Zero-float $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`; `dgap>0` `n≤7 @δ≤.01`.
 - **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
 - **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
