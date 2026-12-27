@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 88). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 89). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,9 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M88 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move88-wiles-trackm-k1-k2-lovasz-gram-cone-c7n8/README.md)):** **`Thm 88-1a`** zero-float $\mathbb{Q}(c)$ `CP_7` obstruction (`35/35` minors $\implies H_\vartheta\notin\mathrm{CP}_7$; AM-GM $\implies K(u_1)\notin\mathrm{CP}_7$; `C_5` exact $d=2$ hit); **`88-1b`** `H_2(wave13)` `S_marg=0`; **`88-2a/b`** $C_7^{1..8}$ `k=1` plateaus `L_1=3.175744` (`L_edge=.00857, frob=.00512`, gap `.1419`), `k=2` plateaus `L_2=3.195771` (`I367_p0_4`, gap `.1219`).
-- **M87 (`5/5`, `7a2e568f9`):** `Thm 87-1a` $\mathbb{Q}(c)$ 13-pt wave `Psi_{2,1}=7+vt7`; `87-2a` $\theta=1/2$ `R=[1.0318→1.0000]` `(2,1)..(8,4)` (`S6` alive).
-- **M84–86 (`5/5`):** `Thm 86-1a` No-Go seals fixed-$\delta$ $\Phi_n(1;\delta)$ & box-$\Psi_n$; `G_n(1.0)` `G5=.0042`; `q2*` KKT (`R2=1.4694`); PF `I_{134705}` `max_nu0=.9288`.
+- **M89 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move89-wiles-scale-invariant-copositive-cone-rhomk-c7n8-and-exact-m1-qc-face/README.md)):** **`Thm 89-1a`** exact $\mathbb{Q}(c)$ `M_1(2+2u_1)` `LDL^T` `S13=11+2z, S15=11+4z`, `<M_1,H_θ⊗H_θ>=-.00607<0`; **`89-1b`** `0/200` `d=2` breaches; **`89-2a/b`** `k=1→3.19194`, `k=2→3.20063`, **$\theta=1/2$ `(1,1)..(4,4)` `rho^{1/m}=[3.1099→3.1937→3.2226→3.2448]`** (`I12143` `110.85`, implied `3.2810`).
+- **M88 (`5/5`, `e3fdb817b`):** `Thm 88-1a` `CP_7` obstruction (`35/35` minors, `K(u_1)∉CP_7`); `L_1=3.17574`, `L_2=3.19577`.
+- **M84–87 (`5/5`):** `M87` `wave13` `7+vt7`; `M86` No-Go `Phi_n/box-Psi_n`; `q2*` KKT (`R2=1.4694`); PF `I_{134705}` `.9288`.
 - **M81 (`5/5`, `91e58d205`):** Zero-float $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`; `dgap>0` `n≤7 @δ≤.01`.
 - **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
 - **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
