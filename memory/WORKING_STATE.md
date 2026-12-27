@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 92). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-27 (post-Move 93). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,21 +16,11 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M92 (`5/5`, `0-relax`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move92-wiles-euler-complex-phases-cyclotomic-halfnorm-and-galois-3color/README.md)):** **`Thm 92-1b`** zero-float $\mathbb{Z}[\zeta_7]$ `1+2+4=7`, Galois 3-col support thm, `K1K2K3=-J7` in $\mathbb{Q}(c)$, `T_s` KN=7; **`92-2`** `C_7^8` (`5.76M`, `.13s`): `S_03:.91→.0056`, `S_3col:0→.805`, `c(u2)=9350`, exh `max|F|^2/M^2=.370` (`C_5^4` chiral `1.0`).
-- **M91 (`5/5`, `32afbcb49`):** 3/3 $\mathbb{Q}(c)$ `COP_49\(PSD+NN)`: `.58≤10.88, .56≤10.982, mu_2^P≥7/100`; `K_1` `r=.555→.302`; `G_7` `mu=.146` (`RG .137`).
-- **M84–90 (`5/5`):** `M90` `rho_{1,1}≤3.19`, `I_134705=366.62`; `M89` `S15=11+4z`; `M88` `CP_7` obs; `M86` No-Go `Phi_n`.
-- **M81 (`5/5`, `91e58d205`):** Zero-float $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`; `dgap>0` `n≤7 @δ≤.01`.
-- **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
-- **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
-- **M77 (`6/6`, `36f0cbfd7`):** `Thm 77-1/2` (`τ→0` drives `E_b0,p2_lk,gal2_0` UP; `1/φ` slope `1.380309`).
-- **M76 (`9/9`, `3957ddf6e`):** `Thm 76-1/2` (`0` viol/`142`); `gal2_0`: `1.0` vs `.086–.219` (fluid `.003–.005`); `C_7^7` `s_cross∈(.600,.618)`.
-- **M75 (`18/18`, `c75f64637`):** `Thm 75-1/2/3` (`0` viol/`104`); `C_7^5` melts; `C_7^{3..6}` crystallize `@.618`; `sl2=1.14–1.78`.
-- **M74 (`23/23`, `932650eb3`):** `S_6` proves `T*` ordering artifact; `Thm 74-1/2`; `rk<=1e-9` ALM (`C_7^{2..5}@.58:.165,.147,.165,.120`).
-- **M73 (`23/23`, `d24b4e37a`):** `T*` `.296847` (artifact); `P_5 R_2=.3918`; `s_0^{IS}=[1,.755,1,1]`.
-- **M72 (`29/29`, `db97e8a15`):** `Thm 72-1/2/3`; `C_7^5 s_c^cont∈(.580,.5924)`; `P_2..P_5` `R_φ>0`.
-- **M71 (`32/32`, `b15dae1d7`):** Fixed `Γ_{ij}`; LNS `C_7^4 M=108` (`G=.074`); `99.5%@d_H≤4`.
-- **M70 (`32/32`, `74dd5dbc9`):** `C_7^{10} I_{134705}` `G=.0676`; `G_n(1)=63–74% ε_n`.
-- **M69 (`33/33`, `4e00b4830`):** `E1` `0/560`; `P1` KILL; `P2` mixed; `P3` PASS.
+- **M93 (`5/5`, `0-relax`, [`README`](../research/08_open_exploration/2026-12-27_move93-wiles-galois-mobius-ramified-ghosts-and-c5-rigidity/README.md)):** Möbius `Z(C_7)`, Sturm `5/5,10/10` neg roots, `tau_7=.6920`, `rk_F7=rk_F8=5`, `C_5^6 min_dual=3`; `C_7^8` `max|F|` in `k_3=1` (`77–100%`, `avg=1.51`), `2xi=46–64%`, `g7→.141`, `g8→.106`; **`C_5^4` exh `p1=0`, `p2=2330` `max|F|=15` (`0.36<.37`, `v_1≡1`)**.
+- **M92 (`5/5`, `0-relax`, [`README`](../research/08_open_exploration/2026-12-26_move92-wiles-euler-complex-phases-cyclotomic-halfnorm-and-galois-3color/README.md)):** `Thm 92-1b` $\mathbb{Z}[\zeta_7]$ `1+2+4=7`, Galois 3-col, `K1K2K3=-J7`, `T_s=7`; `C_7^8`: `S_03→.0056`, `S_3col→.805`, `c(u2)=9350`, `max|F|^2/M^2=.370`.
+- **M91 (`5/5`, `32afbcb49`):** 3/3 $\mathbb{Q}(c)$ `COP_49\(PSD+NN)`; `K_1` `r=.555→.302`; `G_7` `mu=.146`.
+- **M84–90 (`5/5`):** `M90` `rho_{1,1}≤3.19`; `M89` `S15=11+4z`; `M88` `CP_7`; `M86` No-Go `Phi_n`.
+- **M81 (`5/5`):** $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`. **M79:** `hole→2.8%`; `P_2^* .194/.203`. **M78:** `T4-KILL-1` immune. **M77:** `τ→0` `gal2_0↑`. **M76:** `gal2_0:.086–.219`. **M75:** `C_7^{3..6}@.618`. **M74:** `Thm 74-1/2`. **M73–70:** `P_5 R_2=.392`; `G=.068`; `E1 0/560`.
 - **M65–67:** `K_n^Gal` SEALED; `C_5^3 Z_2` `29/625`; `C_7^4` `1/343`; `Conv 14`.
 - **M59–64:** `Thm 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **M50–56:** `Thm 54-A1/A2, 55-A1`; `M-T4-1` `.580`; `S87^2=.000809`; `Conv 12`.
