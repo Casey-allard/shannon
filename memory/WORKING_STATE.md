@@ -1,6 +1,6 @@
 # $\Theta(C_7)$ — Live Working State
 
-_Refreshed: 2026-12-26 (post-Move 85). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
+_Refreshed: 2026-12-26 (post-Move 86). Compact live state (< 6 KB); archives: [`2026-12-22`](archive/WORKING_STATE_2026-12-22.md), [`2026-12-18`](archive/WORKING_STATE_2026-12-18.md)._
 
 ## Ground Truth Corridor (Unchanged)
 
@@ -16,9 +16,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
 - **Quantum (`B49`):** `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; `core_NPA2`: `C_7^2=10.302820`, `C_7^3=35.549779` (`r_{2->3}=0.4142`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
-- **M85 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move85-wiles-exact-q2star-alln-kkt-marginal-filtration-c7n8-and-converged-d015/README.md)):** **`Thm 85-1a`** zero-float $\mathbb{Q}(c)[\mu]$ all-even-$n$ KKT for 12-pt $q_2^*$ (`R2=1.4694, 12/12==0, 37/37<0, 49/49 g>0`, SPD); **`85-1b`** `0/220` adv breaches; **`85-2a`** `I_{12143}` `F_{n-1}/F=54.8%`; **`85-2b`** `n=1..8 @δ=.015` (`fek=0`) `phi1=[.1144,.0629,.0629,.0444,.0050,.0231,.0215,.0203]`.
-- **M84 (`5/5`, `c237150a4`):** Exact $\mathbb{Q}(c)$ `(R2,R3)` triangle (`T1 nu0=.9787`); PF `I_{134705}` `max_nu0=.9288`; uncon `R2` `1.4694`.
-- **M83–82 (`5/5`):** `I_{3,opt}^{⊗n}` exact KKT (`(3+u_1)/7=.5079`); `I_{134705}` `opt=.4900`; `C_7^7 dc=+.0458`.
+- **M86 (`5/5`, `AST=0`, `WICK_CLEAN`, [`README`](../research/08_open_exploration/2026-12-26_move86-wiles-phi1-analytic-nogo-and-supercritical-log-supersaturation-c7n8/README.md)):** **`Thm 86-1a` No-Go** seals fixed-$\delta$ $\Phi_n(1;\delta)\le c_0 e^{-n\delta}$ & box-$\Psi_n\to 0$; pivot to mixture-immune supercritical $G_n(s;\delta)$ (`MS excess=0` on `C_7^{1,2}`, `C_5^2=0`, `@δ=.015 G5(1.0)=.00419, G8=.01629`); `C_7^5 phi1=.0050` has `97.4% I_{367}`, `l2/cap=.990`.
+- **M85 (`5/5`, `28f4721fe`):** Zero-float $\mathbb{Q}(c)[\mu]$ all-even-$n$ KKT for 12-pt $q_2^*$ (`R2=1.4694`); `0/220` adv; `I_{12143}` `54.8%` below top.
+- **M84 (`5/5`, `c237150a4`):** Exact $\mathbb{Q}(c)$ `(R2,R3)` triangle; PF `I_{134705}` `max_nu0=.9288`.
 - **M81 (`5/5`, `91e58d205`):** Zero-float $\mathbb{Q}(c)$ KKT (`+.595141`); `ν_2≤1-e^{-nδ}`; `dgap>0` `n≤7 @δ≤.01`.
 - **M79 (`5/5`, `f78f7068e`):** `Thm 79-1/2` (`hole(1/φ)=15.1→9.6→2.8%`; `C_7^8 J=.180–.196`; `C_7^{10} S_{10}=.42–1.60`; chiral 21v `P_2^*` `.1940/.2031`; `C_7^6` `21^3`).
 - **M78 (`5/5`, `7ad63d01f`):** `Thm 78-1/2` (`T4-KILL-1` immune, `J_2,4,6(100)=.1958`; `mu^P(.58)=.537,.203,.232,.203,.220`).
