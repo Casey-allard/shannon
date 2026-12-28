@@ -27,3 +27,5 @@
 [Palette checks](palette.py) replay two physical assignments on all pairs of 160 words. [Pivot checks](pivot.py) verify the path counterexample, test the entropy identity numerically on both pentagon controls and the heptagon square, and enclose the prediction threshold by rational arithmetic. See [M99.78–81](../README.md#evidence).
 
 [Terminal checks](terminal.py) enclose the entropy and posterior constants by rationals and replay the final-block law change numerically on a path code and its square. [Menu checks](menus.py) bound all nonempty blocks on two heptagon witnesses by integer arithmetic. The [theorems](../README.md#evidence) are written outside Lean.
+
+[Flag checks](flags.py) verify G19, the clique and parity kernels and the one-site rational bounds. [Exponent checks](exponent.py) enumerate square signatures and verify each proposed Schur certificate by integer inequalities. See [the reduction](../EXPONENT.md).

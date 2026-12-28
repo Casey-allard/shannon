@@ -4,15 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G18](G18-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G19](G19-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
 
-**Live mechanism.** The [six-letter gap](TERMINAL.md) is proved with an arbitrary ordinary exterior. For every near-theta code, on every block with deficit sublinear in its size, [short lists](LISTS.md) cannot recover which positions equal their chosen pivots from the block reports. For [independent uniform pivots](RANDOM_PIVOT.md) the obstruction holds even given all exterior reports. [B78](MENUS.md) rules out a cheap universal decoder on products. These are necessary conditions, not a contradiction.
+**Live mechanism.** [The path theorem](TERMINAL.md) covers unobserved exteriors. With fixed pivots and observed exterior, a vanishing gap would force [two conditional product laws](PRODUCT_FLAGS.md). [B79](CLIQUE_COST.md) and [the parity example](PARITY_FLAGS.md) show why flag statistics alone are insufficient. A coefficient below two in the [channel inequality](EXPONENT.md) would rule out escape. Exponent $7/4$ works on every square and on conditional trees of such blocks. This forces a linear information cost for covering the outside code by these trees.
 
-**Next question.** With fixed pivots and observed exterior, can $g_+=o(m)$ in [ACTIVITY_FLAGS](ACTIVITY_FLAGS.md)? A sequence would require at least 0.018 nats per path position of entropy in the active flags even given the true word and path reports. Test whether a second independent exterior observation of the same word can change enough flags while the endpoint posteriors remain near zero or $p/u$. A uniform gap strengthens the fixed-pivot theorem. To prove strictness still requires an incompatible consequence on unrestricted codes.
+**Next question.** Does [EXPONENT (1)](EXPONENT.md) hold for some common $1<c<2$ on every physical code, including arbitrary correlated nonnegative output tests? Target the Schur condition (4). The first unresolved case in a recursive argument is confusable branches separated by overlapping suffix codes. A separate choice of test for each slice does not establish a common certificate. The unrestricted contradiction still requires an additional implication even if the observed-exterior gap follows.
 
-**Division of work.** Codex analyzes the conditional distributions of two exterior observations with a common input, retaining the information cost in (1). Give Gemini a separate adversarial task to realize flag disagreement on physical mixed codes at small $g_+$. Require a direct gap calculation. Check the ordinary path square, the [G18 mixture](G18-REVIEW.md), deterministic exterior zeros and the keyed pentagon before generalizing.
-
-**Decisions.** Never condition on a report-dependent clique choice and then reuse the original channel for free. The [palette theorem](PALETTE.md) precludes bounded odd cycles from rate alone. Preserve the independent [2.8 selection](RECIPROCAL.md) question. The verified corridor is unchanged.
+**Division of work.** Codex derives compatibility conditions on suffix certificates from simultaneous separation of all seven fibers. Give Gemini an adversarial task to force failure by a family whose required exponent approaches two, with exact input weights and a checked ratio. A single failure at $7/4$ only changes that candidate. If no universal exponent is possible, use (3) to study the particular conditional ensembles arising from the randomized edge labels. Preserve the independent [2.8 selection](RECIPROCAL.md) question.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -117,8 +115,16 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.85, product obstruction B78.** [Menus](MENUS.md) allow the whole word to choose its pivots and pattern. Even this decoder requirement fails on dense subsets of two product families. [Integer check](checks/menus.py) covers every nonempty block.
 - **M99.86, independently reviewed argument.** [Random pivots](RANDOM_PIVOT.md) give at least $0.0035k-\Delta/20$ nats of ambiguity even with all exterior reports. Rare-success proof and [rational checks](checks/terminal.py).
 - **M99.87, written conditional result.** [Activity flags](ACTIVITY_FLAGS.md) account for the cost of choosing cliques after observing the exterior. Vanishing gap would require linear entropy from resampling those reports. The fixed-pivot observed-exterior gap remains open.
+- **M99.88, Gemini review and extension.** [G19](G19-REVIEW.md) supplies an eight-word witness with positive cost and an obstruction for independent exterior projections. Corrected the mass formula and proved the asymptotic posterior claim for rounded types. [Replay](checks/flags.py).
+- **M99.89, independently reviewed proof.** [Resampling](RESAMPLING.md) at a fixed word forces letter-specific activity probabilities. Repeating all outside reports changes about 25.89% of flags in the hypothetical escape.
+- **M99.90, written proof from independent review.** [Two product laws](PRODUCT_FLAGS.md) after a common random thinning give sublinear conditional divergences on both sides. The reports outside the original block are held fixed.
+- **M99.91, obstruction B79.** [Clique cost](CLIQUE_COST.md) is exact for arbitrary randomized block labels on the ideal law. [Physical parity construction](PARITY_FLAGS.md) approaches the two conditional laws with expensive silent guards. These statistics cannot exclude physical codes without the rate cost.
+- **M99.92, independently reviewed reduction.** [Smaller exponent](EXPONENT.md) would imply a fixed-pivot observed-exterior gap. The edge label comparison isolates where a strict gain would be spent.
+- **M99.93, exact finite certificates.** [One coordinate](checks/flags.py) and [all 595 square signatures](checks/exponent.py) pass at $7/4$. [Conditional trees](EXPONENT.md#consequence-for-any-putative-escape) then require an exponential cover on the terminal scale. No general tensor extension proved.
 
 ## Controls
+
+The argument uses the path inside the heptagon. In the pentagon analogue both complementary separation coefficients equal one, so the interior flag is deterministic and the positive information term in [EXPONENT](EXPONENT.md) disappears. For both exact pentagon controls Bessel gives the reference output law, hence the channel inequality for every exponent at least one by Jensen. No W32.3 or Haemers assertion is needed.
 
 [Ball checks](checks/balls.py) verify gain and spectrum margins, the deletion Gram, projected parity, the split threshold and the binary replacement on all 1,024 five-vertex graphs. The proofs of the limiting statements are outside Lean.
 
@@ -160,6 +166,8 @@ python3 -B -W error checks/palette.py
 python3 -B -W error checks/pivot.py
 python3 -B -W error checks/terminal.py
 python3 -B -W error checks/menus.py
+python3 -B -W error checks/flags.py
+python3 -B -W error checks/exponent.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
