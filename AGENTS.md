@@ -2,9 +2,10 @@
 
 1. **Preserve Context — Use the Concept Atlas & Portable Index First:**
    - Primary live state anchor: [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) (`< 6 KB`).
+   - Resume with `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/shannon_turn.py`, [research board](docs/RESEARCH_BOARD.md) and [workflow](docs/SHANNON_WORKFLOW.md). Codex owns integration and directs Gemini via fresh `agy` briefs. Read the active decision before repeating any attempt.
    - Concept-indexed knowledge graph: [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) · Open seams & cross-angle ideas: [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md).
    - Do **NOT** read giant chronological files (`docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `memory/archive/*`, or multi-hundred-line old stage reports) wholesale into context.
-   - Instead, query the structured 50-bucket matrix AND full-repo SQLite FTS5 index (portable, auto-detects repo root via `lakefile.toml`):
+   - Instead, query the structured obstruction matrix AND full-repo SQLite FTS5 index (portable, auto-detects repo root via `lakefile.toml`):
      - `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/atlas_query.py --open-seams`
      - `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/atlas_query.py --search "<primitives>"`
      - `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/archive_search.py "<concepts>"` (`--code`, `--lean`, `--all`, `--raw`)

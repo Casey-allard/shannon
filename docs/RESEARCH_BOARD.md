@@ -4,13 +4,17 @@ Updated 2026-12-28 UTC. Casey sets the objective and accepts delivery. Codex dir
 
 **Delivery means an exact asymptotic value with a checkable proof.** A strict upper improvement would resolve the Lovász equality question while leaving the exact value to determine. No such improvement is established here.
 
+[Active campaign](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md)
+
+Run `python3 -B scripts/shannon_turn.py` for the current decision and next action. The campaign's **Current decision** owns the queue.
+
 ## Current decisions
 
 Read the [campaign evidence map](CAMPAIGN_EVIDENCE.md) for the 228 earlier campaigns and the [Move 96 proof](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) for the current reduction. The board separates two ways to settle sharpness. Strictness would still require matching lower and upper rates to give the exact value.
 
 | Question | Owner and priority | Evidence that would change the decision |
 |---|---|---|
-| S1. Strictness | Codex leads. Gemini independently checked the entropy implication. | Prove or disprove exponential growth of the extremal weighted row sum below. The entropy condition remains sufficient. |
+| S1. Strictness | Codex leads. Gemini independently checked the entropy implication. | Move 97 studies occupied sets across coordinate expansions. The weighted row and entropy criteria remain available. |
 | S4. Equality | Codex keeps this route independent of S1. | The [quotient lift](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) gives $7^k\alpha(Q_H^{\boxtimes k})\le\alpha(C_7^{\boxtimes 3k})$. A sequence approaching the quotient theta rate suffices. A gap on the quotient alone decides nothing about equality on the cycle. [Move 9](../research/08_open_exploration/2026-12-23_move9-s2s4-qh-sq-tracial-npa2/README.md) already studied its square. |
 | S2. Tracial relaxation | Secondary. Codex and Gemini reviewed [Move 95](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md). | Open. The reported 505 is numerical. Even if feasible, $7^3<505<9^3$. A single power bounds the relaxed supremum below. Product closure for continuous parameters needs all the moment constraints. |
 | S3. Global functionals | Open. | Specify the functional on all graphs, prove its product and order laws and identify the hypothesis escaped in B16, B38 and B39. A graph order compares values of the same functional. |
@@ -21,7 +25,7 @@ Read the [campaign evidence map](CAMPAIGN_EVIDENCE.md) for the 228 earlier campa
 
 The [mixed-pair proof](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md) excludes root rates above $3.174847921342$ for codes avoiding pairs with both a one-step and a two-step difference and no three-step difference. At the integrated lower rate, almost every word needs at least $1.375^n$ such partners at Hamming distance $\ge 0.075n$. For any sequence approaching theta the requirements strengthen to $1.5905^n$ partners at distance $\ge 0.09n$. Both estimates apply eventually, with an exponentially small exceptional fraction.
 
-**Next proof obligation.** [Localized mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md#localizing-all-two-step-differences) give a concrete extraction target. For a block $J$ of $k$ coordinates, keep only mixed pairs whose two-step positions all lie in $J$. Avoidance costs a factor of at least $(\theta/R)^k$ relative to $\theta^n$. At theta rate the same large subcode needs exponentially many partners per word in each block of a prescribed equal partition. The two-prefix example fails this requirement. Find one linear-sized block where all these edges can be removed by retaining a fraction at least $\exp[-(0.04400215-\epsilon)k]$ for fixed $\epsilon>0$ in every sufficiently high-rate code. This would give strictness. The extraction remains open.
+**Move 97 decision.** The [exact avoidance theorem](../research/08_open_exploration/2026-12-27_move97-localized-extraction/AVOIDANCE.md) gives $\max_C\alpha(G_J(C))=3^k A_{n-k}$. On any optimizer the retained fraction is at most $3^k/A_k$ for every block. This rules out the proposed Move 96 extraction cost at any nonvacuous rate threshold. [The successor](../research/08_open_exploration/2026-12-27_move97-localized-extraction/EXPANSION.md) keeps contacts and measures line occupancy after each expansion. It is an open sufficient condition. The unrestricted corridor is unchanged.
 
 ## Move 96. A test of sharpness on actual sets
 
@@ -60,7 +64,7 @@ The live issue is uniformity in dimension, including support changes. A local KK
 - **Phases 01–02.** [Complement duality](../ShannonC7/ComplementDuality.lean) requires a complementary cost for an improved multiplicative bound. The [Stage 23 prototype](../research/02_discovery_stages/stage23/lean_proto/Stage23C2.lean) records the fractional Haemers floor and relaxation obstructions. Prototype and integrated Lean scopes differ.
 - **Phases 03–05.** Finite power probes, Boolean and linear-code tests and [Stage 41](../research/05_exact_theta_stages/stage41_las2_decision_spectral_and_u_dual/STAGE41_REPORT.md) distinguish feasibility in a relaxation from an actual independent set. A feasible primal for a maximization gives a lower bound on that relaxation. Preserve the precision and lifting hypotheses.
 - **Phases 06–07.** [Tight-fill obstructions](../research/06_socratic_steps/socratic_step19_blackboard/blackboard/r7_tight_fill.md) have embedding hypotheses. [Non-Perron](../ShannonC7/NonPerronBarrier.lean) and [finite unattainability](../ShannonC7/CubicBounds.lean) restrict finite mechanisms while leaving limiting equality possible. [Wave 6](../research/07_mechanism_campaigns/c7_grand_blackboard_2026_12_17/WAVE6_VERIFY.md) separates local and global minima.
-- **Phase 08.** B51 closes the stated integral two-point route. [Convocation 14](../research/08_open_exploration/2026-12-25_convocation14-post-move66-council-trajectory-and-unlocked-tracks/README.md) identifies the missing independent-set constraint in Galois-only tests. Moves 92–94 show why nonlinear optimal pentagon codes must be included before interpreting Fourier signatures. See the [52 records](OBSTRUCTION_MATRIX.json) for the precise hypotheses and [campaign registry](../research/README.md) for source paths.
+- **Phase 08.** B51 closes the stated integral two-point route. [Convocation 14](../research/08_open_exploration/2026-12-25_convocation14-post-move66-council-trajectory-and-unlocked-tracks/README.md) identifies the missing independent-set constraint in Galois-only tests. Moves 92–94 show why nonlinear optimal pentagon codes must be included before interpreting Fourier signatures. See the [53 records](OBSTRUCTION_MATRIX.json) for the precise hypotheses and [campaign registry](../research/README.md) for source paths.
 
 ## Review record
 
@@ -73,7 +77,4 @@ The baseline at `08d16a920` has 228 registered campaigns across eight phases. At
 
 ## Operating protocol
 
-1. Recheck GitHub, local and Wick heads, dirty paths and job ownership. A registry label is historical evidence, never a process lease. Preserve other writers' changes and identify the exact snapshot for each assignment.
-2. Query both indexes by name and primitives. State the failed assumption and what a positive or negative answer changes. Apply the project controls to the relevant claim. A self-test validates the controls only.
-3. Give Gemini a fresh CLI task with the source revision, definitions, quantifiers, permitted paths or inline excerpts, and the requested proof or counterexample. Use a separate working directory for read-only reviews. No resumed desktop conversation, shared-tree edits or compute without an assignment. Codex checks each implication before integrating.
-4. Record real changes in the campaign, board and live state as applicable. Keep solver estimates, exact arithmetic, written proofs and Lean results distinct. Casey retains publication and spending decisions.
+Follow the [research workflow](SHANNON_WORKFLOW.md). Codex directs Gemini via fresh `agy` tasks, validates results and records decisions. Consult the active campaign for current job ownership and the next mathematical test.

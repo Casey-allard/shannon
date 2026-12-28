@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **52 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **53 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -26,6 +26,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
 ---
+
+**B53.** [Localized mixed pair avoidance](../research/08_open_exploration/2026-12-27_move97-localized-extraction/AVOIDANCE.md) has exact maximum $3^k A_{n-k}$. This rules out the original retention target on every optimizer even with adaptive block choice.
 
 ## Mandatory Calibration Quartet (`scripts/calibration_suite.py`)
 

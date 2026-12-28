@@ -1,7 +1,7 @@
 # Synthesis Playbook — Open Seams & Cross-Angle Invention Protocol
 
 **Updated** 2026-12-28
-**Purpose:** Turn 52 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
+**Purpose:** Turn 53 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
 
 ---
 
@@ -31,6 +31,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S1` — Sharpness via actual sets or an entropy floor above $u_1$
 
+- [Move 97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) closes the cheap extraction target (B53). Keep mixed pairs and track overlap on intermediate occupied sets.
 - [Move 96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) proves a reduction to maximum weighted row sums on distinct words. At the M80 tuning, regularized tilted activity is exactly a multiple of the unconstrained energy exponent. It vanishes at the endpoint even for uniform laws.
 - **Target.** Bound $(H(p)+\log m_n(s))/n$ below by one positive constant for every global minimizer, every $n$ and one fixed nondegenerate interval in $(u_1,1)$. See the [interval argument](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md).
 - **Scope.** Endpoint positivity of entropy or $R_\varphi$ still requires transfer uniform in $n$. Random subsets defeat the old fixed-slack proxies, and [M86](../research/08_open_exploration/2026-12-26_move86-wiles-phi1-analytic-nogo-and-supercritical-log-supersaturation-c7n8/PROOF_NOTE_M86.md) supplies a mixture obstruction. A local KKT counterexample alone cannot refute a statement about global minima. The [board](RESEARCH_BOARD.md) derives the weaker positive-measure condition.

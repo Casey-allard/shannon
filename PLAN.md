@@ -1,4 +1,9 @@
-# PLAN — $\Theta(C_7)$ Research Strategy (2026-12-23 Reset)
+# Shannon capacity of the seven-cycle
+
+**Current plan.** Determine the exact asymptotic capacity. Follow the [research board](docs/RESEARCH_BOARD.md), the active campaign linked there and the [continuation workflow](docs/SHANNON_WORKFLOW.md). Move 97 established the exact localized avoidance maximum and closed the original extraction proposal. Continue from the new overlap question. S4 remains the separate equality route.
+
+## Historical strategy from 2026-12-23
+
 
 _Previous strategy archived verbatim at [`docs/archive/PLAN_2026-12-18.md`](docs/archive/PLAN_2026-12-18.md). Live corridor and verified benchmarks live in [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md). Detailed seam equations, cross-angle combinations, and invention rules live in [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)._
 
@@ -8,7 +13,7 @@ Across 100+ campaigns and **51 documented obstruction buckets** ([`docs/MATHEMAT
 
 Use the [research board](docs/RESEARCH_BOARD.md) for current assignments and the five open questions. The priorities below record earlier decisions. S5 has since closed in the specified models.
 
-## 1. Priority Portfolio (Ordered by Proof Leverage & Novelty)
+## 1. Historical priority portfolio
 
 ### Priority 1 — Convocation 5 Ranked Blueprint (`Move 12 / Move 13`)
 - **State after Moves 10–11b + Convocation 5 ([`Convocation 5 README`](research/08_open_exploration/2026-12-23_convocation5-all-n-proof-architectures/README.md)):** `0` clean `SURVIVES` for unrestricted `Theta(C_7)`, `1` `WOUNDED`, `3` `KILLED` (`a1_conv5_probes.py`, `0.19 s`). Verified T1 `rho* = 0.606193906098` / `eta_max = 0.0828528628` fix (Stage 39 `T4` erratum), T2 Stage 41 `th_219`/`Thm M4-3` catch, and Move 10 crossing bound `ln(s_cross/u_1) <= eps_n / lambda_0`. Killed `T1 Arch 2` (`W_41`: `25,723` bicliques), `T2-C5-1` (`mean_gamma > u_1` on `I_10..I_367`), and `T2-C5-2` (Markov vacuous unless `eps_n = O(1/n)`).

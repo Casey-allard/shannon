@@ -13,7 +13,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 ## Key Verified Benchmarks (Snapshot)
 
-- **[M96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) (written).** For $\beta\log(s/u_1)\le1$, tilted $J_\infty=\beta F(s)$ even on uniform sets. Endpoint infimum zero. M86 reduces to weighted rows at prescribed size. B52 excludes bounded-factor guarantees at fixed interior weights. [Mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md) forced in each prescribed block near theta.
+- **[M96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) (written).** Tilted endpoint infimum zero. M86 reduces to weighted rows at prescribed size. B52 excludes bounded-factor guarantees at fixed interior weights. [Mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md) forced in each prescribed block near theta.
 
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 9:>=39,684 · 10:>=134,753` (integrated Lean d6 is 1,109).
 - **Quantum (`B49`, `S5` CLOSED):** finite-$d$ `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35`; **unrestricted `alpha*(C_7^2)=10`, `alpha*(C_7^3)<=35` CERTIFIED** ([`C7^2`](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md), [`C7^3`](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md)); **coupled two-sided `vt_3^{S_3}(C_7^d) >= 0.591009 * vt^d` PROVED all $d\ge 1$** ([`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md), closes B44).
@@ -27,13 +27,13 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M67–50:** `K_n^Gal` SEALED; `Conv 12/14`; `Thm 54-A1/A2, 55-A1, 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **Conv 10–11 · M24–49:** HALT `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0`; `B46/B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Obstructions.** [52 records](../docs/OBSTRUCTION_MATRIX.json), including finite positive results, conditional closures and diagnostic failures.
+- **Obstructions.** [53 records](../docs/OBSTRUCTION_MATRIX.json), including finite positive results, conditional closures and diagnostic failures.
 
 ## Five open questions and one closed question
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | M96 weighted shells on actual sets, or a uniform entropy floor on global minimizers above $u_1$. | Primary upper route |
+| **S1** | [M97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) exact avoidance. Test overlap with all words retained. | Primary upper route |
 | **S2** | Asymptotics of three-color tracial NPA-2. The M95 test has $7<505^{1/3}<9$. | Open, secondary |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **S4** | Theta-tightness of the 49-vertex quotient is sufficient for equality. The reverse implication is unproved. | Equality route |
