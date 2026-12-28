@@ -4,7 +4,7 @@
 | :--- | :--- |
 | Status | **closed — CERTIFIED** (`alpha*(C_7^2) = 10` exact rational Farkas dual, zero floating-point verification) |
 | Started / Certified | 2026-12-27 |
-| Resolves | Seam `[S5](b)` — unrestricted entanglement-assisted independence number $\alpha^*(C_7^2) \in \{10, 11\}$ |
+| Resolves | Seam `S5(b)` — unrestricted entanglement-assisted independence number $\alpha^*(C_7^2) \in \{10, 11\}$ |
 | Builds on | [`2026-12-20_alpha-star-c7-sq-close`](../2026-12-20_alpha-star-c7-sq-close/README.md) (`npa2_sdp.py` warm-start only; zero shared code in verifier) |
 | Certificate | [`results/alpha_star_c7sq_m11_rational_cert.json`](results/alpha_star_c7sq_m11_rational_cert.json) (`0.33 MB`) |
 | Verifier | [`checks/verify_rational_cert.py`](checks/verify_rational_cert.py) (stdlib-only: `json`, `fractions`, `pathlib`, `sys`, `time`; **`1.60 s`**) |
@@ -13,9 +13,9 @@
 
 **Theorem.** For the strong square $C_7 \boxtimes C_7$ ($49$ vertices, $\lfloor\vartheta(C_7^2)\rfloor = 11$), the unrestricted entanglement-assisted independence number satisfies
 $$\alpha^*(C_7 \boxtimes C_7) = 10$$
-over **all** finite-dimensional Hilbert spaces $d \ge 1$, **all** (possibly non-uniform) density matrices $\rho \succeq 0$ with $\operatorname{Tr}(\rho) = 1$, and **all** (possibly non-projective, non-commuting) POVMs $\{E_{i,u}\}_{u\in V}$, as well as all tracial $C^*$-algebras with $\tau(1) = 1$.
+over **all** finite-dimensional Hilbert spaces $d \ge 1$, **all** (possibly non-uniform) density matrices $\rho \succeq 0$ with $\operatorname{Tr}(\rho) = 1$, and **all** (possibly non-projective, non-commuting) POVMs $\{E_{i,u}\}_{u\in V}$, as well as all tracial $C^*$-algebras with $\tau(1) = 1$ and $\tau(\rho)>0$.
 
-**Honest scope note:** This closes Seam `[S5](b)`. Because $\alpha^*$ is supermultiplicative rather than submultiplicative, $\alpha^*(C_7^2) = 10$ does **not** by itself lower the asymptotic Shannon capacity upper bound $\Theta(C_7) \le \vartheta(C_7) = 3.3176672073940954$.
+**Honest scope note:** This closes Seam `S5(b)`. Because $\alpha^*$ is supermultiplicative rather than submultiplicative, $\alpha^*(C_7^2) = 10$ does **not** by itself lower the asymptotic Shannon capacity upper bound $\Theta(C_7) \le \vartheta(C_7) = 3.3176672073940954$.
 
 ## Root Cause of the Earlier `m = 11` Ambiguity
 

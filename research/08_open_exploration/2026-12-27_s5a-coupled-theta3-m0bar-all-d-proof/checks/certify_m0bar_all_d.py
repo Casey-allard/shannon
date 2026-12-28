@@ -172,7 +172,10 @@ def build_cycle_field_data(n: int) -> dict:
         rho = NF([Fraction(0), Fraction(1), Fraction(0)], mod)
         var = "rho"
         lo, hi = bisect_root(lambda x: x * x * x - x * x - Decimal(2) * x + Decimal(1), "1.80", "1.81")
-        assert abs(float(lo) - 2.0 * math.cos(math.pi / 7.0)) < 1e-14
+        # Check the final bracket in Q independently of rounded bisection signs.
+        def cubic(r):
+            return r**3 - r**2 - 2*r + 1
+        assert cubic(Fraction(lo)) < 0 < cubic(Fraction(hi))
         vt = NF([Fraction(-1), Fraction(6), Fraction(-2)], mod)
         alpha1 = NF([x / 7 for x in vt.c], mod)
         assert (alpha1 * (NF.const(2, mod) + rho) - rho).is_zero()
@@ -213,7 +216,9 @@ def build_cycle_field_data(n: int) -> dict:
         phi = NF([Fraction(0), Fraction(1)], mod)
         var = "phi"
         lo, hi = bisect_root(lambda x: x * x - x - Decimal(1), "1.61", "1.62")
-        assert abs(float(lo) - 2.0 * math.cos(math.pi / 5.0)) < 1e-14
+        def quadratic(r):
+            return r**2 - r - 1
+        assert quadratic(Fraction(lo)) < 0 < quadratic(Fraction(hi))
         vt = NF([Fraction(-1), Fraction(2)], mod)
         assert (vt * vt - NF.const(5, mod)).is_zero()
         alpha1 = NF([x / 5 for x in vt.c], mod)
@@ -334,9 +339,11 @@ def certify_all_d_ge_4(fd: dict) -> dict:
     a2t2_lo = mul_floor(mul_floor(a_lo, a_lo), t2_lo)
     a2t2_hi = mul_ceil(mul_ceil(a_hi, a_hi), t2_hi)
     assert Decimal(0) < a2t2_lo and a2t2_hi < Decimal(1)
+    assert 0 < b_lo <= b_hi < 1 and 1 < c_lo <= c_hi < 2
     for g in fd["g_vals"]:
         gl, gh = g.eval_iv(lo, hi)
-        assert Decimal(-1) < gl and gh <= Decimal(1) + Decimal("1e-90")
+        assert Decimal(-1) < gl and gh <= 1
+        assert (g - fd["g_vals"][2]).eval_iv(lo, hi)[0] >= 0
     two_a_hi = mul_ceil(Decimal(2), a_hi)
     three_ba_hi = mul_ceil(Decimal(3), mul_ceil(b_hi, a_hi))
     ca_hi = mul_ceil(c_hi, a_hi)
@@ -432,7 +439,20 @@ def certify_base_case_int_cholesky(fd: dict, d: int) -> dict:
     ad_E = int((Decimal(S_E) * (ad_lo + ad_hi) / Decimal(2)).to_integral_value())
     p_E = [int((Decimal(S_E) * (pl + ph) / Decimal(2)).to_integral_value()) for pl, ph in p_ivs]
     denom_q = ad_E * (S_E ** 5)
-    entry_err_bound = 8  # true width < 2 units at SCALE=10^18 from S_E=10^30
+    # Enclose every scaled entry, including the two fixed-point divisions.
+    entry_err_bound = 8
+
+    def check_entry(value, lower, upper):
+        assert value - entry_err_bound <= lower <= upper <= value + entry_err_bound
+
+    check_entry(M_int[0][0], m00_lo, m00_hi)
+    for u in range(1, N):
+        pl, ph = p_ivs[u]
+        check_entry(M_int[u][u], mul_floor(sub_floor(x0_lo, ph), Decimal(SCALE)),
+                    mul_ceil(sub_ceil(x0_hi, pl), Decimal(SCALE)))
+
+    # beta^2 * x0 / alpha1^d = beta^3 exactly.
+    beta3_lo, beta3_hi = iv_pow_nonneg((b_lo, b_hi), 3)
     b2_x0_SCALE = b_E * b_E * x0_E * SCALE
 
     coords = []
@@ -457,6 +477,14 @@ def certify_base_case_int_cholesky(fd: dict, d: int) -> dict:
             puv_int = (p_E[didx] * SCALE) // S_E
             quv_int = (b2_x0_SCALE * sdu * sd_E[v] * sd_E[didx]) // denom_q
             val_int = puv_int - quv_int
+            qlo, qhi = beta3_lo, beta3_hi
+            for idx in (u, v, didx):
+                sl, sh = sd_ivs[idx]
+                assert 0 <= sl <= sh
+                qlo, qhi = mul_floor(qlo, sl), mul_ceil(qhi, sh)
+            pl, ph = p_ivs[didx]
+            check_entry(val_int, mul_floor(sub_floor(pl, qhi), Decimal(SCALE)),
+                        mul_ceil(sub_ceil(ph, qlo), Decimal(SCALE)))
             row_int[v] = val_int
             M_int[v][u] = val_int
             fv = val_int / SCALE

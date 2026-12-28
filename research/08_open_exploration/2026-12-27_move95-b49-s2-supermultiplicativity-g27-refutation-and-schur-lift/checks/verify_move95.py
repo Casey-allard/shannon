@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
 """verify_move95.py — Independent self-contained verifier for Move 95.
 
-Certifies all four claims of Move 95 (B49 / Seam S2 synchronous 3-color tracial NPA-2):
-  1. Exact 15-dim Terwilliger Wedderburn decomposition of G_27 = srg(27,10,1,5),
-     analytic G_27^1 k* = 7, supermultiplicativity tensor sanity check on G_27^2 (k=49),
-     and exact rescaled SDP refutation on G_27^2 (k=56.90 feas, 57.05 infeas) and
-     G_27^3 (k=505.00 feas -> 505^(1/3) = 7.963 > 7 = Theta(G_27), 506.00 infeas).
-  2. Exact C_5^2 threshold (k=4.9999 feas vs sqrt(5)^2=5) and exact C_7^2 (k=10.30 feas,
-     10.32 infeas) and B_3-irrep-decomposed C_7^3 (k=35.24 feas -> 35.24^(1/3) = 3.2785
-     > C23 = 3.2588407547461085, 35.26 infeas).
-  3. Explicit closed-form Schur-product lift (P_tilde, T_tilde) = c*(P o P^2, D_p P_WW D_p)
-     verified across ALL 6 full m x m SDP blocks on C_7^1, C_7^2, C_7^3, plus the
-     analytic lower bound (via HiGHS LP) across C_7^1..8.
+These are numerical threshold and Schur-lift diagnostics. The product example
+checks only mass and block_a. No asymptotic conclusion is certified.
+The script uses FEAS / INFEAS for numerical classifications at its tolerances.
 
 Usage (single-threaded, zero warnings):
   CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
@@ -33,7 +25,7 @@ THETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 
 
 def verify_g27() -> None:
-    print("=== [1] G_27 = srg(27,10,1,5) Wedderburn & NPA-2 Refutation (Thm 95-1 & 95-2) ===")
+    print("=== [1] G_27 = srg(27,10,1,5) Wedderburn & NPA-2 numerical calibration ===")
     verts = (
         [("a", i) for i in range(6)]
         + [("b", i) for i in range(6)]
@@ -551,7 +543,7 @@ def solve_cycle_rescaled(model, kv: float, tol: float = 1e-8):
 
 
 def verify_cycles() -> None:
-    print("\n=== [2] Exact C_5^2, C_7^2, and B_3-Irrep C_7^3 NPA-2 Thresholds (Thm 95-3a) ===")
+    print("\n=== [2] Numerical C_5^2, C_7^2, and B_3-Irrep C_7^3 NPA-2 Thresholds ===")
     c5_2 = build_cycle_model(5, 2, use_bd_irreps=True)
     s5, e5, err5 = solve_cycle_rescaled(c5_2, 4.9999, tol=1e-9)
     assert e5 > -1e-11 and err5 < 1e-11 and s5 > 0
@@ -581,7 +573,7 @@ def verify_cycles() -> None:
 
 
 def verify_schur_lift() -> None:
-    print("\n=== [3] Closed-Form Schur-Product Lift on C_7^1..3 (Full) & C_7^1..8 (HiGHS LP) (Thm 95-3b) ===")
+    print("\n=== [3] Closed-Form Schur-Product Lift on C_7^1..3 (Full) & C_7^1..8 (HiGHS LP) ===")
     F1_c7 = np.zeros((4, 4))
     for xi in range(4):
         F1_c7[xi, 0] = 1.0
@@ -786,7 +778,7 @@ def main() -> None:
     verify_g27()
     verify_cycles()
     verify_schur_lift()
-    print(f"\nALL MOVE 95 CHECKS PASSED in {time.time() - t0:.2f}s (0 warnings).")
+    print(f"\nALL MOVE 95 NUMERICAL CHECKS PASSED in {time.time() - t0:.2f}s (0 warnings).")
 
 
 if __name__ == "__main__":

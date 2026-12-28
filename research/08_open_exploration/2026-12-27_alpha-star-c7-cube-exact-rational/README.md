@@ -13,9 +13,9 @@
 
 **Theorem.** For the strong cube $C_7^{\boxtimes 3}$ ($343$ vertices, $\lfloor\vartheta(C_7^3)\rfloor = 36$), the unrestricted entanglement-assisted independence number satisfies
 $$33 \le \alpha^*(C_7^{\boxtimes 3}) \le 35 < 36 = \lfloor\vartheta(C_7^3)\rfloor$$
-over **all** finite-dimensional Hilbert spaces $d \ge 1$, **all** (possibly non-uniform) density matrices $\rho \succeq 0$ with $\operatorname{Tr}(\rho) = 1$, and **all** (possibly non-projective, non-commuting) POVMs $\{E_{i,u}\}_{u\in V}$, as well as all tracial $C^*$-algebras with $\tau(1) = 1$.
+over **all** finite-dimensional Hilbert spaces $d \ge 1$, **all** (possibly non-uniform) density matrices $\rho \succeq 0$ with $\operatorname{Tr}(\rho) = 1$, and **all** (possibly non-projective, non-commuting) POVMs $\{E_{i,u}\}_{u\in V}$, as well as all tracial $C^*$-algebras with $\tau(1) = 1$ and $\tau(\rho)>0$.
 
-**Honest scope note:** Because $\alpha^*$ is supermultiplicative rather than submultiplicative (and Move 95 proved even synchronous $k^*(G_{27}^3) \ge 505 \implies 7.9634 > 7$), finite-power bounds $\alpha^*(C_7^2) = 10$ and $\alpha^*(C_7^3) \le 35$ do **not** by themselves lower the asymptotic Shannon capacity upper bound $\Theta(C_7) \le \vartheta(C_7) = 3.3176672073940954$.
+**Honest scope note:** Because product strategies give lower bounds at larger powers, finite-power bounds $\alpha^*(C_7^2) = 10$ and $\alpha^*(C_7^3) \le 35$ do **not** by themselves lower the asymptotic Shannon capacity upper bound $\Theta(C_7) \le \vartheta(C_7) = 3.3176672073940954$.
 
 ## Exact Zero-Matmul Rational Proof Architecture
 
@@ -32,10 +32,10 @@ Using exact homogeneous congruence rescaling $\tilde{A}_{i,u} := A_{i,u} / p$ ($
 
 ## Verification & Calibration Summary
 
-- **Zero-shared-code, stdlib-only, zero-matmul verifier** ([`checks/verify_rational_cert.py`](checks/verify_rational_cert.py), `46.41 s`):
+- **Standalone, stdlib-only, zero-matmul verifier** ([`checks/verify_rational_cert.py`](checks/verify_rational_cert.py), `46.41 s`):
   - AST audit: imports `['__future__', 'fractions', 'itertools', 'json', 'pathlib', 'random', 'sys', 'time']`, **`ast.MatMult = 0`**, **banned names (`dot`/`matmul`/`einsum`/`tensordot`/`kron`/`sumprod`/`numpy`/`scipy`/`cvxpy`) = `[]`**
   - `[PASS]` Kernel self-test: balanced-ternary bitplanes == `uint8 Z/256Z` == exact `int`
-  - `[PASS]` Check 1: `Z_M2 >> 0` (`Y_dc_unnorm` $2\times 2$ exact PD, all 19 `lam_f_M2 >= 0`)
+  - `[PASS]` Check 1: `Z_M2 PSD` (`Y_dc_unnorm` $2\times 2$ exact PD, all 19 `lam_f_M2 >= 0`)
   - `[PASS]` Check 2: All 10 `Y'_rho/d_rho >> 0` exact balanced-ternary Gershgorin (`min_ratio = 91,563.2x`, `0.86 s`)
   - `[PASS]` Check 3: `D_cushion + Delta_L >> 0` on all 687 rows (`min_margin = 4.401e-08`, `min_ratio = 7.0x`)
   - `[PASS]` Check 4: Exact zero stationarity `g[k] == 0/1` for **ALL `2,267/2,267`** free non-$p$ parameters

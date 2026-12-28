@@ -1,5 +1,7 @@
 # PICKUP — Start a New Session on $\Theta(C_7)$
 
+**Start with the [research board](docs/RESEARCH_BOARD.md) and [live state](memory/WORKING_STATE.md).** Codex coordinates integration and delegates specific reviews through `agy`.
+
 > **Navigation & durable rules only (2026-12-23).** Volatile numbers live in [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md). Concept knowledge lives in [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md). Open seams & cross-angle ideas live in [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md). Previous snapshots: [`docs/archive/PICKUP_2026-12-18.md`](docs/archive/PICKUP_2026-12-18.md).
 
 ## 1. Premise Check (Run First)
@@ -7,8 +9,8 @@
 ```bash
 git status --short --branch
 python3 -B scripts/research_index.py --check   # expect: research_index: OK
-python3 -B scripts/atlas_query.py --check      # expect: atlas_query: OK (50 buckets, 8 domains, 6 open seams)
-python3 -B scripts/atlas_query.py --open-seams # see the 6 genuinely unresolved seams (S1-S6)
+python3 -B scripts/atlas_query.py --check      # expect: atlas_query: OK (51 buckets, 8 domains, 5 open seams)
+python3 -B scripts/atlas_query.py --open-seams # see the open seams (S1, S2, S3, S4, S6)
 ```
 
 Read in order (all concise): [`AGENTS.md`](AGENTS.md), [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md), [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md), [`PLAN.md`](PLAN.md), [`HANDOFF.md`](HANDOFF.md).
@@ -46,6 +48,6 @@ MANIFEST
 - branch: main                          check: git branch --show-current
 - tree clean: yes                       check: git status --short
 - research index: OK                    check: python3 -B scripts/research_index.py --check
-- obstruction matrix: OK (50 buckets)   check: python3 -B scripts/atlas_query.py --check
+- obstruction matrix: OK (51 buckets)   check: python3 -B scripts/atlas_query.py --check
 - repo health runs                      check: python3 -B scripts/repo_health.py >/dev/null
 ```

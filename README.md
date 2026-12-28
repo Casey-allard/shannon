@@ -12,10 +12,11 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 | If you want to… | Go to… |
 |---|---|
+| Check research ownership, evidence and the next proof obligation | [Research board](docs/RESEARCH_BOARD.md) · [Live state](memory/WORKING_STATE.md) |
 | Resume a session in 60 seconds | [`PICKUP.md`](PICKUP.md) → [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) |
 | Understand **everything** learned & closed (by math domain, not dates) | [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) |
-| See the **6 open seams** & untried cross-angle ideas to invent new math | [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md) · [`PLAN.md`](PLAN.md) |
-| Avoid repeating prior work (50 buckets, queryable JSON) | [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) · [`MASTER_OBSTRUCTION_MAP_2026-12-20.md`](research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md) |
+| See the **5 open seams** & historical suggestions to invent new math | [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md) · [`PLAN.md`](PLAN.md) |
+| Avoid repeating prior work (51 buckets, queryable JSON) | [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) · [`MASTER_OBSTRUCTION_MAP_2026-12-20.md`](research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md) |
 | Browse all campaigns & results | [`research/README.md`](research/README.md) (generated from [`research/campaigns.json`](research/campaigns.json)) |
 | Check certified Lean 4 theorems & exact-$\mathbb{Q}$ certificates | [`ShannonC7/`](ShannonC7/) · [`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md) · [`2026-12-21_quantum-alphaq-c7-exact-certs/`](research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md) |
 | Know the rules & traps before editing or computing | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`HANDOFF.md`](HANDOFF.md) · [`AGENTS.md`](AGENTS.md) |
@@ -25,11 +26,11 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 ## Four-Layer Architecture
 
 1. **Certified Core (Read-Only):** [`ShannonC7/`](ShannonC7/) (74 Lean 4 files, 20,010 theorems, `0 sorry`), [`RESULTS.md`](RESULTS.md), [`papers/`](papers/), [`external/`](external/), [`verify/`](verify/), [`search/`](search/).
-2. **Synthesis Hub (Concept-Indexed Knowledge Graph):** [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) (8 mathematical domains), [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md) (6 open seams + cross-angle synthesis matrix), [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) (all 50 buckets).
+2. **Synthesis Hub (Concept-Indexed Knowledge Graph):** [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) (8 mathematical domains), [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix), [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json) (all 51 buckets).
 3. **Portable Search & Validation Tools (`scripts/`):**
    ```bash
-   python3 -B scripts/atlas_query.py --open-seams           # list the 6 open seams & cross-angle hooks
-   python3 -B scripts/atlas_query.py --search "positive-map" # search all 50 obstruction buckets
+   python3 -B scripts/atlas_query.py --open-seams           # list the 5 open seams & cross-angle hooks
+   python3 -B scripts/atlas_query.py --search "positive-map" # search all 51 obstruction buckets
    python3 -B scripts/archive_search.py "<concepts>"        # full-text FTS5 recall over docs/Lean/TeX/code
    python3 -B scripts/calibration_suite.py --selftest       # W32.3, C_5, G_27 calibration quartet
    python3 -B scripts/research_index.py --check             # validate campaign registry ↔ folders ↔ READMEs

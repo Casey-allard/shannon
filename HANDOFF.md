@@ -1,5 +1,7 @@
 # HANDOFF — Navigation & Durable Traps for $\Theta(C_7)$
 
+**Start with the [research board](docs/RESEARCH_BOARD.md) and [live state](memory/WORKING_STATE.md).** Codex coordinates integration and delegates specific reviews through `agy`.
+
 > **Currency (2026-12-23):** Live state lives in [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md), full domain map in [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md), open seams in [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md), strategy in [`PLAN.md`](PLAN.md). Previous snapshot: [`docs/archive/HANDOFF_2026-12-18.md`](docs/archive/HANDOFF_2026-12-18.md).
 
 ## 0. Verify Before Trusting Any Summary
@@ -24,7 +26,7 @@ python3 -B scripts/atlas_query.py --check
 ## 2. Quick Reference Links
 
 - Concept atlas (8 domains): [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)
-- Open seams (`S1`–`S6`) & cross-angle matrix: [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)
-- Machine-readable 50 buckets: [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json)
+- Open seams and the S5 closeout & cross-angle matrix: [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)
+- Machine-readable 51 buckets: [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json)
 - Full campaign index: [`research/README.md`](research/README.md)
 - Decisions & history: [`DECISIONS.md`](DECISIONS.md) · [`docs/archive/`](docs/archive/) · [`memory/archive/`](memory/archive/)

@@ -119,17 +119,18 @@ def print_seam(s: dict[str, Any]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Query & validate docs/OBSTRUCTION_MATRIX.json")
-    ap.add_argument("--check", action="store_true", help="Validate schema, IDs 1..50, and every repo path")
+    ap.add_argument("--check", action="store_true", help="Validate schema, contiguous IDs, and every repo path")
     ap.add_argument("--list-domains", action="store_true", help="List the 8 mathematical domains and bucket counts")
     ap.add_argument("--domain", type=str, help="Show all buckets in a domain (substring match, case-insensitive)")
-    ap.add_argument("--bucket", type=int, help="Show one bucket by ID (1..50)")
-    ap.add_argument("--search", type=str, help="Case-insensitive search across buckets and open seams")
+    ap.add_argument("--bucket", type=int, help="Show one bucket by ID")
+    ap.add_argument("--search", type=str, help="Case-insensitive search across buckets and all seam records")
     ap.add_argument("--open-seams", action="store_true", help="List all genuine unresolved open seams")
     ap.add_argument("--cross-angles", action="store_true", help="List cross-angle synthesis hooks for every open seam")
     ap.add_argument("--json", action="store_true", help="Emit JSON output instead of text")
     args = ap.parse_args()
 
     data = load_matrix()
+    active = [s for s in data.get("open_seams", []) if s.get("status") == "open"]
 
     if args.check:
         errs = validate_matrix(data)
@@ -141,7 +142,7 @@ def main() -> int:
         print(
             f"atlas_query: OK ({len(data['buckets'])} buckets, "
             f"{len(data['metadata']['domains'])} domains, "
-            f"{len(data['open_seams'])} open seams, all paths verified)"
+            f"{len(active)} open seams, all paths verified)"
         )
         return 0
 
@@ -179,7 +180,7 @@ def main() -> int:
         return 0
 
     if args.open_seams:
-        seams = data["open_seams"]
+        seams = active
         if args.json:
             print(json.dumps(seams, indent=2))
         else:
@@ -188,7 +189,7 @@ def main() -> int:
         return 0
 
     if args.cross_angles:
-        out = [{"id": s["id"], "title": s["title"], "cross_angle_hooks": s["cross_angle_hooks"]} for s in data["open_seams"]]
+        out = [{"id": s["id"], "title": s["title"], "cross_angle_hooks": s["cross_angle_hooks"]} for s in active]
         if args.json:
             print(json.dumps(out, indent=2))
         else:
@@ -213,7 +214,7 @@ def main() -> int:
         s_hits = []
         for s in data["open_seams"]:
             blob = " ".join([
-                s["id"], s["title"], s["branch"], s["exact_statement"],
+                s["id"], s["title"], s["branch"], s["status"], s["exact_statement"],
                 s["why_unblocked_by_buckets_1_to_50"], " ".join(s["cross_angle_hooks"]),
             ]).lower()
             if all(t in blob for t in tokens):
@@ -221,7 +222,7 @@ def main() -> int:
         if args.json:
             print(json.dumps({"buckets": b_hits, "open_seams": s_hits}, indent=2))
         else:
-            print(f"Search {args.search!r}: {len(b_hits)} bucket(s), {len(s_hits)} open seam(s)\n")
+            print(f"Search {args.search!r}: {len(b_hits)} bucket(s), {len(s_hits)} seam record(s)\n")
             for b in b_hits:
                 print_bucket(b)
             for s in s_hits:

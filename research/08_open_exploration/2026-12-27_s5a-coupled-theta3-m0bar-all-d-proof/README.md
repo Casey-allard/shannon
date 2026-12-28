@@ -1,4 +1,4 @@
-# Seam `[S5](a)` / Bucket 44 Closeout — Exact All-$d$ Two-Sided $M_{\bar{0}}(\beta) \succ 0$ Proof on $C_7$ and $C_5$
+# Seam `S5(a)` / Bucket 44 Closeout — Exact All-$d$ Two-Sided $M_{\bar{0}}(\beta) \succ 0$ Proof on $C_7$ and $C_5$
 
 **Date:** 2026-12-27 · **Status:** `closed` (`PROVED`, computer-assisted exact) · **Seam closed:** `S5(a)` / Bucket 44 (fixed-$k=3$ coupled $\vartheta_3^{S_3}$ asymptotics)
 
@@ -26,6 +26,12 @@ for **all $d \ge 1$**, proving $\lim_{d\to\infty} \vartheta_3^{S_3}(C_7^{\boxtim
 4. **Base cases $d = 1, 2, 3$ certified strictly PD via exact Python-`int` Cholesky + Gershgorin** (zero float trust, zero matmul; `M_int - delta*I - L_hat*L_hat^T = E`, `||E||_inf + N*err < delta`):
    - `C_5`: `d=1` (`2,821,364.6×`), `d=2` (`167,521.6×`), `d=3` (`42,915.8×`).
    - `C_7`: `d=1` (`1,409,607.7×`), `d=2` (`160,492.5×`), `d=3` (`7,130.9×`).
+
+### Verification details
+
+The certifier now checks both final root brackets by exact rational substitution and encloses every fixed-point entry with directed rounding. For distinct nonzero indices the triple coefficient simplifies to $\beta^3$ since $x_0=\beta\alpha_1^d$. The integer residual budget includes the verified entrywise error.
+
+As in the [original construction](../2026-12-21_dual-frontier-axioms-agy/chunk1/alpha_audit/REPORT.md), set $p_0=x_0$ and reduce repeated indices by Boolean idempotence. The result concerns the stated two-sided three-point system. Indeed $\sum_u p_u=N x_0^2+(1-\beta)x_0$, so the extra fixed-size identity $\sum_u p_u=N x_0^2$ fails. A constant-factor lower bound squeezes the roots and leaves the ratio limit undecided.
 
 ## 3. Calibration & Honest Scope
 

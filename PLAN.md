@@ -6,7 +6,7 @@ _Previous strategy archived verbatim at [`docs/archive/PLAN_2026-12-18.md`](docs
 
 Across 100+ campaigns and **51 documented obstruction buckets** ([`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)), repeating finite-level relaxations, `F_p` Haemers `minrk`, PSD/positive-map cones, Galois-norm AM–GM checks, and linear $P_\lambda$ curve-fitting yields zero corridor movement. Recent campaigns (Chunks 21–27, late `u1`-face scans) confirmed that **without querying the concept atlas and stating which closed assumption is broken first, agents rediscover closed results**.
 
-This plan focuses strictly on the **6 genuinely unresolved seams (`S1`–`S6`)** and cross-pollinating the strongest untouched artifacts already inside the repo.
+Use the [research board](docs/RESEARCH_BOARD.md) for current assignments and the five open questions. The priorities below record earlier decisions. S5 has since closed in the specified models.
 
 ## 1. Priority Portfolio (Ordered by Proof Leverage & Novelty)
 

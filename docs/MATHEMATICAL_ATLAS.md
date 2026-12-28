@@ -1,9 +1,9 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
-**Updated:** 2026-12-23  
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **50 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.  
+**Updated** 2026-12-28
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **51 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
-**What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (6 open seams + cross-angle synthesis matrix).  
+**What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
 
 > **Status tags:** `proved (Lean)` · `proved (written)` · `computer-assisted (exact)` · `numerical` · `refuted/closed` · `open`
@@ -17,11 +17,11 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | Bound | Value | Status | Source |
 |---|---:|---|---|
 | Lean 4 pure-kernel lower bound | `3.258840066218353` | `proved (Lean)` | [`ShannonC7/Main.lean`](../ShannonC7/Main.lean) |
-| Audited `d = 700` `C23` lower checkpoint | `3.2588407547461085` | `computer-assisted (exact)` | [`RESULTS.md`](../RESULTS.md) |
-| Cycle24A `d = 700` local update (500M+ side pairs) | `3.2588407547489267` | `computer-assisted (exact)` | [`meshulam-scaling-and-c24a-d700`](../research/08_open_exploration/2026-12-19_meshulam-scaling-and-c24a-d700/) |
-| External row-dependent `d = 700` (reported, not re-audited here) | `3.258840854198368...` | `numerical` (external) | [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md) |
+| Audited `d = 700` C23 lower checkpoint | `3.2588407547461085` | computer-assisted | [Stage 26 decision](../research/05_exact_theta_stages/stage26_theta_c7/integration/RESEARCH_DECISION.md) |
+| Cycle24A `d = 700` local update (500M+ side pairs) | `3.258840754748926697…` | `computer-assisted (exact)` | [`meshulam-scaling-and-c24a-d700`](../research/08_open_exploration/2026-12-19_meshulam-scaling-and-c24a-d700/) |
+| External row-dependent `d = 700` | `3.258840854198368...` | Historical Python replay and exact root interval | [December 17 record](../research/08_open_exploration/2026-12-18_founding_lab/checks/external_record/README.md) |
 | Lovász theta upper bound $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$ | `3.3176672073940954` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
-| Complement Lovász bound $\vartheta(\overline{C_7}) = 1 + \sec(\pi/7)$ | `2.109916264437976...` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
+| Complement Lovász bound $\vartheta(\overline{C_7}) = 1 + \sec(\pi/7)$ | `2.109916264174742...` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
 
 Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
@@ -40,12 +40,12 @@ Every new upper bound or structural claim MUST pass all four controls before con
 ## Domain I — Certified Corridor, Codes & Quotients
 
 - **Exact & verified finite independent-set benchmarks (`C_7^d`):**
-  - `d=1`: `3` · `d=2`: `10` (980 max codes) · `d=3`: `33` (1,016 orbits) · `d=4`: `>= 108` · `d=5`: `>= 367` (`Lean` cert) · `d=6`: `>= 1,120` (`Lean` cert; supersedes `1,109/1,118/1,119`) · `d=7`: `>= 3,686` · `d=8`: `>= 12,143` (`Lean` cert, rate `3.239968`) · `d=10`: `>= 134,753` (`Lean` cert; threshold `135,093`) · `d=700`: `3.2588407547461085` (audited `C23`).
+  - `d=1`: `3` · `d=2`: `10` (980 max codes) · `d=3`: `33` (1,016 orbits) · `d=4`: `>= 108` · `d=5`: `>= 367` (`Lean` cert) · `d=6`: `>= 1,120` (campaign proof, integrated Lean bound `1,109`) · `d=7`: `>= 3,686` · `d=8`: `>= 12,143` (`Lean` cert, rate `3.239968`) · `d=10`: `>= 134,753` (`Lean` cert; threshold `135,093`) · `d=700`: `3.2588407547461085` (audited `C23`).
   - Sources: [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md), [`2026-12-21_144agent-quantum-decision-and-d10-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/README.md), [`MASTER_OBSTRUCTION_MAP_2026-12-20.md` §6 E3](../research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md).
-- **Half-grid torus rounding lemma (`computer-assisted (exact)`):** $M_{\mathrm{torus}}(d) = \alpha(C_7^{\boxtimes d})$ on $(\mathbb{R}/3.5\mathbb{Z})^d$. Source: [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md).
+- **Continuous torus equivalence (Lean).** [ContinuousTorusAndCatalytic](../ShannonC7/ContinuousTorusAndCatalytic.lean) identifies the finite packing and independent-set optima in doubled units.
 - **49-vertex $\vartheta$-tight quotient $Q_H$ (`open` equality target — Seam `S4`):** Unique $\mathrm{GL}(2,7)$ class with $\vartheta(Q_H) = \vartheta(C_7)^3/7 \approx 5.216755$. Exact `alpha(Q_H^2) = 21` (`computer-assisted (exact)`, 4 independent MILPs; `alpha(G') = 20`). One-way implication: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$. Bucket **48** killed the `H3 -> F_2(Q_H) < vartheta(Q_H)` upper-bound route via exact rational PSD $\rho_2(Q_H) \le 4.0122176$. Sources: [`PHASE6_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE6_SYNTHESIS.md), [`PHASE9_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md).
 - **$m = 4, 5$ line quotients (`computer-assisted (exact)` / `numerical`):** Six $m=4$ $\vartheta$-tight quotients all satisfy $\alpha \le 15$ (five exact: 14 or 15). Source: [`PHASE13_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE13_SYNTHESIS.md).
-- **Co-homomorphism graph $H_8 = \overline{\mathrm{Paley}(17)}[S_8] \le C_7$ (`computer-assisted (exact)`):** Unique mod $D_7$, lifts runner-up pinch from $\overline{\mathrm{Pet}}$ (`1+sqrt(5)=3.236068`) to **`3.301694`** (`+0.042854` above $\Theta_{\mathrm{LB}}$). Source: [`MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md`](../research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md) (Bucket 43).
+- **Co-homomorphism graph $H_8 = \overline{\mathrm{Paley}(17)}[S_8] \le C_7$ (`computer-assisted (exact)`):** Unique mod $D_7$, gives $\Phi(H_8)\le\Phi(C_7)$ for monotone points. The value `3.301694` belongs to Lovász theta on $H_8$. Source: [`MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md`](../research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md) (Bucket 43).
 - **Exact linear capacity of $\overline{C_7}$ (`proved (Lean)`):** $\Theta_{\mathrm{lin}}(\overline{C_7}) = 7^{1/3} \approx 1.912931 < 2.056599 \le \Theta(\overline{C_7})$. Source: [`ShannonC7/LinearPrimeCayley.lean`](../ShannonC7/LinearPrimeCayley.lean).
 - **Read-only Lean 4 foundation (`proved (Lean)`):** 74 files, 20,010 theorems, `0 sorry`. Summary: [`docs/LEAN_VERIFICATION.md`](LEAN_VERIFICATION.md).
 
@@ -88,7 +88,7 @@ Sources: [`MASTER_OBSTRUCTION_MAP_2026-12-20.md`](../research/01_spectral_and_up
 
 ## Domain IV — Optimal Face (`u1`), Booleanity & Entropy Hierarchy
 
-**The core equivalence (`proved (written)`):** On $\mathcal{P}_n = \Delta \cap \ker(A_n) = \{p \ge 0, \sum p = 1, \hat p|_{B_0\setminus\{0\}} = 0\}$ (dimension $7^n - 5^n + 1$), any uniform linear entropy gap $H(p) - n\ln\vartheta(C_7) \ge cn$ ($c>0$) — OR any uniform linear lower bound on $R_\varphi(p)$, OR a stability floor $\Phi(\eta)>0$ for some $\eta>0$, OR `C1 >= 0` + `SP` + `G2` on $(u_1, 0.6]$ — **unconditionally implies $\Theta(C_7) < \vartheta(C_7)$**.
+**S1.** The Fourier kernel has real dimension $7^n-5^n+1$. Normalization removes its constant direction, so $\mathcal P_n$ has affine dimension $7^n-5^n$. A uniform positive entropy floor for global minimizers on a fixed interval inside $(u_1,1)$ implies strictness. The endpoint entropy and $R_\varphi$ tests alone lack a uniform transfer. See [Convocation 11](../research/08_open_exploration/2026-12-25_convocation11-post-move46-contradiction-trajectory-review/memos/04_T4_conv11_provocateur_audit.md) and the [research board](RESEARCH_BOARD.md).
 Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md), [`2026-12-18_u1-renyi2-stability`](../research/08_open_exploration/2026-12-18_u1-renyi2-stability/README.md), [`2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md).
 
 - **Relaxation hierarchy on $\mathcal{P}_n$ (Phases 14–102):**
@@ -138,18 +138,18 @@ Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-1
   - **$\alpha_q(C_7^{\boxtimes 3}) \le \alpha_{qc}(C_7^{\boxtimes 3}) \le 35 < \vartheta(C_7^{\boxtimes 3})$** (`k=36` refuted in exact $\mathbb{Q}$, all 406 $t$-coeffs $= 0$, 40 $B_3$ blocks $\min d_i = +1.933\times 10^{-3}$).
   - Red-team validated on the 24-cell $G_{24}$ ($\alpha=5 < \alpha_q=6$, $\min T_{24} = -2.60\times 10^{-4}$).
   - Source: [`2026-12-21_quantum-alphaq-c7-exact-certs/README.md`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md).
-- **Unrestricted entanglement-assisted $\alpha^*$ (`open` — Seam `S5`):** $\alpha^*(C_7) \le 3$; **$10 \le \alpha^*(C_7^{\boxtimes 2}) \le 11$ remains open** (degree-3 NPA-2 found near-feasible SCS $m=11$ point `-1.92e-9`; clique localizers redundant at degree 3). Sources: [`2026-12-20_alpha-star-c7-sq-close`](../research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md), [`2026-12-21_144agent-quantum-decision-and-d10-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/README.md).
+- **S5(b), computer-assisted exact.** Homogeneous rescaling and rational Farkas certificates give [$\alpha^*(C_7^2)=10$](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md) and [$\alpha^*(C_7^3)\le35$](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md) for finite-dimensional entanglement assistance. Neither gives an asymptotic upper improvement.
 - **Classical Lasserre / Terwilliger hierarchies (Buckets 27, 44):**
   - **27:** Pure uncoupled conditioning forces $k(d) \ge (1-o(1))(7/3)^d$ for $\vartheta_k(C_7^d)/\vartheta(C_7)^d < 1$.
-  - **44 (erratum + open gap):** `theta_3(C_7^4) ≈ 119.5367` (`0.986665×vartheta^4`, root `3.306552`, not `1.0000`); `F_del` fails on 2/11 circulants, leaving coupled $\vartheta_3^{S_3}$ asymptotics strictly open (**Seam `S5`**).
-- **Open:** Seam [`S2`](SYNTHESIS_PLAYBOOK.md#s2--asymptotic-scaling-of-exact-q-3-color-tracial-npa-2-alpha_qc) (does `exp206`/`exp211`'s 3-color tracial dual lift asymptotically?) & Seam [`S5`](SYNTHESIS_PLAYBOOK.md#s5--coupled-theta_3s_3-asymptotics--unrestricted-alpha_c_72-in-1011).
+  - **44, S5(a).** Despite the failure of vertex deletion, the [two-sided three-point construction](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md) gives the Lovász root limit. Its constant factor does not imply a ratio limit of one.
+- **S2 remains open.** [Move 95](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md) measures a different relaxation. The numerical thresholds and product example leave the asymptotic question undecided.
 
 ---
 
 ## Domain VIII — Stat-Mech, Cluster Expansions & Topological Barriers
 
 - **Closed buckets:** **1** (volume/nonnegative packing $\to \bar\chi_f$), **5** (Krein space null-cone blow-up), **7** (Shannon/Zhang–Yeung/Ingleton LP $\to 3.5$), **28** (catalytic Haemers, UPB bound entanglement, signed tropical rank $\mathrm{rk}_{\mathbb{T}\mathbb{S}}(I_4) \le 3$, Lee–Yang real-rootedness), **34** (KP/Dob/FP/Shearer, Pirogov–Sinai neutral flips $5^d-3^d$, Bethe/Kikuchi/TRW/GTZ, Bethe–Hessian), **40** (`p2_w12` odd power-sum closure for **all $k \ge 1$** + continuous-torus $(\mathbb{R}/3.5\mathbb{Z})^d$ discrete-embedding lock).
-- **Topological chromatic bounds (`proved (Lean)`):** Box complexes, `Hom(T, C_n^d)`, and $\mathbb{Z}_7$ Fadell–Husseini index capped at $\le 2 < \vartheta(\overline{C_7})$. Source: [`ShannonC7/Stage21C2Records.lean`](../ShannonC7/Stage21C2Records.lean).
+- **Multilinear biclique separation (Lean).** [Stage21C2Records](../ShannonC7/Stage21C2Records.lean) proves `p7_multilinear_biclique_separation`. Broader topological index claims require separate arguments.
 
 ---
 

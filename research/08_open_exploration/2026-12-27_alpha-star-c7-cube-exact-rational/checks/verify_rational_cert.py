@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-shared-code, stdlib-only, ZERO-MATMUL exact rational verifier for
+"""Standalone, stdlib-only, ZERO-MATMUL exact rational verifier for
 alpha*(C_7 strong-cube) <= 35 < 36 = floor(vartheta(C_7^3)).
 
 Imports ONLY Python standard library modules:
@@ -9,7 +9,7 @@ All vector inner products use balanced-ternary bitplanes (&, ^, .bit_count())
 and uint8 Z/256Z byte-sliced bitshift arithmetic.
 
 Verifies from scratch:
-  1. Z_M2 >> 0: exact symmetry, Y_dc_unnorm[0][0] > 0, det(Y_dc_unnorm) > 0,
+  1. Z_M2 PSD: exact symmetry, Y_dc_unnorm[0][0] > 0, det(Y_dc_unnorm) > 0,
      and all 19 Fourier weights lam_f_M2[k] >= 0.
   2. Y'_rho/d_rho >> 0 for all 10 B_3 irrep blocks (max 60x60): exact symmetry
      + exact rational Gershgorin strict diagonal dominance of Y - L L^T.
@@ -274,7 +274,7 @@ def t_param_of(lay, m0: int, m1: int, m2: int, v0: int, v1: int, v2: int) -> int
 
 def main() -> int:
     t0 = time.time()
-    print("=== ZERO-SHARED-CODE STDLIB-ONLY ZERO-MATMUL VERIFIER: alpha*(C_7^3) <= 35 ===")
+    print("=== STANDALONE STDLIB-ONLY ZERO-MATMUL VERIFIER: alpha*(C_7^3) <= 35 ===")
     self_test_kernels()
     print("[PASS] Kernel self-test: balanced-ternary bitplanes == uint8 Z/256Z == exact int.")
 
@@ -297,12 +297,15 @@ def main() -> int:
     q_s = int(meta["Q_s"])
     q_nu = int(meta["Q_nu"])
     q_chol = int(meta["Q_chol"])
+    # DC and Fourier contributions use one denominator in m2_orb_sum.
+    if q_dc != q_lam or min(q_dc, q_v, q_y, q_f, q_s, q_nu, q_chol) <= 0:
+        raise ValueError("Expected positive scales and Q_dc == Q_lam")
     s35_num = int(meta["s35_num"])
     eps_0 = Fraction(meta["eps_0"])
     eps_1 = Fraction(meta["eps_1"])
     eps_2 = Fraction(meta["eps_2"])
 
-    # Check 1: Z_M2 >> 0
+    # Check 1: Z_M2 PSD
     y_dc = cert["Y_dc_unnorm"]
     lam_m2 = cert["lam_f_M2"]
     cos_q = cert["fourier_cos"]
@@ -314,7 +317,7 @@ def main() -> int:
         raise AssertionError("Y_dc_unnorm not strictly PD")
     if len(lam_m2) != 19 or any(x < 0 for x in lam_m2):
         raise AssertionError("lam_f_M2 has negative entry")
-    print("[PASS] Check 1: Z_M2 >> 0 (Y_dc_unnorm 2x2 exact PD, all 19 lam_f_M2 >= 0).")
+    print("[PASS] Check 1: Z_M2 PSD (Y_dc_unnorm 2x2 exact PD, all 19 lam_f_M2 >= 0).")
 
     # Check 2: All 10 B_3 irrep blocks Y'_rho/d_rho >> 0 via balanced-ternary Gershgorin
     y_blocks = cert["Y_blocks"]

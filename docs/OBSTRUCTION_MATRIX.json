@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Shannon Capacity of C_7 \u2014 Structured Obstruction Matrix & Open Seams",
-    "updated": "2026-12-23",
+    "updated": "2026-12-28",
     "corridor": {
       "lean_lower": 3.258840066218353,
       "audited_d700_lower": 3.2588407547461085,
@@ -9,7 +9,7 @@
       "lovasz_upper": 3.3176672073940954,
       "c5_calibration": 2.23606797749979,
       "w32_3_cbar7_window": [
-        2.109916264437976,
+        2.109916264174742,
         2.23606797749979
       ]
     },
@@ -847,7 +847,7 @@
       ],
       "killed_mechanism": "Non-diagonal max IS of C_7 x Cbar_7, H3(0.005,0.70) leaky SDP; records exact H_8 pinch 3.301694",
       "failed_assumption": "11,907 non-diag max IS are redundant on STABo(C_7) x QSTAB(C_7); H3 violates C_n and Axiom 3 pullback C_7 <= C_9.",
-      "escape_condition": "Any valid corner must pass H_8 <= C_7 pinch (3.301694) and C_n for all odd n (see Seam S3 & S4).",
+      "escape_condition": "Check Phi(H_8) <= Phi(C_7) for monotone points. Converting theta(H_8) into a numerical floor requires an additional lower bound on Phi(H_8).",
       "key_paths": [
         "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md"
       ]
@@ -866,7 +866,7 @@
       ],
       "killed_mechanism": "Pure uncoupled conditioning at k(d)=o((7/3)^d) AND fixed-k=3 full two-sided coupled theta_3^{S_3}(C_7^d) >= 0.591009 * vartheta(C_7)^d for all d >= 1 (closed without vertex deletion)",
       "failed_assumption": "F_del fails on 2/11 circulants and d=4 theta_3(C_7^4)=119.5367 (0.986665*vartheta^4), but Alpha-Audit lift s_d satisfies full two-sided M_0bar = M_1 - M_0 > 0 and all 8 Boolean 3-pt bounds for ALL d >= 1 on C_7 and C_5 (exact Q(rho)/Q(phi) + 110-digit intervals + exact-int Cholesky).",
-      "escape_condition": "Fixed-k=3 coupled theta_3^{S_3} proof gap is CLOSED; only growing-k(d) hierarchies or non-conic/entropy mechanisms remain.",
+      "escape_condition": "The fixed three-point system has theta root limit. The proof does not cover additional fixed-size identities, growing levels, or the stronger ratio limit.",
       "key_paths": [
         "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md",
         "research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md",
@@ -962,7 +962,7 @@
       "id": 49,
       "name": "Exact-Q Synchronous Quantum Independence Bounds (alpha_q, alpha_qc)",
       "domain": "Moment/SDP Hierarchies & Quantum Independence",
-      "status": "positive-finite-d; asymptotically-refuted",
+      "status": "positive-finite-d; asymptotics open",
       "primitives": [
         "alpha_q",
         "alpha_qc",
@@ -973,9 +973,9 @@
         "supermultiplicativity",
         "Schur-product lift"
       ],
-      "killed_mechanism": "Finite-d exact-Q certificates remain valid (alpha_qc(C_7^2)=10, alpha_qc(C_7^3)<=35<vt^3, alpha_qc(G_27)=7), but Move 95 rigorously REFUTES synchronous 3-color tracial NPA-2 asymptotically on G_27 (Theta_qc^(2)(G_27) >= 505^(1/3) = 7.963374 > 7 = Theta(G_27); bisected 505.2344 -> 7.9646) and shows Theta_qc^(2)(C_7) >= 35.24^(1/3) = 3.278526 > C23.",
-      "failed_assumption": "Supermultiplicativity k*(G x H) >= k*(G)k*(H) (Move 95 Thm 95-1) plus mixed-orbit mass on G_27^2 (56.90), G_27^3 (505.00), C_7^2 (10.30), C_7^3 (35.24) break the d=1 ceiling; closed-form Schur-product lift (P o P^2, D_p P_WW D_p) verified on full C_7^{1..3} and HiGHS LP C_7^{1..8} (k_safe^(1/8)=3.10447).",
-      "escape_condition": "Asymptotic sub-vartheta claim closed on G_27 (Seam S2 refuted-on-g27); only an all-d uniform flatness proof of Theta_qc^(2)(C_7)=vartheta(C_7) and unrestricted alpha*(C_7^2) in {10,11} (Seam S5) remain open.",
+      "killed_mechanism": "Exact rational certificates exclude k=11 on C7^2 and k=36 on C7^3 in the synchronous model. These finite exclusions alone give no asymptotic upper improvement.",
+      "failed_assumption": "M95 used one numerical solver and tested one product block. A relaxed feasible value bounds a supremum from below. Even 505^(1/3) lies between the Haemers ceiling 7 and theta 9 on G27.",
+      "escape_condition": "Establish all-power control for the stated relaxation. Tensor closure of actual PVM strategies leaves closure of continuous pseudo-moments unproved.",
       "key_paths": [
         "research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md",
         "research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp206_rationalize_alphaq_c7sq_10.py",
@@ -1040,32 +1040,35 @@
   "open_seams": [
     {
       "id": "S1",
-      "title": "All-n u_1-Face Entropy Gap / Surviving R_phi Positivity",
+      "title": "Uniform interval entropy floor for global minimizers above u_1",
       "branch": "upper (Theta < vartheta)",
       "status": "open",
-      "exact_statement": "On P_n = Delta cap ker(A_n) = {p >= 0, sum p = 1, p_hat|_{B_0 \\ {0}} = 0}, prove either a uniform-in-n equicontinuous stability floor extending H(p) - n ln vartheta(C_7) >= c n from eta=0 to eta=0^+, or exact eta=0 R_phi(p) >= c n (sequential full-row collision bound), or a random-set-immune s > u_1 inequality (e.g., C_1/SP at s in (u_1, 0.6], where 3*vt_7/7 = 1.4219 crushes random sets). NOTE (Conv 11 T4-KILL-1): at s=u_1, Phi_Sh(eta>0), psi_n(beta>0), Phi_{R_alpha}(eta>0), and psi_k^{Q_H^+}(beta>0) all collapse to 0 on uniform random subsets.",
-      "why_unblocked_by_buckets_1_to_50": "Buckets 20-22, 25-26, 41-42, and 45 killed finite relaxations (R_2, R_J, R_full, Gibbs-CE, SDPI, degree-2 LP), and Conv 11 T4-KILL-1 killed all s=u_1 eta>0 / beta>0 proxies (Phi_Sh, psi_n, Phi_{R_alpha}, psi_k^{Q_H^+}). Exact eta=0 H(p) - n ln vartheta >= c n alone does NOT prove Theta < vartheta without uniform-in-n equicontinuity at eta=0^+, but exact eta=0 R_phi and random-set-immune s > u_1 (C_1/SP) remain unrefuted.",
+      "exact_statement": "For m_n(s) = min_p p^T (I+sA)^(tensor n) p on C7, is Delta_n(s) = min_{p in argmin m_n(s)} (H(p)+log m_n(s))/n bounded below by c>0 uniformly in n on one fixed nondegenerate closed interval inside (u_1,1)? This suffices for a strict gap.",
+      "why_unblocked_by_buckets_1_to_50": "B45 rules out R_2, R_J and R_full. Convocation 11 T4-KILL-1 and M86 defeat fixed slack via random sets and mixtures. Exact endpoint entropy or R_phi alone lacks a uniform transfer. For s>u_1 the random-set factor is (1+2s)*vartheta/7. A local KKT point need not be a global minimizer.",
       "cross_angle_hooks": [
-        "Pair R_phi with exact 3-color tracial positivity from Bucket 49 (exp206/exp211) instead of classical 2-replica collision bounds.",
-        "Attack R_phi via reverse-hypercontractivity / non-local Fourier uncertainty on ker(A_n) rather than hitting-plane crystal scans.",
-        "Check whether the positive C1/SP framework (Track C1) bounds R_phi on global minimizers of m_n(s) for s in (u_1, 0.6]."
+        "A weaker sufficient target is one global minimizer with excess >= c per coordinate on sets of s of length >= ell along an unbounded subsequence of dimensions, with c, ell > 0 fixed. See the research board.",
+        "Distinguish M91 exact-face Gram identities from control above u_1."
       ],
       "starter_paths": [
+        "docs/RESEARCH_BOARD.md",
         "research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md",
         "research/08_open_exploration/2026-12-18_u1-renyi2-stability/README.md",
-        "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md"
+        "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md",
+        "research/08_open_exploration/2026-12-25_convocation11-post-move46-contradiction-trajectory-review/memos/04_T4_conv11_provocateur_audit.md",
+        "research/08_open_exploration/2026-12-26_move86-wiles-phi1-analytic-nogo-and-supercritical-log-supersaturation-c7n8/PROOF_NOTE_M86.md",
+        "research/08_open_exploration/2026-12-26_move91-wiles-fiber-gram-bridge-exact-qc-fluid-k1-and-gm-u1-face/PROOF_NOTE_M91.md"
       ]
     },
     {
       "id": "S2",
-      "title": "Asymptotic Scaling of Exact-Q 3-Color Tracial NPA-2 (alpha_qc)",
+      "title": "Asymptotic scaling of the three-color tracial NPA-2 relaxation",
       "branch": "upper (Theta <= Theta_qc < vartheta?)",
-      "status": "refuted-on-g27",
-      "exact_statement": "Move 95 resolves this seam as a sub-vartheta candidate: k* is supermultiplicative (Thm 95-1), Theta_qc^(2)(G_27) >= 505^(1/3) = 7.963374 > 7 = Theta(G_27) (Thm 95-2, refuting asymptotic sub-vartheta on the G_27 Calibration Compass; bisected 505.2344 -> 7.9646), and Theta_qc^(2)(C_7) >= 35.24^(1/3) = 3.278526 > C23 (Thm 95-3a). Finite-d exact-Q certificates (10, <=35) remain valid. Closed-form Schur-product lift verified on full C_7^{1..3} and HiGHS LP C_7^{1..8} (k_safe^(1/8)=3.10447).",
-      "why_unblocked_by_buckets_1_to_50": "Previously unblocked because Bucket 49's finite-d exact-Q certificates were outside classical Lasserre/Terwilliger kills; Move 95's exact Wedderburn/B_d-irrep SDP refutation closes the asymptotic sub-vartheta route on G_27 (7.9634 > 7). Only an all-d uniform flatness lemma proving Theta_qc^(2)(C_7) = vartheta(C_7) remains unproved.",
+      "status": "open",
+      "exact_statement": "Does this relaxation give a strict upper bound below Lovasz theta for C7 asymptotically? M95 reports numerical tests at k=505 on G27^3 and k=35.24 on C7^3.",
+      "why_unblocked_by_buckets_1_to_50": "M95 used one numerical solver and tested one product block. A relaxed feasible value bounds a supremum from below. Even 505^(1/3) lies between the Haemers ceiling 7 and theta 9 on G27.",
       "cross_angle_hooks": [
-        "Compare the dual matrix structure of exp206 (all 35 t-coeffs = 0!) and exp211 (all 406 t-coeffs = 0!) directly against the u_1-face constraint B_0 = 0.",
-        "Any replacement upper-bound mechanism must separate G_27^d (7^d) from vartheta(G_27)^d (9^d) across d=1,2,3 (outside both SDPs and Haemers rank)."
+        "Before using a product limit, prove closure for arbitrary relaxed moments and real k, including all six PSD blocks.",
+        "An all-power upper estimate or a matching asymptotic construction is still missing."
       ],
       "starter_paths": [
         "research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md",
@@ -1083,7 +1086,7 @@
       "exact_statement": "Construct a globally defined (on all graphs G) submultiplicative functional or convex-corner family C(G) obeying Vrana (P1)-(P4) that simultaneously escapes Bucket 16 (submodular rank >= 3.5), Bucket 38 (CP <= K <= S_+ or S_+ <= K sandwich), and Bucket 39 (all finite positive-map cones factor as c * vartheta).",
       "why_unblocked_by_buckets_1_to_50": "No candidate currently exists, and no impossibility theorem rules out an extreme point of Vrana's asymptotic spectrum Delta(G, <=) outside PSD/positive-map/submodular-rank families.",
       "cross_angle_hooks": [
-        "Any candidate must immediately clear H_8 <= C_7 pinch (3.301694, Bucket 43), P_6 <=> Kbar_3 (3.0, Bucket 37), and W32.3 via calibration_suite.py.",
+        "Check H_8 <= C_7 using Phi(H_8) <= Phi(C_7). The theta value 3.301694 is not automatically Phi(H_8). Check P_6 and W32.3.",
         "Explore non-finite / asymptotic trace-based or quantum-channel-limit constructions (escaping Bucket 39's finite-family hypothesis) and incomparable cones with both non-PSD and non-CP directions (escaping Bucket 38)."
       ],
       "starter_paths": [
@@ -1097,10 +1100,10 @@
       "title": "Theta-Tightness of the 49-Vertex Quotient Graph Q_H & High-d Lower Bounds",
       "branch": "equality / lower (Theta = vartheta)",
       "status": "open",
-      "exact_statement": "Q_H is the unique GL(2,7) 49-vertex quotient graph with vartheta(Q_H) = vartheta(C_7)^3 / 7 = 5.216755 and exact alpha(Q_H^2) = 21. Prove or refute Theta(Q_H) = vartheta(Q_H) (which implies Theta(C_7) = vartheta(C_7) one-way). Also track non-periodic / row-dependent substitution codes beyond d=700 (3.2588407547461085).",
+      "exact_statement": "Q_H is the unique GL(2,7) 49-vertex quotient graph with vartheta(Q_H) = vartheta(C_7)^3 / 7 = 5.216755 and exact alpha(Q_H^2) = 21. Prove or refute Theta(Q_H) = vartheta(Q_H) (which implies Theta(C_7) = vartheta(C_7) one-way).",
       "why_unblocked_by_buckets_1_to_50": "Bucket 48 killed the H3 upper-bound route on Q_H, leaving Theta(Q_H) itself completely open; C_7 = vartheta(C_7) is unrefuted.",
       "cross_angle_hooks": [
-        "Test alpha_q(Q_H^2) vs alpha(Q_H^2)=21 and theta_3(Q_H^2) using the exact Bucket 49 tracial toolset.",
+        "Check Move 9 before reusing a finite tracial comparison. Theta-tightness of Q_H would suffice. Failure on Q_H would leave C7 undecided.",
         "Combine H_8 co-homomorphism structure (Bucket 43) with Q_H quotient embeddings and the external d=700 row-dependent substitution mechanism."
       ],
       "starter_paths": [
@@ -1134,7 +1137,7 @@
       "title": "Proportional-Rank Mixed Kernel (Track M) & Weighted C_5 (Track W) Strictness",
       "branch": "upper (non-conic / type-adaptive)",
       "status": "open",
-      "exact_statement": "Track M: determine whether theta -> log Theta_mix(theta) for M_{d,k} = L_{u_1}^{otimes(d-k)} otimes Q_{C_7}^{otimes k} (k/d -> theta) is strictly concave below vartheta(C_7) for some theta in (0,1). Track W: determine whether fixed-type capacity C(C_5, P) < lambda(C_5, P) for any non-uniform full-support P on C_5 (Step 19 Thm D2 gives P* <= H_6[w] <= C_7^5: equality implies lower bound Theta(C_7) >= 3.2589102 > C23, while strict inequality seals H_6 and yields a non-vartheta Vrana spectral point on C_5[q], not directly Theta(C_7) < vartheta(C_7); note T_{P_6} already has vartheta = alpha = 45).",
+      "exact_statement": "Track M: determine whether theta -> log Theta_mix(theta) for M_{d,k} = L_{u_1}^{otimes(d-k)} otimes Q_{C_7}^{otimes k} (k/d -> theta) is strictly concave below vartheta(C_7) for some theta in (0,1). Track W: determine whether fixed-type capacity C(C_5, P) < lambda(C_5, P) for any non-uniform full-support P on C_5. Step 19, D2 gives P* <= H_6[w] <= C_7^5. Weighted theta equality on P* implies Theta(C_7) >= 3.2589102. Sealing H_6 at 367.549380 forces a strict weighted pentagon gap. The reverse implication is unsupported.",
       "why_unblocked_by_buckets_1_to_50": "Fixed-k seals (Bucket 27) do not apply to proportional rank k/d -> theta; ordinary Delsarte/HTS/type-LP collapses do not decide true C(C_5, P) vs lambda(C_5, P).",
       "cross_angle_hooks": [
         "Notice L_{u_1}^{otimes(d-k)} IS the exact u_1-face kernel from Seam S1 \u2014 connecting Track M directly to the all-n u_1-face entropy gap.",
@@ -1143,7 +1146,8 @@
       "starter_paths": [
         "PLAN.md",
         "research/08_open_exploration/2026-12-18_trackw-smalltype-lp/README.md",
-        "research/08_open_exploration/2026-12-18_weighted-c5-type-adaptive/README.md"
+        "research/08_open_exploration/2026-12-18_weighted-c5-type-adaptive/README.md",
+        "research/06_socratic_steps/socratic_step19_blackboard/blackboard/r3_dual_prover.md"
       ]
     }
   ]
