@@ -39,3 +39,5 @@
 [Gate checks](gates.py) certify the tilt and ambiguity margin, G23 rate comparisons and a sparse inversion replay. [Pair gate checks](pair_gates.py) verify the two larger rational PSD comparisons without an SDP solver.
 
 [Hidden block checks](hidden.py) replay the G24 success and failure count laws, posterior eigenvalue, noise channel and ordered prefix coefficient at rational test probabilities.
+
+[Success checks](success.py) verify the rational firing-count gap, rank transitions on small gates, heptagon cubic identities, G25 downset and certificate thresholds.

@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G24](G24-REVIEW.md) returned and was repaired and checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G25](G25-REVIEW.md) returned. The auxiliary veto failed the class 1 law. A repaired construction was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
 
-**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary exterior ratios through 1.32. At arbitrary lengths the actual flags would be [resampling eigenfunctions](RESAMPLING_SPECTRUM.md) with eigenvalue about 0.453946 even with the true marks retained. [Noisy reports](SMOOTHING.md) hide them. [B84](G24-REVIEW.md) passes these distributional tests and defeats every [cheap selector](SELECTORS.md) while paying linear exterior loss. A contradiction requires the projection cost.
+**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary observed exterior ratios through 1.32. At arbitrary lengths the [marked resampling spectrum](RESAMPLING_SPECTRUM.md) is necessary. [B85](G25-REVIEW.md) meets those distributional tests and hides from fixed block changes while an adaptive label exposes a large endpoint deficit. [SUCCESS](SUCCESS.md) shows why information available only on success matters. [DISJOINT_OR](DISJOINT_OR.md) and [CERTIFICATES](CERTIFICATES.md) exclude broad families of proposed flag rules at small loss.
 
-**Next question.** Does the variance of the resampling prediction added by the marks, together with actual projection loss, rule out a linear number of these Boolean observables? Use the [last section](RESAMPLING_SPECTRUM.md#proposed-contradiction-test) and [conditional tilt](JOINT_TILT.md). Look for a statistic cheaply specified from both sides that exposes an endpoint deficit. Retain the entropy of the whole flag family. Eigenvalue multiplicity alone can come from a few random inputs.
+**Next question.** Can the actual posterior activity threshold supply an adaptive label with a geometric gain exceeding its information cost? For each successful row the posterior gives positive mass to class 1 words. A word of this class succeeds on almost every fresh draw on average. Compare the sets of forced and random reports of these words to the actual sample. Charge the union of selected positions as in [SUCCESS §2](SUCCESS.md#2-sampling-rows-pays-for-their-union). A label with a linear net gain contradicts escape. Do not assume a single posterior word is cheaply identifiable or that the union of its support patterns has few false positives.
 
-**Division of work.** Codex compares conditional letter frequencies before and after revealing the marks. Ask Gemini to adversarially balance the B84 body against JOINT_TILT while preserving its hidden special positions and conditional laws. Require the conditional costs of identifying the changed positions and the actual loss. Avoid repeating the low endpoint density example. Keep the [conditional exponent](EXPONENT.md) and independent [2.8 selection](RECIPROCAL.md) routes available. The full exterior gap would still leave unrestricted ambiguity open.
+**Division of work.** Codex seeks a weighted selection or a direct cost inequality for the posterior, keeping both conditional entropies in [SELECTORS](SELECTORS.md). Ask Gemini to attack the step from posterior mass to a small union of witnesses, measuring false positives and both costs. Rebalancing predetermined groups alone repeats B85. If membership information consumes the gain, compare the [conditional exponent](EXPONENT.md) against the actual edge-label experiment instead. The exterior gap would still leave unrestricted ambiguity open.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -143,6 +143,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.113, independently reviewed.** [Ordered prefixes](THRESHOLDS.md) rule out vanishing-error approximation by arbitrary real thresholds with bounded reuse. Width and weight ratios are unrestricted.
 - **M99.114, checked Gemini construction B84.** [Hidden special block](G24-REVIEW.md) defeats all low-cost selectors at large loss. Repaired the proof for cross-row queries and single endpoints. Diffuse disjoint ORs fail the posterior test.
 - **M99.115, written implication.** [Resampling spectrum](RESAMPLING_SPECTRUM.md) forces simultaneous approximate eigenfunctions invisible to both observations, with a multiplicity bound at each fixed product order. [Finite replays](checks/hidden.py).
+- **M99.116, reviewed argument.** [One-sided location](SUCCESS.md) uses a sampled union and increasing ranks. A controlling set hidden on failure cannot have boundedly many accepted silence counts, with arbitrary reuse.
+- **M99.117, written inequality.** [Firing counts](OCCUPANCY.md) require a test with probability above 0.59 on a positive fraction of class 3 word rows for disjoint ORs.
+- **M99.118, independently reviewed.** [Disjoint tests](DISJOINT_OR.md) with bounded width fail even in unbounded numbers. A finite product at maximal rank contradicts the negative conjugate. Wider tests with bounded acceptance levels require unbounded simultaneous firings.
+- **M99.119, written proof with reviewed hitting argument.** [One-sided certificates](CERTIFICATES.md) permit arbitrary overlap. Two positive reports and boundedly many silences cannot certify a positive fraction of successes with vanishing false positives.
+- **M99.120, repaired Gemini construction B85.** [Balanced backgrounds](G25-REVIEW.md) pass the five laws and defeat predetermined projection changes on growing path and body blocks. An adaptive label exposes the defect. The block comparison was independently reviewed. [Rational checks](checks/success.py).
 
 ## Controls
 
@@ -195,6 +200,7 @@ python3 -B -W error checks/split.py
 python3 -B -W error checks/gates.py
 python3 -B -W error checks/pair_gates.py
 python3 -B -W error checks/hidden.py
+python3 -B -W error checks/success.py
 python3 -B -W error checks/exponent.py
 ```
 
