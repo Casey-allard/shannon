@@ -132,7 +132,7 @@ def canon(h):
     return min(h, tuple(-x for x in h))
 
 
-def verify(n, lower=None, profile=None, previous=(), savings=False):
+def verify(n, lower=None, profile=None, previous=(), savings=False, loss=None):
     rows = {}
     prices = []
     file = "history_dual.txt" if not profile else "endpoint_dual.txt"
@@ -163,6 +163,9 @@ def verify(n, lower=None, profile=None, previous=(), savings=False):
             rows[h] = [I(int(v))/unit for v in entries]
 
     rate_loss = (1+2*u if profile == "theta" else I(7)/I("3.25")).log()
+
+    if loss is not None:
+        rate_loss = loss
 
     @lru_cache(None)
     def node(h):
@@ -231,59 +234,60 @@ def verify(n, lower=None, profile=None, previous=(), savings=False):
             return
         bound = (adjusted-rate_loss)/slope
         assert bound.l > D(lower), (n, bound.l)
-        print(profile, "stage", n, "twos above", lower)
+        print(profile if loss is None else "reused certificate", "stage", n, "twos above", lower)
         return
     assert root > D(lower), (n, root)
     print("Stage", n, "root above", lower)
 
 
-for stage, margin in enumerate([".8995", ".8334", ".8060", ".7910"], 1):
-    verify(stage, margin)
-for w, rho in [(I(7)/I("3.25"), ".00058"), (1+2*u, ".00204")]:
-    d = I(".7910")-w.log()
-    assert d.l > 0 and (d*d/(2*I(2).log()*I(2).log())).l > D(rho)
-    print("Two fraction above", rho)
+if __name__ == "__main__":
+    for stage, margin in enumerate([".8995", ".8334", ".8060", ".7910"], 1):
+        verify(stage, margin)
+    for w, rho in [(I(7)/I("3.25"), ".00058"), (1+2*u, ".00204")]:
+        d = I(".7910")-w.log()
+        assert d.l > 0 and (d*d/(2*I(2).log()*I(2).log())).l > D(rho)
+        print("Two fraction above", rho)
 
 
-# One common triple with exchangeable conditional law fails even the pair tests.
-tests = [((0, 0, 0), [11716, -156203, 915285]),
-         ((0, 0, 1), [57482, -108267, 349844]),
-         ((0, 1, 1), [-118, 141, -299]),
-         ((1, 1, 1), [-10747, 8285, -10747])]
+    # One common triple with exchangeable conditional law fails even the pair tests.
+    tests = [((0, 0, 0), [11716, -156203, 915285]),
+             ((0, 0, 1), [57482, -108267, 349844]),
+             ((0, 1, 1), [-118, 141, -299]),
+             ((1, 1, 1), [-10747, 8285, -10747])]
 
 
-def allocated(s, x):
-    a, b, c = [s.count(i) for i in range(3)]
-    if a and c:
-        share = 1
-    elif b == 5:
-        share = 1-2*x[0]
-    elif not b:
-        share = x[0]
-    else:
-        share = x[a+c] if a+c <= 2 else 1-x[b]
-    return weight(s)*share/prod([K[0]]*10)
+    def allocated(s, x):
+        a, b, c = [s.count(i) for i in range(3)]
+        if a and c:
+            share = 1
+        elif b == 5:
+            share = 1-2*x[0]
+        elif not b:
+            share = x[0]
+        else:
+            share = x[a+c] if a+c <= 2 else 1-x[b]
+        return weight(s)*share/prod([K[0]]*10)
 
 
-for x in product([I(0), I(".5")], [0, 1], [0, 1]):
-    total = sum(allocated(h+(i, j), x)*v[i]*v[j]
-                for h, v in tests for i, j in product(range(3), repeat=2))
-    assert (total/10**12).u < D("-.000912")
-print("Shared triple conditional pair obstruction OK")
+    for x in product([I(0), I(".5")], [0, 1], [0, 1]):
+        total = sum(allocated(h+(i, j), x)*v[i]*v[j]
+                    for h, v in tests for i, j in product(range(3), repeat=2))
+        assert (total/10**12).u < D("-.000912")
+    print("Shared triple conditional pair obstruction OK")
 
 
-# Center-aware entropy tests, in order so only established distances are used.
-for profile, margins in [
-    ("general", [".02293", ".00806", ".00276", ".00101"]),
-    ("theta", [".02925", ".01315", ".00615", ".00336"]),
-]:
-    for n, lower in enumerate(margins, 1):
-        verify(n, lower, profile, margins[:n-1])
-    print(profile, "sum of ten fractions above",
-          sum((4-j)*D(v) for j, v in enumerate(margins)))
+    # Center-aware entropy tests, in order so only established distances are used.
+    for profile, margins in [
+        ("general", [".02293", ".00806", ".00276", ".00101"]),
+        ("theta", [".02925", ".01315", ".00615", ".00336"]),
+    ]:
+        for n, lower in enumerate(margins, 1):
+            verify(n, lower, profile, margins[:n-1])
+        print(profile, "sum of ten fractions above",
+              sum((4-j)*D(v) for j, v in enumerate(margins)))
 
-    credits = ([None, ".0178", ".0088", ".0069"] if profile == "general"
-               else [None, None, ".0228", ".0161"])
-    for n, credit in enumerate(credits, 1):
-        if credit is not None:
-            verify(n, credit, profile, margins[:n-1], savings=True)
+        credits = ([None, ".0178", ".0088", ".0069"] if profile == "general"
+                   else [None, None, ".0228", ".0161"])
+        for n, credit in enumerate(credits, 1):
+            if credit is not None:
+                verify(n, credit, profile, margins[:n-1], savings=True)
