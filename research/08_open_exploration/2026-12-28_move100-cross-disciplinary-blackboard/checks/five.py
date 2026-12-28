@@ -1,4 +1,4 @@
-"""Rational certificates for PINNING, SPLITS CEILING and ROLES. Run with assertions."""
+"""Rational certificates for PINNING, SPLITS, CEILING, ROLES and the adapted block tests. Run with assertions."""
 from fractions import Fraction as Q
 from itertools import product, combinations
 from math import comb, prod, floor
@@ -258,3 +258,90 @@ anchored_hi = sum(target_hi)
 assert Q("1.7334")-log_lower(1/anchored_hi) < 4*Q(".000759")
 assert Q(".98")*Q(".838")+log_lower(Q(13, 28)) > 0
 print("Frame divergence threshold < .000759 and revealed channel information slack OK")
+
+# Adapted blocks and controls.
+assert entropy > Q(".90") and Q(".90")+log_lower(Q(1, 5))/2 > 0
+assert -log_lower(Q(1, 7))/4000 < Q(".000759")
+assert log_lower(B0*49/sum(target_hi)) > Q("1.22")
+assert all(any(dist(a, b) >= 2 for a, b in zip((0, 0), (x, 2*x))) for x in range(1, 7))
+orbits = list(h)
+psi_hi = sum(v*Q(".35")**j for (i, j), v in zip(orbits, target_hi))/sum(target_lo)
+assert Q(".1")*log_lower(Q(".35"))+log_lower(1/psi_hi) > 5*Q(".037")
+
+
+def cos_poly(x):
+    return 8*x**3+4*x**2-4*x-1
+
+
+cl = list(map(Q, ["1", ".62348980", "-.22252094", "-.90096887"]))
+ch = list(map(Q, ["1", ".62348981", "-.22252093", "-.90096886"]))
+assert all(cos_poly(l)*cos_poly(r) < 0 for l, r in zip(cl[1:], ch[1:]))
+one_hi, two_hi = [sum(key[a]*v for key, v in zip(orbits, target_hi))/(10*sum(target_lo))
+                  for a in (0, 1)]
+for j in (1, 2, 3):
+    assert 1-one_hi*(1-cl[j])-two_hi*(1-cl[dist(0, 2*j)]) > Q(".055")
+print("Pentagon and heptagon controls, adapted gains, pair Hessian and .037 margin OK")
+
+# Rewarding every two. PSD at zero is exact by the P factorization.
+for j in (1, 2):
+    assert b0+2*c1*min(0, cl[j])+2*t1*exp_upper(Q(".04"))*cl[dist(0, 2*j)] > 0
+assert sum(j*v for (i, j), v in zip(orbits, target_lo)) > Q(".599")*sum(target_hi)
+assert Q(".599")*Q(".04") > Q(".102")*Q(".18")
+
+
+def minorant(row, reward, gain, end):
+    # Translation, reflection and word permutation give the same nine orbits.
+    ps = [Q(i, 10000) for i in row]
+    assert sum(ps) == 1
+    mass = dict.fromkeys(orbits, Q(0))
+    for a in product(range(3), repeat=5):
+        i, j, k = (a.count(v) for v in range(3))
+        mass[(i+k)*j, i*k] += prod(ps[x] for x in a)
+    assert all(log_lower(v/(sum(target_hi)*mass[i, j]))+j*reward > gain
+               for (i, j), v in zip(orbits, target_lo))
+    assert gain > Q(".102")*end
+
+
+minorant([1127, 5673, 3200], Q(".18"), Q(".075"), Q(".6"))
+minorant([2800, 4400, 2800], Q(".6"), Q(".45"), Q(3))
+# Affine lower bound at the endpoints s=T/7 and 1.
+for left, right in [(T0/7, T1/7), (Q(1), Q(1))]:
+    r1_hi = c1*(1-left)/lo
+    r2_lo = 1-b1*right-r1_hi
+    assert 6*r2_lo > Q("1.26")
+    assert (log_lower(7*B0/(sum(target_hi)*T1*b1))
+            +5*r1_hi*log_lower(c0/b1)
+            +r2_lo*(5*log_lower(t0/b1)+18) > Q(".62"))
+assert -5*log_lower(T0/7) < 4
+print("All nonnegative rewards covered, stationary coupling and two minorants OK")
+
+# Single-role observation with an independent .02 reveal.
+def spectrum_upper(label, j):
+    v = vector(label)
+    a, b, c = v
+    return (a*a+b*b+c*c+2*b*(a+c)*ch[j]+2*a*c*ch[dist(0, 2*j)])
+
+
+weights_hi = [sum(x*(r if x > 0 else l) for x, l, r in zip(row, target_lo, target_hi))
+              / sum(target_lo) for row in inv]
+for j in (1, 2, 3):
+    avg = sum(w*sum(spectrum_upper(label, j) for label in row.split())/5
+              for row, w in zip(templates, weights_hi))
+    mu = Q(".02")+Q(".98")*avg
+    lam = (1+2*(lo if j == 1 else hi)*cl[j])/(1+2*hi)
+    assert mu < (lam if j != 3 else -Q(".153")*ch[3])
+assert Q(".153")**35 < Q(".35")**35*Q(".65")**65
+print("Role channel singular values and high-frequency mask tail OK")
+
+# The sixth template suffices to infer opposite endpoints without auxiliary letters.
+vs = [vector(v) for v in templates[5].split()]
+a, b, c = vs[0], vs[1], vs[3]
+assert (a[0]-c[0])*(b[1]-c[1]) != (b[0]-c[0])*(a[1]-c[1])
+assert weights_lo[5] > Q(".35")
+opp = sum(a[0]*b[2]+a[2]*b[0] for a, b in combinations(vs, 2))/10
+assert opp == Q(".0535") and Q(".35")*opp > Q(".018")
+print("Unaugmented test, sixth template rank three and separation margin OK")
+
+for row in templates:
+    vs = [vector(v) for v in row.split()]
+    assert sum(a[0]*b[2]+a[2]*b[0] for a, b in combinations(vs, 2))/10 > Q(".04")
