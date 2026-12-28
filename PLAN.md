@@ -1,6 +1,6 @@
 # Shannon capacity of the seven-cycle
 
-**Current plan.** Determine the exact asymptotic capacity. Follow the [research board](docs/RESEARCH_BOARD.md), the active campaign linked there and the [continuation workflow](docs/SHANNON_WORKFLOW.md). Move 97 established the exact localized avoidance maximum and closed the original extraction proposal. The overlap test fails for near-capacity codes. Continue from the exact-optimizer question. S4 remains the separate equality route.
+**Current plan.** Determine the exact asymptotic capacity. Follow the [research board](docs/RESEARCH_BOARD.md), the active campaign linked there and the [continuation workflow](docs/SHANNON_WORKFLOW.md). Move 97 established the exact localized avoidance maximum and closed the original extraction proposal. Coupled replacements still allow high occupancy. Continue with [Move 98](research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) on partial cosets in S4. The exact-optimizer question remains open.
 
 ## Historical strategy from 2026-12-23
 

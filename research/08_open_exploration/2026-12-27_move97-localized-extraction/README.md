@@ -1,16 +1,10 @@
 # Move 97 · Localized mixed pairs and occupied sets
 
-Started 2026-12-27 local time. Active. Codex leads. [Board](../../../docs/RESEARCH_BOARD.md) · [Workflow](../../../docs/SHANNON_WORKFLOW.md) · [Move 96 theorem](../2026-12-27_move96-tilted-activity/MIXED_PAIRS.md#localizing-all-two-step-differences).
+Started 2026-12-27 local time. Closed in the stated scope. Codex leads. [Board](../../../docs/RESEARCH_BOARD.md) · [Workflow](../../../docs/SHANNON_WORKFLOW.md) · [Move 96 theorem](../2026-12-27_move96-tilted-activity/MIXED_PAIRS.md#localizing-all-two-step-differences).
 
-## Current decision
+## Closing decision
 
-**Owner.** Codex. No pending Gemini or Wick jobs. Start with the [GitHub main history](https://github.com/Casey-allard/shannon/commits/main/) and the [workflow](../../../docs/SHANNON_WORKFLOW.md). Do not rerun G01–G03.
-
-**Last result.** [Exact avoidance](AVOIDANCE.md) excludes cheap mixed-pair deletion on optimizers (B53). [Feedback trees](EXPANSION.md#a-construction-that-defeats-the-proposed-margin) defeat a low full-line fraction for arbitrary capacity-approaching codes, [even after retaining a subcode of fraction $e^{-o(n)}$](SUBCODES.md) (B54). Exact maximum size is the remaining distinction.
-
-**Next question.** Can the [Stage 26 replacement condition](../../05_exact_theta_stages/stage26_theta_c7/dual/CYCLE3_ANCHORED_MOTIF.md#a-maximality-test-and-its-limitation) force a low full-line fraction on *one choice of exact maximizers*? Codex should test a replacement on a common partially expanded set, preserving identities of conflicting words across two different coordinate choices. Give Gemini the competing task of constructing a family passing that precise replacement condition despite high occupancy, after searching both indexes for the specified replacement. Stage 26 already shows that averaging separate marginal constraints admits the uniform distribution. A new test must couple the actual conflicts. Assuming all Hall inequalities would simply assume optimality.
-
-**Decisions.** Require an explicit replacement whose size and conflict count can be compared without knowing the unknown maximum. If that gives a uniform order bound below the [threshold](EXPANSION.md), audit it independently on the pentagon controls and on C7. If the proposed constraint also holds for the high-occupancy trees, retain the witness and move to the [independent S4 quotient lift](../2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md). No more arbitrary-code occupancy sweeps or repetitions of the quotient square.
+[Exact avoidance](AVOIDANCE.md) rules out cheap extraction (B53). [Feedback trees](EXPANSION.md) defeat the full-line margin on near-rate codes, [even under subexponential thinning](SUBCODES.md) (B54). [Coupled replacements](REPLACEMENT.md) still allow high occupancy on near-rate codes (B55). The exact optimizer case remains open. Reopen this line only with a mechanism distinguishing the exhibited trees. The [next campaign](../2026-12-27_move98-quotient-fibers/README.md) takes the independent S4 route.
 
 ## Results and evidence
 
@@ -20,6 +14,8 @@ Started 2026-12-27 local time. Active. Codex leads. [Board](../../../docs/RESEAR
 
 - **M97.4, written proofs independently reviewed.** [G03](G03.md) via Gemini Neon High audited the all-orders feedback construction. The proof specifies the block witness, rotation order, empty prefix, diagonal term and qualifying sequence of lengths. A separate Codex reviewer checked the extension to simultaneously retained subcodes. The good tree may depend on both the mark set and retained subcode after the family has been fixed. The capacity corridor is unchanged.
 
+- **M97.5, written proof with an exact finite certificate.** Gemini Neon High via agy [G04](G04.md) independently derived box matching and identified the obstruction to arbitrary cross-block square matching. Codex used the nine-word product counterexample and constructed the 33-word routing certificate. [G05](G05.md) checked the two inductions under that finite hypothesis and questioned the transfer of the full-line score to a different header. [The proof](REPLACEMENT.md) supplies the missing argument directly. Volume of the union after bulk coverage bounds remaining growth. No monotonicity of the score or uniformity over codewords is assumed. All 147 edge contexts were checked. Neither review establishes a statement about exact optimizers.
+
 ## Reproduction
 
-From here run `python3 -B -W error checks/verify_avoidance.py`, `python3 -B -W error checks/lines.py` and `python3 -B -W error checks/feedback.py` with the project environment. The proofs, control scope and source paths are in the linked notes. No Lean or capacity claim has been changed.
+From here run `python3 -B -W error checks/verify_avoidance.py`, `python3 -B -W error checks/lines.py`, `python3 -B -W error checks/feedback.py` and `python3 -B -W error checks/verify_edges.py` with the project environment. The proofs, control scope and source paths are in the linked notes. No Lean or capacity claim has been changed.

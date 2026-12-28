@@ -1,7 +1,7 @@
 # Synthesis Playbook — Open Seams & Cross-Angle Invention Protocol
 
 **Updated** 2026-12-28
-**Purpose:** Turn 54 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
+**Purpose:** Turn 55 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
 
 ---
 
@@ -31,7 +31,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S1` — Sharpness via actual sets or an entropy floor above $u_1$
 
-- [Move 97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) closes the cheap extraction target (B53). B54 rules out the proposed full-line margin on near-rate sequences. The optimizer-only case is open.
+- [Move 97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) closes the cheap extraction target (B53). B54 rules out the proposed full-line margin on near-rate sequences. [B55](../research/08_open_exploration/2026-12-27_move97-localized-extraction/REPLACEMENT.md) excludes the two local replacement families as a sufficient repair. The optimizer-only case is open.
 - [Move 96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) proves a reduction to maximum weighted row sums on distinct words. At the M80 tuning, regularized tilted activity is exactly a multiple of the unconstrained energy exponent. It vanishes at the endpoint even for uniform laws.
 - **Target.** Bound $(H(p)+\log m_n(s))/n$ below by one positive constant for every global minimizer, every $n$ and one fixed nondegenerate interval in $(u_1,1)$. See the [interval argument](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md).
 - **Scope.** Endpoint positivity of entropy or $R_\varphi$ still requires transfer uniform in $n$. Random subsets defeat the old fixed-slack proxies, and [M86](../research/08_open_exploration/2026-12-26_move86-wiles-phi1-analytic-nogo-and-supercritical-log-supersaturation-c7n8/PROOF_NOTE_M86.md) supplies a mixture obstruction. A local KKT counterexample alone cannot refute a statement about global minima. The [board](RESEARCH_BOARD.md) derives the weaker positive-measure condition.
@@ -51,6 +51,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S4` — $\vartheta$-Tightness of the 49-Vertex Quotient Graph $Q_H$ & High-$d$ Lower Bounds
 - **Branch:** Equality / Lower ($\Theta(C_7) = \vartheta(C_7)$)
+- [Move 98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) allows partial cosets. Test whether a common parity permits a support with exponentially small relative independence. Dense fibers already require near-full fractional Haemers rank in characteristic seven.
 - **Exact statement:** $Q_H$ has $\vartheta(Q_H) = \vartheta(C_7)^3/7 \approx 5.216755$ and exact $\alpha(Q_H^2) = 21$. Determine whether $\Theta(Q_H) = \vartheta(Q_H)$ (which proves $\Theta(C_7) = \vartheta(C_7)$ one-way). Separately, verify or extend row-dependent substitutions beyond `d=700` (`3.2588407547461085`).
 - **Least falsifier:** Any sub-$\vartheta(Q_H)$ multiplicative bound kills $\Theta(Q_H) = \vartheta(Q_H)$ **only** (it does **not** prove $\Theta(C_7) < \vartheta(C_7)$, because the implication is strictly one-way: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$); conversely, $\alpha(Q_H^k)^{1/k} \to \vartheta(Q_H)$ settles $\Theta(C_7) = \vartheta(C_7)$ outright.
 - **Starter artifacts:** [`PHASE9_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) · [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md).

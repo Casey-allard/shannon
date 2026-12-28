@@ -4,7 +4,7 @@ Updated 2026-12-28 UTC. Casey sets the objective and accepts delivery. Codex dir
 
 **Delivery means an exact asymptotic value with a checkable proof.** A strict upper improvement would resolve the Lovász equality question while leaving the exact value to determine. No such improvement is established here.
 
-[Active campaign](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md)
+[Active campaign](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md)
 
 Run `python3 -B scripts/shannon_turn.py` for the current decision and next action. The campaign's **Current decision** owns the queue.
 
@@ -14,18 +14,22 @@ Read the [campaign evidence map](CAMPAIGN_EVIDENCE.md) for the 228 earlier campa
 
 | Question | Owner and priority | Evidence that would change the decision |
 |---|---|---|
-| S1. Strictness | Codex leads. Gemini independently checked the entropy implication. | Move 97 tests exact optimality after B53 and B54. The weighted row and entropy criteria remain available. |
-| S4. Equality | Codex keeps this route independent of S1. | The [quotient lift](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) gives $7^k\alpha(Q_H^{\boxtimes k})\le\alpha(C_7^{\boxtimes 3k})$. A sequence approaching the quotient theta rate suffices. A gap on the quotient alone decides nothing about equality on the cycle. [Move 9](../research/08_open_exploration/2026-12-23_move9-s2s4-qh-sq-tracial-npa2/README.md) already studied its square. |
+| S1. Strictness | Codex leads. Gemini independently checked the entropy implication. | B53–55 leave the exact optimizer case open. The weighted row and entropy criteria remain available. |
+| S4. Equality | Primary. Codex leads [Move 98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md). | The [quotient lift](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) gives $7^k\alpha(Q_H^{\boxtimes k})\le\alpha(C_7^{\boxtimes 3k})$. A sequence approaching the quotient theta rate suffices. A gap on the quotient alone decides nothing about equality on the cycle. [Move 9](../research/08_open_exploration/2026-12-23_move9-s2s4-qh-sq-tracial-npa2/README.md) already studied its square. |
 | S2. Tracial relaxation | Secondary. Codex and Gemini reviewed [Move 95](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md). | Open. The reported 505 is numerical. Even if feasible, $7^3<505<9^3$. A single power bounds the relaxed supremum below. Product closure for continuous parameters needs all the moment constraints. |
 | S3. Global functionals | Open. | Specify the functional on all graphs, prove its product and order laws and identify the hypothesis escaped in B16, B38 and B39. A graph order compares values of the same functional. |
 | S6. Mixed kernels and weighted types | Open. | [M90](../research/08_open_exploration/2026-12-26_move90-wiles-exact-qc-k1-copositive-cert-fiber-pf-d10-and-d3-collapse/README.md) and [M91](../research/08_open_exploration/2026-12-26_move91-wiles-fiber-gram-bridge-exact-qc-fluid-k1-and-gm-u1-face/PROOF_NOTE_M91.md) give small-block certificates and an exact-face identity. A rate needs control as rank grows proportionally. In [D2](../research/06_socratic_steps/socratic_step19_blackboard/blackboard/r3_dual_prover.md), a gap on the weighted pentagon is necessary to seal the larger graph and alone is insufficient. |
 | S5. Three-point and entanglement-assisted questions | Closed in the stated models. | The [two-sided lift](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md) gives the theta root limit for the specified three-point system. Fixed-cardinality identities and a ratio limit of one are separate questions. The [square](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md) and [cube](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md) Farkas certificates constrain individual powers. |
 
-## Current blackboard. What a theta-rate code must contain
+## Current blackboard
+
+**Move 98.** [The partial-coset criterion](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) allows adjacent quotient words if the occupied parameters avoid a specific shift. At average density $e^{-o(n)}$, the induced support must have fractional Haemers value within a subexponential factor of its size over the field of seven elements. No new numerical bound follows yet.
+
+## What a theta-rate code must contain
 
 The [mixed-pair proof](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md) excludes root rates above $3.174847921342$ for codes avoiding pairs with both a one-step and a two-step difference and no three-step difference. At the integrated lower rate, almost every word needs at least $1.375^n$ such partners at Hamming distance $\ge 0.075n$. For any sequence approaching theta the requirements strengthen to $1.5905^n$ partners at distance $\ge 0.09n$. Both estimates apply eventually, with an exponentially small exceptional fraction.
 
-**Move 97 decision.** The [exact avoidance theorem](../research/08_open_exploration/2026-12-27_move97-localized-extraction/AVOIDANCE.md) gives $\max_C\alpha(G_J(C))=3^k A_{n-k}$. On any optimizer the retained fraction is at most $3^k/A_k$ for every block. This rules out the proposed Move 96 extraction cost at any nonvacuous rate threshold. [The successor](../research/08_open_exploration/2026-12-27_move97-localized-extraction/EXPANSION.md) keeps contacts and measures line occupancy after each expansion. [Feedback trees](../research/08_open_exploration/2026-12-27_move97-localized-extraction/SUBCODES.md) defeat the resulting criterion even after subexponential thinning of near-rate codes (B54). The exact-optimizer case remains open. The unrestricted corridor is unchanged.
+**Move 97 decision.** The [exact avoidance theorem](../research/08_open_exploration/2026-12-27_move97-localized-extraction/AVOIDANCE.md) gives $\max_C\alpha(G_J(C))=3^k A_{n-k}$. On any optimizer the retained fraction is at most $3^k/A_k$ for every block. This rules out the proposed Move 96 extraction cost at any nonvacuous rate threshold. [The successor](../research/08_open_exploration/2026-12-27_move97-localized-extraction/EXPANSION.md) keeps contacts and measures line occupancy after each expansion. [Feedback trees](../research/08_open_exploration/2026-12-27_move97-localized-extraction/SUBCODES.md) defeat the resulting criterion even after subexponential thinning of near-rate codes (B54). [Simultaneous matching](../research/08_open_exploration/2026-12-27_move97-localized-extraction/REPLACEMENT.md) on boxes and two unrestricted axes also allows high occupancy (B55). The exact-optimizer case remains open. The unrestricted corridor is unchanged.
 
 ## Move 96. A test of sharpness on actual sets
 
