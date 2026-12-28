@@ -7,3 +7,5 @@
 [Face checks](faces.py) cover the heptagon and pentagon kernels, binary polynomial interpolation, weighted deletion, affine planes, repeated switches and rational comparisons in M99.22–25. M99.26 is an asymptotic argument.
 
 [Observer and clique checks](cliques.py) cover forced faces, the full sign cube, conditional type counts, individual replacements, binary energies and finite expansion in M99.27–30.
+
+[Projection check](observer.py) verifies the G09 construction and exhausts four-axis states to exclude a 26th label in [M99.31](../G09-REVIEW.md).

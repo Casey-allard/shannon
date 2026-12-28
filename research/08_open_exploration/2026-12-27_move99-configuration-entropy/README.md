@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [Gemini G09](G09.md) on the finite observer problem at 76cb2f00f, agy PID 70384, conversation 049f318d-a987-4400-8c64-60b81beef2bc. Verify status before resuming. No Wick research job. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
+**Owner.** Codex. [Gemini G09](G09-REVIEW.md) checked and extended. No live Gemini or Wick assignment. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
 
 **Live mechanism.** [M99.29](CLIQUES.md) permits label-dependent directions. [M99.30](EXPANSION.md) reduces positive list rate to finding vertex-transitive induced word sets $S$ in unbounded dimensions with closed degree $D$, clique number $L$, $|S|/D\ge A_n e^{-o(n)}$, $D/L=e^{o(n)}$ and $L\ge e^{cn}$ for fixed $c>0$. Block permutation orbits suffice. Existence would give a contradiction to Lovász equality. Both strictness and the exact value remain open.
 
 **Next question.** Can we construct the required sets from individual legal replacements? For a code $U$ of size $A_n e^{-o(n)}$ form $P_x=\{z:N(z)\cap U=\{x\}\}$. For an exact maximum each $P_x$ is a clique, since two separated members would replace one label by two. For arbitrary $U$ select cliques inside these sets containing $x$. Seek equal exponential sizes after retaining rate $P$ and mean other-list degree at most list size times $e^{o(n)}$. Every retained alternative must be tested against alternatives of the other labels.
 
-**Division of work.** Codex studies the cost of making replacements private by removing competing labels, allowing coordinated deletions and recomputing the private sets. Test whether many private options alone force sparse interactions or admit dense counterexamples. Give Gemini the opposing construction once G09 is reconciled. Check the [B61 grids](GRIDS.md), [B63 mixture](G08-REVIEW.md) and pentagon controls.
+**Division of work.** Codex studies the cost of making replacements private by removing competing labels, allowing coordinated deletions and recomputing the private sets. Test whether many private options alone force sparse interactions or admit dense counterexamples. Give Gemini the opposing construction on near-rate codes. The one-coordinate example in [the checks](checks/cliques.py) already rules out automatic simultaneous validity at arbitrary rates. Check the [B61 grids](GRIDS.md), [B63 mixture](G08-REVIEW.md) and pentagon controls.
 
 **Decisions.** The mean degree test suffices by deleting options above four times the mean and equalizing the surviving half-lists on at least half the labels. Necessity for some near-rate codes follows from M99.29(4). Failure for a particular maximum or a prescribed small block leaves the general test open. B64 excludes universal single-observer bounds. B65 excludes few translation orbits in the normalized version. Keep the [unlabeled test](DISTANCE.md) independent.
 
@@ -59,6 +59,7 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.28, independently reviewed written proof.** [Joint laws](JOINT.md) characterize common-direction lists on codes attaining the limiting rate. They need not be subsets of prescribed maximum codes.
 - **M99.29, independently reviewed written proof.** [Clique criterion](CLIQUES.md) removes the input condition when directions may vary. A single sufficiently large clique in a transitive set of the required rate would suffice. Individual replacements need not compose.
 - **M99.30, written proof.** [Normalization and expansion](EXPANSION.md) allow matched degree and clique exponents and rule out few translation orbits in that normalization (B65). [Finite checks](checks/cliques.py).
+- **M99.31, exact finite check and written extension.** [G09 review](G09-REVIEW.md) corrects the physical interpretation. Gemini supplied 25 labels on five axes with three free. [Exhaustive projection compatibility](checks/observer.py) excludes 26 and improves the limiting upper density with two fixed axes to $32/13$. This leaves the global exponents unchanged.
 
 ## Controls
 
@@ -79,6 +80,7 @@ python3 -B -W error checks/grids.py
 python3 -B -W error checks/lines.py
 python3 -B -W error checks/faces.py
 python3 -B -W error checks/cliques.py
+python3 -B -W error checks/observer.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
