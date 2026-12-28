@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [G06](G06-REVIEW.md) and [G07](G07.md#checked-outcome) complete and checked. No live Gemini or Wick assignment. The exact value of $\Theta(C_7)$ remains open. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
+**Owner.** Codex. [Gemini G08](G08-REVIEW.md) complete and checked. No live Gemini or Wick assignment. The exact value of $\Theta(C_7)$ remains open. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
 
-**Live mechanism.** [B62](COVERS.md) excludes covering every assignment cheaply by independent lists. [Line counting](LINES.md) determines the full entropy for two alternatives, but a fixed pair supplies at most one bit per word. [M99.21](TRANSPORT.md) allows conflicts and needs no cover. Measure the maximum conditional entropy of one physically confusable output given another with the same marginal law.
+**Live mechanism.** [M99.26](DISTANCE.md) lets us demand linear Hamming distance between every distinct pair of confusable options in a linear-block sparse-list witness. This includes every pair within a label. [M99.24](HILBERT.md) bounds the entropy cost of the list geometry. [B63](G08-REVIEW.md) excludes a test based on the typical distance of two draws conditioned on conflict.
 
-**Next question.** On a sequence of exact maximizers, can we retain $A_n e^{-o(r)}$ labels on a growing block of $r$ axes and find $L\ge e^{cr}$ distinct masks per retained label with closed degree at most $Le^{o(r)}$ at every option? Require $\log(\vartheta(Y_J)/A_{n-r})\le o(r)$ on the exterior support, automatic under equality for linear blocks. A proof for some fixed $c>0$ contradicts equality. This would still leave the exact value to determine.
+**Next question.** Can a maximum code retain $A_n e^{-o(n)}$ labels with equal lists of $L\ge e^{bn}$ binary masks for fixed $b>0$, every distinct confusable pair at distance at least $\delta n$ for fixed $\delta>0$, and closed degree at most $Le^{o(n)}$? On each label allow arbitrary displacements on a common linear block. Construct such lists or prove an obstruction using the number of labels meeting the [forced faces](DISTANCE.md#a-sharper-form-of-the-list-target). The more general [degree and distance test](DISTANCE.md#exact-equivalence) needs no label structure.
 
-**Division of work.** Codex studies the [degree condition](TRANSPORT.md#a-precise-geometric-target) on actual options. First separate contacts with only one-step and two-step differences by which bit pairs they forbid. Seek label-dependent lists that suppress those contacts while retaining positive entropy. Fair independent masks on all axes fail exponentially. Require any proposed construction to explain the pentagon controls. Use Gemini for a blind construction or an adversarial check of a specific new implication.
+**Division of work.** Codex compares the number of contributing labels against list intersections on their forced faces. Separate faces too small for two masks from those that can carry many. Give Gemini a specific construction or competing inequality after checking the same primitives. Test proposed implications on the pentagon, the rare clique mixture and the seven-vertex supergraph in G08.
 
-**Decisions.** A sparse family on a subset of labels with subexponential loss suffices, even if no complete assignment uses those options. If all lists of a proposed form have excess degree, identify the exact source of that degree and retain the obstruction. If the full target is impossible independently of equality, return to the quotient support test. B53 rules out deleting every potential contact and B61 precludes a preassigned sublinear test based on rate alone.
+**Decisions.** A witness would prove strictness and still leave the exact value open. An obstruction to one list model must identify the property used. If all linear-block lists are excluded, the unlabeled test and the independent quotient support question remain distinct. Do not reuse a single common fair block, a large affine list, or a typical-pair argument as evidence for strictness.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -49,6 +49,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.19, counterexample independently reviewed.** [Parity construction](COVERS.md) and [physical switches](checks/lines.py) refute the small product cover on powers of a maximum base. B62 distinguishes the size of a cover from the count of arrays.
 - **M99.20, written bounds.** [Projection inequality](LINES.md#a-projection-inequality-for-arbitrary-alphabets) and [square application](COVERS.md#a-sharper-square-estimate-from-the-physical-kernel). Independent review supplied the operator argument and sharper upper bound. The square has 0.1 bit per word per copy on either single axis and between 0.2 and 0.289 on both together. These are movement entropies on a fixed alphabet.
 - **M99.21, written proof independently reviewed.** [Conditional transport](TRANSPORT.md) turns the existence of high-entropy mask laws with little additional conditional entropy under confusable couplings into an equivalent sparse-list question. The finite inequality rules out fair masks on all axes at the known rate. Forcing the sparse lists on optimizers is open.
+- **M99.22, written proof.** [Independent noise](NOISE.md) forces exponential mean conflicts for any common schedule with linearly many expected bit disagreements. [Conditional faces](FACES.md) bound the conditional entropy and tails even on sublinear blocks without exterior theta. Independent review supplied the polynomial interpolation refinement. M99.24 removes the finite entropy error.
+- **M99.23, written proof.** [Repeated switches](REPETITION.md) force mean conflict growth through length nine using the actual outside independence number. The nonnegative row argument fails for identical lengths from 13 onward. A Fourier minorant verified by independent review reaches 35 on full-axis products at the project rate.
+- **M99.24, written proof.** [Polynomial dimension](HILBERT.md) links arbitrary conditional mask lists to minimum weighted energy. Independent review checked weighted deletion and suggested the joint-type comparison. The affine-space calculation covers word-dependent directions, low-dimensional cases remain open. [Exact component checks](checks/faces.py).
+- **M99.25, checked Gemini contribution and correction.** [G08](G08-REVIEW.md) independently gives the subcube threshold. A rare clique refutes the proposed converse using conditional pair distances. B63 retains both marginals and characterizes a positive slope via physical couplings.
+- **M99.26, written proof.** [Distance and degree](DISTANCE.md) gives an equivalent test for positive slope on actual sets relative to $A_n$. Sparse lists on linear blocks may be thinned to have linear minimum distance on all confusable pairs without losing their degree guarantee. The missing step is existence.
 
 ## Controls
 
@@ -67,6 +72,7 @@ python3 -B -W error checks/masks.py
 python3 -B -W error checks/profile.py
 python3 -B -W error checks/grids.py
 python3 -B -W error checks/lines.py
+python3 -B -W error checks/faces.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
