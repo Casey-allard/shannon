@@ -1,5 +1,7 @@
 # Claude Session Entry Guide (`Casey-allard/shannon`)
 
+[GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth for Shannon results, instructions and [project history](https://github.com/Casey-allard/shannon/commits/main/). Follow the [sync and verification procedure](docs/SHANNON_WORKFLOW.md#sync-and-verify) at entry and after each result. Start from the [active decision](docs/RESEARCH_BOARD.md).
+
 Welcome to the Shannon Capacity of the 7-Cycle ($\Theta(C_7)$) research repository (`Casey-allard/shannon`, branch `main`).
 Read this file and follow **all rules in [`AGENTS.md`](AGENTS.md)** strictly. Layout & contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
@@ -8,18 +10,18 @@ Read this file and follow **all rules in [`AGENTS.md`](AGENTS.md)** strictly. La
 ## 1. Mandatory First Reads (Concise — Do NOT Dump Giant Logs)
 
 1. **[`PICKUP.md`](PICKUP.md)** — premise check, hardware hygiene, and manifest.
-2. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — compact live state sheet (`< 6 KB`: corridor, benchmarks, 6 open seams).
-3. **[`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)** — concept-indexed knowledge graph across 8 mathematical domains and all **50 obstruction buckets**.
-4. **[`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)** & **[`PLAN.md`](PLAN.md)** — the 6 genuine unresolved seams (`S1`–`S6`), cross-angle synthesis matrix, and current priority order.
+2. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — compact live state sheet (`< 6 KB`: corridor, benchmarks, 5 open seams and S5 closeout).
+3. **[`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)** — concept-indexed knowledge graph across 8 mathematical domains and the obstruction records.
+4. **[`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)** & **[`PLAN.md`](PLAN.md)** — five open seams and the S5 closeout, cross-angle synthesis matrix, and current priority order.
 5. **[`HANDOFF.md`](HANDOFF.md)** — durable traps (never repeat closed families or trust single low-accuracy solver residuals).
 
 **Where things live:**
 
 | Path | Contents |
 | :--- | :--- |
-| `docs/MATHEMATICAL_ATLAS.md` | Concept-indexed map by math domain (8 domains, 50 buckets) |
+| `docs/MATHEMATICAL_ATLAS.md` | Concept-indexed map by math domain (8 domains) |
 | `docs/SYNTHESIS_PLAYBOOK.md` | Open seams (`S1`–`S6`), cross-angle combinations, 4-step invention protocol |
-| `docs/OBSTRUCTION_MATRIX.json` | Machine-readable 50 buckets + 6 seams (query via `scripts/atlas_query.py`) |
+| `docs/OBSTRUCTION_MATRIX.json` | Machine-readable obstructions and seam status (query via `scripts/atlas_query.py`) |
 | `memory/WORKING_STATE.md` | Compact live state (`< 6 KB`); old logs in `memory/archive/` |
 | `research/NN_<phase>/<campaign>/` | One folder per campaign; generated index [`research/README.md`](research/README.md) from `research/campaigns.json` |
 | `ShannonC7/` + `lakefile.toml` | Read-only pure-kernel Lean 4 library (74 files, 20,010 theorems, `0 sorry`) |

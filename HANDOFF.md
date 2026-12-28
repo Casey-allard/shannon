@@ -1,5 +1,7 @@
 # HANDOFF — Navigation & Durable Traps for $\Theta(C_7)$
 
+[GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth for Shannon results, instructions and [project history](https://github.com/Casey-allard/shannon/commits/main/). Follow the [sync and verification procedure](docs/SHANNON_WORKFLOW.md#sync-and-verify) at entry and after each result. Start from the [active decision](docs/RESEARCH_BOARD.md).
+
 **Start with the [research board](docs/RESEARCH_BOARD.md) and [live state](memory/WORKING_STATE.md).** Codex coordinates integration and delegates specific reviews through `agy`.
 
 > **Currency (2026-12-23):** Live state lives in [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md), full domain map in [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md), open seams in [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md), strategy in [`PLAN.md`](PLAN.md). Previous snapshot: [`docs/archive/HANDOFF_2026-12-18.md`](docs/archive/HANDOFF_2026-12-18.md).
@@ -7,7 +9,9 @@
 ## 0. Verify Before Trusting Any Summary
 
 ```bash
+git fetch origin main
 git status --short --branch
+python3 -B scripts/shannon_turn.py
 python3 -B scripts/research_index.py --check
 python3 -B scripts/atlas_query.py --check
 ```
@@ -27,6 +31,6 @@ python3 -B scripts/atlas_query.py --check
 
 - Concept atlas (8 domains): [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)
 - Open seams and the S5 closeout & cross-angle matrix: [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)
-- Machine-readable 52 buckets: [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json)
+- Machine-readable obstruction matrix: [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json)
 - Full campaign index: [`research/README.md`](research/README.md)
 - Decisions & history: [`DECISIONS.md`](DECISIONS.md) · [`docs/archive/`](docs/archive/) · [`memory/archive/`](memory/archive/)

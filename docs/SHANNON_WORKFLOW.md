@@ -1,6 +1,8 @@
 # How to continue Shannon research
 
-Codex owns the proof strategy, integration and job coordination. Casey retains acceptance, publication and material spending decisions. The goal is an exact, independently checkable value of $\Theta(C_7)$. A strict gap settles Lovász sharpness and still needs matching rates. An equality construction must have an asymptotic proof. Preserve the independent S4 route.
+[GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth for Shannon results, instructions and [project history](https://github.com/Casey-allard/shannon/commits/main/). The coordinator publishes all completed research work there. A local commit alone is unfinished.
+
+Codex owns the proof strategy, integration and job coordination. Casey retains acceptance, external publication beyond this repository and material spending decisions. The goal is an exact, independently checkable value of $\Theta(C_7)$. A strict gap settles Lovász sharpness and still needs matching rates. An equality construction must have an asymptotic proof. Preserve the independent S4 route.
 
 ## Start from the last decision
 
@@ -33,6 +35,14 @@ Record the active brief and its own process or conversation identifier while pen
 
 ## Leave one actionable handoff
 
-Replace the active campaign's **Current decision** on each real change. Include the owner, live jobs, last result and link, the next precise question, what has already failed, and the different actions for a proof or a counterexample. Keep older evidence under separate headings. Update the board link when the campaign changes and the compact live state when its criteria apply. Use the project checks in [CONTRIBUTING.md](../CONTRIBUTING.md). Keep changes local until publication is authorized.
+Replace the active campaign's **Current decision** on each real change. Include the owner, live jobs, last result and link, the next precise question, what has already failed, and the different actions for a proof or a counterexample. Keep older evidence under separate headings. Update the board link when the campaign changes and the compact live state when its criteria apply. Use the project checks in [CONTRIBUTING.md](../CONTRIBUTING.md). Publish verified project work using the procedure below.
 
 If a turn ends mid-proof, preserve the partial derivation, last verified step and unresolved implication. Continue from that step without replaying the setup. Escalate only decisions requiring Casey, with the reason and the work that can still proceed.
+
+## Sync and verify
+
+1. Confirm the remote is Casey-allard/shannon. Run `git fetch origin main`, `git status -sb` and `git rev-list --left-right --count HEAD...origin/main`. On clean main with only upstream changes use `git merge --ff-only origin/main`. If there is concurrent work, preserve it, inspect both histories and coordinate integration. No force push, reset, automatic stash or destructive cleanup. If offline, label the snapshot unverified and retry when available.
+2. Read the board, working state and campaign at the verified revision. To trace a result, use `git log --oneline origin/main -- <path>`, `git show <revision>:<path>` and both project indexes. A CLI transcript, model memory, ignored data or a remote worker checkout cannot supersede the evidence on GitHub. Give each reviewer the source revision. Codex integrates delegated work so agents never race to push.
+3. Keep proofs, decision-changing failures, reproducible checks and concise pointers. Exclude secrets, raw logs, caches, binaries and unrelated files. Run the relevant checks and repository health, stage explicit paths and review `git diff --cached --stat` and `git diff --cached --check`.
+4. Commit every completed result or workflow change and push with `git push origin HEAD:refs/heads/main` from the integrated main branch. A non-fast-forward requires a fresh fetch, reconciliation and rechecking the merged work. Verify `git rev-parse HEAD` against `git ls-remote origin refs/heads/main`. Fetch again and inspect `git status -sb`. Report an actual push failure, outstanding paths or remote mismatch explicitly.
+5. Fast-forward a clean, idle Wick main checkout after checking job ownership. A worker running an assigned snapshot keeps that revision until its job completes. Report any remaining drift. Never erase another writer's changes to make status look clean.

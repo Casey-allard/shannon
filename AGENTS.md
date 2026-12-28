@@ -1,5 +1,7 @@
 # Chief Reasoner Workspace Rules (`Casey-allard/shannon`)
 
+[GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth for Shannon results, instructions and [project history](https://github.com/Casey-allard/shannon/commits/main/). Fetch `origin main`, inspect status, and fast-forward a clean main checkout before research. Use `git log origin/main -- <path>` to trace an argument. Codex must commit and push all completed project work to GitHub main, verify the remote SHA and leave a clean tree. Preserve concurrent edits and reconcile divergence without force. Follow the [sync procedure](docs/SHANNON_WORKFLOW.md#sync-and-verify).
+
 1. **Preserve Context — Use the Concept Atlas & Portable Index First:**
    - Primary live state anchor: [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) (`< 6 KB`).
    - Resume with `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/shannon_turn.py`, [research board](docs/RESEARCH_BOARD.md) and [workflow](docs/SHANNON_WORKFLOW.md). Codex owns integration and directs Gemini via fresh `agy` briefs. Read the active decision before repeating any attempt.

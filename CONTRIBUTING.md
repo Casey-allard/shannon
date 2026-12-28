@@ -1,5 +1,7 @@
 # How This Repository Is Organized, and How to Keep It That Way
 
+[GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth for Shannon results, instructions and [project history](https://github.com/Casey-allard/shannon/commits/main/). Follow the [sync and verification procedure](docs/SHANNON_WORKFLOW.md#sync-and-verify) at entry and after each result. Start from the [active decision](docs/RESEARCH_BOARD.md).
+
 For every contributor, human or AI. Agent entry guides: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md). Advice for open-ended exploration: [`docs/DISCOVERY_GUIDE.md`](docs/DISCOVERY_GUIDE.md).
 
 ## Layout
