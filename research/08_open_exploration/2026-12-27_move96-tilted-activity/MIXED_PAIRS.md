@@ -30,6 +30,27 @@ Every first-letter fiber inherits the hypothesis, so induction proves the claim.
 $$(\sigma/7)^n\le p^T K^{\otimes n}p=p^T L^{\otimes n}p\le (1+\sqrt2 a)^n/|S|.$$
 This finishes the proof.
 
+## Localizing all two-step differences
+
+Let $C$ be a classical code, $\theta=\vartheta(C_7)$ and $J\subseteq[n]$ with $|J|=k$. On $C$ form the graph $G_J$ of the specified mixed pairs whose **entire set of distance-two coordinates lies in $J$**. Distance-one coordinates can occur anywhere. The same pair can occur in several graphs if the sets overlap.
+
+**Localized bound.** For every $J$,
+$$\alpha(G_J)\le R^k\theta^{n-k}.$$
+
+**Proof.** Write $P=I+A/x$. Its least eigenvalue is zero and its row sum is $7/\theta$. Use $K$ on $J$ and $P$ on the complement to form a positive semidefinite tensor $B$. For $S$ independent in $G_J$, its indicator $f$ satisfies
+$$|S|^2(\sigma/7)^k\theta^{-(n-k)}\le f^TBf$$
+by the constant mode. A surviving off-diagonal entry has no three-step difference and all two-step differences in $J$. At least one two-step difference occurs by classical independence. Any one-step difference would now be an edge of $G_J$. Thus the two words agree off $J$ and use only zero and two on $J$.
+
+Group $S$ by the exact word off $J$. Each projected fiber is a classical code avoiding mixed pairs on $J$. Inside each fiber $B$ agrees with $L^{\otimes k}$, including the zero entries from distance three. The nonnegative fiber inequality above gives $f^TBf\le r^k|S|$, where $r=1+\sqrt2 a$. Combining estimates proves the bound. The endpoints are Lovász at $k=0$ and the original avoidance bound at $k=n$.
+
+**A common subcode.** Fix any family of $q$ sets of size $k$ and an integer $D\ge1$. Repeatedly delete a word with degree below $D$ among survivors in any of these graphs. Assign it to one witnessing $J$. Within each assigned group, every deleted word has at most $D-1$ later neighbors in $G_J$. Reverse-order greedy coloring uses at most $D$ colors. Each color class has size at most $R^k\theta^{n-k}$, so the total number deleted is at most
+$$qD R^k\theta^{n-k}.$$
+Every remaining word has at least $D$ remaining partners **in each graph simultaneously**.
+
+Set $g=\log(\theta/R)=0.04400215\ldots$ and $d_n=\log(\theta^n/|C|)$. Whenever $k\to\infty$ and $d_n+\log q=o(k)$, take $D=\lfloor e^{(g-\epsilon)k}\rfloor$ for any fixed $0<\epsilon<g$. The fraction removed is at most $e^{-\epsilon k+o(k)}$. At theta rate this applies to any fixed partition into equal positive fractions, and even to disjoint blocks of size $\lceil\sqrt{n(1+d_n)}\rceil$ with a possible leftover. Distinct blocks give distinct partners because each edge needs a two-step difference. The statement does not assert one common subcode for all exponentially many choices of $J$, or a linear Hamming distance for these particular partners.
+
+**Next target.** For some fixed $\delta,\eta>0$, find a block $|J|\ge\delta n$ and a subcode with no $G_J$ edges retaining at least $e^{-(g-\eta)|J|}$ of the words. If this holds for all sufficiently large codes of root rate above a fixed threshold below theta, it gives $|C|\le\theta^n e^{-\eta\delta n}$ for those codes. The extraction is open. The two-prefix example below fails the common-subcode test as soon as a block misses a mandatory two-step position. B51 permits pair data without simultaneous physical fibers. Here each deletion and each complementary fiber uses the same actual code.
+
 ## Why these pairs matter for correlated masks
 
 Suppose a normalized Gram matrix $h$ agrees with $s^{d_H}$ on confusable pairs, $0<s<1$. If $y,y'$ are a specified pair with $j$ distance-two coordinates and $i\ge1$ distance-one coordinates, choose $z$ equal to $y$ except for the midpoints of the distance-two steps. Then
@@ -115,6 +136,6 @@ For the Gram matrices above take $\gamma=1-s^2(1-s)^2/16$. Two entries above $\g
 
 ## Controls and scope
 
-The three-letter independent alphabet $\{0,2,4\}$ gives $3^n$ admissible words. Since $R^2>10$, this inequality alone cannot decide whether a ten-word square has a specified pair. An exhaustive origin-pinned check gives nine for this restricted square. The cube is different, as $R^3<33$. On C₅ the absence of distance three makes avoidance force coordinatewise independent alphabets, of rate two. Both the diagonal square code and the keyed fourth power therefore contain mixed pairs. The C₇ calculation exploits its two distance graphs and does not define an invariant on all graphs. The Haemers and W32.3 controls for the broader method are in the [campaign report](README.md).
+The three-letter independent alphabet $\{0,2,4\}$ gives $3^n$ admissible words. Since $R^2>10$, this inequality alone cannot decide whether a ten-word square has a specified pair. An exhaustive origin-pinned check gives nine both for the full restriction and for localization to one prescribed coordinate. Gemini via `agy` independently checked the localized proof and the reverse-order coloring argument using the stated Move 96 fiber inequality. The cube is different, as $R^3<33$. On C₅ the absence of distance three makes avoidance force coordinatewise independent alphabets, of rate two. Both the diagonal square code and the keyed fourth power therefore contain mixed pairs. The C₇ calculation exploits its two distance graphs and does not define an invariant on all graphs. The Haemers and W32.3 controls for the broader method are in the [campaign report](README.md).
 
 The [arithmetic check](checks/verify_mixed.py) verifies the one-letter identities, rational bounds, fiber cases and small controls. The induction above is a written proof. The Codex history reviewer checked the kernel and fiber argument and contributed the weighted refinement. The separate proof reviewer checked the averaged weights, hereditary estimate, rational constants and near-row argument. The two-word construction was checked by direct inner products and exact finite tests.

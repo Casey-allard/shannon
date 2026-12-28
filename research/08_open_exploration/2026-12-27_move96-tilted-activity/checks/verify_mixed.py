@@ -109,17 +109,23 @@ def check_sharp_pair():
         assert gram((0,)* (j+1), (2,)*j+(1,)) == 1-s**(2*j)*(1-s)
 
 
-def square_test():
+def square_test(localized=False):
     # Exhaustive maximum clique of the allowed-pair graph. Translation lets
     # us insist on the origin. The alphabet cube {0,2,4}^2 supplies nine.
     words = list(product(range(7),repeat=2))
+    def allowed(x,y):
+        if not localized:
+            return valid((x,y))
+        # J = {first coordinate}. Swapping coordinates handles the other J.
+        d = tuple(lee(i,j) for i,j in zip(x,y))
+        return max(d)>=2 and d!=(2,1)
     def max_extra(xs):
         best = 0
         while len(xs)>best:
             x,*xs = xs
-            best = max(best,1+max_extra([y for y in xs if valid((x,y))]))
+            best = max(best,1+max_extra([y for y in xs if allowed(x,y)]))
         return best
-    answer = 1+max_extra([y for y in words[1:] if valid((words[0],y))])
+    answer = 1+max_extra([y for y in words[1:] if allowed(words[0],y)])
     assert answer==9
     return answer
 
@@ -132,3 +138,4 @@ if __name__ == '__main__':
     check_sharp_pair()
     print("PASS: cubic, rational rate interval, P3 fibers, common neighbors, sharp pair, C5 controls")
     print("Maximum avoiding set in the square:",square_test())
+    print("Maximum with localized avoidance on one coordinate:",square_test(localized=True))
