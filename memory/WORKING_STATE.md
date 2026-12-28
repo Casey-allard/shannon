@@ -28,16 +28,16 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M67–50:** `K_n^Gal` SEALED; `Conv 12/14`; `Thm 54-A1/A2, 55-A1, 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **Conv 10–11 · M24–49:** HALT `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0`; `B46/B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Obstructions.** [91 records](../docs/OBSTRUCTION_MATRIX.json), with scope and evidence.
+- **Obstructions.** [104 records](../docs/OBSTRUCTION_MATRIX.json), with scope and evidence.
 
-## Five open questions and one closed question
+## Four open questions and two closed questions
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) B91–101. Combine cuts on one candidate. Test the 31-point gain. | Primary upper |
-| **S2** | Asymptotics of three-color tracial NPA-2. The M95 test has $7<505^{1/3}<9$. | Open, secondary |
+| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/COUNCIL.md) B102–103. Require a rate implication. | Upper |
+| **S2** | [Six-block root equals theta](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/TRACIAL.md). | Closed |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
-| **S4** | [M98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) B56–57. Quotient rigidity. Fixed bias feasible under shared checks. Test induced support graphs. | Equality route |
+| **S4** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/LOCAL_CHECKS.md) B104. Component checks. | Primary equality |
 | **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
 | **S6** | Proportional rank in Track M. D2 requires a pentagon gap to seal the larger graph, with no converse. | Open |
 

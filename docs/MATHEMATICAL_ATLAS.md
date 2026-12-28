@@ -1,9 +1,9 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **101 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **104 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
-**What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
+**What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (4 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
 
 > **Status tags:** `proved (Lean)` · `proved (written)` · `computer-assisted (exact)` · `numerical` · `refuted/closed` · `open`
@@ -49,6 +49,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 **B61.** [Grid construction](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/GRIDS.md) and [collision count](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TAGS.md) defeat every preassigned sublinear range of joint-mask tests at the true capacity. [Localized counting](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LOCAL.md) also bounds movement by the exterior support and the block size. Exact optimizers remain open.
 
 **B62.** [Parity switches](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/COVERS.md) require exponentially many valid products of per-label lists even when one product attains the limiting entropy. [Line menus](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LINES.md) count full assignments. [Couplings](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TRANSPORT.md) permit conflicts and lead to a sparse-list test on exact optimizers.
+
+**M100.61–67.** [Council](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/COUNCIL.md) · [B102, full cut products](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/PRODUCT_PRICES.md) · [B103, simultaneous repair of pair squares](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/PAIR_SQUARE.md) · [B104, sampling whole fibers](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/RANDOM_LIFT.md). The constructive target is [local checks on components](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/LOCAL_CHECKS.md).
 
 **B101, M100.57–60.** [Small cuts](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/FIBERS.md) can be sharp even with exponentially costly zero-error repair. [The conditional threshold](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/G46.md) limits fiber arguments. Use [common candidates](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/UNIFORM.md) and [joint prices](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/JOINT.md) to preserve constraints across cuts.
 
@@ -259,7 +261,7 @@ Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-1
 - **Classical Lasserre / Terwilliger hierarchies (Buckets 27, 44):**
   - **27:** Pure uncoupled conditioning forces $k(d) \ge (1-o(1))(7/3)^d$ for $\vartheta_k(C_7^d)/\vartheta(C_7)^d < 1$.
   - **44, S5(a).** Despite the failure of vertex deletion, the [two-sided three-point construction](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md) gives the Lovász root limit. Its constant factor does not imply a ratio limit of one.
-- **S2 remains open.** [Move 95](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md) measures a different relaxation. The numerical thresholds and product example leave the asymptotic question undecided.
+- **S2 closed in this model.** The [smoothed pair and triangle](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/TRACIAL.md) give the theta root for all six Move 95 blocks. [Sublinear mixed conditioning](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/LOCALIZERS.md) also permits this root under the stated tests.
 
 ---
 
