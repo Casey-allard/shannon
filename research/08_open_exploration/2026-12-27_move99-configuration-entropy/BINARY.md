@@ -1,5 +1,7 @@
 # Binary translation targets and the size of a label list
 
+**Update.** [B77](PALETTE.md) proves the unrestricted target supremum equals the original capacity at every fixed cutoff. A fixed finite target is a different question.
+
 The [mixed capacity test](G16-REVIEW.md) has no bound on the auxiliary alphabet. In contrast to [Stage 28](../../05_exact_theta_stages/stage28_direct_c7_attack/cycle3/S28_C3_3_ATLAS_CAP_AND_NL13.md#L86), where particular components map to a cycle, we need a replacement working on every graph of odd girth greater than $L$. The following reduction preserves that girth requirement and leaves the alphabet dimension as a variable. A short label list is an additional hypothesis.
 
 ## Exact replacement

@@ -23,3 +23,5 @@
 [Allocation checks](allocation.py) enclose the midpoint, occupancy, flow and weighted triple constants. They verify the one-letter reduction, pentagon controls, four heptagon witnesses and disjoint triple packings used in [the product test](../TRIANGLES.md). They use only the Python standard library.
 
 [Ball checks](balls.py) verify the local gains, spectral margins, two-clique covers, odd-walk projection, rotation bound and binary step reduction from [M99.71–77](../README.md#evidence). The exhaustive graph check is on five labeled vertices. No external packages are required.
+
+[Palette checks](palette.py) replay two physical assignments on all pairs of 160 words. [Pivot checks](pivot.py) verify the path counterexample, test the entropy identity numerically on both pentagon controls and the heptagon square, and enclose the prediction threshold by rational arithmetic. See [M99.78–81](../README.md#evidence).

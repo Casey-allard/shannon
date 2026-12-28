@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G16](G16-REVIEW.md) returned and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G17](G17-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
 
-**Live mechanism.** Split letters $0,2,4$ into labeled copies. A separation between two of these letters works only if the binary labels differ by an allowed step. No odd sum of at most $L$ steps may vanish. The [graph reduction](G16-REVIEW.md) and [binary replacement](BINARY.md) make the bounded odd cycle question equivalent to a uniform loss in this mixed code problem for some fixed $L$. The unsplit exterior is arbitrary. A mixed code with deficit $o(k)$ on $k$ split sites already proves theta sharpness by collapse.
+**Live mechanism.** [B77](PALETTE.md) proves that for every fixed odd cutoff the split-graph supremum equals the original capacity, with every pair covered. To seek a gain, allow confusable symbols in the palette construction. Fix a distinguished letter per site. [The projection identity](PIVOT.md) decomposes the log deficit into the cost of codes on the six-letter path, divergence of a noisy observation and a subtraction for uncertainty about the distinguished positions.
 
-**Next question.** Is there a fixed $C$ such that for arbitrarily large $L$, some allowed step set on at most $CL$ bits admits mixed codes with deficit $o(k)$ as $k\to\infty$? This asks for actual words and all pairs covered. A positive construction determines the capacity. A negative result for all $C$ would force superlinear label length in any escape as $L$ grows. It would still leave the unrestricted target open. Smaller lists already fail by [the odd trace and entropy inequality](BINARY.md). At linear size even the nonnegative theta test can be exact.
+**Next question.** Can a path code have $g(B)=o(m)$? [Prediction](PREDICTION.md) requires asymptotically uniform letter marginals yet at least 0.06532723 nats per site of prediction from earlier thinned endpoint bits, in any order. Conditional laws are constrained to a three-dimensional space on average. Test the remaining cosine direction. A positive uniform path gap forces linear ambiguity for every pivot choice at the theta rate. It excludes codes separating distinct zero sets by a zero, leaving the unrestricted ambiguity term to control.
 
-**Division of work.** Codex studies how covering every pair constrains the joint distribution of the labels, starting with the [within-label pairs](LABELS.md#the-remaining-cost) that already have a common assigned neighbor on every available axis. Ask Gemini for an adversarial construction that correlates step choices across axes while preserving all such pairs. Compare to [the conditional spectral criterion](FACE.md). Keep [independent selection at 2.8](RECIPROCAL.md) open.
+**Division of work.** Codex studies the compatibility of conditional endpoint biases in different reveal orders, using the fixed Gram and orthogonal output directions in (5). Give Gemini a separate adversarial task to construct a path code with the required dependence and verify (3) on its actual words. Changing the word Gram adaptively is unjustified unless the cross terms still cancel. Check both the [nine-word path square](PIVOT.md) and its products.
 
-**Decisions.** [B75](LABELS.md) rules out inferring short odd cycles from the assigned matrices and a small missing edge fraction. [B76](G16-REVIEW.md) excludes ordinary and nonnegative single-letter theta as uniform separators of the split graphs. Neither result excludes the prediction with the original sparse edge allowance. The verified corridor is unchanged.
+**Decisions.** Do not infer bounded odd cycles from rate. An arbitrarily slowly growing label budget suffices along a diagonal sequence. [Fixed linear dimension](G17-REVIEW.md) at each cutoff remains separate and cannot by itself decide strictness. [Independent selection at 2.8](RECIPROCAL.md) is also open. The verified corridor is unchanged.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -107,6 +107,10 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.75, written equivalence and threshold, B76.** [G16 review](G16-REVIEW.md) upgrades Gemini's sufficient split-graph condition to an exact mixed-capacity reduction. For either ordinary or nonnegative theta the split alphabet retains value $T$ exactly above the corresponding complementary threshold $1+\lambda$ (including equality). High odd girth permits this.
 - **M99.76, written duality.** [Minimizing spectral points](FACE.md) give an equivalent uniform test. Under sharpness a bounded-length theorem would require a second minimizing point distinct from theta.
 - **M99.77, written reduction and label constraint.** [Binary step sets](BINARY.md) suffice for the full supremum. The odd trace bound obstructs small label lists even when predicted by a low-entropy message. Linear bit length in $L$ suffices for the local SDP, with mixed codes still unresolved.
+- **M99.78, independently reviewed lift, B77.** [Palette assignment](PALETTE.md) adapts Steiner's recursion to prescribed physical separations. Every fixed odd-cycle cutoff preserves the true capacity, including $R_L=3$ and $\Lambda_L=\Theta(C_7)$ with an arbitrary exterior. [Exact finite replay](checks/palette.py).
+- **M99.79, checked G17 contribution and corrections.** [Gemini review](G17-REVIEW.md) gives a ternary slice estimate and an independent-label obstruction strengthened here to high probability. The proposed adjacency eigenvalue necessity and earlier literature premise fail.
+- **M99.80, independently reviewed projection and identity.** [Pivot decomposition](PIVOT.md) includes the exact ambiguity term and a nine-word counterexample to the stronger path count. [Checks](checks/pivot.py) cover all pivot rotations on the square and pentagon controls.
+- **M99.81, written rigidity and entropy bounds.** [Prediction](PREDICTION.md) includes a reviewer's fixed Gram perturbation, the adaptive measurement proof and a necessary positive prediction gain. [Rational margin](checks/pivot.py). Conditional cosine bias remains unresolved.
 
 ## Controls
 
@@ -146,6 +150,8 @@ python3 -B -W error checks/reset.py
 python3 -B -W error checks/parity.py
 python3 -B -W error checks/allocation.py
 python3 -B -W error checks/balls.py
+python3 -B -W error checks/palette.py
+python3 -B -W error checks/pivot.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.

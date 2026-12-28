@@ -1,5 +1,7 @@
 # What a bounded odd cycle theorem would imply about spectral points
 
+**Update.** [B77](PALETTE.md) proves the unrestricted target supremum equals the original capacity at every fixed cutoff. A fixed finite target is a different question.
+
 Write $C=C_7$ and use the split graph $H(G)$ and $\Lambda_L$ from [G16 review](G16-REVIEW.md). The issue with large exteriors is that $\Theta$ need not multiply over different inputs. The following argument uses multiplication only by an individual spectral point. It does not cancel a catalyst or interpolate two upper bounds, both pitfalls in [the earlier catalyst work](../../../docs/BREAKTHROUGHS.md).
 
 ## Dual form under sharpness

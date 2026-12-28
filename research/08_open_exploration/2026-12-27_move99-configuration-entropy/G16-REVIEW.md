@@ -1,5 +1,7 @@
 # An exact graph reduction for bounded length
 
+**Update.** [B77](PALETTE.md) proves the unrestricted target supremum equals the original capacity at every fixed cutoff. A fixed finite target is a different question.
+
 [Gemini G16](G16.md) proposed splitting three letters into fibers and a sufficient capacity implication. We allow the auxiliary graph to change with dimension, prove both directions, and classify exactly when ordinary theta detects a loss for a fixed graph. The classification also works for Schrijver's nonnegative variant.
 
 ## Split letters
