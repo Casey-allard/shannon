@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G14](G14-REVIEW.md) returned and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G15](G15-REVIEW.md) returned and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** Count the distinct prefixes of partners whose tails are confusable with one center. [Full erasure](PREFIX.md) on a prescribed block of size $k$ above the log deficit gives at least $(T-o(1))^k$ such prefixes with controlled gap counts at a typical center, where $T=\vartheta(C_7)$. At least $(TQ_{00}-o(1))^k$ can be selected pairwise independent under the equality hypothesis, with $TQ_{00}>2.54$. The same original code supplies every row. [Sparse resets](RESPONSE.md) also control layers of direct pairs in both [contact alternatives](LOCALIZED.md).
+**Live mechanism.** Assign every pair to one axis that separates it, preferring the exterior of a prescribed block whenever possible. For $k$ block axes and log deficit $\Delta=o(k)$, [one PSD matrix per axis](FLOWS.md) controls all seven slices for any such assignment. On all but $o(k)$ axes, in every triple of letters $a,a+2,a+4$, the assigned graph still has an [odd cycle](TRIANGLES.md) after deleting fewer than $(1/21-o(1))M$ words. This holds even after removing $Mk e^{o(k)}$ edges overall. These are written necessary conditions under sharpness.
 
-**Next question.** For $\Delta=o(k)$, $k=o(n)$ and a prescribed block, is $\alpha(S_x)\ge2.8^k$ for a $1-o(1)$ fraction of starts, with $S_x$ the good prefix support of [M99.62](PREFIX.md) at any fixed small tolerance? This would separate genuine neighborhoods from the [random sample](SAMPLING.md) ceiling below 2.783. A failing row of adequate mass must put exponentially little weight on tails with at most $1.5k$ changes. Use the common physical tails of many centers in that remaining regime. A positive answer calls for a simultaneous constraint across overlapping blocks. If false, identify how exterior choices hide prefix conflicts and test them against [the direct pair law](RESPONSE.md). This threshold alone cannot determine the capacity.
+**Next question.** For $\Delta=o(k)$ and $k=o(n)$, must there be a fixed odd length bound $L$ such that all but $o(k)$ axes still have an odd cycle of length at most $L$ in each triple after the same edge deletions? Use exterior-first assignments so adjacent vertices on the cycle have confusable tails. The [Stage 28 test](../../05_exact_theta_stages/stage28_direct_c7_attack/cycle3/S28_C3_3_ATLAS_CAP_AND_NL13.md#L109) uses cycles of large compatible slices. Here the vertices are individual words, with all assigned graphs drawn from one code. A triangle of words would give a common exterior box. A longer cycle need not.
 
-**Division of work.** Codex owns the simultaneous tail argument. Ask Gemini for an adversarial model of the long exterior case, separating a single abstract row from a family of genuine rows. Test the proposed inference on optimal pentagon powers using their own constants. Keep the [support-dependent comparison](G12-REVIEW.md) open.
+**Division of work.** Codex tests whether physical tail constraints force a short cycle, retaining the exact intermediate words. Ask Gemini for a construction with growing odd girth under sharpness, separating an abstract signed matrix from a real code. If short cycles are forced, test whether extensions can destroy every bounded length on a positive fraction of axes. If they can already be avoided, use the quantitative vertex deletion requirement across overlapping triples instead. Keep [independent selection at 2.8](RECIPROCAL.md) open.
 
-**Decisions.** [B72](PARITY.md) refutes direct transfer of the ambient two-step estimate. [Block mixtures](MIXTURE.md) preserve the obstruction conditionally in case B even on uniform input. Use [row estimates](ROWLAW.md) when retaining the intermediate codeword. The verified rate corridor is unchanged.
+**Decisions.** [B73](SUFFIX.md) makes all exterior boxes sparse while preserving neighborhood information. [B74](PRODUCT_COVER.md) defeats universal cheap covers. Even [cheap two-colorings](TRIANGLES.md) fail on powers of the 367-word witness. Those powers do not reach the theta rate. The verified corridor is unchanged.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -92,8 +92,19 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.60, independently reviewed conditional obstruction.** [Block mixtures](MIXTURE.md) can arrange A under sharpness. If B exists they also violate the transfer in B for uniform inputs, even after equalizing all data axes. Neither construction proves existence of B.
 - **M99.61, written proof with independent review of the layer and growing-count arguments.** [Compensated perturbations](RESPONSE.md) give a mixed Poisson law in both alternatives and concentration when both gap counts grow. Polarization adds a signed operator estimate.
 - **M99.62, independently reviewed written proof and selection lemma.** [Full erasure](PREFIX.md) gives a joint letter table, a second moment using the exact code identity and independent selection from projected neighborhoods. A common exterior box narrows the remaining regime.
+- **M99.63, independently reviewed written proof.** [Midpoints](MIDPOINT.md) force conditional entropy of two-step exterior separations. [G15](G15-REVIEW.md) independently obtained a weighted return bound. The review extends the weight, proves a stronger sign estimate and clarifies complete positivity.
+- **M99.64, independently reviewed conditional obstruction, B73.** [Translated suffixes](SUFFIX.md) preserve every neighborhood at box occupancy 36 and give variants at 14 and 13. Under sharpness, a cap of 13 is compatible both with excellent selection and with failure if it exists.
+- **M99.65, independently reviewed reduction.** [Reciprocal choices](RECIPROCAL.md) convert the 2.8 question into a capacity comparison on a graph of allowed neighborhoods. The one-letter control has a different threshold.
+- **M99.66, independently reviewed written proof.** [Assignment](ALLOCATION.md) gives exponential penalties for unused opposite letters and exponential partner counts by thinning. Words may use different local vectors with one common handle.
+- **M99.67, written proof from independent review.** [Signed corrections](BALANCE_COMPONENTS.md) bound total squared imbalance within the components of every assigned letter-pair graph.
+- **M99.68, independently reviewed written proof.** [PSD duality](FLOWS.md) forces small signed row errors simultaneously across the seven slices, even with sparse deletions. The induced matching lower bound costs at least $1.41613$ marks per axis per word asymptotically.
+- **M99.69, independently reviewed product obstruction, B74.** [Binary cells](PRODUCT_COVER.md) transfer a finite fractional covering problem to dense subcodes of products. Powers of the 367-word code force at least $692/367-o(1)$ marks per selected axis per word.
+- **M99.70, reviewed vertex argument and written product obstruction.** [Odd cycles](TRIANGLES.md) survive vertex deletions in each triple of slices. Independent review sharpened the coefficient to $1/21$. Ternary cells on the 367-word product force mean deletion cost at least $39/367-o(1)$ even after sparse exceptions. The length of the forced cycles remains open.
 
 ## Controls
+
+[Allocation checks](checks/allocation.py) verify the reciprocal example, constant margins, optimal pentagon controls, matching counts and 35 disjoint triple packings. None of the new implications assumes an improved multiplicative graph invariant or equality on the Haemers control.
+
 
 [Parity checks](checks/parity.py) verify the finite code, reduction, marked matrix and prefix masking identities, and enclose the spectral and profile margins. The new distance-three estimates are specific to seven letters. The trace and box bounds use the code identity, also valid on the pentagon controls. They presume no general product law or Haemers sharpness.
 
@@ -123,6 +134,7 @@ python3 -B -W error checks/heat.py
 python3 -B -W error checks/fiberstep.py
 python3 -B -W error checks/reset.py
 python3 -B -W error checks/parity.py
+python3 -B -W error checks/allocation.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.

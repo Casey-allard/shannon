@@ -19,3 +19,5 @@
 [Reset checks](reset.py) use the exact quadratic and cubic relations for the cycle constants, including every conditional slice of the pentagon square and nonlinear keyed fourth power. The sparse projective incidence check covers G13 at field size 37. The limiting laws are written proofs.
 
 [Parity checks](parity.py) verify the 36-word construction and reduced matrix at rational parameters, the marked gap-three path matrix, the prefix mask identity and the heptagon constant margins by rational enclosures. The asymptotic proofs are in [Parity](../PARITY.md), [Response](../RESPONSE.md) and [Prefix](../PREFIX.md).
+
+[Allocation checks](allocation.py) enclose the midpoint, occupancy, flow and weighted triple constants. They verify the one-letter reduction, pentagon controls, four heptagon witnesses and disjoint triple packings used in [the product test](../TRIANGLES.md). They use only the Python standard library.
