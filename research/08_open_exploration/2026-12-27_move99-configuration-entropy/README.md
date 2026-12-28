@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G11](G11-REVIEW.md) completed and checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [Gemini G12](G12-REVIEW.md) completed and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** [PATH](PATH.md) gives the exact pure norm. [PARTNERS](PARTNERS.md) forces both gap types on linear scales. [BRIDGE](BRIDGE.md) reduces strictness to exponential decay of a mixed matrix on a common code. [LEVELS](LEVELS.md) isolates its rows of moderate load. The near-theta condition is a subexponential deficit, so a fixed loss is insufficient.
+**Live mechanism.** Use [PERRON](PERRON.md) on exact maximizers of the norm for $Q=P^2/w$. Under equality the same weights must support every replacement inequality, low sensitivity to translations, an upper bound $T^{-k}+o(1)$ on the mass projecting to an independent set at typical fixed-size erasures, and a conditional transition law given by a row of $Q$ times a vector approaching the span of Fourier modes $0,\pm3$. The condition is on the whole starting word. [JOINTTYPE](JOINTTYPE.md) is the averaged two-endpoint restriction.
 
-**Next question.** Can an actual code reproduce its own mixed rows of moderate load? For fixed small $\epsilon,\delta>0$ seek exponential decay of $|C\cap E_\epsilon(C)|/|C|$ for $|C|\ge T^n e^{-\delta n}$. Start by splitting $C$ by one letter. Adjacent fibers have disjoint, mutually independent tails. Distance-two fibers need not. Track these same seven fibers across both steps of BRIDGE. A strict multiplicative loss would need to persist under iteration. If a local comparison fails, retain its extremal fiber pattern and check if it can recur at multiple depths.
+**Next question.** Can the seven local transition weights over one tail and the projected packing inequalities coexist on overlapping axes of an exact spectral maximizer? For a typical axis, form the graph on original labels joining equal or confusable projected tails. Seek an independent set of Perron mass above $1/T$ by a fixed margin using the conditional transition formula. This would contradict the [record-dimension estimate](PERRON.md). If one-axis data permit the bound, exhibit the surviving model and test compatibility of the same scores after erasing two overlapping blocks. An independent set selected separately at each center loses B68.
 
-**Division of work.** Codex owns the fiber comparison and integration. Give Gemini the proposed fiber inequality and ask for an extremizing family or a counterexample. [G11](G11-REVIEW.md) excludes the plain doubly nonnegative relaxation and a size-only proof for pure contacts. Use the pentagon product and keyed fourth power to stress any proposed loss. Use [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) separately for a constructive equality route.
+**Division of work.** Codex owns the score and packing comparison. Give Gemini a proposed inequality or a candidate model with the same shared weights and ask for a counterexample or exact dual check. Test the pentagon square and keyed fourth power. Keep [G12](G12.md) open on the full alphabet. [FIBERSTEP](FIBERSTEP.md) covers a missing letter. The one-letter sharp constant already fails in the square.
 
-**Decisions.** B53 excludes inexpensive wholesale avoidance. B67's pure obstruction is resolved by a two-sided nonnegative decomposition. B68 defeats optimizing the middle code per starting word even with the exact profile. The [density trap](LEVELS.md) rules out using the ambient number of moderate sites alone. A strict improvement would still require matching rates for an exact solution.
+**Decisions.** B69 rules out the clique-column proof on a full axis. B70 shows that predetermined rare events on fixed trees and excess over the minimum spectral moments cannot be forced on every rate-approaching sequence. Preserve exact extremality or use a code-dependent statistic. The verified rate corridor has not moved. A strict improvement would still need matching rates for an exact solution.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -72,6 +72,13 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.41, written proof.** [Mixed operator criterion](BRIDGE.md) and the failure of separate intermediate codes per pair were independently reviewed. The extension to a separate code per first endpoint still loses exponentially (B68).
 - **M99.42, written proof.** [Load ranges](LEVELS.md) exclude the exponential tails for a shared code. Ambient density allows many translated words and alone cannot contradict equality.
 - **G11, checked diagnostics.** [Gemini review](G11-REVIEW.md) supplies a relaxation witness at value one and a constant-composition obstruction without independence. [PATH](PATH.md) settles the general question left open in the reply.
+- **M99.43, written proof and checked Gemini contribution.** [One coordinate](FIBERSTEP.md) contracts by $0.977$ or $0.965$ with one missing letter. Full-alphabet clique columns cost exactly $w/2$ (B69). [G12 review](G12-REVIEW.md) extends the fractional coloring criterion to repeated tails and checks the square counterexample. The general ratio is open.
+- **M99.44, independently reviewed written proof.** [Differential estimate](TILT.md) forces the same $1.949^n$ partners per typical word to meet mixed-gap tests across many prescribed blocks under equality.
+- **M99.45, independently reviewed written proof.** [Signed profile](SIGNED.md) forces both signs of each gap and ties the two imbalances together. [Rational checks](checks/fiberstep.py) cover M99.43–45.
+- **M99.46, independently reviewed written proof.** [Joint table](JOINTTYPE.md) reduces the ordered letter frequencies to two complex parameters using a nonsymmetric perturbation and the two null modes.
+- **M99.47, independently reviewed written proof.** [Spectral moments](MOMENTS.md) give the sharp minimum exponential scale for all fixed real $p\ge1$ and the norm over sequences of any attainable rate. Worst cases are separate.
+- **M99.48, independently reviewed written proof.** [Fixed contact trees](WALKS.md) can meet the independent-coordinate tests simultaneously throughout rate-preserving subcodes. The threshold $aT$ is sharp (B70). This covers prescribed tests, not adaptive statistics of an exact optimizer.
+- **M99.49, independently reviewed written proof.** [Perron scores](PERRON.md) couple weighted replacement, translation stability, projected independence and the conditional law at one starting word. The projection estimate was sharpened by averaging translations directly.
 
 ## Controls
 
@@ -95,6 +102,7 @@ python3 -B -W error checks/cliques.py
 python3 -B -W error checks/observer.py
 python3 -B -W error checks/sweeps.py
 python3 -B -W error checks/heat.py
+python3 -B -W error checks/fiberstep.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
