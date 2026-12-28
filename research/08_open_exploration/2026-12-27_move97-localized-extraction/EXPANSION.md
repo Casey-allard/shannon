@@ -1,6 +1,6 @@
 # Retain the mixed pairs and measure the resulting overlaps
 
-**Status.** Open test for a sufficient condition. No change in the capacity bounds. This avoids the loss of deleting all mixed contacts proved in [the avoidance theorem](AVOIDANCE.md). It tracks sets of occupied cells after each expansion. The nonlinear full-line event depends on the evolving union and escapes B01’s fixed nonnegative volume test. The [Stage 26 entropy counterexample](../../05_exact_theta_stages/stage26_theta_c7/dual/cycle3_pointed_flow/ENTROPY_AND_PRIVATE_PAIRS.md) rules out adding initial one-axis entropy gains. Here the measured set changes at each step. B51 does not provide these simultaneous sets.
+**Status.** The proposed all-code and near-capacity tests are [refuted below](#a-construction-that-defeats-the-proposed-margin). The optimizer-only variant remains open. No change in the capacity bounds. This avoids the loss of deleting all mixed contacts proved in [the avoidance theorem](AVOIDANCE.md). It tracks sets of occupied cells after each expansion. The nonlinear full-line event depends on the evolving union and escapes B01’s fixed nonnegative volume test. The [Stage 26 entropy counterexample](../../05_exact_theta_stages/stage26_theta_c7/dual/cycle3_pointed_flow/ENTROPY_AND_PRIVATE_PAIRS.md) rules out adding initial one-axis entropy gains. Here the measured set changes at each step. B51 does not provide these simultaneous sets.
 
 ## A precise test
 
@@ -28,3 +28,24 @@ Run `python3 -B -W error checks/lines.py`. The recurrence stores the smallest cu
 | 8 | 12,143 | 0.571615 |
 
 At $q=5$ both the diagonal square and nonlinear keyed fourth power give exactly the pentagon threshold $1/2$. A strict universal odd-cycle margin fails. A separate set-based enumeration of all orders reproduced the minima through dimension five. The heptagon values only test the indicated sets. No trend, extremality of these scores, random comparison or universal graph invariant is claimed. The W32.3 and Haemers tests have the same limited scope as in [the avoidance proof](AVOIDANCE.md#controls-and-scope).
+
+## A construction that defeats the proposed margin
+
+**Result.** There are sequences approaching the actual capacity with minimum mean full-line fraction at least $3/4-o(1)$. This rules out a uniform margin below $b$ even on capacity-approaching sequences. It leaves an assertion restricted to exact optimizers unresolved. The construction uses [Stage 26 feedback concatenation](../../05_exact_theta_stages/stage26_theta_c7/dual/cycle3_pointed_flow/ENTROPY_AND_PRIVATE_PAIRS.md#a-feedback-concatenation-separates-unweighted-and-thermally-weighted-contacts) with a separate rotation and simultaneous covering argument. The mechanism is that a small component of a code can dominate the volume of an expanded union without any requirement that most of the words participate. The [separate subcode argument](SUBCODES.md) also handles deleting an exceptional component.
+
+**Bulk code.** Put $N=5m$ and use the [367-word code](../../../external/c7_proof_bundle/certificates/witness_k5_367.json) $B$ as a message alphabet of size $M$. Order the five-coordinate blocks. For every message prefix of length less than $m$, independently choose a uniform translation in $\mathbb Z_7^5$. At each step output the next symbol of $B$ shifted by the translation indexed by the preceding messages. First divergence occurs under a common translation, so any resulting set of $M^m$ words is a code.
+
+Fix a bulk expansion set $S$ of at least $N/4$ axes. Let $s_j$ count selected axes in block $j$. Rotate the blocks cyclically to begin just after a minimum partial sum of $s_j-5/4$ among lengths $0,\ldots,m-1$. The nonnegative total ensures that every rotated prefix of length $l$ has at least $5l/4$ selected axes, including prefixes that wrap. Write
+$$p_j=(2/7)^5(3/2)^{s_j},\qquad P_l=\prod_{j\le l} M p_j\ge\rho^l,\qquad \rho=M(2/7)^5(3/2)^{5/4}>1.$$
+
+**Coverage.** For a fixed point $z$ in the bulk let $X$ count messages whose expanded box contains $z$. Its expectation is $P_m$. Pairs of different messages sharing exactly $l$ initial symbols number at most $M^{2m-l}$. Up to divergence they use identical translations, at the divergence they share one translation and the joint hit probability is at most $p_{l+1}$. All later nodes on the two paths are distinct, so the later hit probabilities multiply. After normalization by $P_m^2$ the contribution is at most $1/(p_{l+1}P_l)$. Using $p_j\ge(2/7)^5$ and including the diagonal,
+$$\frac{\mathbb E X^2}{(\mathbb E X)^2}\le P_m^{-1}+\sum_{l=0}^{m-1}\frac{1}{p_{l+1}P_l}\le 1+(7/2)^5/(1-1/\rho)=:L.$$
+Cauchy–Schwarz gives hit probability at least $1/L$.
+
+**One family for every order.** Take $r=\lceil L(N\log14+1)\rceil$ independent trees for each of the $m$ cyclic rotations, using the rotation as the history order of its trees. For a particular $(S,z)$ the favorable rotation exists in this family and its failure probability is at most $e^{-r/L}$. There are at most $14^N$ pairs $(S,z)$. Thus one deterministic family covers the whole bulk after expanding *any* qualifying $S$. The rotation is chosen within the already fixed family. No code is selected after seeing the order.
+
+**Preserving rate.** Assign distinct headers from $\{0,2,4\}^h$, $h=\lceil\log_3(mr+1)\rceil$, to the trees and one more header to a maximum $N$-code. The union is independent by separation in the header. Its size is between $A_N$ and $A_{N+h}$, hence it approaches capacity. This is an existence proof, with no need to compute that maximum.
+
+In any order, by step $h+\lceil N/4\rceil$ at least $N/4$ bulk axes have expanded. Projection of the union onto the bulk is then surjective, so its volume is at least $7^N$. At most $h\log 7$ total log growth remains. The chord estimate bounds the sum of $1-f$ over subsequent steps by $h\log 7/\log(7/6)$. Earlier steps contribute at most one each. Dividing by $N+h$ gives the claimed lower bound on every order's mean. Finally $b<3/4$ follows from $t<10/3$ and $(21/20)^4>7/6$.
+
+**Scope.** The perfect pentagon controls above are unchanged. For $q=5$, even a diagonal base grows in this argument once the marked fraction exceeds $\log(5/(2\sqrt5))/\log(3/2)$, which is below $1/2$. This is consistent with the distinction between exact and near optimizers. The argument supplies no universal graph functional. Verify the arithmetic and a two-level independent translation example with `python3 -B -W error checks/feedback.py`.

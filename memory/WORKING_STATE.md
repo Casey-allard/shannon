@@ -27,13 +27,13 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M67–50:** `K_n^Gal` SEALED; `Conv 12/14`; `Thm 54-A1/A2, 55-A1, 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **Conv 10–11 · M24–49:** HALT `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0`; `B46/B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Obstructions.** [53 records](../docs/OBSTRUCTION_MATRIX.json), including finite positive results, conditional closures and diagnostic failures.
+- **Obstructions.** [54 records](../docs/OBSTRUCTION_MATRIX.json), including finite positive results, conditional closures and diagnostic failures.
 
 ## Five open questions and one closed question
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | [M97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) exact avoidance. Test overlap with all words retained. | Primary upper route |
+| **S1** | [M97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) B53 and B54. Exact optimizer case open. | Primary upper route |
 | **S2** | Asymptotics of three-color tracial NPA-2. The M95 test has $7<505^{1/3}<9$. | Open, secondary |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **S4** | Theta-tightness of the 49-vertex quotient is sufficient for equality. The reverse implication is unproved. | Equality route |

@@ -1,6 +1,6 @@
 # Shannon capacity of the seven-cycle
 
-**Current plan.** Determine the exact asymptotic capacity. Follow the [research board](docs/RESEARCH_BOARD.md), the active campaign linked there and the [continuation workflow](docs/SHANNON_WORKFLOW.md). Move 97 established the exact localized avoidance maximum and closed the original extraction proposal. Continue from the new overlap question. S4 remains the separate equality route.
+**Current plan.** Determine the exact asymptotic capacity. Follow the [research board](docs/RESEARCH_BOARD.md), the active campaign linked there and the [continuation workflow](docs/SHANNON_WORKFLOW.md). Move 97 established the exact localized avoidance maximum and closed the original extraction proposal. The overlap test fails for near-capacity codes. Continue from the exact-optimizer question. S4 remains the separate equality route.
 
 ## Historical strategy from 2026-12-23
 
