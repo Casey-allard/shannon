@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **58 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **59 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -39,7 +39,9 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 
 **B57.** [Ordinary quotient theta](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FACE.md) forces uniform letter marginals. Deleting one vertex gives at most $729/140$. [Retaining a shared check](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/SECTORS.md) restores physical marginal freedom on active positions. [All lengths admit a common positive bias](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/PRODUCT.md). [Equal treatment of residual shifts](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/BALANCE.md) would force uniformity. [Actual support graphs](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/SUPPORT.md) carry an additional rate constraint.
 
-**B58.** [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) separates typical random sets from near-rate configurations above the endpoint. Counting legal trajectories forces many potential directed contacts after partial relaxation. Whether they can activate together remains open.
+**B58.** [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) separates typical random sets from near-rate configurations above the endpoint. Counting legal trajectories forces many potential directed contacts after partial relaxation. See B59 for simultaneous activation.
+
+**B59.** [Shared guards](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/ACTIVATION.md) can switch on many contacts together after random thinning. [Adaptive partitions](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/SPLITTING.md) give a stronger necessary condition on a common near-rate state. The heptagon-specific contradiction remains open.
 
 ## Mandatory Calibration Quartet (`scripts/calibration_suite.py`)
 
