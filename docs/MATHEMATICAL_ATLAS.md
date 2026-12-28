@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **90 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **91 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -20,6 +20,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | Audited `d = 700` C23 lower checkpoint | `3.2588407547461085` | computer-assisted | [Stage 26 decision](../research/05_exact_theta_stages/stage26_theta_c7/integration/RESEARCH_DECISION.md) |
 | Cycle24A `d = 700` local update (500M+ side pairs) | `3.258840754748926697…` | `computer-assisted (exact)` | [`meshulam-scaling-and-c24a-d700`](../research/08_open_exploration/2026-12-19_meshulam-scaling-and-c24a-d700/) |
 | External row-dependent `d = 700` | `3.258840854198368...` | Historical Python replay and exact root interval | [December 17 record](../research/08_open_exploration/2026-12-18_founding_lab/checks/external_record/README.md) |
+| Champagne sixty-round partial code | `3.2588576710968` | external, exact replay | [Move 100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/EXTERNAL.md) |
 | Lovász theta upper bound $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$ | `3.3176672073940954` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
 | Complement Lovász bound $\vartheta(\overline{C_7}) = 1 + \sec(\pi/7)$ | `2.109916264174742...` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
 
@@ -48,6 +49,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 **B61.** [Grid construction](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/GRIDS.md) and [collision count](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TAGS.md) defeat every preassigned sublinear range of joint-mask tests at the true capacity. [Localized counting](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LOCAL.md) also bounds movement by the exterior support and the block size. Exact optimizers remain open.
 
 **B62.** [Parity switches](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/COVERS.md) require exponentially many valid products of per-label lists even when one product attains the limiting entropy. [Line menus](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LINES.md) count full assignments. [Couplings](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TRANSPORT.md) permit conflicts and lead to a sparse-list test on exact optimizers.
+
+**B91.** [Bounded continuation width](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SWITCH.md) at a positive density of cuts excludes theta even for nonperiodic schedules. [Partial codes](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/OCCUPIED.md) need positive occupancy there. [Prefix prediction](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/PREDICTION.md) removes the width assumption from the loss inequality. The unrestricted lower estimate for that loss is open.
 
 **B90.** [Greedy in a fixed order](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/ORDER.md) can cost only logarithmically even near capacity. [Mean conditional discrepancy](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/POSTERIOR.md) over all omitted axes determines the covering radius at sufficiently low noise. Any prescribed vanishing fraction of axes can be hidden.
 

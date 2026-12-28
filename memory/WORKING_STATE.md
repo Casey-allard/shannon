@@ -2,13 +2,14 @@
 
 _Updated 2026-12-28 UTC. [Research board](../docs/RESEARCH_BOARD.md) · [Atlas](../docs/MATHEMATICAL_ATLAS.md) · [Registry](../research/README.md)._
 
-## Ground Truth Corridor (Unchanged)
+## Audited bounds
 
 $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \to \infty} M_{\max}\!\big((\mathbb{R}/3.5\mathbb{Z})^n\big)^{1/n}$$
 
 - **Lean 4 lower bound:** `3.258840066218353` ([`ShannonC7/Main.lean`](../ShannonC7/Main.lean), 74 files, 20,010 thms, `0 sorry`).
-- **`d = 700` `C23` lower checkpoint:** `3.2588407547461085` (Cycle24A `3.258840754748926697…`; ext `3.258840854198368...`, not re-audited).
-- **Lovász theta upper:** `3.3176672073940954` (`vt(Cbar_7)=2.109916264174742...`; `F_0=1.5724165...`; `u_1=0.554958132`; log-gap `0.0178903521`).
+- **`d = 700` `C23` lower checkpoint:** `3.2588407547461085`.
+- **Champagne partial code:** [3.2588576710968](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/EXTERNAL.md) (replayed).
+- **Lovász theta upper:** `3.3176672073940954`.
 - **Status:** Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
 ## Key Verified Benchmarks (Snapshot)
@@ -27,13 +28,13 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M67–50:** `K_n^Gal` SEALED; `Conv 12/14`; `Thm 54-A1/A2, 55-A1, 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **Conv 10–11 · M24–49:** HALT `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0`; `B46/B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Obstructions.** [90 records](../docs/OBSTRUCTION_MATRIX.json), with scope and evidence.
+- **Obstructions.** [91 records](../docs/OBSTRUCTION_MATRIX.json), with scope and evidence.
 
 ## Five open questions and one closed question
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | [M99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) B58–90. Average over omitted axes. | Primary upper |
+| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) B91. Prefix prediction. | Primary upper |
 | **S2** | Asymptotics of three-color tracial NPA-2. The M95 test has $7<505^{1/3}<9$. | Open, secondary |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **S4** | [M98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) B56–57. Quotient rigidity. Fixed bias feasible under shared checks. Test induced support graphs. | Equality route |

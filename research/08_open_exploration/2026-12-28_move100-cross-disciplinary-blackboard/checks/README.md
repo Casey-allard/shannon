@@ -1,3 +1,17 @@
-# Independent checks
+# Reproduce the checks
 
-Standalone verifiers for this campaign's claims. A verifier shares no code with the scripts that produced the claim, runs with `python -B -W error`, and uses exact arithmetic or two solvers. Name each one after the claim it checks.
+Use the project CPU settings and run from the Move 100 directory. Python 3.10+ and NumPy suffice. The only download is pinned data, authenticated before parsing. The tests do not execute downloaded code.
+
+```sh
+set -e
+cert=$(mktemp)
+trap 'unlink "$cert"' EXIT
+curl -fsSL 'https://raw.githubusercontent.com/champagnej/c7-matching-9a/57c1bb18934af4b8b1a687f8e63d58e58edd6140/sixty/iter.json' -o "$cert"
+python3 -B -W error checks/cover.py "$cert"
+python3 -B -W error checks/sixty.py "$cert"
+python3 -B -W error checks/band.py "$cert"
+python3 -B -W error checks/trace_cover.py
+python3 -B -W error checks/prediction.py
+```
+
+[Cover](cover.py) checks the integer weights and inclusion. [Sixty](sixty.py) rebuilds the separation relations, mask counts and terminal weight of the outside construction. [Band](band.py) verifies the rational enclosure of the Fourier estimate and pentagon controls. [Trace](trace_cover.py) checks translation overlaps and the two sufficient lengths. Without the input, cover and band test only the parts independent of the external data. See [the review](../phase3_audit/REVIEW.md) for the proof scope.

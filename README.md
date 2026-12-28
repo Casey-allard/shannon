@@ -6,7 +6,7 @@ Research repository attacking the exact asymptotic Shannon capacity of $C_7$:
 
 $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \to \infty} M_{\max}\!\big((\mathbb{R}/3.5\mathbb{Z})^n\big)^{1/n}.$$
 
-**Certified corridor:** $3.2588407547461085 < \Theta(C_7) \le \vartheta(C_7) = 3.3176672073940954$ (Lean 4 pure-kernel lower bound: `3.258840066218353`). Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
+**Audited bounds.** $3.2588576710968 < \Theta(C_7) \le \vartheta(C_7) \approx 3.3176672073940954$. The lower endpoint comes from [our exact replay of Jason Champagne’s partial code](research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/EXTERNAL.md). Our Lean lower bound remains `3.258840066218353`. Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
 ---
 

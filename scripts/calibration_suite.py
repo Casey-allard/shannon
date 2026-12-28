@@ -19,6 +19,8 @@ import numpy as np
 # Exact certified ground-truth constants (through Stage 41, commit 3fae8c6)
 THETA_LOWER_LEAN = 3.258840066218353
 THETA_LOWER_C23 = 3.2588407547461085
+# Move 100, Champagne sixty-round partial code, audited outside Lean.
+THETA_LOWER_CHAMPAGNE = 3.2588576710968
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
 THETA_C5 = math.sqrt(5.0)
@@ -198,7 +200,7 @@ def run_selftest() -> dict:
         "vartheta_G27": round(v27, 10),
         "haemers_rank_G27": rank_I_minus_A,
         "c5_4d_nonlinear_keyed_flat_size": len(kf),
-        "corridor": [THETA_LOWER_C23, VARTHETA_C7],
+        "corridor": [THETA_LOWER_CHAMPAGNE, VARTHETA_C7],
         "w32_3_window": [round(W32_C7C_MIN, 10), round(W32_C7C_MAX, 10)],
     }
 

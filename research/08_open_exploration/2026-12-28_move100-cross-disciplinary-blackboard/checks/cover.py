@@ -39,7 +39,12 @@ def main():
         d = library(sys.argv[1])
         a = set().union(*d['seed'].values(), *(t for t in d['public'] if type(t[0]) is int))
         assert len(a) == 1017 and a <= allowed
-        print('PASS all 1017 external seed and public blocks covered')
+        touched = set()
+        for x in a:
+            axes = [[(x//p+d)%7*p for d in (-1,0,1)] for p in (1,7,49,343,2401)]
+            touched.update(map(sum, product(*axes)))
+        assert len(touched) == 7**5
+        print('PASS 1017 external blocks covered, no isolated addition')
     else:
         assert len(sys.argv)==1
         print('Supply iter.json to also verify external inclusion')
