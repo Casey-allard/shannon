@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. G30–32 returned. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G33](G33.md) active via agy on PID 41767. No Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
 
-**Capacity status.** No bound moved. Neither strictness nor equality is proved. [Move 97](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) rules out cheap deletion. [B89](CROSS.md) beats 0.2713 on the retained pair test, even with equal rows. Retire that ceiling.
+**Capacity status.** The interval is unchanged. [Move 97](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) rules out cheap deletion. [B89](CROSS.md) beats the 0.2713 pair ceiling. [B90](ORDER.md) defeats greedy in a predetermined order even near capacity. An order selected after seeing the code is a different question.
 
-**Live mechanism.** [Packing and covering](RADIUS.md) gives both directions for the exact value. Minimize the worst fraction of misses against arbitrary two-letter lists, over actual codes. Its limit rho gives Theta = (7/2) exp(-F7(rho)). Theta equality requires rho about 0.007926206. A proof rho >= 1/125 gives an upper below 3.316262. Determining rho exactly would determine capacity.
+**Live mechanism.** [Covering radius](RADIUS.md) determines capacity. [Leaving out one coordinate](POSTERIOR.md) recovers that same radius from the average discrepancy of its seven letter probabilities after weighting all other coordinates by random list matches. At the theta endpoint a dimension-independent positive lower bound is equivalent to strictness. At rational miss weight 1/313 a sufficient uniform threshold is 0.000205. No such proof exists here.
 
-**Next question.** For a uniform code, reveal coordinates in any order. Choose two letters, charge the [log loss](RADIUS.md#an-equivalent-sequential-test-with-an-exact-exponent) and downweight misses by 1/310 each time. Can actual separation force a total loss of at least epsilon times length on some path for every code, uniformly for large lengths? Any fixed positive epsilon suffices. Test whether the two least likely letters can maintain a positive mean deficit below 2/7. The optimal path may require a different policy. A relaxation admitting uniform fractional inputs has zero loss.
+**Next question.** Bound the average in POSTERIOR (1) using the fact that adjacent original slices have disjoint supports and their union is a code. On each ambient query line t is the smoothed mass divided by its line mean. Can the mean ratio of arithmetic to harmonic line means stay arbitrarily close to one at the theta endpoint? Test an inequality across intersecting lines. A designated axis or any prescribed vanishing fraction can be hidden. Invertibility gives strict finite positivity even on the pentagon, where the critical infimum is zero.
 
-**Division of work.** Codex owns the uniform estimate. Use Gemini for adversarial code families or an independent proof involving the same posterior updates. If testing a proposed constant, the minimax exponent is below 0.000554 by the verified lower rate. Keep the pentagon calibration at its own critical noise. Do not infer a capacity change from a single dimension, a poor policy or another necessary condition.
+**Division of work.** Codex owns the averaged estimate on genuine codes and the independent equality route. Gemini tests adversarial constructions. Require implications for the actual capacity or a demonstrated failure of the proposed mechanism. A fixed power, another scalar tilt or a posterior detached from an independent code cannot decide the infimum.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -179,6 +179,8 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.147, scope and direct test.** [Every-block counterexample and retained pair sum](CONTACT_CONTROL.md). Products of the 367-word witness satisfy the localized counts but contradict the proposed entropy ceiling. The slope distinguishes them. Shifted triples defeat the unrestricted sum. [Exact checks](checks/contact_control.py) and [G30 brief](G30.md). No capacity change.
 - **M99.148, counterexample.** [The shifted type construction](CROSS.md) has retained pair exponent above 0.27144 even with constant row sums. [Integer checks](checks/cross.py), [G31 audit brief](G31.md) and G30 assessment in the same note. B89 closes this universal 0.2713 ceiling.
 - **M99.149, written equivalence.** [Worst Hamming radius and sequential loss](RADIUS.md) recover the exact capacity from a packing problem and identify the 1/310 test. [G32](G32.md) audited the adjacent-list theorem. [Checks](checks/radius.py) cover arithmetic and finite identities. No bound changed.
+- **M99.150, B90.** [Fixed-order greedy](ORDER.md) can lose only logarithmically while another path loses more than 0.17 per site on the same near-capacity codes. Independently audited. [G33](G33.md) asks the stronger all-orders question.
+- **M99.151, written equivalence.** [One omitted coordinate](POSTERIOR.md) recovers the exact covering radius from an infimum of average conditional discrepancy. Independent audit of the identity. Prescribed sparse sets of axes can be hidden. [Rational checks](checks/posterior.py). No change in the interval.
 
 ## Controls
 
@@ -240,6 +242,7 @@ python3 -B -W error checks/flips.py
 python3 -B -W error checks/contact_control.py
 python3 -B -W error checks/cross.py
 python3 -B -W error checks/radius.py
+python3 -B -W error checks/posterior.py
 python3 -B -W error checks/exponent.py
 ```
 
