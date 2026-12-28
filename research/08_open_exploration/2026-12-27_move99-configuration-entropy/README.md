@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [Gemini G10](PRIVATE.md) completed and checked. No live Gemini or Wick assignment. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G11](G11-REVIEW.md) completed and checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** [M99.33](SWEEPS.md) characterizes positive endpoint configuration entropy by sustained replacement choices. [M99.34](PEELING.md) gives a quantitative contradiction test relative to the actual maximum $A_n$. At the Lovász rate an exponentially small fraction of changes can reduce the number of legal alternatives at every untouched label below any fixed positive exponent. [M99.35](LOAD.md) even permits substantial conflicts with previously chosen outputs.
+**Live mechanism.** [PATH](PATH.md) gives the exact pure norm. [PARTNERS](PARTNERS.md) forces both gap types on linear scales. [BRIDGE](BRIDGE.md) reduces strictness to exponential decay of a mixed matrix on a common code. [LEVELS](LEVELS.md) isolates its rows of moderate load. The near-theta condition is a subexponential deficit, so a fixed loss is insufficient.
 
-**Next question.** Can this loss of choices be forced on the heptagon, or must some label stay flexible in every reachable state? Start with the explicit test in PEELING. From some codes $U$ of size $A_n e^{-o(n)}$, seek a strategy offering $e^{0.1n}$ choices at each of $|U|e^{-0.004n}$ steps, each choice displacing at most $e^{0.003n}$ remaining originals, with mutually independent outputs. These constants would imply a log gap of $0.004$. They are a worked example of the general inequalities, not a required scale. First check supply at the empty history and identify which hypothesis would ensure it persists.
+**Next question.** Can an actual code reproduce its own mixed rows of moderate load? For fixed small $\epsilon,\delta>0$ seek exponential decay of $|C\cap E_\epsilon(C)|/|C|$ for $|C|\ge T^n e^{-\delta n}$. Start by splitting $C$ by one letter. Adjacent fibers have disjoint, mutually independent tails. Distance-two fibers need not. Track these same seven fibers across both steps of BRIDGE. A strict multiplicative loss would need to persist under iteration. If a local comparison fails, retain its extremal fiber pattern and check if it can recur at multiple depths.
 
-**Division of work.** Codex studies low-multiplicity neighborhoods on actual optimizers and the distinction in LOAD between many residual contacts and weighted coverage by a small set. Separate original pairs with a one outside the moved block from pairs inside one exterior fiber. Test whether the latter can account for suppression after the adaptive choices. Give Gemini a specific competing construction or inequality once this distinction yields a candidate. Check the [pentagon slice](PRIVATE.md) and the [B59 guards](ACTIVATION.md).
+**Division of work.** Codex owns the fiber comparison and integration. Give Gemini the proposed fiber inequality and ask for an extremizing family or a counterexample. [G11](G11-REVIEW.md) excludes the plain doubly nonnegative relaxation and a size-only proof for pure contacts. Use the pentagon product and keyed fourth power to stress any proposed loss. Use [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) separately for a constructive equality route.
 
-**Decisions.** B66 rules out initial private flexibility alone as a graph-independent argument. B67 rules out absorbing all the pure contacts by the current row average and coverage estimates. A failed parameter tuple or fixed block leaves the general test open. Keep [signed cliques](CLIQUES.md) as a stronger sufficient construction and [the unlabeled degree test](DISTANCE.md) separate. A strict gap still requires matching rates to settle the exact value.
+**Decisions.** B53 excludes inexpensive wholesale avoidance. B67's pure obstruction is resolved by a two-sided nonnegative decomposition. B68 defeats optimizing the middle code per starting word even with the exact profile. The [density trap](LEVELS.md) rules out using the ambient number of moderate sites alone. A strict improvement would still require matching rates for an exact solution.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -64,7 +64,14 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.33, independently reviewed written proof.** [Word sweeps](SWEEPS.md) recover each assignment by unique matching. Stationary entropy and adversarial choices give exact formulations of the endpoint configuration exponent.
 - **M99.34, independently reviewed written proof.** [First-eligibility decoding](PEELING.md) allows displacement of multiple originals, including newly enabled choices. A short terminal history gives an obstruction under equality. [Finite checks](checks/sweeps.py).
 - **M99.35, written proof.** [Weighted contacts](LOAD.md) force either many remaining neighbors or high load from the frozen outputs. On small exact exterior fibers this yields localized mixed partners for most shifts, with exceptions measured globally.
-- **M99.36, written proof.** [Pure contact estimate](PURE.md) allows simultaneous mixed pairs. The direct average estimate cannot pay for eliminating the large-fiber case (B67).
+- **M99.36, written proof.** [Pure contact estimate](PURE.md) allows simultaneous mixed pairs. The direct average estimate cannot pay for eliminating the large-fiber case (B67). Resolved for the pure estimate by M99.37–39 below.
+- **M99.37, independently reviewed written proof.** [Positive flow](HEAT.md) converts the path inequality into an exponential gap for arbitrary independent supports in the presence of mixed contacts. [G11](G11.md) asks for a blind independent derivation.
+- **M99.38, independently reviewed written proof.** [Balance](BALANCE.md) removes the small-fiber restriction for typical masked incidences. Both gap counts are extensive. A simultaneous fractional coupling and a sparse pool exist. The pool's internal tilted load is uncontrolled.
+- **M99.39, independently reviewed written proof.** [Exact pure norm](PATH.md) sharpens M99.37 and identifies the product extremizer. The full fair-mask matrix fails the same nonnegative factorization.
+- **M99.40, independently reviewed written proof.** [Partner counts](PARTNERS.md) give $1.975^k$ at deficit at most $0.018k$ and $2.093^k$ at deficit $o(k)$ with separate gap thresholds. Review corrected the full kernel ratio and second adjacency eigenvalue. [Rational checks](checks/heat.py) verify the constants in M99.37–40.
+- **M99.41, written proof.** [Mixed operator criterion](BRIDGE.md) and the failure of separate intermediate codes per pair were independently reviewed. The extension to a separate code per first endpoint still loses exponentially (B68).
+- **M99.42, written proof.** [Load ranges](LEVELS.md) exclude the exponential tails for a shared code. Ambient density allows many translated words and alone cannot contradict equality.
+- **G11, checked diagnostics.** [Gemini review](G11-REVIEW.md) supplies a relaxation witness at value one and a constant-composition obstruction without independence. [PATH](PATH.md) settles the general question left open in the reply.
 
 ## Controls
 
@@ -87,6 +94,7 @@ python3 -B -W error checks/faces.py
 python3 -B -W error checks/cliques.py
 python3 -B -W error checks/observer.py
 python3 -B -W error checks/sweeps.py
+python3 -B -W error checks/heat.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.

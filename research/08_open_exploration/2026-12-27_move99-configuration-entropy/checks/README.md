@@ -11,3 +11,5 @@
 [Projection check](observer.py) verifies the G09 construction and exhausts four-axis states to exclude a 26th label in [M99.31](../G09-REVIEW.md).
 
 [Sweep checks](sweeps.py) cover the pentagon construction, G10 collisions, matching recovery, adaptive prefixes, the numerical exponent example and one-axis pure-pair calculations. The stationary and weighted asymptotic proofs are in the [journal](../README.md#evidence).
+
+[Heat and partner checks](heat.py) verify the seven-point supports, mask coefficients, positive flow transfer, eigenvalue range and both partner thresholds with rational bounds. See [PATH](../PATH.md) and [PARTNERS](../PARTNERS.md) for the proofs. The same script bounds the [G11 type example](../G11-REVIEW.md) and the growth factor in [B68](../BRIDGE.md).
