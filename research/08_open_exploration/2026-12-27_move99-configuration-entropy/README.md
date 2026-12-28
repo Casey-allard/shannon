@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [Gemini G08](G08-REVIEW.md) complete and checked. No live Gemini or Wick assignment. The exact value of $\Theta(C_7)$ remains open. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
+**Owner.** Codex. [Gemini G09](G09.md) on the finite observer problem at 76cb2f00f, agy PID 70384, conversation 049f318d-a987-4400-8c64-60b81beef2bc. Verify status before resuming. No Wick research job. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
 
-**Live mechanism.** [M99.26](DISTANCE.md) lets us demand linear Hamming distance between every distinct pair of confusable options in a linear-block sparse-list witness. This includes every pair within a label. [M99.24](HILBERT.md) bounds the entropy cost of the list geometry. [B63](G08-REVIEW.md) excludes a test based on the typical distance of two draws conditioned on conflict.
+**Live mechanism.** [M99.29](CLIQUES.md) permits label-dependent directions. [M99.30](EXPANSION.md) reduces positive list rate to finding vertex-transitive induced word sets $S$ in unbounded dimensions with closed degree $D$, clique number $L$, $|S|/D\ge A_n e^{-o(n)}$, $D/L=e^{o(n)}$ and $L\ge e^{cn}$ for fixed $c>0$. Block permutation orbits suffice. Existence would give a contradiction to Lovász equality. Both strictness and the exact value remain open.
 
-**Next question.** Can a maximum code retain $A_n e^{-o(n)}$ labels with equal lists of $L\ge e^{bn}$ binary masks for fixed $b>0$, every distinct confusable pair at distance at least $\delta n$ for fixed $\delta>0$, and closed degree at most $Le^{o(n)}$? On each label allow arbitrary displacements on a common linear block. Construct such lists or prove an obstruction using the number of labels meeting the [forced faces](DISTANCE.md#a-sharper-form-of-the-list-target). The more general [degree and distance test](DISTANCE.md#exact-equivalence) needs no label structure.
+**Next question.** Can we construct the required sets from individual legal replacements? For a code $U$ of size $A_n e^{-o(n)}$ form $P_x=\{z:N(z)\cap U=\{x\}\}$. For an exact maximum each $P_x$ is a clique, since two separated members would replace one label by two. For arbitrary $U$ select cliques inside these sets containing $x$. Seek equal exponential sizes after retaining rate $P$ and mean other-list degree at most list size times $e^{o(n)}$. Every retained alternative must be tested against alternatives of the other labels.
 
-**Division of work.** Codex compares the number of contributing labels against list intersections on their forced faces. Separate faces too small for two masks from those that can carry many. Give Gemini a specific construction or competing inequality after checking the same primitives. Test proposed implications on the pentagon, the rare clique mixture and the seven-vertex supergraph in G08.
+**Division of work.** Codex studies the cost of making replacements private by removing competing labels, allowing coordinated deletions and recomputing the private sets. Test whether many private options alone force sparse interactions or admit dense counterexamples. Give Gemini the opposing construction once G09 is reconciled. Check the [B61 grids](GRIDS.md), [B63 mixture](G08-REVIEW.md) and pentagon controls.
 
-**Decisions.** A witness would prove strictness and still leave the exact value open. An obstruction to one list model must identify the property used. If all linear-block lists are excluded, the unlabeled test and the independent quotient support question remain distinct. Do not reuse a single common fair block, a large affine list, or a typical-pair argument as evidence for strictness.
+**Decisions.** The mean degree test suffices by deleting options above four times the mean and equalizing the surviving half-lists on at least half the labels. Necessity for some near-rate codes follows from M99.29(4). Failure for a particular maximum or a prescribed small block leaves the general test open. B64 excludes universal single-observer bounds. B65 excludes few translation orbits in the normalized version. Keep the [unlabeled test](DISTANCE.md) independent.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -55,6 +55,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.25, checked Gemini contribution and correction.** [G08](G08-REVIEW.md) independently gives the subcube threshold. A rare clique refutes the proposed converse using conditional pair distances. B63 retains both marginals and characterizes a positive slope via physical couplings.
 - **M99.26, written proof.** [Distance and degree](DISTANCE.md) gives an equivalent test for positive slope on actual sets relative to $A_n$. Sparse lists on linear blocks may be thinned to have linear minimum distance on all confusable pairs without losing their degree guarantee. The missing step is existence.
 
+- **M99.27, written proof.** [Observer geometry](OBSERVER.md) gives sharp exponential counts and a near-rate distance example with exponentially many one-point contributions (B64). [G09 brief](G09.md).
+- **M99.28, independently reviewed written proof.** [Joint laws](JOINT.md) characterize common-direction lists on codes attaining the limiting rate. They need not be subsets of prescribed maximum codes.
+- **M99.29, independently reviewed written proof.** [Clique criterion](CLIQUES.md) removes the input condition when directions may vary. A single sufficiently large clique in a transitive set of the required rate would suffice. Individual replacements need not compose.
+- **M99.30, written proof.** [Normalization and expansion](EXPANSION.md) allow matched degree and clique exponents and rule out few translation orbits in that normalization (B65). [Finite checks](checks/cliques.py).
+
 ## Controls
 
 The same counting proof works on $C_5$ with its own endpoint. The optimal square, its products and the nonlinear keyed fourth power can have small trajectory entropy. No argument here would contradict those codes. Three-step differences cannot be repaired by single positive bit changes on $C_7$ and do not occur on $C_5$. The method defines no new multiplicative graph invariant, makes no W32.3 complement claim and requires no identification of theta with the capacity of the Haemers graph. These are written proofs outside Lean. The unrestricted corridor is unchanged.
@@ -73,6 +78,7 @@ python3 -B -W error checks/profile.py
 python3 -B -W error checks/grids.py
 python3 -B -W error checks/lines.py
 python3 -B -W error checks/faces.py
+python3 -B -W error checks/cliques.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.

@@ -1,7 +1,7 @@
 # Synthesis Playbook — Open Seams & Cross-Angle Invention Protocol
 
 **Updated** 2026-12-28
-**Purpose:** Turn 63 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
+**Purpose:** Turn 65 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
 
 ---
 
@@ -31,7 +31,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S1` — Sharpness via actual sets or an entropy floor above $u_1$
 
-- [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) is primary. B63 defeats typical distances after conditioning on confusability. Test [distant conflicts with controlled degrees](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/DISTANCE.md) on actual sets and use the [polynomial bound](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/HILBERT.md) on lists. B61 and B62 still preclude rate-only sublinear tests and cheap product covers.
+- [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) is primary. Test [signed lists of individual replacements](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/CLIQUES.md) for low mutual conflict degree. The equivalent [normalized transitive sets](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/EXPANSION.md) must escape B64–65. The [unlabeled test](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/DISTANCE.md) remains separate.
 - [Move 97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) closes the cheap extraction target (B53). B54 rules out the proposed full-line margin on near-rate sequences. [B55](../research/08_open_exploration/2026-12-27_move97-localized-extraction/REPLACEMENT.md) excludes the two local replacement families as a sufficient repair. The optimizer-only case is open.
 - [Move 96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) proves a reduction to maximum weighted row sums on distinct words. At the M80 tuning, regularized tilted activity is exactly a multiple of the unconstrained energy exponent. It vanishes at the endpoint even for uniform laws.
 - **Target.** Bound $(H(p)+\log m_n(s))/n$ below by one positive constant for every global minimizer, every $n$ and one fixed nondegenerate interval in $(u_1,1)$. See the [interval argument](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md).
