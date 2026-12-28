@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G27](G27-REVIEW.md) returned and fails the conditional walk. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G28](G28-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
 
-**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary observed exterior ratios through 1.32. At arbitrary lengths assume loss per path site vanishes. [B86](HIDDEN_ENDPOINT.md) preserves decisions while [silences disperse](HIDDEN_TESTS.md) even inside class 1. Its actual loss is large. Instead take any word-selected endpoint set and increase its report probability from about 0.555 to 0.783. By [REPORT_GAIN](REPORT_GAIN.md) the full output must reveal at least 0.12834 additional nats per selected position up to the initial slack.
+**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary observed exterior ratios through 1.32. [Changing endpoint reports](REPORT_GAIN.md) at arbitrary lengths requires additional information about their locations. [B87](TAGGED_GROUPS.md) meets that comparison for a hidden endpoint and can even [balance small conditional marginals](BALANCED_TAGS.md). It predicts the unique silent site in ordinary groups before channel noise. [Redrawing those groups](SINGLETON_REDRAW.md) exposes a second cost, even with noisy predictions.
 
-**Next question.** Can this information increase coexist with the [posterior flag laws](PRODUCT_FLAGS.md)? First test B86 with arbitrary observed guards. In (2) those guards would have to reveal order km extra nats about the hidden locations when the endpoints always report. Bound the difference of conditional informations, keeping the same guards and word distribution. An upper estimate on either whole guard entropy or marginal flag leakage alone is insufficient.
+**Next question.** Can the extra observations pay this cost while preserving conditional thinning? In [the redraw inequality](SINGLETON_REDRAW.md) bound the sum of the information about a fresh report given the original lone silence and the decrease in information from remaining observations. A small predictor can lose the second term to richer observations. A large predictor can lose the first. Keep the observation channel fixed when changing the body law.
 
-**Division of work.** Codex seeks a word-side selection whose full-output information increase is too small, accounting for report changes that also change the flags. Give Gemini the opposite task of constructing a guard channel hiding the flags and supplying the required address information at both report probabilities. Check any candidate against [conditional marks](THINNING.md) and [class walks](ACTIVE_WALK.md). Do not infer stability of positions from a stable decision. Even an observed exterior gap leaves unrestricted ambiguity open.
+**Division of work.** Codex tests the full conditional report density under changes inside ordinary groups, including correlations across groups. Give Gemini the opposing task of adding information about the fresh draw to the [tag construction](G28-REVIEW.md) without leaking the hidden bit or spoiling the mark test. Check the original physical cost before accepting any probabilistic construction. A result limited to this decision circuit leaves general posterior flags open. Even an observed exterior gap leaves unrestricted ambiguity open.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -162,6 +162,13 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.132, B86 construction.** [Hidden endpoint](HIDDEN_ENDPOINT.md) gives exact word-side flag probabilities, posterior and mark tests on designated rows of separated codes with large loss. Signed subtraction prevents false all-report groups.
 - **M99.133, B86 scope.** [Body tests](HIDDEN_TESTS.md) include class-conditioned redraw on arbitrary silent sets and predetermined disjoint changes on the path and body through one fifth of the group width. The silent guards are excluded from these tests.
 - **M99.134, written inequality.** [Changing report probabilities](REPORT_GAIN.md) requires at least 0.12834 additional nats of location information per selected endpoint up to slack. Forcing reports exposes B86 even with low-information guards. General informative guards remain open. [Field and finite checks](checks/hidden_endpoint.py).
+- **M99.135, written inequality.** [Address lists](ADDRESS_LIST.md) charge an observer for failing to predict the missing site in ordinary groups without seeing their reports. The bound telescopes over addresses with correlated extra observations.
+- **M99.136, G28 review.** [Gemini](G28-REVIEW.md) rules out mask-only information even at complete overwrite under the mark condition. A positive splitting of the free input law permits informative site tags.
+- **M99.137, B87 construction.** [Tagged groups](TAGGED_GROUPS.md) meet the exceptional address test at every report probability with the same data generated before any reports. Independent derivations agree on the splitting. The two versions balance different lists. Neither supplies a low-loss code.
+- **M99.138, written inequality.** [Tag cost](TAG_COST.md) detects an exponential conditional letter imbalance when the original announcements are common labels.
+- **M99.139, B87 correction.** [Balanced tags](BALANCED_TAGS.md) retain singleton prediction and reference marks while hiding in conditional input marginals through one twentieth of the group width.
+- **M99.140, written inequality.** [Rare reports](RARE_REPORTS.md) charge the original and corrected uniform tags an exponential amount in the width, allowing compensation by a decrease in conditional information from additional observations.
+- **M99.141, written inequality.** [Singleton redraw](SINGLETON_REDRAW.md) applies beyond the two constructions. The original position is uniform among fresh silences. Account for both the extra prediction of the fresh report and the change in residual information. [Rational margins and finite controls](checks/tags.py).
 
 ## Controls
 
@@ -216,6 +223,9 @@ python3 -B -W error checks/pair_gates.py
 python3 -B -W error checks/hidden.py
 python3 -B -W error checks/success.py
 python3 -B -W error checks/matching.py
+python3 -B -W error checks/walk.py
+python3 -B -W error checks/hidden_endpoint.py
+python3 -B -W error checks/tags.py
 python3 -B -W error checks/exponent.py
 ```
 

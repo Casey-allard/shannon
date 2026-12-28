@@ -45,3 +45,5 @@
 [Matching checks](matching.py) verify the heptagon margins, a matching partition derivative and error estimate, tuple repetition and load bounds, the two-list error allowance, and the silent projection and redraw costs with rational arithmetic.
 
 [Walk checks](walk.py) cover the interpolation, repeated visits and class mask. [Hidden endpoint checks](hidden_endpoint.py) verify the signed heptagon identity, parity likelihood moments, contraction margins, entropy identities and endpoint information constants.
+
+[Tag checks](tags.py) verify the positive split, tag posterior and singleton redraw by direct enumeration, rational exponential margins and a finite change of law.
