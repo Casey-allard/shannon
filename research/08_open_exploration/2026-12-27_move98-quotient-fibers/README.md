@@ -4,7 +4,7 @@ Started 2026-12-27 local time. Active. [Board](../../../docs/RESEARCH_BOARD.md) 
 
 ## Current decision
 
-**Owner.** Codex. [G02](G02.md) is an independent read-only construction attempt via agy, started from 056a0cd7e, conversation `501e2f9f-caa4-405b-99d4-73747f79f534`. Check its status before any reassignment. No Wick jobs.
+**Owner.** Codex. No active Gemini or Wick jobs. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth. [Evidence](#evidence) · [Reproduction](#reproduction)
 
 **Last result.** [Product construction](PRODUCT.md) settles all six B57 tests. One parity permits fixed positive bias in every length for the theta relaxation. [Exact shift equations](BALANCE.md) exclude equal treatment of the six nonzero residual shifts at any biased letter. The gap is realizing actual words at the required rate.
 
@@ -30,9 +30,9 @@ Started 2026-12-27 local time. Active. [Board](../../../docs/RESEARCH_BOARD.md) 
 - **M98.8.** [Quotient face](FACE.md) with exact rank and deletion certificates. A separate Codex reviewer derived the quantitative weighted stability estimate. Codex verified the finite ranks, constructed the positive spectrum and adapted the Stage 26 argument to all powers.
 - **M98.9.** [Sector projection](SECTORS.md) and the affine dimension for arbitrary check subgroups. An independent Codex review verified the extension and sharpened the statement to prescribed physical marginals and weights. The all-length necessity and six-mode reduction are written derivations by Codex. M98.10 settles the limiting amplitude question.
 
-- **M98.10.** [All-length theorem](PRODUCT.md). Codex constructed the telescoping extension with mixing weight up to $1/50$ for any number of active letters and any linear check system. The proof uses the unique shift on quotient edges. It gives no code.
+- **M98.10.** [All-length theorem](PRODUCT.md). Codex constructed the telescoping extension with mixing weight up to $1/50$ for any number of active letters and any linear check system. The proof uses the unique shift on quotient edges. It gives no code. Codex closed the independent [Gemini G02](G02.md) attempt after deriving the general theorem. G02 supplied no verdict. Do not repeat that construction request.
 - **M98.11.** [Residual shift balance](BALANCE.md). An exploratory numerical search for a nonnegative extension motivated treating nonzero shifts alike. [Exact elimination](checks/balance.py) rules out that premise at nonzero bias. Entrywise nonnegativity alone remains unresolved.
-- **M98.12.** [Induced graph estimate](SUPPORT.md). A weighted bound and a converse obstruction to uniform extraction on some subset. The exponential-growth question is open.
+- **M98.12.** [Induced graph estimate](SUPPORT.md). A weighted bound and a converse obstruction to uniform extraction on some subset. The exponential-growth question is open. A separate Codex reviewer checked M98.10–12 at [f85cb6371](https://github.com/Casey-allard/shannon/commit/f85cb6371) including sector normalization, exact elimination and the weighted estimate. These are written proofs with finite checks, outside Lean.
 
 ## Reproduction
 
