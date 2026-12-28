@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G19](G19-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G20](G20-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
 
-**Live mechanism.** [The path theorem](TERMINAL.md) covers unobserved exteriors. With fixed pivots and observed exterior, a vanishing gap would force [two conditional product laws](PRODUCT_FLAGS.md). [B79](CLIQUE_COST.md) and [the parity example](PARITY_FLAGS.md) show why flag statistics alone are insufficient. A coefficient below two in the [channel inequality](EXPONENT.md) would rule out escape. Exponent $7/4$ works on every square and on conditional trees of such blocks. This forces a linear information cost for covering the outside code by these trees.
+**Live mechanism.** A uniform [channel exponent](EXPONENT.md) below two would prove the observed-exterior gap. [Product tests](PRODUCT_TESTS.md) now work on arbitrary codes. [B80](GRAM_MENU.md) rules out a short shared list of exact Gram dominations. The full inequality is equivalent to [regular report incidences](RECTANGLES.md) having $G\ge\delta A$ with an absolute $\delta>0$. [Joint tilts](JOINT_TILT.md) and [two posterior words](PAIRED_REPORTS.md) show that an escape must lose almost all $A$ by restricting which endpoint subsets report, with $\log b=o(A)$ for $b$ endpoints.
 
-**Next question.** Does [EXPONENT (1)](EXPONENT.md) hold for some common $1<c<2$ on every physical code, including arbitrary correlated nonnegative output tests? Target the Schur condition (4). The first unresolved case in a recursive argument is confusable branches separated by overlapping suffix codes. A separate choice of test for each slice does not establish a common certificate. The unrestricted contradiction still requires an additional implication even if the observed-exterior gap follows.
+**Next question.** Can an exponentially sparse family of reports at each word still occupy a fraction $e^{-o(A)}$ of the common slice of two words drawn independently given a uniform report, in mean log loss? Start at [PAIRED_REPORTS (1)](PAIRED_REPORTS.md). Keep the shared endpoint coordinates dependent on the report. A uniform lower bound by a positive fraction of $A$ on the expected pair cost in the balanced regime would settle the exponent question. Even that leaves a further implication needed on unrestricted near-theta codes.
 
-**Division of work.** Codex derives compatibility conditions on suffix certificates from simultaneous separation of all seven fibers. Give Gemini an adversarial task to force failure by a family whose required exponent approaches two, with exact input weights and a checked ratio. A single failure at $7/4$ only changes that candidate. If no universal exponent is possible, use (3) to study the particular conditional ensembles arising from the randomized edge labels. Preserve the independent [2.8 selection](RECIPROCAL.md) question.
+**Division of work.** Codex studies restrictions of the same report family across overlaps of posterior word pairs, keeping the actual separation and output degrees. Ask Gemini for a balanced regular adversary to the pair-cost lower bound. Require $r,l,n$, the mean pair cost, $A,G$, and the exact separation check. If the pair cost can be small at large $G$, locate the loss in the unused collision mass or word pairs with no common selected report. A counterexample to the universal exponent needs $G/A$ tending to zero. Preserve the independent [2.8 selection](RECIPROCAL.md) question.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -121,6 +121,13 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.91, obstruction B79.** [Clique cost](CLIQUE_COST.md) is exact for arbitrary randomized block labels on the ideal law. [Physical parity construction](PARITY_FLAGS.md) approaches the two conditional laws with expensive silent guards. These statistics cannot exclude physical codes without the rate cost.
 - **M99.92, independently reviewed reduction.** [Smaller exponent](EXPONENT.md) would imply a fixed-pivot observed-exterior gap. The edge label comparison isolates where a strict gain would be spent.
 - **M99.93, exact finite certificates.** [One coordinate](checks/flags.py) and [all 595 square signatures](checks/exponent.py) pass at $7/4$. [Conditional trees](EXPONENT.md#consequence-for-any-putative-escape) then require an exponential cover on the terminal scale. No general tensor extension proved.
+- **M99.94, checked Gemini observations.** [G20](G20-REVIEW.md) gives a scalar obstruction through exponent 1.57 and the dual uniform-code formula. The proposed second-order surjectivity and vanishing absolute projection-loss arguments do not follow.
+- **M99.95, independently reviewed proof.** [Product tests](PRODUCT_TESTS.md) admit a common exponent below two on every physical code, by a seven-vector stability argument. Gemini found a related fixed-ratio proof. [Rational checks](checks/product_tests.py).
+- **M99.96, written consequence.** [Report correlations](REPORT_COST.md) quantify the information required even after approximating the output law by a product mixture with a latent label.
+- **M99.97, independently reviewed obstruction B80.** [Gram lists](GRAM_MENU.md) require exponential count times cost already on partially specified reports, even with convex mixing.
+- **M99.98, independently reviewed equivalence.** [Regular rectangles](RECTANGLES.md) suffice for the full correlated-test problem by joint type classes. The exact target is a linear comparison at report cost $A$.
+- **M99.99, independently reviewed proof.** [Joint letter and report tilt](JOINT_TILT.md) bounds the sum of marginal distortions for arbitrary changed channel laws. Near escape forces endpoint balance and the correct mean reporting rate.
+- **M99.100, written proof and finite replay.** [Two posterior words](PAIRED_REPORTS.md) force at least logarithmic slack in the balanced regime and isolate the loss on common endpoint subsets. [Checks](checks/product_tests.py).
 
 ## Controls
 
@@ -167,6 +174,7 @@ python3 -B -W error checks/pivot.py
 python3 -B -W error checks/terminal.py
 python3 -B -W error checks/menus.py
 python3 -B -W error checks/flags.py
+python3 -B -W error checks/product_tests.py
 python3 -B -W error checks/exponent.py
 ```
 

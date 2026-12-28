@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **79 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **80 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -48,6 +48,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 **B61.** [Grid construction](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/GRIDS.md) and [collision count](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TAGS.md) defeat every preassigned sublinear range of joint-mask tests at the true capacity. [Localized counting](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LOCAL.md) also bounds movement by the exterior support and the block size. Exact optimizers remain open.
 
 **B62.** [Parity switches](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/COVERS.md) require exponentially many valid products of per-label lists even when one product attains the limiting entropy. [Line menus](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LINES.md) count full assignments. [Couplings](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TRANSPORT.md) permit conflicts and lead to a sparse-list test on exact optimizers.
+
+**B80.** [Product tests](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/PRODUCT_TESTS.md) pass separately. [Shared Gram lists](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/GRAM_MENU.md) have exponential cost. [Regular incidences](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/RECTANGLES.md) and [posterior pairs](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/PAIRED_REPORTS.md) retain correlated reports.
 
 **B79.** [Flag laws](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/PRODUCT_FLAGS.md) admit a [costly physical realization](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/PARITY_FLAGS.md). [Randomized labels](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/CLIQUE_COST.md) attain the ideal budget. [Channel exponent](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/EXPONENT.md) below two would suffice for the observed-exterior gap.
 
