@@ -1,5 +1,7 @@
 # Marginal rigidity and a necessary prediction gain
 
+**Update.** [M99.83](TERMINAL.md) proves the uniform path gap. [G18](G18-REVIEW.md) separates the earlier necessary conditions from the full entropy estimate.
+
 Use [PIVOT](PIVOT.md) notation. Suppose path codes $B$ have $m\to\infty$ and $g(B)=o(m)$. For $X$ uniform on $B$, let $Z$ report each endpoint independently with probability $u$. The two tests below separate unconditional and conditional information. All logs are natural.
 
 ## Fixed coordinates

@@ -1,5 +1,7 @@
 # A binary observation and the cost of identifying one letter
 
+**Update.** [M99.83](TERMINAL.md) proves the uniform path gap. [G18](G18-REVIEW.md) separates the earlier necessary conditions from the full entropy estimate.
+
 [B77](PALETTE.md) preserves the rate of an inner code, so rearranging its independent symbols cannot supply a rate increase. Try using confusable letters inside palettes. Distinguish zero at each coordinate, rotating first if desired. In a first model, words with different zero sets must be separated somewhere **by a zero**. Within each fixed zero set use any code on the remaining six-letter path. Here is a restriction on that model and an exact correction for arbitrary codes.
 
 ## Projection inequality

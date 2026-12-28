@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G17](G17-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G18](G18-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
 
-**Live mechanism.** [B77](PALETTE.md) proves that for every fixed odd cutoff the split-graph supremum equals the original capacity, with every pair covered. To seek a gain, allow confusable symbols in the palette construction. Fix a distinguished letter per site. [The projection identity](PIVOT.md) decomposes the log deficit into the cost of codes on the six-letter path, divergence of a noisy observation and a subtraction for uncertainty about the distinguished positions.
+**Live mechanism.** The [six-letter gap](TERMINAL.md) is proved with an arbitrary ordinary exterior. For every near-theta code, on every block with deficit sublinear in its size, [short lists](LISTS.md) cannot recover which positions equal their chosen pivots from the block reports. For [independent uniform pivots](RANDOM_PIVOT.md) the obstruction holds even given all exterior reports. [B78](MENUS.md) rules out a cheap universal decoder on products. These are necessary conditions, not a contradiction.
 
-**Next question.** Can a path code have $g(B)=o(m)$? [Prediction](PREDICTION.md) requires asymptotically uniform letter marginals yet at least 0.06532723 nats per site of prediction from earlier thinned endpoint bits, in any order. Conditional laws are constrained to a three-dimensional space on average. Test the remaining cosine direction. A positive uniform path gap forces linear ambiguity for every pivot choice at the theta rate. It excludes codes separating distinct zero sets by a zero, leaving the unrestricted ambiguity term to control.
+**Next question.** With fixed pivots and observed exterior, can $g_+=o(m)$ in [ACTIVITY_FLAGS](ACTIVITY_FLAGS.md)? A sequence would require at least 0.018 nats per path position of entropy in the active flags even given the true word and path reports. Test whether a second independent exterior observation of the same word can change enough flags while the endpoint posteriors remain near zero or $p/u$. A uniform gap strengthens the fixed-pivot theorem. To prove strictness still requires an incompatible consequence on unrestricted codes.
 
-**Division of work.** Codex studies the compatibility of conditional endpoint biases in different reveal orders, using the fixed Gram and orthogonal output directions in (5). Give Gemini a separate adversarial task to construct a path code with the required dependence and verify (3) on its actual words. Changing the word Gram adaptively is unjustified unless the cross terms still cancel. Check both the [nine-word path square](PIVOT.md) and its products.
+**Division of work.** Codex analyzes the conditional distributions of two exterior observations with a common input, retaining the information cost in (1). Give Gemini a separate adversarial task to realize flag disagreement on physical mixed codes at small $g_+$. Require a direct gap calculation. Check the ordinary path square, the [G18 mixture](G18-REVIEW.md), deterministic exterior zeros and the keyed pentagon before generalizing.
 
-**Decisions.** Do not infer bounded odd cycles from rate. An arbitrarily slowly growing label budget suffices along a diagonal sequence. [Fixed linear dimension](G17-REVIEW.md) at each cutoff remains separate and cannot by itself decide strictness. [Independent selection at 2.8](RECIPROCAL.md) is also open. The verified corridor is unchanged.
+**Decisions.** Never condition on a report-dependent clique choice and then reuse the original channel for free. The [palette theorem](PALETTE.md) precludes bounded odd cycles from rate alone. Preserve the independent [2.8 selection](RECIPROCAL.md) question. The verified corridor is unchanged.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -111,6 +111,12 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.79, checked G17 contribution and corrections.** [Gemini review](G17-REVIEW.md) gives a ternary slice estimate and an independent-label obstruction strengthened here to high probability. The proposed adjacency eigenvalue necessity and earlier literature premise fail.
 - **M99.80, independently reviewed projection and identity.** [Pivot decomposition](PIVOT.md) includes the exact ambiguity term and a nine-word counterexample to the stronger path count. [Checks](checks/pivot.py) cover all pivot rotations on the square and pentagon controls.
 - **M99.81, written rigidity and entropy bounds.** [Prediction](PREDICTION.md) includes a reviewer's fixed Gram perturbation, the adaptive measurement proof and a necessary positive prediction gain. [Rational margin](checks/pivot.py). Conditional cosine bias remains unresolved.
+- **M99.82, checked Gemini construction.** [G18 review](G18-REVIEW.md) realizes the marginal and prediction tests on actual lower-rate path codes. The true gap stays positive.
+- **M99.83, independently reviewed core argument and explicit constants.** [Terminal block theorem](TERMINAL.md) proves a uniform linear path gap with an arbitrary unobserved exterior. The proof varies the observation law on a final block and compares two conditional entropy estimates. [Rational checks](checks/terminal.py).
+- **M99.84, written corollary.** [Successful lists](LISTS.md) transfer the gap to exponentially unlikely recovery of the pivot pattern even with exponentially small positive list rate.
+- **M99.85, product obstruction B78.** [Menus](MENUS.md) allow the whole word to choose its pivots and pattern. Even this decoder requirement fails on dense subsets of two product families. [Integer check](checks/menus.py) covers every nonempty block.
+- **M99.86, independently reviewed argument.** [Random pivots](RANDOM_PIVOT.md) give at least $0.0035k-\Delta/20$ nats of ambiguity even with all exterior reports. Rare-success proof and [rational checks](checks/terminal.py).
+- **M99.87, written conditional result.** [Activity flags](ACTIVITY_FLAGS.md) account for the cost of choosing cliques after observing the exterior. Vanishing gap would require linear entropy from resampling those reports. The fixed-pivot observed-exterior gap remains open.
 
 ## Controls
 
@@ -152,6 +158,8 @@ python3 -B -W error checks/allocation.py
 python3 -B -W error checks/balls.py
 python3 -B -W error checks/palette.py
 python3 -B -W error checks/pivot.py
+python3 -B -W error checks/terminal.py
+python3 -B -W error checks/menus.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.

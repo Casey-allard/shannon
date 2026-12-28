@@ -25,3 +25,5 @@
 [Ball checks](balls.py) verify the local gains, spectral margins, two-clique covers, odd-walk projection, rotation bound and binary step reduction from [M99.71–77](../README.md#evidence). The exhaustive graph check is on five labeled vertices. No external packages are required.
 
 [Palette checks](palette.py) replay two physical assignments on all pairs of 160 words. [Pivot checks](pivot.py) verify the path counterexample, test the entropy identity numerically on both pentagon controls and the heptagon square, and enclose the prediction threshold by rational arithmetic. See [M99.78–81](../README.md#evidence).
+
+[Terminal checks](terminal.py) enclose the entropy and posterior constants by rationals and replay the final-block law change numerically on a path code and its square. [Menu checks](menus.py) bound all nonempty blocks on two heptagon witnesses by integer arithmetic. The [theorems](../README.md#evidence) are written outside Lean.
