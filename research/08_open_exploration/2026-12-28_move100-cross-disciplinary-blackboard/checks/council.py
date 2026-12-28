@@ -162,3 +162,11 @@ for x, y in product(range(7), repeat=2):
     counts.append(count)
 assert sorted(counts) == [2]*35+[4]*14
 print("All 49 derivative graphs replayed with two shared checks")
+
+assert all((i, i) in shifts for i in range(7))
+assert shifts[2, 2] == -1 and shifts[5, 5] == 1
+lift = [(u, (j+2*u) % 7, (j+3*u) % 7)
+        for j, u in product(range(7), repeat=2) if (2*j+u) % 7 < 2]
+assert len(lift) == 14
+assert all(any(dist(a, b) > 1 for a, b in zip(x, y)) for x, y in combinations(lift, 2))
+print("G50 diagonal clique, binary changes and 14-word lift verified")

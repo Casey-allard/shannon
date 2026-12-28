@@ -2,7 +2,7 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](G50.md) active via agy on component switching. No Wick research assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50 review](phase3_audit/G50.md) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
@@ -87,6 +87,7 @@
 - **M100.67.** [Cross-track decision and rounding](phase3_audit/COUNCIL.md). [Variable checks](phase1_moves/LOCAL_CHECKS.md) give an exact construction criterion for linear fibers and a component criterion with two checks. The matching control separates rank on a whole set from rate after extraction.
 - **M100.68, B105.** [Balanced types and short cycles](phase1_moves/CYCLES.md). Exact types can cost linear rank on entire products. Local integration extracts at negligible rate loss under a short-cycle condition. [Controls](checks/council.py).
 - **M100.69.** [Systematic encoding](phase1_moves/SYSTEMATIC.md). A translation cover normalizes the full local-space problem at the endpoint. Quadratic outputs with affine check matrices reduce to a linear physical code. Counting centers extends the reduction to sparse midpoint sets. Independent computer science review covered both entries. [Finite replay](checks/council.py).
+- **M100.70.** [G50 review](phase3_audit/G50.md). One-sided local checks already obey the characteristic-seven rank ceiling. The diagonal clique disproves the suggested polynomial cost for growing rank. [Replay](checks/council.py).
 
 ## Reproduction
 
