@@ -235,7 +235,13 @@ if [ "${#FILES[@]}" -eq 0 ]; then
   exit 1
 fi
 
-TMP_DIR="$(mktemp -d)"
+# Stage 1 rejects generated audit files anywhere under the source root.
+# Keep TMPDIR for Lake and other work even when it points at repo scratch.
+tmp_base="$(cd "${TMPDIR:-/tmp}" && pwd -P)"
+case "$tmp_base/" in
+  "$REPO_ROOT_REAL/"*) TMP_DIR="$(mktemp -d "$HOME/.shannon-axioms.XXXXXXXX")" ;;
+  *) TMP_DIR="$(mktemp -d)" ;;
+esac
 chmod 700 "$TMP_DIR"
 trap 'rm -rf "$TMP_DIR"' EXIT
 

@@ -1,10 +1,10 @@
-# Lower-Bound Frontier Research Report — Shannon Capacity of the 7-Cycle (`Tracks L1–L4`, M1 `TandonLower`, M7 `ParityPeakLower` & M9 `W2BLower`)
+# Lower-bound research report for the Shannon capacity of the 7-cycle
 
 **Milestones:** `M4_LowerFrontier` (`FrontierLower.lean`), Stretch `PortfolioLower.lean`, Milestone `M1 LowerFrontier` (`TandonLower.lean`), Milestone `M6.1/M7` (`ParityPeakLower.lean`, `Pow6Lower.lean`), Milestone `M9_W2BCertification` (`W2BLower.lean`)  
 **Target Graph:** 7-Cycle `SimpleGraph.cycleGraph 7` ($C_7$)  
-**Lean 4 Certified Lower Bound (Pure Kernel):** `3258838151461088 / 1000000000000000` (`3.258838151461088`, exact downward truncation at $d = 660$ in `ShannonC7/W2BLower.lean`, exported via `ShannonC7/Main.lean`)  
+**Current Lean lower bound.** [Wave26Lower](../../ShannonC7/Wave26Lower.lean) proves `3258840066218353 / 1000000000000000` (`3.258840066218353`, exact downward truncation at dimension 340). [Main](../../ShannonC7/Main.lean) exports `c7_shannonCapacity_sandwich` and `c7_lower_hierarchy_w26`.
 **Trusted Computing Base:** Pure Lean 4.32.2 kernel (`{propext, Classical.choice, Quot.sound}` only — zero `sorry`, zero `admit`, zero `native_decide`, zero `Lean.ofReduceBool`)  
-**Open-Problem Status:** The exact value of $\Theta(C_7)$ remains open; a strict interval of width `0.058829...` remains between our certified lower bound `3.258838151461088` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$.
+**Status.** The exact capacity remains open. The sections below document the earlier milestones through W2B.
 
 ---
 

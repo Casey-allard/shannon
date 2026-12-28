@@ -12,7 +12,7 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_w25 : ℝ) / (ShannonC7.c7_lower_den_w25 : ℝ) ≤
+    (ShannonC7.c7_lower_num_w26 : ℝ) / (ShannonC7.c7_lower_den_w26 : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich

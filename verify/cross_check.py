@@ -163,6 +163,12 @@ REQUIRED_AUDIT_AXIOM_DECLS = REQUIRED_MAIN_AXIOM_DECLS + (
     "ShannonC7.c7_lower_w2b_gt_parity_peak",
     "ShannonC7.c7_lower_w2b_sharp",
     "ShannonC7.c7_lower_hierarchy_w2b",
+    "ShannonC7.c7_lower_num_w26",
+    "ShannonC7.c7_lower_den_w26",
+    "ShannonC7.shannon_capacity_c7_lower_w26",
+    "ShannonC7.c7_lower_w26_gt_w25",
+    "ShannonC7.c7_lower_w26_sharp",
+    "ShannonC7.c7_lower_hierarchy_w26",
 )
 
 # ---------------------------------------------------------------------------
@@ -3247,6 +3253,17 @@ def extract_main_bounds(
 
     if "c7_lower_num" not in found or "c7_lower_den" not in found:
         main_src, _ = read_lean_source_strict(main_lean_path)
+        if main_src and "import ShannonC7.Wave26Lower" in main_src:
+            wave_path = main_lean_path.parent / "Wave26Lower.lean"
+            keys = ("c7_lower_num_w26", "c7_lower_den_w26")
+            wave = _extract_static_bounds_from_file(wave_path, keys=keys) if wave_path.is_file() else {}
+            if not all(key in wave for key in keys):
+                return False, "MISSING_WAVE26_BOUNDS", {"path": str(wave_path)}
+            return True, "OK", {
+                "c7_lower_num": wave[keys[0]],
+                "c7_lower_den": wave[keys[1]],
+                "source": "static_wave26_lower_lean",
+            }
         w2b_path = main_lean_path.parent / "W2BLower.lean"
         if w2b_path.is_file() and main_src is not None and "W2BLower" in main_src:
             w2b_found = _extract_static_bounds_from_file(
