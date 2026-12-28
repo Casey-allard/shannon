@@ -90,6 +90,7 @@ for _ in range(len(graph)):
 assert set(value) == seen
 assert value[full] == max(value.values()) == 0
 assert min(value.values()) == value[1] == -10
+assert value[15] == -6 and value[3] == -8  # axis and three-point segment
 for s in states:
     for t, cost in moves(s):
         assert value[canon(t)] >= value[s]+cost
@@ -101,3 +102,27 @@ sums = {tuple(sum(b*x for b, x in zip(word, row)) % 7 for row in zip(*cols))
 assert len(sums) == 32
 print("Width two:", len(states), "orbits,", sum(map(len, graph.values())),
       "edges, potential [-10,0], 32 distinct binary sums")
+
+# G52. Verify both zero-weight cycles and the minimum-split obstruction.
+def plus(s, x, y):
+    assert (x % 7, y % 7) not in s
+    return {((i+x*t) % 7, (j+y*t) % 7) for i, j in s for t in (-1, 0, 1)}
+
+
+def splits(s):
+    return {(sum((a*x+b*y) % 7 == 0 for x,y in s),
+             len({(a*x+b*y) % 7 for x,y in s})) for a,b in points[1:]}
+
+
+square = set(product(range(7),repeat=2))
+d = (0,1,6)
+s3 = plus(set(product(d,repeat=2)),2,1)
+s4 = plus(s3,1,-2)
+other = plus(s3,1,3)
+assert plus(s4,3,3) == plus(other,3,-1) == square
+assert square-s4 == set(product((3,4),repeat=2))
+assert square-other == {(3,6),(4,1)}
+assert splits(s3) == {(7,5),(3,7),(5,7)}
+assert splits(s4) == {(7,7),(5,7)}
+assert (7,5) in splits(plus({p for p in s4 if sum(p)%7 in d},3,3))
+print("G52 zero-weight cycles and split obstruction verified")

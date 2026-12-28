@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five notes on C₇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.5 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:5vw 20px}h1{font:clamp(36px,7vw,64px)/1.05 Georgia,serif;margin:18px 0}small{letter-spacing:.12em;font:bold 12px monospace}p{max-width:680px}section{border-block:1px solid #9ea8a2;padding:20px 0;margin-top:24px}.row{display:grid;grid-template-columns:2em repeat(5,1fr);align-items:center;gap:6px;text-align:center;margin:7px 0}select,.note,.gap{padding:.5em 0;font:600 1.1em system-ui;text-align:center;border-radius:6px;background:white;border:1px solid #a4b6b4;color:inherit;min-width:0;width:100%}.note{background:#154a54;color:white;border-color:transparent}.gap{font:500 1em monospace;border-color:transparent;background:#e7e9e4}.good{background:#f1bb56;font-weight:bold;color:#1d3635}.labels{font:14px monospace}.play{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}button{background:#154a54;color:white;border:0;border-radius:30px;font:bold 14px system-ui;padding:12px 17px;cursor:pointer}button:nth-child(n+2){background:#e0e9e5;color:#143942}button:hover{filter:brightness(.94)}.lit{outline:3px solid #cb6620}#msg{font-weight:600}code{font-size:.93em}footer{font-size:14px;color:#395259}select{cursor:pointer}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:380px;margin:12px 0}.board span{display:grid;place-items:center;aspect-ratio:1;font-size:13px;border-radius:4px}.blocked{background:#dde4df}.pass{background:#154a54;color:#fff}.corner{background:#f1bb56}h2{font:32px Georgia,serif;margin-top:34px}.pair{display:flex;gap:24px;flex-wrap:wrap;align-items:center}.pair>*{flex:1 1 250px}
+</style>
+<main>
+<small>SHANNON RESEARCH &nbsp; / &nbsp; C₇</small>
+<h1>Five notes, 343 melodies</h1>
+<p>Choose the first three notes in each row. The last two are calculated. Gold marks a gap of at least two scale steps, enough to distinguish the melodies in C₇.</p>
+<section>
+<div class="row labels"><span></span><span>x</span><span>y</span><span>z</span><span>u</span><span>v</span></div>
+<div class="row" id="a"><b>A</b></div><div class="row" id="b"><b>B</b></div>
+<div id="g" class="row"><b>Δ</b></div>
+<div class="play"><button id="listen">▶ Play A then B</button><button id="up">B = A up one step</button><button id="pair">Random pair</button></div>
+<p id="msg" role="status"></p>
+</section>
+<p>Number C D E F G A B from 0 to 6. The two ending notes are <code>u = −x − y − 3z</code> and <code>v = −2x − 4y − z</code>, both modulo seven.</p>
+<p>Raise every starting note by one. The fourth note rises by two scale steps and the fifth stays put. Try wrapping from B to C.</p>
+<h2>Which pairs separate?</h2>
+<div class="pair"><div class="board" id="board" aria-label="Signed differences of a across columns and b down rows"></div>
+<div><p>For the two ending notes alone, use coordinates <code>a = u + 3v</code> and <code>b = −3u + v</code> modulo seven. The board compares two endings by their signed differences.</p>
+<p>Light cells are the 23 differences that can arise from confusable starts. Dark cells and the four gold corners separate the endings in the quotient graph.</p>
+<p id="cell"></p></div></div>
+<footer>Audio uses a C major scale. Distances count circular scale steps, so B and C are neighbors regardless of octave. The graph models a rule for errors, not human hearing. <span id="check"></span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), names="CDEFGAB", mod=n=>(n%7+7)%7;
+const encode=([x,y,z])=>[x,y,z,mod(-x-y-3*z),mod(-2*x-4*y-z)];
+const gaps=(a,b)=>a.map((n,i)=>Math.min(mod(n-b[i]),mod(b[i]-n)));
+const phrase=n=>[Math.floor(n/49),Math.floor(n/7)%7,n%7];
+let context, timers=[], out;
+function stop(){
+  timers.forEach(clearTimeout); timers=[];
+  if(out)out.disconnect();
+  document.querySelectorAll(".lit").forEach(x=>x.classList.remove("lit"));
+}
+for(const id of ["a","b"])for(let i=0;i<5;i++){
+ const item=document.createElement(i<3?"select":"span");
+ if(i<3){
+  item.setAttribute("aria-label","Phrase "+id+" note "+(i+1));
+  for(const name of names)item.add(new Option(name));
+  item.onchange=draw;
+ }else item.className="note";
+ el(id).append(item);
+}
+function setRow(id,v){v.forEach((n,i)=>el(id).children[i+1].selectedIndex=n)}
+function notes(id){return encode([...el(id).querySelectorAll("select")].map(s=>s.selectedIndex))}
+const board=el("board"), axis=[-3,-2,-1,0,1,2,3];
+function addCell(text,cls,id){
+ const item=document.createElement("span");item.textContent=text;item.className=cls;
+ if(id)item.id=id;board.append(item);
+}
+addCell("b / a","");
+for(const x of axis)addCell(x,"");
+for(const y of axis){
+ addCell(y,"");
+ for(const x of axis){
+  const a=Math.abs(x),b=Math.abs(y),bad=a<=2&&a+b<=3;
+  addCell(bad?"·":"✓",bad?"blocked":a*b===9?"corner":"pass","cell"+x+","+y);
+ }
+}
+function draw(){
+ stop();
+ for(const id of ["a","b"])for(let i=3;i<5;i++)el(id).children[i+1].textContent=names[notes(id)[i]];
+ const [u,v]=notes("a").slice(3),[U,V]=notes("b").slice(3);
+ const signed=n=>mod(n+3)-3, dx=signed(U-u+3*(V-v)),dy=signed(-3*(U-u)+V-v);
+ for(const cell of board.children)cell.style.boxShadow="";
+ el("cell"+dx+","+dy).style.boxShadow="inset 0 0 0 3px #d85a11";
+ el("cell").textContent="Your pair lands at ("+dx+", "+dy+"). This test concerns possible starts. The five-note comparison above checks the actual melodies.";
+ const diff=gaps(notes("a"),notes("b"));
+ el("g").innerHTML="<b>Δ</b>"+diff.map(d=>'<span class="gap '+(d>=2?'good':'')+'">'+d+'</span>').join("");
+ const indices=diff.flatMap((d,i)=>d>=2?[i+1]:[]);
+ el("msg").textContent=indices.length?"Separation at "+(indices.length==1?"position ":"positions ")+indices.join(", ")+".":"The two melodies are identical.";
+}
+el("up").onclick=()=>{setRow("b",notes("a").slice(0,3).map(x=>mod(x+1)));draw()};
+el("pair").onclick=()=>{let n=Math.floor(Math.random()*343);setRow("a",phrase(n));setRow("b",phrase((n+1+Math.floor(Math.random()*342))%343));draw()};
+el("listen").onclick=async()=>{
+ context??=new AudioContext();await context.resume();stop();out=context.createGain();out.connect(context.destination);
+ for(const [j,id] of ["a","b"].entries())notes(id).forEach((n,i)=>{
+   const wait=2.5*j+.42*i+.04, t=context.currentTime+wait, cell=el(id).children[i+1];
+   const osc=context.createOscillator(), env=context.createGain();
+   osc.frequency.value=440*2**(([0,2,4,5,7,9,11][n]-9)/12);
+   env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(.14,t+.02);env.gain.exponentialRampToValueAtTime(.0001,t+.39);
+   osc.connect(env).connect(out);osc.start(t);osc.stop(t+.4);
+   timers.push(setTimeout(()=>cell.classList.add("lit"),wait*1000),setTimeout(()=>cell.classList.remove("lit"),wait*1000+380));
+ });
+};
+setRow("a",[0,2,4]);el("up").click();
+let count=0;
+for(let i=0;i<343;i++)for(let j=0;j<i;j++){
+ if(!gaps(encode(phrase(i)),encode(phrase(j))).some(d=>d>=2))throw Error("Separation failed");
+ count++;
+}
+el("check").textContent=count.toLocaleString("en-US")+" pairs checked on this device.";
+</script>
+</html>
