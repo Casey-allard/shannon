@@ -82,4 +82,4 @@ $$
 \frac1{A_n}\sum_x\log |L_x|
 \le\frac{H(\pi)+\log((7/2)^r/A_r)}{\beta}.
 $$
-In particular a class with every binary assignment legal costs at least $\log(A_r/(7/3)^r)$ in negative log fraction. The cheap partition of the grids is unavailable for exact optimizers on growing blocks. General assignments need not form one product of lists, as [orbit 467](MASKS.md) illustrates. The cost of describing their union remains open.
+In particular a class with every binary assignment legal costs at least $\log(A_r/(7/3)^r)$ in negative log fraction. The cheap partition of the grids is unavailable for exact optimizers on growing blocks. General assignments need not form one product of lists, as [orbit 467](MASKS.md) illustrates. The [cover obstruction](COVERS.md) shows that describing the union by valid products can have positive cost even at the correct entropy.

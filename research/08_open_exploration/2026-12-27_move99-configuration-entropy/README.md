@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [G05](G05-REVIEW.md) complete. [G06](G06.md) via agy PID 51649, conversation 0c37e978-8703-4f98-a2e5-e5809058391d at 7a18dad9f is pending. Check its independent counting argument against [M99.16](TAGS.md). No Wick jobs. The exact value of $\Theta(C_7)$ is open. Keep the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md) available.
+**Owner.** Codex. [G06](G06-REVIEW.md) and [G07](G07.md#checked-outcome) complete and checked. No live Gemini or Wick assignment. The exact value of $\Theta(C_7)$ remains open. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
 
-**Live mechanism.** [B61](GRIDS.md) defeats the private-cell test and any preassigned sublinear range of partition tests using the rate alone. [Localized counting](LOCAL.md) controls blocks growing faster than the total log deficit. Focus on exact optimizers. Their [exterior projections](LOCAL.md#replacing-the-ambient-outside-bound) distinguish a genuine loss of rate from slack introduced by projecting the support.
+**Live mechanism.** [B62](COVERS.md) excludes covering every assignment cheaply by independent lists. [Line counting](LINES.md) determines the full entropy for two alternatives, but a fixed pair supplies at most one bit per word. [M99.21](TRANSPORT.md) allows conflicts and needs no cover. Measure the maximum conditional entropy of one physically confusable output given another with the same marginal law.
 
-**Next question.** For exact optimizers of size $A_n$, can one force a block $J$ of growing length $r$ with positive movement entropy per axis and per word, while $\log(\vartheta(Y_J)/A_{n-r})\le o(r)$? Here $Y_J$ is the induced graph on the words outside $J$. Allow a partition of entropy $o(r)$ with a common $J$. An affirmative theorem along a sequence contradicts equality by M99.17. First study the tradeoff between the number of coordinated assignments and the size of compatible lists on the same projected support.
+**Next question.** On a sequence of exact maximizers, can we retain $A_n e^{-o(r)}$ labels on a growing block of $r$ axes and find $L\ge e^{cr}$ distinct masks per retained label with closed degree at most $Le^{o(r)}$ at every option? Require $\log(\vartheta(Y_J)/A_{n-r})\le o(r)$ on the exterior support, automatic under equality for linear blocks. A proof for some fixed $c>0$ contradicts equality. This would still leave the exact value to determine.
 
-**Division of work.** Codex examines how to cover the assignment family by products of compatible lists and charge their multiplicity. Use orbit 467 and its powers to distinguish counting one product from counting the whole family. Check exact-optimizer hypotheses on the pentagon controls and the heptagon square and cube. G06 concerns the grid model only.
+**Division of work.** Codex studies the [degree condition](TRANSPORT.md#a-precise-geometric-target) on actual options. First separate contacts with only one-step and two-step differences by which bit pairs they forbid. Seek label-dependent lists that suppress those contacts while retaining positive entropy. Fair independent masks on all axes fail exponentially. Require any proposed construction to explain the pentagon controls. Use Gemini for a blind construction or an adversarial check of a specific new implication.
 
-**Decisions.** If many products are necessary, retain correlations across different assignments. If few suffice, use the [list volume bound](LOCAL.md#a-direct-ceiling-for-independently-compatible-lists) and study when its projection count can be sharp. A cheap partition freeing every mask as in the grids is impossible on exact optimizers. A strict gap alone would still leave the exact value open.
+**Decisions.** A sparse family on a subset of labels with subexponential loss suffices, even if no complete assignment uses those options. If all lists of a proposed form have excess degree, identify the exact source of that degree and retain the obstruction. If the full target is impossible independently of equality, return to the quotient support test. B53 rules out deleting every potential contact and B61 precludes a preassigned sublinear test based on rate alone.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -44,6 +44,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.15, written construction independently reviewed.** [Grids](GRIDS.md) put directed seven-cycles through every label on every triple of data axes. Deleting $D_0$ words exposes at most $14D_0$ extra private cells after any joint move. The cost in root rate vanishes.
 - **M99.16, written proof independently reviewed.** [Counting simultaneous assignments](TAGS.md) defeats every partition test up to any prescribed sublinear scale along a sequence at the true capacity. A code-dependent larger block exposes the same construction. B61 records the order of quantifiers. [Finite component checks](checks/grids.py).
 - **M99.17, written proof.** [Localized count](LOCAL.md) replaces the ambient dimension in the counting error by the number of axes moved. Independent review checked the interpolation and supplied the finite refinement and exterior theta version. The compatible-list ceiling is a separate written corollary. The count of correlated choices on exact optimizers remains open.
+- **G06 review.** [Checked refinement](G06-REVIEW.md) of M99.16 for the abstract model. The coefficient on log inverse density is sharp by a checksum. The dense error estimate has a scale qualification.
+- **M99.18, written proof independently reviewed.** [Line counting](LINES.md) gives a variational formula for full assignments on powers of any fixed partitioned alphabet. With two alternatives and both uniform assignments legal, the exact answer in bits is the width outside directed cycles divided by the label count. [Gemini G07](G07.md#checked-outcome) independently proved the binary path answer of one half even with the edge constraints removed.
+- **M99.19, counterexample independently reviewed.** [Parity construction](COVERS.md) and [physical switches](checks/lines.py) refute the small product cover on powers of a maximum base. B62 distinguishes the size of a cover from the count of arrays.
+- **M99.20, written bounds.** [Projection inequality](LINES.md#a-projection-inequality-for-arbitrary-alphabets) and [square application](COVERS.md#a-sharper-square-estimate-from-the-physical-kernel). Independent review supplied the operator argument and sharper upper bound. The square has 0.1 bit per word per copy on either single axis and between 0.2 and 0.289 on both together. These are movement entropies on a fixed alphabet.
+- **M99.21, written proof independently reviewed.** [Conditional transport](TRANSPORT.md) turns the existence of high-entropy mask laws with little additional conditional entropy under confusable couplings into an equivalent sparse-list question. The finite inequality rules out fair masks on all axes at the known rate. Forcing the sparse lists on optimizers is open.
 
 ## Controls
 
@@ -61,6 +66,7 @@ python3 -B -W error checks/activation.py
 python3 -B -W error checks/masks.py
 python3 -B -W error checks/profile.py
 python3 -B -W error checks/grids.py
+python3 -B -W error checks/lines.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
