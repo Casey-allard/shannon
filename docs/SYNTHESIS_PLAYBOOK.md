@@ -1,7 +1,7 @@
 # Synthesis Playbook — Open Seams & Cross-Angle Invention Protocol
 
 **Updated** 2026-12-28
-**Purpose:** Turn 55 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
+**Purpose:** Turn 56 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
 
 ---
 
@@ -51,7 +51,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S4` — $\vartheta$-Tightness of the 49-Vertex Quotient Graph $Q_H$ & High-$d$ Lower Bounds
 - **Branch:** Equality / Lower ($\Theta(C_7) = \vartheta(C_7)$)
-- [Move 98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) allows partial cosets. Test whether a common parity permits a support with exponentially small relative independence. Dense fibers already require near-full fractional Haemers rank in characteristic seven.
+- [Move 98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) allows partial cosets. [B56](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/EXTRACTION.md) requires exponential trellis width in every order for a single parity to permit exponentially small relative independence. Use the simultaneous graph representation for the unrestricted problem. Dense fibers already require near-full fractional Haemers rank in characteristic seven.
 - **Exact statement:** $Q_H$ has $\vartheta(Q_H) = \vartheta(C_7)^3/7 \approx 5.216755$ and exact $\alpha(Q_H^2) = 21$. Determine whether $\Theta(Q_H) = \vartheta(Q_H)$ (which proves $\Theta(C_7) = \vartheta(C_7)$ one-way). Separately, verify or extend row-dependent substitutions beyond `d=700` (`3.2588407547461085`).
 - **Least falsifier:** Any sub-$\vartheta(Q_H)$ multiplicative bound kills $\Theta(Q_H) = \vartheta(Q_H)$ **only** (it does **not** prove $\Theta(C_7) < \vartheta(C_7)$, because the implication is strictly one-way: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$); conversely, $\alpha(Q_H^k)^{1/k} \to \vartheta(Q_H)$ settles $\Theta(C_7) = \vartheta(C_7)$ outright.
 - **Starter artifacts:** [`PHASE9_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) · [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md).

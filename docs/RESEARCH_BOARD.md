@@ -23,7 +23,7 @@ Read the [campaign evidence map](CAMPAIGN_EVIDENCE.md) for the 228 earlier campa
 
 ## Current blackboard
 
-**Move 98.** [The partial-coset criterion](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) allows adjacent quotient words if the occupied parameters avoid a specific shift. At average density $e^{-o(n)}$, the induced support must have fractional Haemers value within a subexponential factor of its size over the field of seven elements. No new numerical bound follows yet.
+**Move 98.** [The partial-coset criterion](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) allows adjacent quotient words if the occupied parameters avoid a specific shift. At average density $e^{-o(n)}$, the induced support must have fractional Haemers value within a subexponential factor of its size over the field of seven elements. [B56](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/EXTRACTION.md) shows that any exponential one-parity separation requires exponential trellis width in every coordinate order. [An entropy argument](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/DENSITY.md) handles arbitrary dense partial fibers under the stated mixture condition. No new numerical bound follows yet.
 
 ## What a theta-rate code must contain
 
