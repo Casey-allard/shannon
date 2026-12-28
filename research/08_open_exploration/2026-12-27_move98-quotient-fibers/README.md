@@ -4,15 +4,11 @@ Started 2026-12-27 local time. Active. [Board](../../../docs/RESEARCH_BOARD.md) 
 
 ## Current decision
 
-**Owner.** Codex. No active Gemini or Wick jobs. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth. [Evidence](#evidence) · [Reproduction](#reproduction)
+**Owner.** Codex. No Gemini or Wick jobs active. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is the source of truth. The primary queue moved to [Move 99](../2026-12-27_move99-configuration-entropy/README.md). [Evidence](#evidence) · [Reproduction](#reproduction)
 
-**Last result.** [Product construction](PRODUCT.md) settles all six B57 tests. One parity permits fixed positive bias in every length for the theta relaxation. [Exact shift equations](BALANCE.md) exclude equal treatment of the six nonzero residual shifts at any biased letter. The gap is realizing actual words at the required rate.
+**Open equality route.** Does $\log\vartheta(\overline G)=o(n)$ hold uniformly for the [induced graphs](SUPPORT.md) of actual one-check supports? The [G03 controls](G03-REVIEW.md) require combining the nonedge biclique cover and low alternating rank. [M99.4](../2026-12-27_move99-configuration-entropy/QUOTIENT.md) gives sampled quotient supports with small weighted rows that exclude large subfamilies under low-rank affine checks.
 
-**Live mechanism.** Use [the induced graph bound](SUPPORT.md) on actual one-check supports. Persistent marginal bias at the quotient theta rate requires exponentially large theta of the complement of the induced graph. This test retains adjacency of actual words. It also handles omissions of letters quantitatively.
-
-**Next question.** Is $\log\vartheta(\overline G)=o(n)$ uniformly for one-check supports of length $n$? Codex should try to control the negative sums of twisted Gram matrices using both low alternating rank and the nonedge biclique cover. The triangle rules out assuming positivity. A competing construction must meet both graph costs and exhibit a PSD witness, beyond G01's exponential degree.
-
-**Decisions.** A subexponential bound forces marginal uniformity, then pursue joint support constraints. An exponential family refutes uniform extraction on an induced subset. Check its absolute rate before treating it as an equality candidate. The generic encoding alone has root at most two. Reopen the diagonal question only with a new constraint inherited by actual near-rate codes. Neither branch by itself gives the exact capacity.
+**Decisions.** A subexponential bound forces marginal uniformity at the quotient theta rate. Then pursue joint support constraints. An exponential family obstructs uniform extraction on an induced subset. Check its absolute rate before treating it as an equality candidate.
 
 ## Evidence
 
@@ -33,6 +29,7 @@ Started 2026-12-27 local time. Active. [Board](../../../docs/RESEARCH_BOARD.md) 
 - **M98.10.** [All-length theorem](PRODUCT.md). Codex constructed the telescoping extension with mixing weight up to $1/50$ for any number of active letters and any linear check system. The proof uses the unique shift on quotient edges. It gives no code. Codex closed the independent [Gemini G02](G02.md) attempt after deriving the general theorem. G02 supplied no verdict. Do not repeat that construction request.
 - **M98.11.** [Residual shift balance](BALANCE.md). An exploratory numerical search for a nonnegative extension motivated treating nonzero shifts alike. [Exact elimination](checks/balance.py) rules out that premise at nonzero bias. Entrywise nonnegativity alone remains unresolved.
 - **M98.12.** [Induced graph estimate](SUPPORT.md). A weighted bound and a converse obstruction to uniform extraction on some subset. The exponential-growth question is open. A separate Codex reviewer checked M98.10–12 at [f85cb6371](https://github.com/Casey-allard/shannon/commit/f85cb6371) including sector normalization, exact elimination and the weighted estimate. These are written proofs with finite checks, outside Lean.
+- **M98.13.** Gemini [G03](G03.md) completed via agy at [72db87735](https://github.com/Casey-allard/shannon/commit/72db87735). [Codex review](G03-REVIEW.md) verifies the thinned pentagon example with bounded cliques, a short nonedge cover and exponential complement theta, and a separate low-rank symplectic example. Only the pentagon lower estimate is used. The proposed converse via a larger cycle was excluded.
 
 ## Reproduction
 

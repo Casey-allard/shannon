@@ -1,7 +1,7 @@
 # Synthesis Playbook — Open Seams & Cross-Angle Invention Protocol
 
 **Updated** 2026-12-28
-**Purpose:** Turn 57 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
+**Purpose:** Turn 58 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
 
 ---
 
@@ -31,6 +31,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S1` — Sharpness via actual sets or an entropy floor above $u_1$
 
+- [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) is primary. B58 counts whole configurations. Use [conditional activation](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/ERASURE.md#exact-conditional-probability-for-one-required-shrink) to test whether legal histories must produce a positive density of free words over a linear number of axes. Both 367-word witnesses and pentagon controls matter. A fixed initial axis need not admit any nonconstant switch.
 - [Move 97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) closes the cheap extraction target (B53). B54 rules out the proposed full-line margin on near-rate sequences. [B55](../research/08_open_exploration/2026-12-27_move97-localized-extraction/REPLACEMENT.md) excludes the two local replacement families as a sufficient repair. The optimizer-only case is open.
 - [Move 96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) proves a reduction to maximum weighted row sums on distinct words. At the M80 tuning, regularized tilted activity is exactly a multiple of the unconstrained energy exponent. It vanishes at the endpoint even for uniform laws.
 - **Target.** Bound $(H(p)+\log m_n(s))/n$ below by one positive constant for every global minimizer, every $n$ and one fixed nondegenerate interval in $(u_1,1)$. See the [interval argument](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md).
