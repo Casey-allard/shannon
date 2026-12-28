@@ -9,3 +9,5 @@
 [Observer and clique checks](cliques.py) cover forced faces, the full sign cube, conditional type counts, individual replacements, binary energies and finite expansion in M99.27–30.
 
 [Projection check](observer.py) verifies the G09 construction and exhausts four-axis states to exclude a 26th label in [M99.31](../G09-REVIEW.md).
+
+[Sweep checks](sweeps.py) cover the pentagon construction, G10 collisions, matching recovery, adaptive prefixes, the numerical exponent example and one-axis pure-pair calculations. The stationary and weighted asymptotic proofs are in the [journal](../README.md#evidence).

@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [Gemini G09](G09-REVIEW.md) checked and extended. No live Gemini or Wick assignment. Preserve the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md).
+**Owner.** Codex. [Gemini G10](PRIVATE.md) completed and checked. No live Gemini or Wick assignment. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** [M99.29](CLIQUES.md) permits label-dependent directions. [M99.30](EXPANSION.md) reduces positive list rate to finding vertex-transitive induced word sets $S$ in unbounded dimensions with closed degree $D$, clique number $L$, $|S|/D\ge A_n e^{-o(n)}$, $D/L=e^{o(n)}$ and $L\ge e^{cn}$ for fixed $c>0$. Block permutation orbits suffice. Existence would give a contradiction to Lovász equality. Both strictness and the exact value remain open.
+**Live mechanism.** [M99.33](SWEEPS.md) characterizes positive endpoint configuration entropy by sustained replacement choices. [M99.34](PEELING.md) gives a quantitative contradiction test relative to the actual maximum $A_n$. At the Lovász rate an exponentially small fraction of changes can reduce the number of legal alternatives at every untouched label below any fixed positive exponent. [M99.35](LOAD.md) even permits substantial conflicts with previously chosen outputs.
 
-**Next question.** Can we construct the required sets from individual legal replacements? For a code $U$ of size $A_n e^{-o(n)}$ form $P_x=\{z:N(z)\cap U=\{x\}\}$. For an exact maximum each $P_x$ is a clique, since two separated members would replace one label by two. For arbitrary $U$ select cliques inside these sets containing $x$. Seek equal exponential sizes after retaining rate $P$ and mean other-list degree at most list size times $e^{o(n)}$. Every retained alternative must be tested against alternatives of the other labels.
+**Next question.** Can this loss of choices be forced on the heptagon, or must some label stay flexible in every reachable state? Start with the explicit test in PEELING. From some codes $U$ of size $A_n e^{-o(n)}$, seek a strategy offering $e^{0.1n}$ choices at each of $|U|e^{-0.004n}$ steps, each choice displacing at most $e^{0.003n}$ remaining originals, with mutually independent outputs. These constants would imply a log gap of $0.004$. They are a worked example of the general inequalities, not a required scale. First check supply at the empty history and identify which hypothesis would ensure it persists.
 
-**Division of work.** Codex studies the cost of making replacements private by removing competing labels, allowing coordinated deletions and recomputing the private sets. Test whether many private options alone force sparse interactions or admit dense counterexamples. Give Gemini the opposing construction on near-rate codes. The one-coordinate example in [the checks](checks/cliques.py) already rules out automatic simultaneous validity at arbitrary rates. Check the [B61 grids](GRIDS.md), [B63 mixture](G08-REVIEW.md) and pentagon controls.
+**Division of work.** Codex studies low-multiplicity neighborhoods on actual optimizers and the distinction in LOAD between many residual contacts and weighted coverage by a small set. Separate original pairs with a one outside the moved block from pairs inside one exterior fiber. Test whether the latter can account for suppression after the adaptive choices. Give Gemini a specific competing construction or inequality once this distinction yields a candidate. Check the [pentagon slice](PRIVATE.md) and the [B59 guards](ACTIVATION.md).
 
-**Decisions.** The mean degree test suffices by deleting options above four times the mean and equalizing the surviving half-lists on at least half the labels. Necessity for some near-rate codes follows from M99.29(4). Failure for a particular maximum or a prescribed small block leaves the general test open. B64 excludes universal single-observer bounds. B65 excludes few translation orbits in the normalized version. Keep the [unlabeled test](DISTANCE.md) independent.
+**Decisions.** B66 rules out initial private flexibility alone as a graph-independent argument. B67 rules out absorbing all the pure contacts by the current row average and coverage estimates. A failed parameter tuple or fixed block leaves the general test open. Keep [signed cliques](CLIQUES.md) as a stronger sufficient construction and [the unlabeled degree test](DISTANCE.md) separate. A strict gap still requires matching rates to settle the exact value.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -60,6 +60,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.29, independently reviewed written proof.** [Clique criterion](CLIQUES.md) removes the input condition when directions may vary. A single sufficiently large clique in a transitive set of the required rate would suffice. Individual replacements need not compose.
 - **M99.30, written proof.** [Normalization and expansion](EXPANSION.md) allow matched degree and clique exponents and rule out few translation orbits in that normalization (B65). [Finite checks](checks/cliques.py).
 - **M99.31, exact finite check and written extension.** [G09 review](G09-REVIEW.md) corrects the physical interpretation. Gemini supplied 25 labels on five axes with three free. [Exhaustive projection compatibility](checks/observer.py) excludes 26 and improves the limiting upper density with two fixed axes to $32/13$. This leaves the global exponents unchanged.
+- **M99.32, written counterexample and checked Gemini contribution.** [Private lists](PRIVATE.md) are exponential at every label on a near-rate pentagon slice but remain dense under thinning (B66). [G10](G10.md) supplied a second construction and a collision proof. Its fixed heptagon block argument loses the required uniformity.
+- **M99.33, independently reviewed written proof.** [Word sweeps](SWEEPS.md) recover each assignment by unique matching. Stationary entropy and adversarial choices give exact formulations of the endpoint configuration exponent.
+- **M99.34, independently reviewed written proof.** [First-eligibility decoding](PEELING.md) allows displacement of multiple originals, including newly enabled choices. A short terminal history gives an obstruction under equality. [Finite checks](checks/sweeps.py).
+- **M99.35, written proof.** [Weighted contacts](LOAD.md) force either many remaining neighbors or high load from the frozen outputs. On small exact exterior fibers this yields localized mixed partners for most shifts, with exceptions measured globally.
+- **M99.36, written proof.** [Pure contact estimate](PURE.md) allows simultaneous mixed pairs. The direct average estimate cannot pay for eliminating the large-fiber case (B67).
 
 ## Controls
 
@@ -81,6 +86,7 @@ python3 -B -W error checks/lines.py
 python3 -B -W error checks/faces.py
 python3 -B -W error checks/cliques.py
 python3 -B -W error checks/observer.py
+python3 -B -W error checks/sweeps.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
