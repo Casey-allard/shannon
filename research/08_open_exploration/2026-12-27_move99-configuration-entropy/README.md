@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [Gemini G12](G12-REVIEW.md) completed and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [Gemini G13](G13-REVIEW.md) completed and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** Use [PERRON](PERRON.md) on exact maximizers of the norm for $Q=P^2/w$. Under equality the same weights must support every replacement inequality, low sensitivity to translations, an upper bound $T^{-k}+o(1)$ on the mass projecting to an independent set at typical fixed-size erasures, and a conditional transition law given by a row of $Q$ times a vector approaching the span of Fourier modes $0,\pm3$. The condition is on the whole starting word. [JOINTTYPE](JOINTTYPE.md) is the averaged two-endpoint restriction.
+**Live mechanism.** Use the [localized dichotomy](LOCALIZED.md) on genuine codes. Choose $k$ growing faster than the log deficit and $k=o(n)$. Expand $L_p=(1-p)P+pQ$ at $p=k/n$. Either almost every block gives exponentially many partners in $n$ with linearly many exterior ones (A), or a subsequence forces the [conditional complementary Gram law](LAYERS.md) with all fixed numbers of threes and high conditional entropy of the locations of twos (B). These are necessary alternatives. B71 shows why just retaining replacement tests and projected Gram entries loses the original zero-conflict requirement.
 
-**Next question.** Can the seven local transition weights over one tail and the projected packing inequalities coexist on overlapping axes of an exact spectral maximizer? For a typical axis, form the graph on original labels joining equal or confusable projected tails. Seek an independent set of Perron mass above $1/T$ by a fixed margin using the conditional transition formula. This would contradict the [record-dimension estimate](PERRON.md). If one-axis data permit the bound, exhibit the surviving model and test compatibility of the same scores after erasing two overlapping blocks. An independent set selected separately at each center loses B68.
+**Next question.** In B, compare [two successive contacts](COMPOSITION.md) with the ambient squared contraction. Does the expected number of mutual threes obey $O(np^2)$ as it does in the ambient law? Seek a quantitative transfer controlling the cost of the intermediate code projection. We have a lower bound of order $np^2$ and an upper bound $o(k)$ in expectation. A stronger estimate would constrain overlaps between one-step and two-step differences across partners. If it fails, retain the actual source of the discrepancy and test the corresponding exterior overlaps in A. Neither excluding B alone nor proving a strict gap alone delivers the exact capacity.
 
-**Division of work.** Codex owns the score and packing comparison. Give Gemini a proposed inequality or a candidate model with the same shared weights and ask for a counterexample or exact dual check. Test the pentagon square and keyed fourth power. Keep [G12](G12.md) open on the full alphabet. [FIBERSTEP](FIBERSTEP.md) covers a missing letter. The one-letter sharp constant already fails in the square.
+**Division of work.** Codex owns the conditional comparison. Give Gemini the two kernels and ask for an independent physical inequality or counterexample to a finite transfer with explicit dependence on the norm loss. Do not ask for an asymptotic counterexample assuming equality without first checking its feasibility. Use the pentagon square and keyed fourth power. Keep the [support-dependent comparison](G12-REVIEW.md) open.
 
-**Decisions.** B69 rules out the clique-column proof on a full axis. B70 shows that predetermined rare events on fixed trees and excess over the minimum spectral moments cannot be forced on every rate-approaching sequence. Preserve exact extremality or use a code-dependent statistic. The verified rate corridor has not moved. A strict improvement would still need matching rates for an exact solution.
+**Decisions.** [B71](SHADOW.md) excludes an inference from approximate replacement and score constraints alone even on overlapping blocks. [Exact contact zeros](RESET.md) restore information. The verified rate corridor is unchanged.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -79,10 +79,18 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.47, independently reviewed written proof.** [Spectral moments](MOMENTS.md) give the sharp minimum exponential scale for all fixed real $p\ge1$ and the norm over sequences of any attainable rate. Worst cases are separate.
 - **M99.48, independently reviewed written proof.** [Fixed contact trees](WALKS.md) can meet the independent-coordinate tests simultaneously throughout rate-preserving subcodes. The threshold $aT$ is sharp (B70). This covers prescribed tests, not adaptive statistics of an exact optimizer.
 - **M99.49, independently reviewed written proof.** [Perron scores](PERRON.md) couple weighted replacement, translation stability, projected independence and the conditional law at one starting word. The projection estimate was sharpened by averaging translations directly.
+- **M99.50, checked Gemini contribution and independently reviewed strengthening.** [G13](G13-REVIEW.md) passes every abstract one-coordinate test exactly with vanishing diagonal and edge mass. The physical product matrix excludes that example.
+- **M99.51, independently reviewed written counterexample, B71.** [Random restriction](RESTRICTION.md) at the target exponential size gives [simultaneous replacement tests](SHADOW.md) for all small linear erasures and all replacement lengths. [Uniform scores](UNIFORM.md) even hold for the true Perron vector on this inadmissible set. Omitting originally confusable pairs loses the code property.
+- **M99.52, independently reviewed written proof.** [Sparse resets](RESET.md) with both separation types turn unusually large short-contact mass into conditional tensor rigidity on the same codes. This approaches the Move 91 Gram family from approximate scores. The short-contact premise already implies theta equality.
+- **M99.53, independently reviewed written proof.** [Localized alternative](LOCALIZED.md) keeps threes forbidden. Above the log deficit, a typical sublinear block either has the stated long-contact guarantee in A or along a subsequence B supplies a complementary conditional law. The first conclusion is uniform over large subcodes. The second uses Perron weights.
+- **M99.54, independently reviewed written proof with adaptive extension.** [Layers](LAYERS.md) recover the tensor law despite the zeros at three. The number of threes has a Poisson limit under a specified perturbation. Typical weighted starts have $\exp((2tR_{02}+o(1))k\log(n/k))$ or more distinct supports of twos. The final adaptive bound gives private positions across independently drawn partners.
+- **M99.55, written comparison and open transfer.** [Composition](COMPOSITION.md) gives a PSD sandwich. The ambient law has $O(np^2)$ expected threes. The two-step expectation lies between a positive multiple of $np^2$ and $o(k)$ in case B. No entrywise transfer is known.
 
 ## Controls
 
-The same counting proof works on $C_5$ with its own endpoint. The optimal square, its products and the nonlinear keyed fourth power can have small trajectory entropy. No argument here would contradict those codes. Three-step differences cannot be repaired by single positive bit changes on $C_7$ and do not occur on $C_5$. The method defines no new multiplicative graph invariant, makes no W32.3 complement claim and requires no identification of theta with the capacity of the Haemers graph. These are written proofs outside Lean. The unrestricted corridor is unchanged.
+[Exact reset checks](checks/reset.py) verify $PR=J$, the pairing with $Q$, the row sums, all starting words and axes on both pentagon controls, and the finite projective incidence identity at field size 37. B71 is a relaxation example. The actual-code argument allows the pentagon complement law. It makes no W32.3 multiplicative claim and uses no sharpness assumption on the Haemers graph.
+
+The same counting proof works on $C_5$ with its own endpoint. The optimal square, its products and the nonlinear keyed fourth power can have small trajectory entropy. No argument here would contradict those codes. Three-step differences cannot be repaired by single positive bit changes on $C_7$ and do not occur on $C_5$. These are written proofs outside Lean. The unrestricted corridor is unchanged.
 
 ## Reproduction
 
@@ -103,6 +111,7 @@ python3 -B -W error checks/observer.py
 python3 -B -W error checks/sweeps.py
 python3 -B -W error checks/heat.py
 python3 -B -W error checks/fiberstep.py
+python3 -B -W error checks/reset.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
