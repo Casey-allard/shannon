@@ -12,6 +12,7 @@ python3 -B -W error checks/sixty.py "$cert"
 python3 -B -W error checks/band.py "$cert"
 python3 -B -W error checks/trace_cover.py
 python3 -B -W error checks/prediction.py
+python3 -B -W error checks/transport.py
 ```
 
-[Cover](cover.py) checks the integer weights and inclusion. [Sixty](sixty.py) rebuilds the separation relations, mask counts and terminal weight of the outside construction. [Band](band.py) verifies the rational enclosure of the Fourier estimate and pentagon controls. [Trace](trace_cover.py) checks translation overlaps and the two sufficient lengths. Without the input, cover and band test only the parts independent of the external data. See [the review](../phase3_audit/REVIEW.md) for the proof scope.
+[Transport](transport.py) checks the entropy constants with fractions, the Gram examples numerically and the seven-word splits exactly. [Cover](cover.py) checks the integer weights and inclusion. [Sixty](sixty.py) rebuilds the separation relations, mask counts and terminal weight of the outside construction. [Band](band.py) verifies the rational enclosure of the Fourier estimate and pentagon controls. [Trace](trace_cover.py) checks translation overlaps and the two sufficient lengths. Without the input, cover and band test only the parts independent of the external data. See [the review](../phase3_audit/REVIEW.md) for the proof scope.

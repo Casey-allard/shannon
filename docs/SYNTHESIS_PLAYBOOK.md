@@ -1,7 +1,7 @@
 # Synthesis Playbook — Open Seams & Cross-Angle Invention Protocol
 
 **Updated** 2026-12-28
-**Purpose:** Turn 91 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
+**Purpose:** Turn 92 obstruction records and 100+ archived campaigns into **new mathematics** rather than repeated rediscovery. Read [`docs/MATHEMATICAL_ATLAS.md`](MATHEMATICAL_ATLAS.md) for what is proved/closed, and run [`scripts/atlas_query.py`](../scripts/atlas_query.py) + [`scripts/archive_search.py`](../scripts/archive_search.py) before starting any computation.
 
 ---
 
@@ -31,7 +31,7 @@ Before proposing a conjecture, writing a script, or spawning agents:
 
 ### `S1` — Sharpness via actual sets or an entropy floor above $u_1$
 
-- [Move 100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) is primary. [B91](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SWITCH.md) excludes fixed width at positive cut density in any ordering. Seek a loss in [prefix prediction](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/PREDICTION.md) independent of width.
+- [Move 100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) is primary. [B91](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SWITCH.md) excludes fixed width at positive cut density in any ordering. Use [two-sided certificates](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/FACTOR.md) at unrestricted width. [B92](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SPLIT.md) requires going beyond disjoint projections on a prescribed sublinear scale.
 - [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) remains available. [B90](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/ORDER.md) defeats a predetermined greedy order. Bound [average discrepancy](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/POSTERIOR.md) across intersecting lines on an actual code. Use the pentagon at its own critical noise.
 - [Move 97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) closes the cheap extraction target (B53). B54 rules out the proposed full-line margin on near-rate sequences. [B55](../research/08_open_exploration/2026-12-27_move97-localized-extraction/REPLACEMENT.md) excludes the two local replacement families as a sufficient repair. The optimizer-only case is open.
 - [Move 96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) proves a reduction to maximum weighted row sums on distinct words. At the M80 tuning, regularized tilted activity is exactly a multiple of the unconstrained energy exponent. It vanishes at the endpoint even for uniform laws.
