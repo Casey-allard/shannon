@@ -43,3 +43,5 @@
 [Success checks](success.py) verify the rational firing-count gap, rank transitions on small gates, heptagon cubic identities, G25 downset and certificate thresholds.
 
 [Matching checks](matching.py) verify the heptagon margins, a matching partition derivative and error estimate, tuple repetition and load bounds, the two-list error allowance, and the silent projection and redraw costs with rational arithmetic.
+
+[Walk checks](walk.py) cover the interpolation, repeated visits and class mask. [Hidden endpoint checks](hidden_endpoint.py) verify the signed heptagon identity, parity likelihood moments, contraction margins, entropy identities and endpoint information constants.
