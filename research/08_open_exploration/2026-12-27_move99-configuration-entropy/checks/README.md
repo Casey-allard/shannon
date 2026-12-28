@@ -47,3 +47,5 @@
 [Walk checks](walk.py) cover the interpolation, repeated visits and class mask. [Hidden endpoint checks](hidden_endpoint.py) verify the signed heptagon identity, parity likelihood moments, contraction margins, entropy identities and endpoint information constants.
 
 [Tag checks](tags.py) verify the positive split, tag posterior and singleton redraw by direct enumeration, rational exponential margins and a finite change of law.
+
+[Flip checks](flips.py) verify the change-set entropy identities on a correlated example, the pair-orientation margin and random-pivot thresholds. The independent triple calculation is in [terminal](terminal.py).

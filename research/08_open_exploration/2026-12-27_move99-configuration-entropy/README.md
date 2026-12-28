@@ -4,13 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G28](G28-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G29](G29-REVIEW.md) returned. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
 
-**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary observed exterior ratios through 1.32. [Changing endpoint reports](REPORT_GAIN.md) at arbitrary lengths requires additional information about their locations. [B87](TAGGED_GROUPS.md) meets that comparison for a hidden endpoint and can even [balance small conditional marginals](BALANCED_TAGS.md). It predicts the unique silent site in ordinary groups before channel noise. [Redrawing those groups](SINGLETON_REDRAW.md) exposes a second cost, even with noisy predictions.
+**Capacity status.** No improvement on either verified bound. No proof of strictness or equality. The [Move 97 avoidance identity](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) refutes cheap extraction. [Pair orientation](PAIR_ORIENTATION.md) now excludes B87's explicit predictor even with arbitrary further reports. No theorem requires general codes to implement this example. Leave the tag variants off the active queue.
 
-**Next question.** Can the extra observations pay this cost while preserving conditional thinning? In [the redraw inequality](SINGLETON_REDRAW.md) bound the sum of the information about a fresh report given the original lone silence and the decrease in information from remaining observations. A small predictor can lose the second term to richer observations. A large predictor can lose the first. Keep the observation channel fixed when changing the body law.
+**Live mechanism.** Return to unrestricted codes. On a linear block random pivots force [at least 0.012 nats of exact-hit uncertainty per coordinate](EDGE_TRANSFER.md) up to the deficit term. The elementary ceiling is about 0.209. This leaves wide overlap. [Mixed partners](PARTNERS.md) are compulsory in every prescribed linear block near theta. A capacity argument needs to use their simultaneous incidence in one code.
 
-**Division of work.** Codex tests the full conditional report density under changes inside ordinary groups, including correlations across groups. Give Gemini the opposing task of adding information about the fresh draw to the [tag construction](G28-REVIEW.md) without leaking the hidden bit or spoiling the mark test. Check the original physical cost before accepting any probabilistic construction. A result limited to this decision circuit leaves general posterior flags open. Even an observed exterior gap leaves unrestricted ambiguity open.
+**Next question.** For the whole word, can one use the actual code separation and forced mixed contacts to bound the size or entropy of the possible exact-hit patterns given the random observations? To imply strictness via EDGE_TRANSFER an entropy upper estimate must fall below 0.012 per site by a fixed amount on a hypothetical theta-rate sequence. Compare to the actual joint uncertainty on known product codes and the pentagon before pursuing this. Keep all contacts. Never assume one decoder has to recover all words or that a specially designed guard exists.
+
+**Division of work.** Codex tests the direct rate implication on unrestricted codes. Ask Gemini to attack that implication with an admissible family or an independent estimate on the same quantity. Record how far each proposal is from an actual capacity bound. Count changes to the verified interval and proofs deciding equality separately from necessary conditions and refutations.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -169,6 +171,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.139, B87 correction.** [Balanced tags](BALANCED_TAGS.md) retain singleton prediction and reference marks while hiding in conditional input marginals through one twentieth of the group width.
 - **M99.140, written inequality.** [Rare reports](RARE_REPORTS.md) charge the original and corrected uniform tags an exponential amount in the width, allowing compensation by a decrease in conditional information from additional observations.
 - **M99.141, written inequality.** [Singleton redraw](SINGLETON_REDRAW.md) applies beyond the two constructions. The original position is uniform among fresh silences. Account for both the extra prediction of the fresh report and the change in residual information. [Rational margins and finite controls](checks/tags.py).
+- **M99.142, G29 review.** [Zero hints](G29-REVIEW.md) can cancel the single-group score. The full test below still detects the proposed prediction.
+- **M99.143, written inequality.** [Entropy of actual flips](FLIP_ENTROPY.md) gives a physical test with no restriction on additional observations.
+- **M99.144, written argument.** [Pair orientation](PAIR_ORIENTATION.md) excludes the explicit B87 and G28 predictions even with arbitrary extra reports. An independent audit checked the fixed-target count. The full-output entropy formulation also allows predictions using other targets.
+- **M99.145, scope.** [Sparse orientation](SPARSE_ORIENTATION.md) covers independent erasure and random replacement under the stated rates. A general code need not use this architecture.
+- **M99.146, unrestricted necessary condition.** [Adjacent mass transfer](EDGE_TRANSFER.md) raises random-pivot hit entropy at theta rate from 0.0035 to 0.012 per tested coordinate and extends a list bound to the verified lower rate. [Checks](checks/flips.py). Neither capacity bound changes.
 
 ## Controls
 
@@ -226,6 +233,7 @@ python3 -B -W error checks/matching.py
 python3 -B -W error checks/walk.py
 python3 -B -W error checks/hidden_endpoint.py
 python3 -B -W error checks/tags.py
+python3 -B -W error checks/flips.py
 python3 -B -W error checks/exponent.py
 ```
 
