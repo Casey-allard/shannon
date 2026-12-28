@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G20](G20-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G21](G21-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
 
-**Live mechanism.** A uniform [channel exponent](EXPONENT.md) below two would prove the observed-exterior gap. [Product tests](PRODUCT_TESTS.md) now work on arbitrary codes. [B80](GRAM_MENU.md) rules out a short shared list of exact Gram dominations. The full inequality is equivalent to [regular report incidences](RECTANGLES.md) having $G\ge\delta A$ with an absolute $\delta>0$. [Joint tilts](JOINT_TILT.md) and [two posterior words](PAIRED_REPORTS.md) show that an escape must lose almost all $A$ by restricting which endpoint subsets report, with $\log b=o(A)$ for $b$ endpoints.
+**Live mechanism.** [SILENCE](SILENCE.md) proves an exponential squared-norm loss for arbitrary correlated tests on a path block with up to 37 observed full-cycle sites per 100 path sites, plus any number of unobserved sites. Near saturation requires two words drawn given the same output to disagree on many zero positions. [B81](PHASES.md) and [G21](G21-REVIEW.md) refute the pair-cost shortcut. Both lose exponentially in the projection mass.
 
-**Next question.** Can an exponentially sparse family of reports at each word still occupy a fraction $e^{-o(A)}$ of the common slice of two words drawn independently given a uniform report, in mean log loss? Start at [PAIRED_REPORTS (1)](PAIRED_REPORTS.md). Keep the shared endpoint coordinates dependent on the report. A uniform lower bound by a positive fraction of $A$ on the expected pair cost in the balanced regime would settle the exponent question. Even that leaves a further implication needed on unrestricted near-theta codes.
+**Next question.** Can the information carried by the observed exterior about the path be charged to exterior slack, uniformly in exterior length? Work at the scale of the path length $m$ even if $e/m$ diverges. In [ACTIVITY_FLAGS (1)](ACTIVITY_FLAGS.md) the adaptive edge labels incur a conditional channel cost. A saving proportional to that cost just for the actual [conditional exterior laws](EXPONENT.md) suffices. A universal [regular incidence bound](RECTANGLES.md) is stronger than needed. Even a full observed-exterior gap still requires an unrestricted ambiguity argument.
 
-**Division of work.** Codex studies restrictions of the same report family across overlaps of posterior word pairs, keeping the actual separation and output degrees. Ask Gemini for a balanced regular adversary to the pair-cost lower bound. Require $r,l,n$, the mean pair cost, $A,G$, and the exact separation check. If the pair cost can be small at large $G$, locate the loss in the unused collision mass or word pairs with no common selected report. A counterexample to the universal exponent needs $G/A$ tending to zero. Preserve the independent [2.8 selection](RECIPROCAL.md) question.
+**Division of work.** Codex compares the exterior projection loss before and after conditioning on path edge labels. Keep the conditional zero positions and the full output, and track errors relative to $m$. Ask Gemini to challenge the information comparison with an explicit separated family or derive a saving for the specific conditional laws of [EXPONENT (3)](EXPONENT.md). Require the full mass and the scale of the cost. A small [pair cost](PAIRED_REPORTS.md) or an entropy model without physical realization cannot decide this. Preserve the independent [2.8 selection](RECIPROCAL.md) question.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -128,6 +128,9 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.98, independently reviewed equivalence.** [Regular rectangles](RECTANGLES.md) suffice for the full correlated-test problem by joint type classes. The exact target is a linear comparison at report cost $A$.
 - **M99.99, independently reviewed proof.** [Joint letter and report tilt](JOINT_TILT.md) bounds the sum of marginal distortions for arbitrary changed channel laws. Near escape forces endpoint balance and the correct mean reporting rate.
 - **M99.100, written proof and finite replay.** [Two posterior words](PAIRED_REPORTS.md) force at least logarithmic slack in the balanced regime and isolate the loss on common endpoint subsets. [Checks](checks/product_tests.py).
+- **M99.101, refutation B81.** [Two frequency groups](PHASES.md) and [checked Gemini example G21](G21-REVIEW.md) pass the joint marginal tests and have linear single-word cost but only logarithmic log moment. Both pay linear projection loss.
+- **M99.102, written proof.** [Full-output silence perturbation](SILENCE.md) gives an exponential gap on the path with arbitrary correlated tests and unobserved exterior. A second reviewer checked the regular incidence argument. The written version extends it to arbitrary laws. [Rational margins and finite checks](checks/silence.py).
+- **M99.103, written consequence.** [Observed exterior](SILENCE.md#5-a-positive-range-with-observed-exterior) is allowed up to 37 sites per 100 path sites. The general zero mismatch bound excludes small zero counts even at changed channel laws.
 
 ## Controls
 
@@ -175,6 +178,7 @@ python3 -B -W error checks/terminal.py
 python3 -B -W error checks/menus.py
 python3 -B -W error checks/flags.py
 python3 -B -W error checks/product_tests.py
+python3 -B -W error checks/silence.py
 python3 -B -W error checks/exponent.py
 ```
 
