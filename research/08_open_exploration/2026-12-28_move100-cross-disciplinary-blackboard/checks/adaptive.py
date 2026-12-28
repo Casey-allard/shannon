@@ -1,9 +1,10 @@
 """Interval check of ADAPTIVE. The file of candidate scores has no trusted bounds."""
 from functools import lru_cache
 from itertools import combinations, product
+from math import prod
 from pathlib import Path
 
-from history import D, I, canon, dist, factor, u, verify, weight
+from history import D, I, K, canon, dist, factor, u, verify, weight
 
 
 def histories(d):
@@ -213,3 +214,25 @@ def run(loss, thresholds):
 check_ranks()
 run((1+2*u).log(), [".02925", ".01315", ".011"])
 run((I(7)/I("3.30")).log(), [".0274", ".0116", ".01"])
+# TRANSCRIPT deletes up to 3% of sites and retains the original absolute target.
+run((I(7)/I("3.306")).log(), [".0274", ".0116", ".01031"])
+assert (I(".97")*I(".01031")).l > D(".01")
+assert (I("3.315").log()-I(".03")*I("1.28")-I(".97")*I("3.306").log()).l > 0
+
+theta = 7/(1+2*u)
+ambient = sum(weight(x) for x in product(range(7), repeat=5))/7**5
+gamma = (prod([K[0]]*10)/ambient).log()/4
+assert D("1.2782297593") < gamma.l < gamma.u < D("1.2782297594")
+assert (I(".12")*(gamma-theta.log())).l > D(".00947")
+# TREE_LAWS and SHUFFLED. One repeated pair, then four shared prefixes.
+diagonal = 7*factor(())[1][0][0]
+assert D(".45498") < diagonal.l < diagonal.u < D(".45499")
+assert (7*diagonal/I("3.25")).u < D(".98")
+assert (1+2400*I(".03")/I(".97")).u < D("3.25")**4
+assert (4*I(7).log()-5*theta.log()).l > 0
+assert (I("1.25")*I("3.25").log()).l > D("1.47")
+print("Adaptive transcript gain, tree contraction and fifth-moment thresholds verified")
+menu = 5*theta.log()-4*gamma
+assert D(".8833904") < menu.l < menu.u < D(".8833905")
+assert (theta.log()*(1+I(".97")*(1-theta.log()/I(7).log()))).l > D("1.645")
+print("Site menu exponent and seeded Shannon entropy verified")
