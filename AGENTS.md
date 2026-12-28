@@ -5,6 +5,7 @@
 1. **Preserve Context — Use the Concept Atlas & Portable Index First:**
    - Primary live state anchor: [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) (`< 6 KB`).
    - Resume with `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/shannon_turn.py`, [research board](docs/RESEARCH_BOARD.md) and [workflow](docs/SHANNON_WORKFLOW.md). Codex owns integration and directs Gemini via fresh `agy` briefs. Read the active decision before repeating any attempt.
+   - For the research journal run `python3 -B scripts/shannon_turn.py --journal`. The active campaign README keeps the live mechanism under **Current decision** and the research journal under **Evidence**. Update those sections together. Link the checked argument, counterexample or certificate and state what changes next. Keep raw transcripts out of Git.
    - Concept-indexed knowledge graph: [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) · Open seams & cross-angle ideas: [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md).
    - Do **NOT** read giant chronological files (`docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `memory/archive/*`, or multi-hundred-line old stage reports) wholesale into context.
    - Instead, query the structured obstruction matrix AND full-repo SQLite FTS5 index (portable, auto-detects repo root via `lakefile.toml`):

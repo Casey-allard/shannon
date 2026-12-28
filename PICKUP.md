@@ -12,6 +12,7 @@
 git fetch origin main
 git status --short --branch
 python3 -B scripts/shannon_turn.py
+# For the reasoning behind the decision, add --journal to the command above.
 python3 -B scripts/research_index.py --check   # expect: research_index: OK
 python3 -B scripts/atlas_query.py --check      # expect: atlas_query: OK
 python3 -B scripts/atlas_query.py --open-seams # see the open seams (S1, S2, S3, S4, S6)

@@ -36,7 +36,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | **S1** | [M97](../research/08_open_exploration/2026-12-27_move97-localized-extraction/README.md) B53–55. Exact optimizers open. | Upper |
 | **S2** | Asymptotics of three-color tracial NPA-2. The M95 test has $7<505^{1/3}<9$. | Open, secondary |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
-| **S4** | [M98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) B56–57. Quotient rigidity. Shared-check product bias open. | Primary equality route |
+| **S4** | [M98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) B56–57. Quotient rigidity. Fixed bias feasible under shared checks. Test induced support graphs. | Primary equality route |
 | **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
 | **S6** | Proportional rank in Track M. D2 requires a pentagon gap to seal the larger graph, with no converse. | Open |
 

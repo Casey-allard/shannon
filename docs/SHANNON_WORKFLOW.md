@@ -35,7 +35,17 @@ Record the active brief and its own process or conversation identifier while pen
 
 ## Leave one actionable handoff
 
-Replace the active campaign's **Current decision** on each real change. Include the owner, live jobs, last result and link, the next precise question, what has already failed, and the different actions for a proof or a counterexample. Keep older evidence under separate headings. Update the board link when the campaign changes and the compact live state when its criteria apply. Use the project checks in [CONTRIBUTING.md](../CONTRIBUTING.md). Publish verified project work using the procedure below.
+### Live mechanism and research journal
+
+Keep these in the active campaign README. Use `python3 -B scripts/shannon_turn.py` for the live decision and `python3 -B scripts/shannon_turn.py --journal` for that decision with its evidence and Git history command. Both follow the board's active campaign. When switching campaigns, update the active link and journal link on the board together.
+
+- **Current decision** names the owner and live assignments, the last verified result, the mechanism in use, one open question and the different actions its answers would justify. Replace outdated decisions here.
+- **Evidence** is the campaign journal. Keep the numbered results in order. For each advance or failure link the proof, witness or check, label its status, name the failed premise if applicable and record the consequence. Correct a superseded entry with a pointer to the result that resolves it.
+- **Reproduction** holds the commands for the checks. Put longer proofs in linked campaign files. Keep the board, atlas and live state as pointers and summaries. Search the historical chronicle through the archive index. GitHub main preserves earlier decisions.
+
+### Integration
+
+Update the compact live state when its criteria apply. Use the project checks in [CONTRIBUTING.md](../CONTRIBUTING.md). Publish verified project work using the procedure below.
 
 If a turn ends mid-proof, preserve the partial derivation, last verified step and unresolved implication. Continue from that step without replaying the setup. Escalate only decisions requiring Casey, with the reason and the work that can still proceed.
 

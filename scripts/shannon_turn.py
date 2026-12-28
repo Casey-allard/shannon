@@ -12,7 +12,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml")
 BOARD = ROOT / "docs/RESEARCH_BOARD.md"
 
 
-def current(board):
+def current(board, *, journal=False):
     link = re.search(r'^\[Active campaign\]\(([^)]+)\)', board, re.M)
     if not link:
         raise ValueError("Missing Active campaign link in docs/RESEARCH_BOARD.md")
@@ -24,14 +24,26 @@ def current(board):
                (c["phase"], c["name"]) == (path.parent.parent.name, path.parent.name)]
     if len(records) != 1 or records[0]["status"] != "active":
         raise ValueError(f"Check registry status for {path}")
-    decision = re.search(r'^## Current decision\n(.+?)(?=^## |\Z)', path.read_text(), re.M | re.S)
+    campaign = path.read_text()
+    decision = re.search(r'^## Current decision\n(.*?)(?=^## |\Z)', campaign, re.M | re.S)
     if not decision or not decision[1].strip():
         raise ValueError(f"Missing Current decision in {path}")
     print(path.relative_to(ROOT), decision[1].strip(), sep="\n\n")
+    if journal:
+        evidence = re.search(r'^## Evidence\n(.*?)(?=^## |\Z)', campaign, re.M | re.S)
+        if evidence and evidence[1].strip():
+            print("\n## Evidence\n", evidence[1].strip(), sep="\n")
+        else:
+            print("\nNo separate Evidence section. Consult the campaign and its Git history.")
+        print(f"\nHistory: git log --oneline origin/main -- {path.parent.relative_to(ROOT)}/")
+    else:
+        print("\nResearch journal: python3 -B scripts/shannon_turn.py --journal")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--journal", action="store_true",
+                        help="Also print the active campaign's evidence and history lookup.")
     parser.add_argument("--prior", nargs="+", metavar="TERM",
                         help="Quoted candidate and primitives. Search both indexes for each term.")
     args = parser.parse_args()
@@ -60,7 +72,7 @@ def main():
     if problems:
         print("Unverified local snapshot. See docs/SHANNON_WORKFLOW.md.")
     try:
-        current(BOARD.read_text())
+        current(BOARD.read_text(), journal=args.journal)
     except (OSError, ValueError, KeyError) as exc:
         problems.append(str(exc))
     print("\nRead memory/WORKING_STATE.md and docs/RESEARCH_BOARD.md. Check live ownership "

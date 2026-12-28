@@ -14,6 +14,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 | If you want to… | Go to… |
 |---|---|
+| Resume the [live mechanism](docs/RESEARCH_BOARD.md#current-blackboard) and [research journal](docs/SHANNON_WORKFLOW.md#live-mechanism-and-research-journal) | Run `python3 -B scripts/shannon_turn.py` for the decision. Add `--journal` for the evidence and history command. |
 | Check research ownership, evidence and the next proof obligation | [Research board](docs/RESEARCH_BOARD.md) · [Campaign evidence](docs/CAMPAIGN_EVIDENCE.md) · [Live state](memory/WORKING_STATE.md) |
 | Resume a session in 60 seconds | [`PICKUP.md`](PICKUP.md) → [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) |
 | Understand **everything** learned & closed (by math domain, not dates) | [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md) |
