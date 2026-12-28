@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](G50.md) active via agy on component switching. No Wick research assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** The [adversarial review](phase3_audit/COUNCIL.md) moves S4 to primary. Construct an actual code via [quotient fibers with component-dependent checks](phase1_moves/LOCAL_CHECKS.md). The [random supports](phase1_moves/RANDOM_LIFT.md) fail even for nonlinear fillings. S2 [closes in its stated model](phase1_moves/TRACIAL.md). Neither capacity endpoint changes. S1 needs an all-length rate implication before more work on count gains or isolated moment violations.
+**Live mechanism.** S4. The [systematic construction](phase1_moves/SYSTEMATIC.md) fixes the word count and is equivalent at the endpoint to the sublinear maximum rank model. [Short cycles](phase1_moves/CYCLES.md) control extraction. The [council](phase3_audit/COUNCIL.md) keeps S1 contingent on an all-length rate implication. Neither endpoint changes.
 
-**Next question.** Can we pack $(T^3/7)^{n-o(n)}$ quotient words into [components](phase1_moves/LOCAL_CHECKS.md#the-first-case-where-checks-can-vary-along-a-connected-support) with every crossing conflict detected by a common first check and every unresolved internal conflict detected by one second check chosen per component? Start with the exact shifted edges, count the union and bound the three shared-check alternatives. A full-rate union gives equality by lifting. If shared checks already suffice on a full-rate subset, use it directly. For a failure, exhibit an unresolved crossing, an empty set of second checks or a rate deficit. The [tagged matching](phase1_moves/LOCAL_CHECKS.md#a-necessary-negative-control-for-the-next-design) defeats using the rank needed on the entire support as a proxy for rate.
+**Next question.** For every $x\in Q^m$ append $f(x)\in Q^k$ at $k/m\to1.35600096\ldots$. Use the [affine sets of centers](phase1_moves/SYSTEMATIC.md#next-experiment-on-paper) to propagate the second checks forced by each unresolved difference for quadratic $f$. Can nonlinear assignments vary enough to beat a single derivative graph? Give a construction with the ratio and all conflicts covered or prove a reduction. A shared solution at target rate suffices. B105 rules out retaining all products of a balanced type as a general low-rank conversion.
 
 ## Evidence
 
@@ -85,6 +85,8 @@
 - **M100.65.** [G48 review](phase3_audit/G48.md). A single flat matrix defeats the proposed asymptotic recurrence combining positivity, all cut-clique cylinders and adjacent-mass floors.
 - **M100.66, B104.** [Random whole fibers](phase1_moves/RANDOM_LIFT.md). The two sampling laws fail even for arbitrary nonlinear fillings. The proof gives a necessary spectral test on structured supports.
 - **M100.67.** [Cross-track decision and rounding](phase3_audit/COUNCIL.md). [Variable checks](phase1_moves/LOCAL_CHECKS.md) give an exact construction criterion for linear fibers and a component criterion with two checks. The matching control separates rank on a whole set from rate after extraction.
+- **M100.68, B105.** [Balanced types and short cycles](phase1_moves/CYCLES.md). Exact types can cost linear rank on entire products. Local integration extracts at negligible rate loss under a short-cycle condition. [Controls](checks/council.py).
+- **M100.69.** [Systematic encoding](phase1_moves/SYSTEMATIC.md). A translation cover normalizes the full local-space problem at the endpoint. Quadratic outputs with affine check matrices reduce to a linear physical code. Counting centers extends the reduction to sparse midpoint sets. Independent computer science review covered both entries. [Finite replay](checks/council.py).
 
 ## Reproduction
 

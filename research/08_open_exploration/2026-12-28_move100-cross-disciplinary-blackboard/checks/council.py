@@ -119,3 +119,46 @@ embedded = [(0,1), (1,0), (2,0), (3,1), (3,2), (2,3), (1,2)]
 for i, j in combinations(range(7), 2):
     assert all(dist(a, b) <= 1 for a, b in zip(embedded[i], embedded[j])) == (dist(i, j) == 1)
 print("G47 induced cycle in a proper coordinate alphabet verified")
+
+# Exact-type obstruction. Inner tags separate pairs even before using checks.
+p = project(1, 0, 0)
+assert tuple(2*x % 7 for x in p) not in shifts
+assert shifts[1, 2] == shifts[2, 4] == -1 and shifts[5, 3] == 1
+for m in range(1, 4):
+    normals = list(product(range(7), repeat=m))[1:]
+    eligible = dict.fromkeys(product((-1, 0, 1), repeat=m), 0)
+    del eligible[(0,)*m]
+    for b in normals:
+        count = 0
+        for z in eligible:
+            dot = sum(x*y for x, y in zip(z, b)) % 7
+            if dot:
+                eligible[z] += 1
+                count += 1
+                oriented = -dot if dot == 6 else dot
+                assert oriented % 7 and (1 + oriented) % 7
+        assert 2*3**(m-1) <= count <= 2*4**m
+    assert set(eligible.values()) == {6*7**(m-1)}
+print("Tag separation, triangle shifts and detection counts through m=3 verified")
+
+# Q -> Q, f(x,y)=(2x,2y+x^2). First check reads input shift.
+def encoder(x, y):
+    return (2*x % 7, (2*y+x*x) % 7)
+
+
+counts = []
+for x, y in product(range(7), repeat=2):
+    count = 0
+    for a, b in product((-1, 0, 1), repeat=2):
+        if a == b == 0:
+            continue
+        plus = encoder(x+4*a, y+4*b)
+        minus = encoder(x-4*a, y-4*b)
+        delta = tuple((i-j) % 7 for i, j in zip(plus, minus))
+        assert delta == (2*a % 7, (2*b+2*x*a) % 7)
+        if delta in shifts:
+            assert shifts[delta] != 0
+            count += 1
+    counts.append(count)
+assert sorted(counts) == [2]*35+[4]*14
+print("All 49 derivative graphs replayed with two shared checks")
