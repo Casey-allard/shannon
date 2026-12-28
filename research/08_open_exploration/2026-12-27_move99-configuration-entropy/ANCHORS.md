@@ -2,6 +2,8 @@
 
 [The earlier argument](SWITCHING.md) located a rigid state after a short evolution. Here we work directly at time zero under the uniform law on all codes of a given size. B58 ruled out counting independent moves as if they could coexist. Instead, give each word a private random corner and condition on the **set** of all corners. This keeps the actual code law. No independence assumption between blockers is needed.
 
+[M99.13](SPARSE.md#strict-improvement-and-limits) sharpens the contact probabilities below using a stronger count at the audited rate.
+
 ## A finite inequality
 
 Let $\mathcal C$ be the nonempty family of all $M$-word independent codes in $C_7^{\boxtimes n}$. Choose $C$ uniformly from $\mathcal C$, $x$ uniformly from $C$, and $i$ uniformly among the coordinates. Let $R_i^+(x)$ consist of the words reachable from $x$ in the current [directed contact graph](SWITCHING.md#one-axis-rule), including $x$. Use $R_i^-$ for reverse paths. For either sign and every integer $K\ge1$,

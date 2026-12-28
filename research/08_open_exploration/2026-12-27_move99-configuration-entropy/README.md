@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. Gemini [G04](G04.md) at a8620a1e2 is complete. No Gemini or Wick jobs active. The exact value of $\Theta(C_7)$ is open. Keep the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md) available.
+**Owner.** Codex. [G05](G05.md) at c14c0cb0a is pending independent Gemini review via agy, PID 42867, conversation edf8e7bb-11e1-42ee-b514-a3cd7db90a8d. Check the response against M99.12 before any follow-up. No Wick jobs. The exact value of $\Theta(C_7)$ is open. Keep the [Move 98 equality route](../2026-12-27_move98-quotient-fibers/SUPPORT.md) available.
 
-**Live mechanism.** [Adaptive partitions](SPLITTING.md) strengthen B58. Under equality a state near the Lovász rate must resist every small deletion on each untouched axis and every partition into separately movable groups. [Shared guards](ACTIVATION.md) show that initially absent contacts can activate together and survive random thinning. A single chosen checksum class defeats that example at the first data step.
+**Live mechanism.** [Adaptive splitting](SPLITTING.md) gives a single near-rate state that must resist all small deletions and joint moves if Lovász equality holds. [B60](MASKS.md) shows why testing each pair of masks separately misses collective changes. Count cells covered by exactly one assigned word after a joint move. Each extra such cell permits one legal replacement.
 
-**Next question.** Can heptagon geometry force a violation of [the simultaneous inequalities](SPLITTING.md#a-concrete-test-at-fixed-block-size)? At log deficit at most $3\cdot10^{-6}$ with fewer than $n/1000$ axes set aside, test whether one can delete a thousandth of the words and expose many sinks on an untouched axis, or partition into two classes with more than $0.074$ nats of valid movement per word per axis on two freely chosen 256-axis blocks. The full theorem allows other parameters. Retain mixed contacts and count complete arrays of masks.
+**Next question.** Can every sufficiently long heptagon code with log deficit at most $3\cdot10^{-8}$ and fewer than $n/10000$ reserved axes expose at least $m/60$ [extra private cells](MASKS.md#private-cells-after-a-joint-move) on some untouched triple, after deleting at most $m/10^6$ words and choosing a valid joint assignment? Here $m$ counts words before deletion. Other fixed parameters in M99.14 are available.
 
-**Division of work.** Codex derives constraints from the simultaneous inequalities, starting with how pairs at Lee distance three limit the outside conflicts of a block. Use Gemini for a targeted counterexample to the resulting geometric claim. [G04](G04-REVIEW.md) is closed. Test any new step against the pentagon, both 367-word examples, product powers and the guard construction.
+**Division of work.** Codex will characterize the outside constraints on a triple using the positions of gaps two and three. Test the proposed inequality against the optimal pentagon, orbit 467 and its powers, both 367-word examples and shared guards. Gemini's current assignment tests the separate matrix criterion, already refuted independently here.
 
-**Decisions.** A violation for every sufficiently long candidate at one fixed parameter proves strictness, which still leaves the exact value to determine. If a construction satisfies both tests, check the absolute rate and the scope across partitions and blocks. Reopening initial sparsity or typical random thinning alone would repeat B59. The independent equality route stays open.
+**Decisions.** A universal violation at one fixed parameter proves strictness and leaves the exact value open. If outside constraints can suppress all single changes, test whether they still permit many simultaneous assignments by [the entropy profile](PROFILE.md). Check the rate and all allowed deletions before promoting any counterexample. Separate two-mask tests and typical random thinning are insufficient.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -35,6 +35,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.9, counterexamples and scope.** [Gemini G04 review](G04-REVIEW.md) verifies the phase construction and corrects the claim for every source to one for almost all sources. [Codex guard construction](ACTIVATION.md) gives simultaneous activation, persistence for locked bases and a transfer on individual block fibers. Independent review caught the need for distance across cosets and checked both rate regimes. A cheap selective cut defeats random thinning as a proxy. B59 records the distinction.
 - **M99.10, written proof independently reviewed.** [Adaptive splitting](SPLITTING.md) counts histories even when the parts move separately. The reviewer checked arbitrary partitions, variable batch lengths and deterministic replay. [Finite checks](checks/activation.py) cover the constants, guard compatibility and examples of the replay. The geometric incompatibility is open.
 
+- **M99.11, written proof independently reviewed.** [Code counts](PROFILE.md) at every interior rate equal a variational entropy excess over actual word laws. At capacity the left limit describes the best feasible size sequence. It need not describe the exact maximizers.
+- **M99.12, counterexample and written proof independently reviewed.** [Two-mask criterion](MASKS.md) and [checks](checks/masks.py). Orbit 467 passes all thirteen signed tests yet admits three simultaneous binary choices and forces identical vectors within every box. The positive witnesses stand independently of catalog completeness. Exact collision equality tensorizes for compatible lists. The left limit for partial transversals is open.
+- **M99.13, written proof independently reviewed.** [Sparse set estimate](SPARSE.md) strengthens M99.8. For a uniform maximum code, uniform word and axis, the eventual contact probabilities exceed 55.5% in either specified direction and 11% for both together. [Rational checks](checks/profile.py) verify the inequalities.
+- **M99.14, written corollary.** [Private cells](MASKS.md#private-cells-after-a-joint-move) convert M99.10 into a bound after every valid joint reassignment. Changes to a common target coexist. The open step is a heptagon-specific lower bound.
+
 ## Controls
 
 The same counting proof works on $C_5$ with its own endpoint. The optimal square, its products and the nonlinear keyed fourth power can have small trajectory entropy. No argument here would contradict those codes. Three-step differences cannot be repaired by single positive bit changes on $C_7$ and do not occur on $C_5$. The method defines no new multiplicative graph invariant, makes no W32.3 complement claim and requires no identification of theta with the capacity of the Haemers graph. These are written proofs outside Lean. The unrestricted corridor is unchanged.
@@ -48,6 +53,8 @@ python3 -B -W error checks/recording.py
 python3 -B -W error checks/constants.py
 python3 -B -W error checks/contacts.py
 python3 -B -W error checks/activation.py
+python3 -B -W error checks/masks.py
+python3 -B -W error checks/profile.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
