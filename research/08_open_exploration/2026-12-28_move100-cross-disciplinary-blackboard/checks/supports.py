@@ -97,3 +97,16 @@ for i, j in pairs:
     ds = [dist(a, b) for a, b in zip(ext[i], ext[j])]
     assert 1 in ds and ((max(ds) == 1) == (len(conflicts[i, j]) == 1))
 print("PASS exterior separation for the singleton-support example")
+
+# G37. Compression witness for distance three, overlap and exponent budgets.
+left, right = modes[1]
+assert Q(".62") < left < right < Q(".625")
+assert (1-Q(".8")*left)**2 < Q(".42")*(1-right**2)
+assert 1-Q(".8")*right > Q(".5")
+u_lo = 1/(2*hi)
+T_lo = 7*lo/(1+lo)
+tau = Q(".0009")
+assert (2*tau)**2*10/T_lo < (u_lo*(Q(".006")-10*tau**2))**2
+assert Q(27, 10)**17 > 2*10**7
+assert Q("10.8") - 2 - (1+6) == Q("1.8")
+print("PASS G37 signed overlap, nullspace witness and exponent margins")

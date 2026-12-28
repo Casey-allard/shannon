@@ -50,6 +50,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 
 **B62.** [Parity switches](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/COVERS.md) require exponentially many valid products of per-label lists even when one product attains the limiting entropy. [Line menus](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LINES.md) count full assignments. [Couplings](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TRANSPORT.md) permit conflicts and lead to a sparse-list test on exact optimizers.
 
+**M100.14.** [Signed comparison](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/G37.md). Few supports force linear expansion of one-step overlaps inside the marked block. The pointwise repair fails even on the pentagon.
+
 **M100.13.** [Simultaneous patterns](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SUPPORTS.md) force exponentially many distinct separation sets in every marked block for common random chords at theta rate. The proof drops opposite predictions.
 
 **M100.12.** [One chord per site](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/CHORD.md) forces localized mixed partners with opposite predictions, for almost all prescriptions near theta. [Sharp cut estimates](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/ODDS.md) and [asymmetric rectangles](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/ASSIGNED.md) quantify the signed compatibility needed on assigned pairs.
