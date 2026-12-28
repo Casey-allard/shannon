@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G29](G29-REVIEW.md) returned. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G30](G30.md) active via agy on PID 23891. No Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
 
-**Capacity status.** No improvement on either verified bound. No proof of strictness or equality. The [Move 97 avoidance identity](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) refutes cheap extraction. [Pair orientation](PAIR_ORIENTATION.md) now excludes B87's explicit predictor even with arbitrary further reports. No theorem requires general codes to implement this example. Leave the tag variants off the active queue.
+**Capacity status.** Neither verified bound moved. Strictness and equality both remain open. The [Move 97 identity](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) rules out cheap extraction. [B88](CONTACT_CONTROL.md) rules out inferring the desired hit-entropy ceiling from separation and the localized counts alone, even for every center and every block.
 
-**Live mechanism.** Return to unrestricted codes. On a linear block random pivots force [at least 0.012 nats of exact-hit uncertainty per coordinate](EDGE_TRANSFER.md) up to the deficit term. The elementary ceiling is about 0.209. This leaves wide overlap. [Mixed partners](PARTNERS.md) are compulsory in every prescribed linear block near theta. A capacity argument needs to use their simultaneous incidence in one code.
+**Live mechanism.** The same partners must meet the [TILT](TILT.md) slope and count constraints. For the [retained pair sum](CONTACT_CONTROL.md) this requires log growth at least 0.2713 per site near theta. The arbitrary-code upper is 0.289. These are pair exponents. They overlap and give no capacity improvement. Four product controls lie below 0.262. Shifted triples defeat the shortcut of dropping the restrictions.
 
-**Next question.** For the whole word, can one use the actual code separation and forced mixed contacts to bound the size or entropy of the possible exact-hit patterns given the random observations? To imply strictness via EDGE_TRANSFER an entropy upper estimate must fall below 0.012 per site by a fixed amount on a hypothetical theta-rate sequence. Compare to the actual joint uncertainty on known product codes and the pentagon before pursuing this. Keep all contacts. Never assume one decoder has to recover all words or that a specially designed guard exists.
+**Next question.** Can the same code realize the retained sum with exponent at least 0.2713? Test cross pairs from two separated code families while retaining their actual joint difference counts. By B88 a subexponential union of independent triple boxes cannot work. An example that passes rules out this uniform threshold, even at low rate. An upper proof must control all codes and keep the slope and one-step cap. A different scalar weight, one more product control or the unrestricted sum cannot answer that question.
 
-**Division of work.** Codex tests the direct rate implication on unrestricted codes. Ask Gemini to attack that implication with an admissible family or an independent estimate on the same quantity. Record how far each proposal is from an actual capacity bound. Count changes to the verified interval and proofs deciding equality separately from necessary conditions and refutations.
+**Division of work.** Codex owns the direct inequality and checks. Use Gemini for adversarial constructions or independent verification of that inequality. Record changes to the capacity interval separately from tests of necessary conditions.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -176,6 +176,7 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.144, written argument.** [Pair orientation](PAIR_ORIENTATION.md) excludes the explicit B87 and G28 predictions even with arbitrary extra reports. An independent audit checked the fixed-target count. The full-output entropy formulation also allows predictions using other targets.
 - **M99.145, scope.** [Sparse orientation](SPARSE_ORIENTATION.md) covers independent erasure and random replacement under the stated rates. A general code need not use this architecture.
 - **M99.146, unrestricted necessary condition.** [Adjacent mass transfer](EDGE_TRANSFER.md) raises random-pivot hit entropy at theta rate from 0.0035 to 0.012 per tested coordinate and extends a list bound to the verified lower rate. [Checks](checks/flips.py). Neither capacity bound changes.
+- **M99.147, scope and direct test.** [Every-block counterexample and retained pair sum](CONTACT_CONTROL.md). Products of the 367-word witness satisfy the localized counts but contradict the proposed entropy ceiling. The slope distinguishes them. Shifted triples defeat the unrestricted sum. [Exact checks](checks/contact_control.py) and [G30 brief](G30.md). No capacity change.
 
 ## Controls
 
@@ -234,6 +235,7 @@ python3 -B -W error checks/walk.py
 python3 -B -W error checks/hidden_endpoint.py
 python3 -B -W error checks/tags.py
 python3 -B -W error checks/flips.py
+python3 -B -W error checks/contact_control.py
 python3 -B -W error checks/exponent.py
 ```
 

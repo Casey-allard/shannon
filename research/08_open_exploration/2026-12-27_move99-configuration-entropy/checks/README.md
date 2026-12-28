@@ -49,3 +49,5 @@
 [Tag checks](tags.py) verify the positive split, tag posterior and singleton redraw by direct enumeration, rational exponential margins and a finite change of law.
 
 [Flip checks](flips.py) verify the change-set entropy identities on a correlated example, the pair-orientation margin and random-pivot thresholds. The independent triple calculation is in [terminal](terminal.py).
+
+[Contact controls](contact_control.py) check all centers and masks, hit entropy lower estimates, the retained slope margins, four witness sums and the shifted triples. Use --full for optional floating entropy estimates.
