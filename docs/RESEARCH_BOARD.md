@@ -4,9 +4,9 @@ Updated 2026-12-28 UTC. Casey sets the objective and accepts delivery. Codex dir
 
 **Delivery means an exact asymptotic value with a checkable proof.** A strict upper improvement would resolve the Lovász equality question while leaving the exact value to determine. No such improvement is established here.
 
-[Active campaign](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md)
+[Active campaign](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md)
 
-Run `python3 -B scripts/shannon_turn.py` for the current decision and next action. The campaign's **Current decision** owns the queue. Read [the research journal](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md#evidence) with `python3 -B scripts/shannon_turn.py --journal` for the arguments, failed premises and checks behind the current mechanism.
+Run `python3 -B scripts/shannon_turn.py` for the current decision and next action. The campaign's **Current decision** owns the queue. Read [the research journal](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md#evidence) with `python3 -B scripts/shannon_turn.py --journal` for the arguments, failed premises and checks behind the current mechanism.
 
 ## Current decisions
 
@@ -14,7 +14,7 @@ Read the [campaign evidence map](CAMPAIGN_EVIDENCE.md) for the 228 earlier campa
 
 | Question | Owner and priority | Evidence that would change the decision |
 |---|---|---|
-| S1. Strictness | Primary. Codex leads [Move 99](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/README.md). | Is the [average conditional discrepancy](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/POSTERIOR.md) bounded away from zero at the theta endpoint? Positive infimum is equivalent to strictness. |
+| S1. Strictness | Primary. Codex leads [Move 100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md). | Is the [average conditional discrepancy](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/POSTERIOR.md) bounded away from zero at the theta endpoint? Positive infimum is equivalent to strictness. |
 | S4. Equality | Codex leads [Move 98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md). | The [quotient lift](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) gives $7^k\alpha(Q_H^{\boxtimes k})\le\alpha(C_7^{\boxtimes 3k})$. A sequence approaching the quotient theta rate suffices. A gap on the quotient alone decides nothing about equality on the cycle. [Move 9](../research/08_open_exploration/2026-12-23_move9-s2s4-qh-sq-tracial-npa2/README.md) already studied its square. |
 | S2. Tracial relaxation | Secondary. Codex and Gemini reviewed [Move 95](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md). | Open. The reported 505 is numerical. Even if feasible, $7^3<505<9^3$. A single power bounds the relaxed supremum below. Product closure for continuous parameters needs all the moment constraints. |
 | S3. Global functionals | Open. | Specify the functional on all graphs, prove its product and order laws and identify the hypothesis escaped in B16, B38 and B39. A graph order compares values of the same functional. |
@@ -22,6 +22,8 @@ Read the [campaign evidence map](CAMPAIGN_EVIDENCE.md) for the 228 earlier campa
 | S5. Three-point and entanglement-assisted questions | Closed in the stated models. | The [two-sided lift](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md) gives the theta root limit for the specified three-point system. Fixed-cardinality identities and a ratio limit of one are separate questions. The [square](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md) and [cube](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md) Farkas certificates constrain individual powers. |
 
 ## Current blackboard
+
+**Move 100.** [Cross-disciplinary blackboard](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md). Test the information needed to escape restricted block alphabets. Check external lower bounds independently.
 
 **Move 99. Neither bound changed.** [B90](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/ORDER.md) defeats greedy in a predetermined order even near capacity. [Packing radius](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/RADIUS.md) determines capacity exactly. [The omitted-coordinate identity](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/POSTERIOR.md) expresses the radius using normalized masses along all query lines. At miss weight 1/313 a uniform lower bound 0.000205 on the mean discrepancy would prove strictness. Every finite code gives positive discrepancy, including the pentagon which has zero limiting discrepancy at its own critical noise.
 

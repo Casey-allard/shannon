@@ -4,7 +4,7 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G33](G33.md) returned and reviewed. No active Gemini assignment. No Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G33](G33.md) returned and reviewed. [G34](G34.md) via agy PID 54081 on lifting partial codes. No Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
 
 **Capacity status.** [Before Move 99](https://github.com/Casey-allard/shannon/blob/72db8773552b4b159b43598f5fcde4f4e4e9903d/memory/WORKING_STATE.md) and [now](../../../memory/WORKING_STATE.md) the Lean lower bound is 3.258840066218353, the dimension-700 checkpoint is 3.2588407547461085 and the Lovász upper bound is approximately 3.3176672073940954. **Zero change in either endpoint.** Equality and strictness remain open. The reductions below have yet to yield an estimate stronger than the input bounds.
 
