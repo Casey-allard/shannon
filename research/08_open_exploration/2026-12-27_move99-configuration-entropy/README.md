@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [Gemini G13](G13-REVIEW.md) completed and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G14](G14-REVIEW.md) returned and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** Use the [localized dichotomy](LOCALIZED.md) on genuine codes. Choose $k$ growing faster than the log deficit and $k=o(n)$. Expand $L_p=(1-p)P+pQ$ at $p=k/n$. Either almost every block gives exponentially many partners in $n$ with linearly many exterior ones (A), or a subsequence forces the [conditional complementary Gram law](LAYERS.md) with all fixed numbers of threes and high conditional entropy of the locations of twos (B). These are necessary alternatives. B71 shows why just retaining replacement tests and projected Gram entries loses the original zero-conflict requirement.
+**Live mechanism.** Count the distinct prefixes of partners whose tails are confusable with one center. [Full erasure](PREFIX.md) on a prescribed block of size $k$ above the log deficit gives at least $(T-o(1))^k$ such prefixes with controlled gap counts at a typical center, where $T=\vartheta(C_7)$. At least $(TQ_{00}-o(1))^k$ can be selected pairwise independent under the equality hypothesis, with $TQ_{00}>2.54$. The same original code supplies every row. [Sparse resets](RESPONSE.md) also control layers of direct pairs in both [contact alternatives](LOCALIZED.md).
 
-**Next question.** In B, compare [two successive contacts](COMPOSITION.md) with the ambient squared contraction. Does the expected number of mutual threes obey $O(np^2)$ as it does in the ambient law? Seek a quantitative transfer controlling the cost of the intermediate code projection. We have a lower bound of order $np^2$ and an upper bound $o(k)$ in expectation. A stronger estimate would constrain overlaps between one-step and two-step differences across partners. If it fails, retain the actual source of the discrepancy and test the corresponding exterior overlaps in A. Neither excluding B alone nor proving a strict gap alone delivers the exact capacity.
+**Next question.** For $\Delta=o(k)$, $k=o(n)$ and a prescribed block, is $\alpha(S_x)\ge2.8^k$ for a $1-o(1)$ fraction of starts, with $S_x$ the good prefix support of [M99.62](PREFIX.md) at any fixed small tolerance? This would separate genuine neighborhoods from the [random sample](SAMPLING.md) ceiling below 2.783. A failing row of adequate mass must put exponentially little weight on tails with at most $1.5k$ changes. Use the common physical tails of many centers in that remaining regime. A positive answer calls for a simultaneous constraint across overlapping blocks. If false, identify how exterior choices hide prefix conflicts and test them against [the direct pair law](RESPONSE.md). This threshold alone cannot determine the capacity.
 
-**Division of work.** Codex owns the conditional comparison. Give Gemini the two kernels and ask for an independent physical inequality or counterexample to a finite transfer with explicit dependence on the norm loss. Do not ask for an asymptotic counterexample assuming equality without first checking its feasibility. Use the pentagon square and keyed fourth power. Keep the [support-dependent comparison](G12-REVIEW.md) open.
+**Division of work.** Codex owns the simultaneous tail argument. Ask Gemini for an adversarial model of the long exterior case, separating a single abstract row from a family of genuine rows. Test the proposed inference on optimal pentagon powers using their own constants. Keep the [support-dependent comparison](G12-REVIEW.md) open.
 
-**Decisions.** [B71](SHADOW.md) excludes an inference from approximate replacement and score constraints alone even on overlapping blocks. [Exact contact zeros](RESET.md) restore information. The verified rate corridor is unchanged.
+**Decisions.** [B72](PARITY.md) refutes direct transfer of the ambient two-step estimate. [Block mixtures](MIXTURE.md) preserve the obstruction conditionally in case B even on uniform input. Use [row estimates](ROWLAW.md) when retaining the intermediate codeword. The verified rate corridor is unchanged.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -84,9 +84,19 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.52, independently reviewed written proof.** [Sparse resets](RESET.md) with both separation types turn unusually large short-contact mass into conditional tensor rigidity on the same codes. This approaches the Move 91 Gram family from approximate scores. The short-contact premise already implies theta equality.
 - **M99.53, independently reviewed written proof.** [Localized alternative](LOCALIZED.md) keeps threes forbidden. Above the log deficit, a typical sublinear block either has the stated long-contact guarantee in A or along a subsequence B supplies a complementary conditional law. The first conclusion is uniform over large subcodes. The second uses Perron weights.
 - **M99.54, independently reviewed written proof with adaptive extension.** [Layers](LAYERS.md) recover the tensor law despite the zeros at three. The number of threes has a Poisson limit under a specified perturbation. Typical weighted starts have $\exp((2tR_{02}+o(1))k\log(n/k))$ or more distinct supports of twos. The final adaptive bound gives private positions across independently drawn partners.
-- **M99.55, written comparison and open transfer.** [Composition](COMPOSITION.md) gives a PSD sandwich. The ambient law has $O(np^2)$ expected threes. The two-step expectation lies between a positive multiple of $np^2$ and $o(k)$ in case B. No entrywise transfer is known.
+- **M99.55, written comparison, transfer addressed below.** [Composition](COMPOSITION.md) gives a PSD sandwich. The ambient law has $O(np^2)$ expected threes. The two-step expectation lies between a positive multiple of $np^2$ and $o(k)$ in case B. M99.56–60 resolve the proposed transfer and its scope.
+- **M99.56, independently reviewed counterexample and sharp order, B72.** [Parity](PARITY.md) gives worst-case expected mutual threes of order $np\min(1,np)$, including a violation as the Perron eigenvalue tends to one. [Gemini G14](G14-REVIEW.md) independently found the construction at a fixed ratio and isolated the cross term. The review gives a direct proof and corrects an auxiliary inequality.
+- **M99.57, independently reviewed conditional obstruction.** [Padding](PADDING.md) lets a tiny component capture every Perron vector after thinning the rest. If B exists, a sequence in B violates the proposed relative bound.
+- **M99.58, independently reviewed written proof.** [Row estimates](ROWLAW.md) for any nonnegative input control mutual threes up to constants by $pm+np^2$ with additive log loss. Uniform inputs retain near-full collision entropy on the scale $k$.
+- **M99.59, written proof with a reviewer correction.** [Conditional tensors](ROWBLOCKS.md) and support counts persist with prescribed inputs. Comparing two nearby erasures handles bounded or zero tilt, where the original exponential tail argument did not suffice.
+- **M99.60, independently reviewed conditional obstruction.** [Block mixtures](MIXTURE.md) can arrange A under sharpness. If B exists they also violate the transfer in B for uniform inputs, even after equalizing all data axes. Neither construction proves existence of B.
+- **M99.61, written proof with independent review of the layer and growing-count arguments.** [Compensated perturbations](RESPONSE.md) give a mixed Poisson law in both alternatives and concentration when both gap counts grow. Polarization adds a signed operator estimate.
+- **M99.62, independently reviewed written proof and selection lemma.** [Full erasure](PREFIX.md) gives a joint letter table, a second moment using the exact code identity and independent selection from projected neighborhoods. A common exterior box narrows the remaining regime.
 
 ## Controls
+
+[Parity checks](checks/parity.py) verify the finite code, reduction, marked matrix and prefix masking identities, and enclose the spectral and profile margins. The new distance-three estimates are specific to seven letters. The trace and box bounds use the code identity, also valid on the pentagon controls. They presume no general product law or Haemers sharpness.
+
 
 [Exact reset checks](checks/reset.py) verify $PR=J$, the pairing with $Q$, the row sums, all starting words and axes on both pentagon controls, and the finite projective incidence identity at field size 37. B71 is a relaxation example. The actual-code argument allows the pentagon complement law. It makes no W32.3 multiplicative claim and uses no sharpness assumption on the Haemers graph.
 
@@ -112,6 +122,7 @@ python3 -B -W error checks/sweeps.py
 python3 -B -W error checks/heat.py
 python3 -B -W error checks/fiberstep.py
 python3 -B -W error checks/reset.py
+python3 -B -W error checks/parity.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
