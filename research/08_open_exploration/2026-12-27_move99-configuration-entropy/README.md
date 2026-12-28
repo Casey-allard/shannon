@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G25](G25-REVIEW.md) returned. The auxiliary veto failed the class 1 law. A repaired construction was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G26](G26.md) active via agy on PID 94259. No Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
 
-**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary observed exterior ratios through 1.32. At arbitrary lengths the [marked resampling spectrum](RESAMPLING_SPECTRUM.md) is necessary. [B85](G25-REVIEW.md) meets those distributional tests and hides from fixed block changes while an adaptive label exposes a large endpoint deficit. [SUCCESS](SUCCESS.md) shows why information available only on success matters. [DISJOINT_OR](DISJOINT_OR.md) and [CERTIFICATES](CERTIFICATES.md) exclude broad families of proposed flag rules at small loss.
+**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary observed exterior ratios through 1.32. At arbitrary lengths, assume the loss per path site vanishes. The [marked resampling spectrum](RESAMPLING_SPECTRUM.md) is necessary. The [matching argument](MATCHING_LIFT.md) now tests adaptive proposals from both sides without sending an address. [Two redraws](WITNESS_MOMENTS.md) cannot retain diffuse interior overlap above $2/(T-1)$ with positive limiting probability. [B85](G25-REVIEW.md) violates this on the body alone.
 
-**Next question.** Can the actual posterior activity threshold supply an adaptive label with a geometric gain exceeding its information cost? For each successful row the posterior gives positive mass to class 1 words. A word of this class succeeds on almost every fresh draw on average. Compare the sets of forced and random reports of these words to the actual sample. Charge the union of selected positions as in [SUCCESS §2](SUCCESS.md#2-sampling-rows-pays-for-their-union). A label with a linear net gain contradicts escape. Do not assume a single posterior word is cheaply identifiable or that the union of its support patterns has few false positives.
+**Next question.** Does the actual posterior activity rule force word and report selections to agree on a growing, atypical block on some positive fraction of rows? Try posterior class 1 subcubes, distinguishing forced silences from silences caused by endpoints. [Agreement](AGREEMENT.md) would force the nonzero letter and report frequencies on the selected block to balance. Track the summed load at each site or use [capped mass](CAPPED.md). A single shared address cannot be counted repeatedly.
 
-**Division of work.** Codex seeks a weighted selection or a direct cost inequality for the posterior, keeping both conditional entropies in [SELECTORS](SELECTORS.md). Ask Gemini to attack the step from posterior mass to a small union of witnesses, measuring false positives and both costs. Rebalancing predetermined groups alone repeats B85. If membership information consumes the gain, compare the [conditional exponent](EXPONENT.md) against the actual edge-label experiment instead. The exterior gap would still leave unrestricted ambiguity open.
+**Division of work.** Codex owns the extraction and checks the geometric cost. Gemini challenges the inference from class 1 posterior mass to a useful set. If posterior supports disperse, measure the resulting loss of agreement against [the edge label](EXPONENT.md) and its conditional channel cost. A proof of the observed exterior gap would still leave unrestricted ambiguity open.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -148,6 +148,10 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.118, independently reviewed.** [Disjoint tests](DISJOINT_OR.md) with bounded width fail even in unbounded numbers. A finite product at maximal rank contradicts the negative conjugate. Wider tests with bounded acceptance levels require unbounded simultaneous firings.
 - **M99.119, written proof with reviewed hitting argument.** [One-sided certificates](CERTIFICATES.md) permit arbitrary overlap. Two positive reports and boundedly many silences cannot certify a positive fraction of successes with vanishing false positives.
 - **M99.120, repaired Gemini construction B85.** [Balanced backgrounds](G25-REVIEW.md) pass the five laws and defeat predetermined projection changes on growing path and body blocks. An adaptive label exposes the defect. The block comparison was independently reviewed. [Rational checks](checks/success.py).
+- **M99.121, reviewed argument.** [Matchings](MATCHING_LIFT.md) give two conditional squared-mean bounds for adaptive weights. On active rows the outer edge raises the reference class 1 probability to $1/(2u)$. [Rational checks](checks/matching.py).
+- **M99.122, reviewed projection and compression.** [Repeated addresses](CAPPED.md) cost at least the difference $1/(2u)-2/(T-1)$ times capped mass in instability or off-interior weight, up to sublinear error. One fixed extra interior refutes unrestricted multiplicity.
+- **M99.123, written proof with independent redraw derivation.** [Witness moments](WITNESS_MOMENTS.md) cap diffuse interior overlaps in probability on both redraws and posterior draws. The B85 special blocks violate both tests.
+- **M99.124, written proof.** [Conditional balance](AGREEMENT.md) on coincident diffuse selections holds even if they agree only on some outcomes. The existence of useful selections remains open.
 
 ## Controls
 
@@ -201,6 +205,7 @@ python3 -B -W error checks/gates.py
 python3 -B -W error checks/pair_gates.py
 python3 -B -W error checks/hidden.py
 python3 -B -W error checks/success.py
+python3 -B -W error checks/matching.py
 python3 -B -W error checks/exponent.py
 ```
 

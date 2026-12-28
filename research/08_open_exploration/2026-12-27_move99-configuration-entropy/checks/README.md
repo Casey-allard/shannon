@@ -41,3 +41,5 @@
 [Hidden block checks](hidden.py) replay the G24 success and failure count laws, posterior eigenvalue, noise channel and ordered prefix coefficient at rational test probabilities.
 
 [Success checks](success.py) verify the rational firing-count gap, rank transitions on small gates, heptagon cubic identities, G25 downset and certificate thresholds.
+
+[Matching checks](matching.py) verify the heptagon margins, a matching partition derivative and error estimate, and tuple repetition and load bounds with rational arithmetic.
