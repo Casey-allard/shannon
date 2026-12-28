@@ -38,11 +38,10 @@ Before proposing a conjecture, writing a script, or spawning agents:
 - **Least falsifier:** Any valid $p \in \mathcal{P}_n$ with $R_\varphi(p) \le 0$ refutes (2) (though not (1)!); only an all-$n$ analytic proof closes (1)–(3).
 - **Starter artifacts:** [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-12-18_c1-sp-stress-test/README.md) · [`2026-12-18_u1-renyi2-stability`](../research/08_open_exploration/2026-12-18_u1-renyi2-stability/README.md) · [`PROGRAM_CLOSEOUT.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PROGRAM_CLOSEOUT.md).
 
-### `S2` — Asymptotic Scaling of Exact-$\mathbb{Q}$ 3-Color Tracial NPA-2 ($\alpha_{qc}$)
-- **Branch:** Upper ($\Theta(C_7) \le \Theta_{qc}(C_7) < \vartheta(C_7)$?)
-- **Exact statement:** [`exp206`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp206_rationalize_alphaq_c7sq_10.py) and [`exp211`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp211_rationalize_alphaq_c7cube_35.py) proved in exact $\mathbb{Q}$ that $\alpha_{qc}(C_7^{\boxtimes 2}) = 10$ and $\alpha_{qc}(C_7^{\boxtimes 3}) \le 35 < \vartheta(C_7^{\boxtimes 3})$, with **every single free 3-color $t$-coefficient identically $0$** (`35/35` at $d=2$, `406/406` at $d=3$). Determine whether that exact dual lifts structurally to all $d$ with root $< \vartheta(C_7)$, or hits a conditioning floor as $d$ grows.
-- **Least falsifier:** A feasible synchronous 3-color NPA-2 pseudo-moment at $k = \lceil (\vartheta - \varepsilon)^d \rceil$ for growing $d$, OR a proof that synchronous 3-color NPA-2 obeys an asymptotic conditioning sandwich tending to $\vartheta$.
-- **Starter artifacts:** [`2026-12-21_quantum-alphaq-c7-exact-certs/README.md`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/README.md) · [`exp206`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp206_rationalize_alphaq_c7sq_10.py) · [`exp211`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp211_rationalize_alphaq_c7cube_35.py).
+### `S2` — Asymptotic Scaling of Exact-$\mathbb{Q}$ 3-Color Tracial NPA-2 ($\alpha_{qc}$) — **REFUTED ON $G_{27}$ (Move 95, 2026-12-27)**
+- **Branch:** Upper ($\Theta(C_7) \le \Theta_{qc}(C_7) < \vartheta(C_7)$?) — **closed as sub-$\vartheta$ candidate**
+- **Exact statement:** Move 95 proved supermultiplicativity $k^*(G\boxtimes H) \ge k^*(G)k^*(H)$ and refuted synchronous 3-color tracial NPA-2 asymptotically on $G_{27}$ (`k*(G_27^3) >= 505 → 7.963374 > 7 = Theta(G_27)`), with `k*(C_7^3) >= 35.24 → 3.278526 > C23`. Finite-$d$ exact-$\mathbb{Q}$ certificates ([`exp206`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp206_rationalize_alphaq_c7sq_10.py), [`exp211`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp211_rationalize_alphaq_c7cube_35.py)) remain valid.
+- **Starter artifacts:** [`2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift`](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md) · [`exp206`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp206_rationalize_alphaq_c7sq_10.py) · [`exp211`](../research/08_open_exploration/2026-12-21_quantum-alphaq-c7-exact-certs/exp211_rationalize_alphaq_c7cube_35.py).
 
 ### `S3` — Global Non-PSD / Non-Positive-Map / Non-Rank Vrana Spectral Point
 - **Branch:** Upper ($\Theta(C_7) < \vartheta(C_7)$)
@@ -59,12 +58,11 @@ Before proposing a conjecture, writing a script, or spawning agents:
 - **Least falsifier:** Any sub-$\vartheta(Q_H)$ multiplicative bound kills $\Theta(Q_H) = \vartheta(Q_H)$ **only** (it does **not** prove $\Theta(C_7) < \vartheta(C_7)$, because the implication is strictly one-way: $\Theta(Q_H) = \vartheta(Q_H) \implies \Theta(C_7) = \vartheta(C_7)$); conversely, $\alpha(Q_H^k)^{1/k} \to \vartheta(Q_H)$ settles $\Theta(C_7) = \vartheta(C_7)$ outright.
 - **Starter artifacts:** [`PHASE9_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/PHASE9_SYNTHESIS.md) · [`2026-12-21_144agent-lower-and-quantum-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/README.md).
 
-### `S5` — Coupled $\vartheta_3^{S_3}$ Asymptotics & Unrestricted $\alpha^*(C_7^{\boxtimes 2}) \in \{10, 11\}$
-- **Branch:** Quantum / Moment Boundary
+### `S5` — Coupled $\vartheta_3^{S_3}$ Asymptotics & Unrestricted $\alpha^*(C_7^{\boxtimes 2}), \alpha^*(C_7^{\boxtimes 3})$ — **CLOSED (2026-12-27)**
+- **Branch:** Quantum / Moment Boundary — **both `(a)` and `(b)` closed**
 - **Exact statement:**
-  - **(a)** Close Bucket 44's proof gap: does coupled $\vartheta_3^{S_3}(C_7^{\boxtimes d})^{1/d} \to \vartheta(C_7)$ despite $F_{\mathrm{del}}$ failing on 2/11 circulants (and `d=4` giving `119.5367 = 0.986665 * vartheta^4`)?
-  - **(b)** Decide unrestricted entanglement-assisted $\alpha^*(C_7^{\boxtimes 2}) \in \{10, 11\}$ (requires degree-4 NPA Farkas certificate or explicit $m=11$ POVM).
-- **Starter artifacts:** [`2026-12-20_alpha-star-c7-sq-close`](../research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md) · [`2026-12-21_144agent-quantum-decision-and-d10-breakthrough`](../research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/README.md).
+  - **(a) [PROVED 2026-12-27]** Full two-sided $M_{\bar{0}}(\beta) \succ 0$ and all 8 Boolean 3-point inequalities proved for **all $d \ge 1$** on $C_7$ ($\beta_7 = 0.591009$) and $C_5$ ($\beta_5 = 0.723607$), establishing $\vartheta_3^{S_3}(C_7^{\boxtimes d}) \ge \beta_7\,\vartheta(C_7)^d$ and closing Bucket 44 without vertex deletion ([`2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)).
+  - **(b) [CERTIFIED 2026-12-27]** Unrestricted $\alpha^*(C_7^{\boxtimes 2}) = 10$ and $\alpha^*(C_7^{\boxtimes 3}) \le 35 < 36$ certified via exact rational rescaled degree-3 NPA-2 Farkas duals ([`C7^2`](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md), [`C7^3`](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md)).
 
 ### `S6` — Proportional-Rank Mixed Kernel (Track M) & Weighted $C_5$ (Track W)
 - **Branch:** Upper (Non-Conic / Type-Adaptive)

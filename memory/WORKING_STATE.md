@@ -14,7 +14,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 ## Key Verified Benchmarks (Snapshot)
 
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 10:>=134,753` (Lean where certified).
-- **Quantum (`B49`, `S5(b)`):** finite-$d$ `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35<vt^3`; **unrestricted `alpha*(C_7^2)=10` & `alpha*(C_7^3)<=35` CERTIFIED** (exact rational zero-matmul Farkas duals: [`C7^2`](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md) `F=-.199995`, [`C7^3`](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md) `F=-.200000`; closes `S5(b)`, non-asymp); **M95 refuted asymp on $G_{27}$** (`k*(G_27^3)>=505->7.9634>7`, `k*(C_7^3)>=35.24->3.2785>C23`).
+- **Quantum (`B49`, `S5` CLOSED):** finite-$d$ `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35`; **unrestricted `alpha*(C_7^2)=10`, `alpha*(C_7^3)<=35` CERTIFIED** ([`C7^2`](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md), [`C7^3`](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md)); **coupled two-sided `vt_3^{S_3}(C_7^d) >= 0.591009 * vt^d` PROVED all $d\ge 1$** ([`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md), closes B44); **M95 refuted `B49/S2` on $G_{27}$** (`k*(G_27^3)>=505->7.9634>7`).
 - **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha(Q_H^2)=21`, **one-way**: $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
 - **M95 ([`README`](../research/08_open_exploration/2026-12-27_move95-b49-s2-supermultiplicativity-g27-refutation-and-schur-lift/README.md)):** Thm 95-1 supermult $k^*(G\boxtimes H)\ge k^*(G)k^*(H)$; Thm 95-2 **`G_27^3 >= 505` (`7.9634 > 7`) refutes `B49/S2`**, `G_27^2 >= 56.90`; Thm 95-3 `C_7^3 >= 35.24` (`3.2785 > C23`), `C_7^2 >= 10.30`, `C_5^2 >= 4.9999`, Schur lift `(P∘P², D_p P_WW D_p)` full `C_7^{1..3}` + LP `C_7^{1..8}` (`3.1045`).
 - **M94 (`5/5`, `0-relax`, [`README`](../research/08_open_exploration/2026-12-27_move94-wiles-cubic-galois-tensor-s0123-sandwich-and-c5-4-switched-census/README.md)):** `T_Gal` `{-1:49,±1/3:42,0:210}` (`C_5=-J_5`), `S_{01}/S_{02}/S_{03}`, `-K2K3` PSD `d3=0`; `C_7^8`: `N_tr/dc=202`, `W+=.716`, `E/M^2=258` (`BSG=.59`); **`C_5^4` `2330/2330` `v_1=v_2=1,S_2col`, `2180/2330` chiral (`max=.144 > 5×C_7^4`)**.
@@ -35,12 +35,12 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | **`S2`** | Exact-Q 3-color tracial NPA-2 (`B49`, `G_27^3>=505 -> 7.9634>7`, `C_7^3>=35.24 -> 3.2785>C23`) | **Refuted on $G_{27}$ (M95)** |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **`S4`** | $Q_H$ $\vartheta$-tightness (one-way) & `H_9^4` Schrijver asymptotic limit (`33A`) | Equality / Pinch |
-| **`S5`** | Coupled $\vartheta_3^{S_3}$ asymptotics (B44); **`alpha*(C_7^2)=10`, `alpha*(C_7^3)<=35` CERTIFIED** ([`C7^2`](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md), [`C7^3`](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md)) | `S5(a)` Open / `S5(b)` **Certified** |
+| **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
 | **`S6`** | Proportional-rank mixed kernel (Track M) & weighted $C_5$ fixed-type gap (Track W) | Non-conic / Type |
 
 ## Navigation Hub
 
-- **Concept map:** [`docs/MATHEMATICAL_ATLAS.md`](../docs/MATHEMATICAL_ATLAS.md) · **Open seams:** [`docs/SYNTHESIS_PLAYBOOK.md`](../docs/SYNTHESIS_PLAYBOOK.md) · **Strategy:** [`PLAN.md`](../PLAN.md)
+- **Handoff debrief (Astra):** [`docs/ASTRA_HANDOFF.md`](../docs/ASTRA_HANDOFF.md) · **Concept map:** [`docs/MATHEMATICAL_ATLAS.md`](../docs/MATHEMATICAL_ATLAS.md) · **Open seams:** [`docs/SYNTHESIS_PLAYBOOK.md`](../docs/SYNTHESIS_PLAYBOOK.md) · **Strategy:** [`PLAN.md`](../PLAN.md)
 - **Zero-bloat recall:** `python3 -B scripts/atlas_query.py --open-seams` · `python3 -B scripts/archive_search.py "<concepts>"`
 - **Campaign registry:** [`research/README.md`](../research/README.md) (`research/campaigns.json`)
 
