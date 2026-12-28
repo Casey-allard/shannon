@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **100 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **101 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -49,6 +49,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 **B61.** [Grid construction](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/GRIDS.md) and [collision count](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TAGS.md) defeat every preassigned sublinear range of joint-mask tests at the true capacity. [Localized counting](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LOCAL.md) also bounds movement by the exterior support and the block size. Exact optimizers remain open.
 
 **B62.** [Parity switches](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/COVERS.md) require exponentially many valid products of per-label lists even when one product attains the limiting entropy. [Line menus](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LINES.md) count full assignments. [Couplings](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TRANSPORT.md) permit conflicts and lead to a sparse-list test on exact optimizers.
+
+**B101, M100.57–60.** [Small cuts](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/FIBERS.md) can be sharp even with exponentially costly zero-error repair. [The conditional threshold](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/G46.md) limits fiber arguments. Use [common candidates](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/UNIFORM.md) and [joint prices](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/JOINT.md) to preserve constraints across cuts.
 
 **B100, M100.54–56.** [Early splits](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/TREE_LAWS.md) allow all eight frame divergences to vanish despite an exponential count excess. The [adaptive transcript bound](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/TRANSCRIPT.md) detects delayed separation. [Shuffled trees](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SHUFFLED.md) separate fixed from adaptive fifth-order entropy sharply even on every large subcode.
 
