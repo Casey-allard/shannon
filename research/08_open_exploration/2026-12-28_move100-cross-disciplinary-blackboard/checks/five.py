@@ -345,3 +345,18 @@ print("Unaugmented test, sixth template rank three and separation margin OK")
 for row in templates:
     vs = [vector(v) for v in row.split()]
     assert sum(a[0]*b[2]+a[2]*b[0] for a, b in combinations(vs, 2))/10 > Q(".04")
+
+# Third harmonic in the label payment test. B is the average within a template.
+one_lo, two_lo = [sum(key[a]*v for key, v in zip(orbits, target_lo))/(10*sum(target_hi))
+                  for a in (0, 1)]
+kappa_hi = 1-one_lo*(1-ch[3])-two_lo*(1-ch[1])
+mu_lo = sum(w*sum(spectrum_upper(label, 3) for label in row.split())/5
+            for row, w in zip(templates, weights_lo))-Q("0.00000002")
+kappa_lo = 1-one_hi*(1-cl[3])-two_hi*(1-cl[1])
+assert Q(".05537") < kappa_lo < kappa_hi < Q(".05539")
+assert mu_lo > Q(".1196")
+coarse_lo = (4*kappa_lo+mu_lo)/5
+assert coarse_lo > Q(".0682")
+for k, mu_v in [(3, mu_lo), (8, coarse_lo)]:
+    assert 5*kappa_hi**k < mu_v**k
+print("Label obstruction at widths 3 (role) and 8 (coarse) OK")
