@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G15](G15-REVIEW.md) returned and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G16](G16-REVIEW.md) returned and was checked. No live Gemini or Wick assignment. Preserve [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) for equality. Both strictness and the exact value remain open.
 
-**Live mechanism.** Assign every pair to one axis that separates it, preferring the exterior of a prescribed block whenever possible. For $k$ block axes and log deficit $\Delta=o(k)$, [one PSD matrix per axis](FLOWS.md) controls all seven slices for any such assignment. On all but $o(k)$ axes, in every triple of letters $a,a+2,a+4$, the assigned graph still has an [odd cycle](TRIANGLES.md) after deleting fewer than $(1/21-o(1))M$ words. This holds even after removing $Mk e^{o(k)}$ edges overall. These are written necessary conditions under sharpness.
+**Live mechanism.** Split letters $0,2,4$ into labeled copies. A separation between two of these letters works only if the binary labels differ by an allowed step. No odd sum of at most $L$ steps may vanish. The [graph reduction](G16-REVIEW.md) and [binary replacement](BINARY.md) make the bounded odd cycle question equivalent to a uniform loss in this mixed code problem for some fixed $L$. The unsplit exterior is arbitrary. A mixed code with deficit $o(k)$ on $k$ split sites already proves theta sharpness by collapse.
 
-**Next question.** For $\Delta=o(k)$ and $k=o(n)$, must there be a fixed odd length bound $L$ such that all but $o(k)$ axes still have an odd cycle of length at most $L$ in each triple after the same edge deletions? Use exterior-first assignments so adjacent vertices on the cycle have confusable tails. The [Stage 28 test](../../05_exact_theta_stages/stage28_direct_c7_attack/cycle3/S28_C3_3_ATLAS_CAP_AND_NL13.md#L109) uses cycles of large compatible slices. Here the vertices are individual words, with all assigned graphs drawn from one code. A triangle of words would give a common exterior box. A longer cycle need not.
+**Next question.** Is there a fixed $C$ such that for arbitrarily large $L$, some allowed step set on at most $CL$ bits admits mixed codes with deficit $o(k)$ as $k\to\infty$? This asks for actual words and all pairs covered. A positive construction determines the capacity. A negative result for all $C$ would force superlinear label length in any escape as $L$ grows. It would still leave the unrestricted target open. Smaller lists already fail by [the odd trace and entropy inequality](BINARY.md). At linear size even the nonnegative theta test can be exact.
 
-**Division of work.** Codex tests whether physical tail constraints force a short cycle, retaining the exact intermediate words. Ask Gemini for a construction with growing odd girth under sharpness, separating an abstract signed matrix from a real code. If short cycles are forced, test whether extensions can destroy every bounded length on a positive fraction of axes. If they can already be avoided, use the quantitative vertex deletion requirement across overlapping triples instead. Keep [independent selection at 2.8](RECIPROCAL.md) open.
+**Division of work.** Codex studies how covering every pair constrains the joint distribution of the labels, starting with the [within-label pairs](LABELS.md#the-remaining-cost) that already have a common assigned neighbor on every available axis. Ask Gemini for an adversarial construction that correlates step choices across axes while preserving all such pairs. Compare to [the conditional spectral criterion](FACE.md). Keep [independent selection at 2.8](RECIPROCAL.md) open.
 
-**Decisions.** [B73](SUFFIX.md) makes all exterior boxes sparse while preserving neighborhood information. [B74](PRODUCT_COVER.md) defeats universal cheap covers. Even [cheap two-colorings](TRIANGLES.md) fail on powers of the 367-word witness. Those powers do not reach the theta rate. The verified corridor is unchanged.
+**Decisions.** [B75](LABELS.md) rules out inferring short odd cycles from the assigned matrices and a small missing edge fraction. [B76](G16-REVIEW.md) excludes ordinary and nonnegative single-letter theta as uniform separators of the split graphs. Neither result excludes the prediction with the original sparse edge allowance. The verified corridor is unchanged.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -100,8 +100,18 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.68, independently reviewed written proof.** [PSD duality](FLOWS.md) forces small signed row errors simultaneously across the seven slices, even with sparse deletions. The induced matching lower bound costs at least $1.41613$ marks per axis per word asymptotically.
 - **M99.69, independently reviewed product obstruction, B74.** [Binary cells](PRODUCT_COVER.md) transfer a finite fractional covering problem to dense subcodes of products. Powers of the 367-word code force at least $692/367-o(1)$ marks per selected axis per word.
 - **M99.70, reviewed vertex argument and written product obstruction.** [Odd cycles](TRIANGLES.md) survive vertex deletions in each triple of slices. Independent review sharpened the coefficient to $1/21$. Ternary cells on the 367-word product force mean deletion cost at least $39/367-o(1)$ even after sparse exceptions. The length of the forced cycles remains open.
+- **M99.71, independently reviewed core proof.** [Bipartite balls](BALLS.md) improve squared handle overlap on selected components. One subcode and one high-entropy law give simultaneous boundary inequalities. The extension to weighted exterior tests is written separately there.
+- **M99.72, reviewed product theorem.** [Ramsey bounds](RAMSEY.md) force short odd cycles on products with disjoint ternary choices, at length logarithmic in the loss. B73 prevents forcing large complete families from rate alone.
+- **M99.73, independently reviewed spectral obstruction.** [Physical tails](SPECTRUM.md) require linearly many singular values above fixed thresholds and exponential counts at smaller thresholds. [Abstract translations](LIFTS.md) satisfy the one-axis PSD and expansion tests with arbitrarily large odd girth but fail the physical test.
+- **M99.74, conditional construction with reviewer improvements, B75.** [Two label coordinates](LABELS.md) give physical supports with no odd cycle through linear length after deleting an exponentially small fraction of edges. Exponentially many exceptions per word are still necessary for this construction. Each omitted pair would close a triangle on restoration.
+- **M99.75, written equivalence and threshold, B76.** [G16 review](G16-REVIEW.md) upgrades Gemini's sufficient split-graph condition to an exact mixed-capacity reduction. For either ordinary or nonnegative theta the split alphabet retains value $T$ exactly above the corresponding complementary threshold $1+\lambda$ (including equality). High odd girth permits this.
+- **M99.76, written duality.** [Minimizing spectral points](FACE.md) give an equivalent uniform test. Under sharpness a bounded-length theorem would require a second minimizing point distinct from theta.
+- **M99.77, written reduction and label constraint.** [Binary step sets](BINARY.md) suffice for the full supremum. The odd trace bound obstructs small label lists even when predicted by a low-entropy message. Linear bit length in $L$ suffices for the local SDP, with mixed codes still unresolved.
 
 ## Controls
+
+[Ball checks](checks/balls.py) verify gain and spectrum margins, the deletion Gram, projected parity, the split threshold and the binary replacement on all 1,024 five-vertex graphs. The proofs of the limiting statements are outside Lean.
+
 
 [Allocation checks](checks/allocation.py) verify the reciprocal example, constant margins, optimal pentagon controls, matching counts and 35 disjoint triple packings. None of the new implications assumes an improved multiplicative graph invariant or equality on the Haemers control.
 
@@ -135,6 +145,7 @@ python3 -B -W error checks/fiberstep.py
 python3 -B -W error checks/reset.py
 python3 -B -W error checks/parity.py
 python3 -B -W error checks/allocation.py
+python3 -B -W error checks/balls.py
 ```
 
 The finite checks test the arithmetic, directed edges, masks and recording procedure. They do not certify the asymptotic implications automatically.
