@@ -42,4 +42,4 @@
 
 [Success checks](success.py) verify the rational firing-count gap, rank transitions on small gates, heptagon cubic identities, G25 downset and certificate thresholds.
 
-[Matching checks](matching.py) verify the heptagon margins, a matching partition derivative and error estimate, and tuple repetition and load bounds with rational arithmetic.
+[Matching checks](matching.py) verify the heptagon margins, a matching partition derivative and error estimate, tuple repetition and load bounds, the two-list error allowance, and the silent projection and redraw costs with rational arithmetic.
