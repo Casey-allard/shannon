@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](G53.md) requested on one-neighbor coupling. No Wick job.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. The [five-note pattern](phase1_moves/MELODY.md) exposes a second 49-vertex quotient at ordinary theta equality. The old nonnegative screen computed Schrijver theta prime. Only the original degree-26 class has unique ternary lifts. The new degree-22 class admits a [localized partner test](phase1_moves/MELODY.md#a-localized-requirement-on-every-joint-encoder). [Planar tree merges](phase1_moves/TREE_WIDTH.md) retain the linear rate ceiling $7^{3/5}$. Neither unrestricted endpoint changes.
+**Live mechanism.** S4. The [degree-22 board](phase1_moves/MELODY.md) now has a [harmonic obstruction](phase1_moves/COUPLING.md). Every 49-point restriction of the square loses ordinary theta. Even arbitrary rules reading one additional input have a uniform exponential gap. A target code must spread mass beyond 49 symbols on almost all pairs. Neither unrestricted endpoint changes.
 
-**Next question.** On the [seven-by-seven board](phase1_moves/MELODY.md#two-intervals-on-a-seven-by-seven-board), construct $b=g(a)$ across positions on $(T^3/7)^{m-o(m)}$ first strings. Separate every pair by a first gap 3, a gap 2 with second gap at least 2, or a gap 1 with second gap 3. Coordinatewise functions cap at $5^m$. Start with cross-site dependencies and test the four exceptional corners in every large block. A [joint ending encoder](phase1_moves/MELODY.md#what-can-be-shared-between-phrases) at the stated ratio also suffices. Keep S1 independent.
+**Next question.** Construct a global map $b=g(a)$ on $t^{m-o(m)}$ inputs, $t=T^3/7$. Can shared information across positions enforce [the interval tests](phase1_moves/MELODY.md#two-intervals-on-a-seven-by-seven-board) while keeping [pair laws dispersed](phase1_moves/COUPLING.md#a-test-for-unrestricted-constructions) and the localized even corners? A subexponential menu of pair restrictions cannot suffice. Test the joint ending encoder independently. Keep S1 separate.
 
 ## Evidence
 
@@ -93,6 +93,8 @@
 - **M100.73, B106.** [Remainder sets and arbitrary schedules](phase1_moves/FRONTIER.md) yield exact linear rate $7^{3/5}$ at width two. [388-state certificate](checks/frontier.py). [Interval cuts](phase3_audit/G51.md#from-disjoint-supports-to-an-actual-linear-code) turn the cubic test into a linear transfer at sublinear width. Independently reviewed.
 - **M100.74, B107.** [Tree merges](phase1_moves/TREE_WIDTH.md). The old path potential fails regrouping. [G52](phase3_audit/G52.md) excludes scalar split formulas. A [25-seed verifier](checks/branchwidth.py) certifies the exact same ceiling for arbitrary binary trees with interface dimension at most two.
 - **M100.75, B108.** [Melodies and the missed quotient](phase1_moves/MELODY.md). Exact ordinary theta classification corrects the Phase 1 screen. The degree-22 class has strictly smaller one-letter Schrijver theta. One-ending compression is impossible. [Board coordinates](phase1_moves/MELODY.md#two-intervals-on-a-seven-by-seven-board) exclude arbitrary separate note rules. [Exact verifier](checks/melody.py) · [Interactive demonstration](checks/melody.html).
+
+- **M100.76, B109.** [Harmonic obstruction](phase1_moves/COUPLING.md) · [exact verifier](checks/coupling.py). Any optimal primal on the square needs at least 50 points. The separator forces a negative entry in each supported row at every power. One-neighbor nonlinear feedback fails at any length. [Pair dispersion](phase1_moves/COUPLING.md#a-test-for-unrestricted-constructions) is necessary even for global rules. No assumption of a constant ratio to the theta power.
 
 ## Reproduction
 
