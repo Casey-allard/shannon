@@ -51,3 +51,5 @@
 [Flip checks](flips.py) verify the change-set entropy identities on a correlated example, the pair-orientation margin and random-pivot thresholds. The independent triple calculation is in [terminal](terminal.py).
 
 [Contact controls](contact_control.py) check all centers and masks, hit entropy lower estimates, the retained slope margins, four witness sums and the shifted triples. Use --full for optional floating entropy estimates.
+
+[Cross pairs](cross.py) certify the B89 type weights, ambient margins and G30 example. [Radius](radius.py) verifies numerical brackets and finite identities for tiles, arbitrary lists, sequential weights and their binomial average.

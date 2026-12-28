@@ -4,15 +4,15 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G30](G30.md) active via agy on PID 23891. No Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. G30–32 returned. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
 
-**Capacity status.** Neither verified bound moved. Strictness and equality both remain open. The [Move 97 identity](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) rules out cheap extraction. [B88](CONTACT_CONTROL.md) rules out inferring the desired hit-entropy ceiling from separation and the localized counts alone, even for every center and every block.
+**Capacity status.** No bound moved. Neither strictness nor equality is proved. [Move 97](../2026-12-27_move97-localized-extraction/AVOIDANCE.md) rules out cheap deletion. [B89](CROSS.md) beats 0.2713 on the retained pair test, even with equal rows. Retire that ceiling.
 
-**Live mechanism.** The same partners must meet the [TILT](TILT.md) slope and count constraints. For the [retained pair sum](CONTACT_CONTROL.md) this requires log growth at least 0.2713 per site near theta. The arbitrary-code upper is 0.289. These are pair exponents. They overlap and give no capacity improvement. Four product controls lie below 0.262. Shifted triples defeat the shortcut of dropping the restrictions.
+**Live mechanism.** [Packing and covering](RADIUS.md) gives both directions for the exact value. Minimize the worst fraction of misses against arbitrary two-letter lists, over actual codes. Its limit rho gives Theta = (7/2) exp(-F7(rho)). Theta equality requires rho about 0.007926206. A proof rho >= 1/125 gives an upper below 3.316262. Determining rho exactly would determine capacity.
 
-**Next question.** Can the same code realize the retained sum with exponent at least 0.2713? Test cross pairs from two separated code families while retaining their actual joint difference counts. By B88 a subexponential union of independent triple boxes cannot work. An example that passes rules out this uniform threshold, even at low rate. An upper proof must control all codes and keep the slope and one-step cap. A different scalar weight, one more product control or the unrestricted sum cannot answer that question.
+**Next question.** For a uniform code, reveal coordinates in any order. Choose two letters, charge the [log loss](RADIUS.md#an-equivalent-sequential-test-with-an-exact-exponent) and downweight misses by 1/310 each time. Can actual separation force a total loss of at least epsilon times length on some path for every code, uniformly for large lengths? Any fixed positive epsilon suffices. Test whether the two least likely letters can maintain a positive mean deficit below 2/7. The optimal path may require a different policy. A relaxation admitting uniform fractional inputs has zero loss.
 
-**Division of work.** Codex owns the direct inequality and checks. Use Gemini for adversarial constructions or independent verification of that inequality. Record changes to the capacity interval separately from tests of necessary conditions.
+**Division of work.** Codex owns the uniform estimate. Use Gemini for adversarial code families or an independent proof involving the same posterior updates. If testing a proposed constant, the minimax exponent is below 0.000554 by the verified lower rate. Keep the pentagon calibration at its own critical noise. Do not infer a capacity change from a single dimension, a poor policy or another necessary condition.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -177,6 +177,8 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.145, scope.** [Sparse orientation](SPARSE_ORIENTATION.md) covers independent erasure and random replacement under the stated rates. A general code need not use this architecture.
 - **M99.146, unrestricted necessary condition.** [Adjacent mass transfer](EDGE_TRANSFER.md) raises random-pivot hit entropy at theta rate from 0.0035 to 0.012 per tested coordinate and extends a list bound to the verified lower rate. [Checks](checks/flips.py). Neither capacity bound changes.
 - **M99.147, scope and direct test.** [Every-block counterexample and retained pair sum](CONTACT_CONTROL.md). Products of the 367-word witness satisfy the localized counts but contradict the proposed entropy ceiling. The slope distinguishes them. Shifted triples defeat the unrestricted sum. [Exact checks](checks/contact_control.py) and [G30 brief](G30.md). No capacity change.
+- **M99.148, counterexample.** [The shifted type construction](CROSS.md) has retained pair exponent above 0.27144 even with constant row sums. [Integer checks](checks/cross.py), [G31 audit brief](G31.md) and G30 assessment in the same note. B89 closes this universal 0.2713 ceiling.
+- **M99.149, written equivalence.** [Worst Hamming radius and sequential loss](RADIUS.md) recover the exact capacity from a packing problem and identify the 1/310 test. [G32](G32.md) audited the adjacent-list theorem. [Checks](checks/radius.py) cover arithmetic and finite identities. No bound changed.
 
 ## Controls
 
@@ -236,6 +238,8 @@ python3 -B -W error checks/hidden_endpoint.py
 python3 -B -W error checks/tags.py
 python3 -B -W error checks/flips.py
 python3 -B -W error checks/contact_control.py
+python3 -B -W error checks/cross.py
+python3 -B -W error checks/radius.py
 python3 -B -W error checks/exponent.py
 ```
 
