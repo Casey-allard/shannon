@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G22](G22-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G23](G23-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
 
-**Live mechanism.** [SPLIT](SPLIT.md) proves the ordinary gap through 132 observed exterior sites per 100 path sites and the arbitrary correlated test gap through 51. [THINNING](THINNING.md) applies for every exterior length. In a hypothetical escape the flags stay correlated under two independent reports of the same word, yet no fixed number of report bits can predict them at positive average advantage. The actual complementary marks carry sublinear information about the flags and path classes. [B82](G22-REVIEW.md) prevents replacing a conditioned report with a fresh one for free.
+**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary exterior ratios through 1.32. At arbitrary lengths [B83](G23-REVIEW.md) shows the flag and mark laws alone permit separated codes with a large projection loss. Charging that loss excludes [global affine parities](PARITY_EXCLUSION.md), the B79 and G23 circuits, and [two-bit gates](PAIR_GATES.md) with the stated disjointness conditions. [SELECTORS](SELECTORS.md) excludes even weak nonlinear prediction on input sets selected with sublinear uncertainty from either side and bounded average endpoint count.
 
-**Next question.** Can this resampling correlation persist on growing sets of reports without paying exponential projection loss? Use the actual exterior code and the [two conditional product laws](PRODUCT_FLAGS.md). Seek a predictor of positive average covariance from the ideal thinning whose aggregate score concentrates as in [THINNING (4)](THINNING.md). Such a predictor under the escape hypothesis would give a contradiction. A long parity on fixed bits invalidates a generic inference from stability to local prediction. Charge the cost of supplying those bits in an actual code.
+**Next question.** Must the actual flags admit a predictor as in [SELECTORS (2)](SELECTORS.md)? At a path endpoint the flag must be active with high probability over all independent exterior resamplings of that word. Try to identify a common set of influential inputs from both the word and the reports, or to force a linear projection cost from their disagreement. Track the two conditional entropies of the choice separately. A positive prediction advantage with the stated costs would contradict escape. The full exterior gap would still leave unrestricted ambiguity open.
 
-**Division of work.** Codex studies the two independent resamplings of reports given a word and their common complementary marks, keeping errors at the scale of the path block. Ask Gemini for a separated adversary to the implication from resampling stability to collective prediction. Require both conditional laws, the marks, projection loss and the precise implication refuted. [B79](PARITY_FLAGS.md) already realizes the basic conditional laws with expensive guards. Keep the [conditional exponent](EXPONENT.md) and independent [2.8 selection](RECIPROCAL.md) routes available. Even the full observed-exterior gap would leave unrestricted ambiguity to control.
+**Division of work.** Codex studies resampling on the true conditional subcubes, preserving the physical overlap costs and both [conditional laws](PRODUCT_FLAGS.md). Ask Gemini to challenge the selector implication using flags beyond parities, specifying the two choice entropies, random input count and projection loss. A large-loss example alone cannot disprove the implication at small loss. Avoid a truth-table census unless it changes the selector question. Keep the [conditional exponent](EXPONENT.md) and independent [2.8 selection](RECIPROCAL.md) routes available.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -134,6 +134,11 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.104, checked Gemini refutation B82.** A [four-word example](G22-REVIEW.md) shows that fresh resampling can increase exterior slack. [Rational sign check](checks/split.py). The suggested cancellation of the output divergence needs a separate premise.
 - **M99.105, written proof with independent review of the terminal extension.** [Separate group estimates](SPLIT.md) extend M99.103 to 51 observed exterior sites per 100 path sites for arbitrary correlated tests, and 132 under the original law. Also covers arbitrarily many usually-zero sites. [Rational margins](checks/split.py).
 - **M99.106, written proof.** [Complementary marks](THINNING.md) force sublinear information about path classes and flags at all exterior lengths, excluding bounded-query prediction even with report reuse. A second reviewer checked (1)–(3). The collective concentration test (4) extends this to some unbounded observations.
+- **M99.107, checked Gemini construction B83.** [Separated guards](G23-REVIEW.md) pass the conditional flag and mark tests while paying linear exterior loss. Includes a separate second-moment proof and [rate checks](checks/gates.py).
+- **M99.108, independently reviewed.** [Forced empty pairs](GATE_COST.md) incur a quantitative cost after accounting for uncertainty about which pair is forced. [Exact Gram and margin checks](checks/gates.py).
+- **M99.109, independently reviewed.** [Parity exclusion](PARITY_EXCLUSION.md) uses sparse thinning and analytic continuation. The B79 and G23 circuits cannot approximate the flags at small loss, even with arbitrary reuse of a disjoint catalog.
+- **M99.110, written extension.** [Every two-bit gate](PAIR_GATES.md) is allowed with disjoint inputs within each row and bounded overlap of distinct gates across rows. [Two rational certificates](checks/pair_gates.py).
+- **M99.111, written proof.** [Shared selectors](SELECTORS.md) give a nonlinear prediction obstruction including adaptive choices with low conditional entropy and bounded mean input randomness.
 
 ## Controls
 
@@ -183,6 +188,8 @@ python3 -B -W error checks/flags.py
 python3 -B -W error checks/product_tests.py
 python3 -B -W error checks/silence.py
 python3 -B -W error checks/split.py
+python3 -B -W error checks/gates.py
+python3 -B -W error checks/pair_gates.py
 python3 -B -W error checks/exponent.py
 ```
 

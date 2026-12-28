@@ -35,3 +35,5 @@
 [Silence checks](silence.py) certify the clique cost and exterior discriminant with rational arithmetic, enumerate both G21 codes and replay the changed-channel pair identities numerically.
 
 [Split checks](split.py) enclose exterior and path costs, certify the G22 sign, replay its projection mass and check the complementary measurement and thinning inversion.
+
+[Gate checks](gates.py) certify the tilt and ambiguity margin, G23 rate comparisons and a sparse inversion replay. [Pair gate checks](pair_gates.py) verify the two larger rational PSD comparisons without an SDP solver.
