@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50 review](phase3_audit/G50.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. The [systematic construction](phase1_moves/SYSTEMATIC.md) fixes the word count and is equivalent at the endpoint to the sublinear maximum rank model. [Short cycles](phase1_moves/CYCLES.md) control extraction. The [council](phase3_audit/COUNCIL.md) keeps S1 contingent on an all-length rate implication. Neither endpoint changes.
+**Live mechanism.** S4. [Scheduled corrections](phase1_moves/WALKS.md) reduce bounded directional rank to physical linear codes even for arbitrary second checks. [G51](phase3_audit/G51.md) transfers quadratic check assignments at sublinear width. The [remainder states](phase1_moves/FRONTIER.md) describe the linear rate over growing widths. B106 excludes fixed width from attaining theta. Neither endpoint changes. The [systematic route](phase1_moves/SYSTEMATIC.md) outside these reductions stays open.
 
-**Next question.** For every $x\in Q^m$ append $f(x)\in Q^k$ at $k/m\to1.35600096\ldots$. Use the [affine sets of centers](phase1_moves/SYSTEMATIC.md#next-experiment-on-paper) to propagate the second checks forced by each unresolved difference for quadratic $f$. Can nonlinear assignments vary enough to beat a single derivative graph? Give a construction with the ratio and all conflicts covered or prove a reduction. A shared solution at target rate suffices. B105 rules out retaining all products of a balanced type as a general low-rank conversion.
+**Next question.** Can a coupled sequence of [remainder sets](phase1_moves/FRONTIER.md) reach dependent-column fraction $\log_7 T$? Start with products of width-two states and allow fresh hyperplanes and dependent moves mixing the factors. Charge every dimension and require a reachable repeated state or a direct realization. Repeating separated factors cannot beat $3/5$. Test whether the width-two potential extends to mixed moves, or exhibit an actual gain. For nonlinear escape, seek live directions of unbounded rank at every center and check the [G51 restrictions](phase3_audit/G51.md) for quadratic normals. Keep S1 independent.
 
 ## Evidence
 
@@ -88,6 +88,9 @@
 - **M100.68, B105.** [Balanced types and short cycles](phase1_moves/CYCLES.md). Exact types can cost linear rank on entire products. Local integration extracts at negligible rate loss under a short-cycle condition. [Controls](checks/council.py).
 - **M100.69.** [Systematic encoding](phase1_moves/SYSTEMATIC.md). A translation cover normalizes the full local-space problem at the endpoint. Quadratic outputs with affine check matrices reduce to a linear physical code. Counting centers extends the reduction to sparse midpoint sets. Independent computer science review covered both entries. [Finite replay](checks/council.py).
 - **M100.70.** [G50 review](phase3_audit/G50.md). One-sided local checks already obey the characteristic-seven rank ceiling. The diagonal clique disproves the suggested polynomial cost for growing rank. [Replay](checks/council.py).
+- **M100.71.** [Directional ranks](phase1_moves/DIRECTIONS.md). The reviewer’s example defeats any preassigned short list of centers. Compressing directional images handles quadratic checks of low directional rank. [Gemini G51](phase3_audit/G51.md) sharpens high-rank counting and supplies a cubic test.
+- **M100.72.** [Correction walks](phase1_moves/WALKS.md) transfer arbitrary second checks when the live directional ranks of the encoder stay bounded. Independent computer science review covered the scalar and multilevel proof. [Finite controls](checks/council.py).
+- **M100.73, B106.** [Remainder sets and arbitrary schedules](phase1_moves/FRONTIER.md) yield exact linear rate $7^{3/5}$ at width two. [388-state certificate](checks/frontier.py). [Interval cuts](phase3_audit/G51.md#from-disjoint-supports-to-an-actual-linear-code) turn the cubic test into a linear transfer at sublinear width. Independently reviewed.
 
 ## Reproduction
 

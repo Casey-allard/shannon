@@ -170,3 +170,35 @@ lift = [(u, (j+2*u) % 7, (j+3*u) % 7)
 assert len(lift) == 14
 assert all(any(dist(a, b) > 1 for a, b in zip(x, y)) for x, y in combinations(lift, 2))
 print("G50 diagonal clique, binary changes and 14-word lift verified")
+
+# Center control. Only the first ternary multiples of p are confusable.
+assert [shifts.get(tuple(a*x % 7 for x in p)) for a in range(7)] == [
+    0, 1, None, None, None, None, -1]
+for a, b in product(range(1, 7), repeat=2):
+    assert len({(a*x*x+b*y*y) % 7 for x,y in product(range(7), repeat=2)}) == 7
+
+# Two correction layers. Columns 0..41 serve one later step each,
+# 42..47 serve the target 48. A separate basis vector 49 is the seed.
+def interaction(i, j, offset):
+    i, j = sorted((i, j))
+    if i == j:
+        return (0, 2)
+    if j == 49:
+        return ((offset*i % 7 if 42 <= i < 48 else 0), (0 if i == 48 else -1))
+    if i < 42:
+        return (int(42+i//6 == j), 0)
+    return ((i+j+offset) % 7, int(j == 48))
+
+
+for offset in range(7):
+    # q/2=(0,1), so the target needs all six second-layer steps.
+    late = list(range(42, 49))
+    early = []
+    for v in late:
+        error = sum(interaction(i, v, offset)[0] for i in [49]+late[:v-42])
+        early.extend(6*(v-42)+j for j in range((-error) % 7))
+    path = early + late
+    for j, v in enumerate(path):
+        values = [interaction(i, v, offset) for i in [49]+path[:j]]
+        assert tuple(sum(col) % 7 for col in zip(*values)) == (0, 6)
+print("Square guard, binary forms and seven two-layer correction walks verified")
