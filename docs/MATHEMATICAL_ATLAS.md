@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **97 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **98 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -49,6 +49,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 **B61.** [Grid construction](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/GRIDS.md) and [collision count](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TAGS.md) defeat every preassigned sublinear range of joint-mask tests at the true capacity. [Localized counting](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LOCAL.md) also bounds movement by the exterior support and the block size. Exact optimizers remain open.
 
 **B62.** [Parity switches](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/COVERS.md) require exponentially many valid products of per-label lists even when one product attains the limiting entropy. [Line menus](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/LINES.md) count full assignments. [Couplings](../research/08_open_exploration/2026-12-27_move99-configuration-entropy/TRANSPORT.md) permit conflicts and lead to a sparse-list test on exact optimizers.
+
+**B98, M100.48–50.** [Sign trees](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SIGNS.md) saturate the scalar bound at fixed aggregate endpoint mass. [Center costs](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/ENDPOINTS.md) yield 0.336% on all pairs at theta with seven clearing 1%. [Likelihood savings](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SAVINGS.md) force a log gain of at least 0.0161 per site on the relaxed count if 1% fails exponentially at theta.
 
 **B97, M100.46–47.** [Label payment](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/PAYMENT.md) holds for pair factors and fails for the original role and coarse channels. [Conditional draws](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/HISTORY.md) reach the discrete benchmark at 0.204% separation at theta, changing the window after each step. A common exchangeable triple fails even conditional pair positivity.
 
