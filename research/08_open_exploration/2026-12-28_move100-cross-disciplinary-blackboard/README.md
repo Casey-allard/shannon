@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [Joint ending notes](phase1_moves/MELODY.md) now have a [two-board prefix](phase1_moves/MIXING.md) preserving ordinary theta. One-input predictions lose rate, even with small shared advice. Two affine letters on the same pair lose rate. The [pair dispersion test](phase1_moves/COUPLING.md) remains available for direct quotient codes. Neither unrestricted bound changes.
+**Live mechanism.** S4. [Two overlapping outputs](phase1_moves/OVERLAP.md) preserve ordinary theta. A repeated directed triangle loses it. [Network bounds](phase1_moves/NETWORK.md) force many short cycles and a positive density of sites beyond two signs, even with sublinear repairs. Two outputs per board is sharp for both excluded families. Neither unrestricted endpoint changes.
 
-**Next question.** Design a network of [mixed ending letters](phase1_moves/MIXING.md#network-consequence) with different coefficient patterns around each vertex. Identify which overlapping pairs preserve theta and reject nonzero differences supported at one vertex or one edge. A full construction needs separation on every support at $k/m\to\log(49/t)/\log T$. Keep the direct quotient and S1 routes independent.
+**Next question.** Test heterogeneous short cycles for simultaneous harmonic compatibility and global separation. A sparse target needs [linearly many disjoint cycles of length at most 15](phase1_moves/NETWORK.md#how-many-cycles-are-necessary) and must beat the signed count. Can a heterogeneous cycle resolve a conflict from the tree argument while retaining ordinary theta? Keep unrestricted joint encoders, direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -98,6 +98,11 @@
 
 - **M100.77, B110.** [Unary prediction](phase1_moves/UNARY.md) · [checker](checks/unary.py) · [G53 review](phase3_audit/G53.md). At the joint target even approximate one-input predictions on a linear fraction of outputs fail with exponentially high probability for each fixed template. The harmonic screen leaves 82 normalized cases, all covered by triangles.
 - **M100.78, B111.** [Mixing](phase1_moves/MIXING.md) · [checker](checks/mixing.py). The first letter $b+c+2d$ on two boards preserves ordinary theta exactly and extends at the old rate. The Wick replay verifies 13305 strict certificates after symmetry and immediate exclusions for two affine letters on the same pair. A second tight letter passes all one- and two-site deviations on a tournament but fails globally.
+
+- **M100.79, B112.** [Network bounds](phase1_moves/NETWORK.md) · [checker](checks/network.py). Independent sign choices and local private incidences give separate sharp limiting cost-two results. A sparse target needs more than $0.00054m$ disjoint cycles of length at most 15. Sublinear arbitrary repairs cannot remove these obstructions.
+- **M100.80, B113.** [Overlap](phase1_moves/OVERLAP.md). Two letters sharing a board preserve theta by a 417-column positive certificate. A directed triangle repeating a fixed ordered pair of forms fails in all 420 normalized cases. This does not classify heterogeneous cycles.
+
+- **M100.81.** [G54 and elimination](phase3_audit/G54.md). The fully affine target has a minimum-degree-three remainder after sublinear peeling. All 12 separating pairs and 92 of 916 separating triples admit elimination by arbitrary offsets. Three active spokes force a Fourier obstruction. The proposed high-girth direction fails the independent cycle count.
 
 ## Reproduction
 

@@ -31,8 +31,11 @@ python3 -B -W error checks/melody.py
 python3 -B -W error checks/coupling.py
 python3 -B -W error checks/unary.py
 python3 -B -W error checks/mixing.py
+python3 -B -W error checks/network.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
+
+The [network checker](network.py) verifies private incidences, sign assignments, cycle thresholds and the [overlap basis](star_basis.txt). Use `../../../.venv/bin/python -B -W error checks/network.py --triangles` on Wick to replay the 420 triangle cases.
 
 On Wick run `../../../.venv/bin/python -B -W error checks/mixing.py --pairs` from this campaign for all 13305 two-output certificates. [Mixing](mixing.py) alone checks both positive first letters, the completion and the tournament control. [Unary](unary.py) checks the harmonic classification, covers and G53 examples.
 
