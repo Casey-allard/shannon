@@ -8,4 +8,4 @@
 
 These are written proofs and exact computational checks. No new Lean theorem is claimed.
 
-**Prediction audit.** The mathematics reviewer checked the supporting derivative, two second-moment bounds, interpolation, partial words and telescoping in [PREDICTION](../phase1_moves/PREDICTION.md). The 49-word obstruction it found to the reverse direction appears in [ORDERS](../phase1_moves/ORDERS.md). Its generalization there is a separate written argument by Codex.
+**Prediction audit.** The mathematics reviewer checked the supporting derivative, two second-moment bounds, interpolation, partial words and telescoping in [PREDICTION](../phase1_moves/PREDICTION.md). The 49-word obstruction it found to the reverse direction appears in [ORDERS](../phase1_moves/ORDERS.md). Codex extended it to a shared letter, then to a masked version against any prescribed subexponential menu. The math reviewer independently checked both pullback orientations, component structure, optimal Gram uniqueness and the placement estimate for the masked family.

@@ -8,7 +8,7 @@
 
 **Live mechanism.** [Prefix prediction](phase1_moves/PREDICTION.md) uses the entropy loss of [actual transitions](phase1_moves/OCCUPIED.md) to bound correlation with the next letter. It applies to arbitrarily many states. On every order the sum of squared correlations is at most a constant times $n\log T-\log|C|$. The code may influence the order, the sampled message may not. Keep the [quotient route](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent.
 
-**Next question.** Can the prefix pair formula force a positive mean squared correlation in some order on every putative equality sequence? Start with one letter at a time. Test the sum across cuts, since [a family in every even length from four](phase1_moves/ORDERS.md) can hide an extensive loss under a prescribed order. Use the actual optimal prefix Gram and the fact that two confusable prefixes cannot have a common suffix. Prove a bound independent of width or find a family hiding every order with a positive rate deficit. Repeating longer optimal blocks achieves capacity with arbitrarily slowly growing width.
+**Next question.** Can the prefix pair formula force a positive mean squared correlation in some order on every putative equality sequence? Start with one letter at a time. Test the sum across cuts, since [a family in every even length from four](phase1_moves/ORDERS.md) can hide an extensive loss even from a subexponential menu of prescribed orders and in expectation under a random order. Use the actual optimal prefix Gram and the fact that two confusable prefixes cannot have a common suffix. Prove a bound independent of width or find a family hiding every order with a positive rate deficit. Repeating longer optimal blocks achieves capacity with arbitrarily slowly growing width.
 
 ## Evidence
 
@@ -18,7 +18,7 @@
 - **M100.3.** Statistical physics. [Feedback trace](phase1_moves/TRACE.md). Closing a cycle has a normalization cost. Dropping it would exclude the pentagon. Random translations defeat extending the specific switch rule to a subexponential partition.
 - **M100.4, B91.** Computer science. [Hidden information and nonperiodic switching](phase1_moves/SWITCH.md). Bounded continuation width at a positive density of cuts in even one ordering excludes equality. [Entropy extension](phase1_moves/OCCUPIED.md) covers partial words at positive occupied cut density. Written arguments independently reviewed.
 - **M100.5.** [Synthesis](phase1_moves/PREDICTION.md) gives a width-independent upper estimate for predictability. The reverse estimate needed for strictness has not been established. [Audit and scope](phase3_audit/REVIEW.md).
-- **M100.6.** [Two orders on one code](phase1_moves/ORDERS.md). The reviewer found a hidden deterministic jump on 49 words. Extending it to a shared letter hides linearly many jumps. Moving one letter exposes the whole loss. [Finite checks](checks/prediction.py).
+- **M100.6.** [Two orders on one code](phase1_moves/ORDERS.md). The reviewer found a hidden deterministic jump on 49 words. Extending it to a shared letter hides linearly many jumps. Moving one letter exposes the whole loss. A masked variation defeats every preselected subexponential menu but still admits a successful order chosen from the code. [Finite checks](checks/prediction.py).
 
 ## Reproduction
 
