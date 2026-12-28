@@ -56,3 +56,17 @@ Thus beating the $0.569$ hit fraction by a fixed margin on a positive fraction o
 ## What the test misses
 
 [The two-order example](ORDERS.md) rules out a lower estimate at each individual step. It also rules out an extensive lower estimate for an order fixed before the code. The question for an order selected after seeing the code remains open.
+
+## Conditional test after the masked obstruction
+
+The predictor can also use a side observation $Z$. Choose each order after seeing $Z$, before drawing the residual word from its conditional law. On the unchanged full coordinates, averaging (1) prices this by $I(X;Z)$ in addition to the original deficit. This is immediate by the entropy chain rule. In particular setting $Z=a$ in [the masked family](ORDERS.md#hiding-from-a-menu-of-orders-and-from-a-random-order) costs only $\log7$. Once conditioned, read all bulk pairs first. Each completion is a visible slope-two map and contributes $T^2/7-1$. A residual pair of letters can be read in either order, since either one is uniform and together they separate; take consecutive pairs. This bypasses the hidden checksum completely.
+
+There is a cheaper test when the observation identifies cliques in selected coordinates. At each step, using previous observations, pick an unused coordinate and emit one of the two adjacent edges containing its letter, uniformly with fresh randomness. The stopping rule may depend on the transcript. Denote the transcript by $Z$ and query count by $J$. Use only the remaining coordinates for (1), possibly in a different order on each transcript. At a fixed transcript every pair has to separate on the remaining coordinates, so the residual word determines the original word there. The conditional entropy is $H(X\mid Z)$ and the expected length is $n-\mathbb E J$. Hence
+$$
+ \frac{\mathbb E[\text{residual score sum}]}{(R+2)^2}
+ \le n\log T-H(X)+I(X;Z)-(\mathbb E J)\log T
+ \le n\log T-H(X)+(\mathbb E J)\log(7/(2T)).
+$$
+Indeed the chain rule on the transcript padded after stopping charges at most $\log7-\log2$ per query. Any policy whose expected score divided by $(R+2)^2$ exceeds this last query cost by a fixed positive multiple of $n$ proves a strict gap on that family. This accounts for the chosen information only once, as in [Move 99's joint address argument](../../2026-12-27_move99-configuration-entropy/ADDRESS_LIST.md). It requires neither a uniform decoy law nor a fixed number of continuation states.
+
+On the masked family, query copies of $a$ until two different edges appear or all copies are used. If two edges appear their intersection reveals $a$. This event has probability $1-2^{1-r}$ and $\mathbb E J\le3$, by a geometric tail after the first query. Read the bulk pairs consecutively on success. The expected score is at least $(1-2^{1-r})m(T^2/7-1)$ for a bounded information charge. This control proves the procedure can expose a shared key. It does not show that every relevant code has such a key.

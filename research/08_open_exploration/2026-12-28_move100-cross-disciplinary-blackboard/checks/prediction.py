@@ -27,3 +27,16 @@ for s in (1,2,5,6):
 assert 8*9**3-40*9**2-400*9+1000 < 0
 assert 100*63**2 > 157*7*19**2
 print("PASS 2401 pairs, eight invisible pullbacks and score > 0.57")
+
+# Repeated queries of one letter. The two possible edges intersect only there.
+for a in range(7):
+    assert ({a,(a+1)%7} & {a,(a-1)%7}) == {a}
+for r in range(1,11):
+    trials = list(product(range(2), repeat=r))
+    cost = failure = 0
+    for u in trials:
+        t = next((j+1 for j,x in enumerate(u) if x != u[0]), None)
+        cost += t or r
+        failure += t is None
+    assert failure == 2 and cost == 3*2**r-4
+print("PASS shared-letter edge intersections and stopping law")
