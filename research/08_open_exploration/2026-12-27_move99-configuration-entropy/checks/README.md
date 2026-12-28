@@ -33,3 +33,5 @@
 [Product test checks](product_tests.py) verify rational inequalities for G20 and the exponent proof, then replay the paired-report moment numerically on regular incidence families with forced and noisy bits.
 
 [Silence checks](silence.py) certify the clique cost and exterior discriminant with rational arithmetic, enumerate both G21 codes and replay the changed-channel pair identities numerically.
+
+[Split checks](split.py) enclose exterior and path costs, certify the G22 sign, replay its projection mass and check the complementary measurement and thinning inversion.

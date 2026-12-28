@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G21](G21-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. The exact value and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G22](G22-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
 
-**Live mechanism.** [SILENCE](SILENCE.md) proves an exponential squared-norm loss for arbitrary correlated tests on a path block with up to 37 observed full-cycle sites per 100 path sites, plus any number of unobserved sites. Near saturation requires two words drawn given the same output to disagree on many zero positions. [B81](PHASES.md) and [G21](G21-REVIEW.md) refute the pair-cost shortcut. Both lose exponentially in the projection mass.
+**Live mechanism.** [SPLIT](SPLIT.md) proves the ordinary gap through 132 observed exterior sites per 100 path sites and the arbitrary correlated test gap through 51. [THINNING](THINNING.md) applies for every exterior length. In a hypothetical escape the flags stay correlated under two independent reports of the same word, yet no fixed number of report bits can predict them at positive average advantage. The actual complementary marks carry sublinear information about the flags and path classes. [B82](G22-REVIEW.md) prevents replacing a conditioned report with a fresh one for free.
 
-**Next question.** Can the information carried by the observed exterior about the path be charged to exterior slack, uniformly in exterior length? Work at the scale of the path length $m$ even if $e/m$ diverges. In [ACTIVITY_FLAGS (1)](ACTIVITY_FLAGS.md) the adaptive edge labels incur a conditional channel cost. A saving proportional to that cost just for the actual [conditional exterior laws](EXPONENT.md) suffices. A universal [regular incidence bound](RECTANGLES.md) is stronger than needed. Even a full observed-exterior gap still requires an unrestricted ambiguity argument.
+**Next question.** Can this resampling correlation persist on growing sets of reports without paying exponential projection loss? Use the actual exterior code and the [two conditional product laws](PRODUCT_FLAGS.md). Seek a predictor of positive average covariance from the ideal thinning whose aggregate score concentrates as in [THINNING (4)](THINNING.md). Such a predictor under the escape hypothesis would give a contradiction. A long parity on fixed bits invalidates a generic inference from stability to local prediction. Charge the cost of supplying those bits in an actual code.
 
-**Division of work.** Codex compares the exterior projection loss before and after conditioning on path edge labels. Keep the conditional zero positions and the full output, and track errors relative to $m$. Ask Gemini to challenge the information comparison with an explicit separated family or derive a saving for the specific conditional laws of [EXPONENT (3)](EXPONENT.md). Require the full mass and the scale of the cost. A small [pair cost](PAIRED_REPORTS.md) or an entropy model without physical realization cannot decide this. Preserve the independent [2.8 selection](RECIPROCAL.md) question.
+**Division of work.** Codex studies the two independent resamplings of reports given a word and their common complementary marks, keeping errors at the scale of the path block. Ask Gemini for a separated adversary to the implication from resampling stability to collective prediction. Require both conditional laws, the marks, projection loss and the precise implication refuted. [B79](PARITY_FLAGS.md) already realizes the basic conditional laws with expensive guards. Keep the [conditional exponent](EXPONENT.md) and independent [2.8 selection](RECIPROCAL.md) routes available. Even the full observed-exterior gap would leave unrestricted ambiguity to control.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -131,6 +131,9 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.101, refutation B81.** [Two frequency groups](PHASES.md) and [checked Gemini example G21](G21-REVIEW.md) pass the joint marginal tests and have linear single-word cost but only logarithmic log moment. Both pay linear projection loss.
 - **M99.102, written proof.** [Full-output silence perturbation](SILENCE.md) gives an exponential gap on the path with arbitrary correlated tests and unobserved exterior. A second reviewer checked the regular incidence argument. The written version extends it to arbitrary laws. [Rational margins and finite checks](checks/silence.py).
 - **M99.103, written consequence.** [Observed exterior](SILENCE.md#5-a-positive-range-with-observed-exterior) is allowed up to 37 sites per 100 path sites. The general zero mismatch bound excludes small zero counts even at changed channel laws.
+- **M99.104, checked Gemini refutation B82.** A [four-word example](G22-REVIEW.md) shows that fresh resampling can increase exterior slack. [Rational sign check](checks/split.py). The suggested cancellation of the output divergence needs a separate premise.
+- **M99.105, written proof with independent review of the terminal extension.** [Separate group estimates](SPLIT.md) extend M99.103 to 51 observed exterior sites per 100 path sites for arbitrary correlated tests, and 132 under the original law. Also covers arbitrarily many usually-zero sites. [Rational margins](checks/split.py).
+- **M99.106, written proof.** [Complementary marks](THINNING.md) force sublinear information about path classes and flags at all exterior lengths, excluding bounded-query prediction even with report reuse. A second reviewer checked (1)–(3). The collective concentration test (4) extends this to some unbounded observations.
 
 ## Controls
 
@@ -179,6 +182,7 @@ python3 -B -W error checks/menus.py
 python3 -B -W error checks/flags.py
 python3 -B -W error checks/product_tests.py
 python3 -B -W error checks/silence.py
+python3 -B -W error checks/split.py
 python3 -B -W error checks/exponent.py
 ```
 
