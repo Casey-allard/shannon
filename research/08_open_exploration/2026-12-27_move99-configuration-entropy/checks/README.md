@@ -37,3 +37,5 @@
 [Split checks](split.py) enclose exterior and path costs, certify the G22 sign, replay its projection mass and check the complementary measurement and thinning inversion.
 
 [Gate checks](gates.py) certify the tilt and ambiguity margin, G23 rate comparisons and a sparse inversion replay. [Pair gate checks](pair_gates.py) verify the two larger rational PSD comparisons without an SDP solver.
+
+[Hidden block checks](hidden.py) replay the G24 success and failure count laws, posterior eigenvalue, noise channel and ordered prefix coefficient at rational test probabilities.

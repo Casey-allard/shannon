@@ -4,13 +4,13 @@ Started 2026-12-27 local time. [GitHub main](https://github.com/Casey-allard/sha
 
 ## Current decision
 
-**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G23](G23-REVIEW.md) returned and was checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
+**Owner.** Codex. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) is authoritative. [G24](G24-REVIEW.md) returned and was repaired and checked. No active Gemini or Wick assignment. Keep [Move 98](../2026-12-27_move98-quotient-fibers/SUPPORT.md) independent. Exact capacity and strictness remain open.
 
-**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary exterior ratios through 1.32. At arbitrary lengths [B83](G23-REVIEW.md) shows the flag and mark laws alone permit separated codes with a large projection loss. Charging that loss excludes [global affine parities](PARITY_EXCLUSION.md), the B79 and G23 circuits, and [two-bit gates](PAIR_GATES.md) with the stated disjointness conditions. [SELECTORS](SELECTORS.md) excludes even weak nonlinear prediction on input sets selected with sublinear uncertainty from either side and bounded average endpoint count.
+**Live mechanism.** [SPLIT](SPLIT.md) covers ordinary exterior ratios through 1.32. At arbitrary lengths the actual flags would be [resampling eigenfunctions](RESAMPLING_SPECTRUM.md) with eigenvalue about 0.453946 even with the true marks retained. [Noisy reports](SMOOTHING.md) hide them. [B84](G24-REVIEW.md) passes these distributional tests and defeats every [cheap selector](SELECTORS.md) while paying linear exterior loss. A contradiction requires the projection cost.
 
-**Next question.** Must the actual flags admit a predictor as in [SELECTORS (2)](SELECTORS.md)? At a path endpoint the flag must be active with high probability over all independent exterior resamplings of that word. Try to identify a common set of influential inputs from both the word and the reports, or to force a linear projection cost from their disagreement. Track the two conditional entropies of the choice separately. A positive prediction advantage with the stated costs would contradict escape. The full exterior gap would still leave unrestricted ambiguity open.
+**Next question.** Does the variance of the resampling prediction added by the marks, together with actual projection loss, rule out a linear number of these Boolean observables? Use the [last section](RESAMPLING_SPECTRUM.md#proposed-contradiction-test) and [conditional tilt](JOINT_TILT.md). Look for a statistic cheaply specified from both sides that exposes an endpoint deficit. Retain the entropy of the whole flag family. Eigenvalue multiplicity alone can come from a few random inputs.
 
-**Division of work.** Codex studies resampling on the true conditional subcubes, preserving the physical overlap costs and both [conditional laws](PRODUCT_FLAGS.md). Ask Gemini to challenge the selector implication using flags beyond parities, specifying the two choice entropies, random input count and projection loss. A large-loss example alone cannot disprove the implication at small loss. Avoid a truth-table census unless it changes the selector question. Keep the [conditional exponent](EXPONENT.md) and independent [2.8 selection](RECIPROCAL.md) routes available.
+**Division of work.** Codex compares conditional letter frequencies before and after revealing the marks. Ask Gemini to adversarially balance the B84 body against JOINT_TILT while preserving its hidden special positions and conditional laws. Require the conditional costs of identifying the changed positions and the actual loss. Avoid repeating the low endpoint density example. Keep the [conditional exponent](EXPONENT.md) and independent [2.8 selection](RECIPROCAL.md) routes available. The full exterior gap would still leave unrestricted ambiguity open.
 
 ## Why the earlier contradiction attempts stalled
 
@@ -139,6 +139,10 @@ The hypothesis is $\alpha(C_7^{\boxtimes n})=T^n e^{-o(n)}$ with $T=\vartheta(C_
 - **M99.109, independently reviewed.** [Parity exclusion](PARITY_EXCLUSION.md) uses sparse thinning and analytic continuation. The B79 and G23 circuits cannot approximate the flags at small loss, even with arbitrary reuse of a disjoint catalog.
 - **M99.110, written extension.** [Every two-bit gate](PAIR_GATES.md) is allowed with disjoint inputs within each row and bounded overlap of distinct gates across rows. [Two rational certificates](checks/pair_gates.py).
 - **M99.111, written proof.** [Shared selectors](SELECTORS.md) give a nonlinear prediction obstruction including adaptive choices with low conditional entropy and bounded mean input randomness.
+- **M99.112, independently reviewed.** [Smoothing](SMOOTHING.md) transfers hidden information to fresh noisy copies and rules out weak prediction by bounded polynomials of fixed degree on the whole cube.
+- **M99.113, independently reviewed.** [Ordered prefixes](THRESHOLDS.md) rule out vanishing-error approximation by arbitrary real thresholds with bounded reuse. Width and weight ratios are unrestricted.
+- **M99.114, checked Gemini construction B84.** [Hidden special block](G24-REVIEW.md) defeats all low-cost selectors at large loss. Repaired the proof for cross-row queries and single endpoints. Diffuse disjoint ORs fail the posterior test.
+- **M99.115, written implication.** [Resampling spectrum](RESAMPLING_SPECTRUM.md) forces simultaneous approximate eigenfunctions invisible to both observations, with a multiplicity bound at each fixed product order. [Finite replays](checks/hidden.py).
 
 ## Controls
 
@@ -190,6 +194,7 @@ python3 -B -W error checks/silence.py
 python3 -B -W error checks/split.py
 python3 -B -W error checks/gates.py
 python3 -B -W error checks/pair_gates.py
+python3 -B -W error checks/hidden.py
 python3 -B -W error checks/exponent.py
 ```
 
