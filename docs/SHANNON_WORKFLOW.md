@@ -39,6 +39,7 @@ Record the active brief and its own process or conversation identifier while pen
 
 Keep these in the active campaign README. Use `python3 -B scripts/shannon_turn.py` for the live decision and `python3 -B scripts/shannon_turn.py --journal` for that decision with its evidence and Git history command. Both follow the board's active campaign. When switching campaigns, update the active link and journal link on the board together.
 
+- **Capacity status** compares both endpoints with the start of the campaign and separates formal results from numerical checkpoints. Lead progress reports with any change in the interval or resolution of equality. If neither changed, say so and identify the missing implication. Count a restatement of an existing bound in new variables only once.
 - **Current decision** names the owner and live assignments, the last verified result, the mechanism in use, one open question and the different actions its answers would justify. Replace outdated decisions here.
 - **Evidence** is the campaign journal. Keep the numbered results in order. For each advance or failure link the proof, witness or check, label its status, name the failed premise if applicable and record the consequence. Correct a superseded entry with a pointer to the result that resolves it.
 - **Reproduction** holds the commands for the checks. Put longer proofs in linked campaign files. Keep the board, atlas and live state as pointers and summaries. Search the historical chronicle through the archive index. GitHub main preserves earlier decisions.

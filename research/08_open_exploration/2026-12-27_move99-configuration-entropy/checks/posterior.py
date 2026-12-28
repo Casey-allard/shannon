@@ -12,12 +12,21 @@ def constants():
     z = F(1, 313)
     b = (2+5*z)/7
     p, c = 5*z/(7*b), z/((1-z)*b)
+    # Discrepancy implied by the existing theta bound, before any gain.
+    assert entropy(7, p+c*F(".00020447"), True) < ln((1+1/F(".9009688680"))/2, False)
+    assert entropy(7, p+c*F(".00020449"), False) > ln((1+1/F(".9009688679"))/2, True)
     assert p == F(5, 631) < F(".007926205")
     assert F(".007926207") < p+c*F(".000205") < F(".008")
     assert entropy(7, p+c*F(".000205"), False) > ln((1+1/F(".9009688679"))/2, True)
     z = F(1, 310)
     b = (2+5*z)/7
     assert b == F(125, 434)
+    # G33 review. A short list of changes cannot hide all hit subsets.
+    d, r, tau = F(".002"), F(".027"), F(1, 40)
+    penalty = d*ln(1/z, True)
+    assert (1-r)*ln(1/b, False) > ln(F("3.318"), True)+penalty
+    assert ((1-r)*ln(1-tau+tau*b, False) +
+            r*ln(1-tau+tau*b/z, False)) > penalty+F(".0025")
     assert ln(b, False)-ln(z, True)/4 > F(".17")
     lo = ln(F(310), False)-ln(F(2), True)/2
     hi = ln(F(310), True)-ln(F(2), False)/2
