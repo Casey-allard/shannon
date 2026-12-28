@@ -32,8 +32,12 @@ python3 -B -W error checks/coupling.py
 python3 -B -W error checks/unary.py
 python3 -B -W error checks/mixing.py
 python3 -B -W error checks/network.py
+python3 -B -W error checks/slices.py
+python3 -B -W error checks/fourth.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
+
+Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](slices.py) verifies the physical example. [Fourth](fourth.py) verifies both sides of the moment threshold. Add `--family` on Wick for all 12150 normalized cases.
 
 The [network checker](network.py) verifies private incidences, sign assignments, cycle thresholds and the [overlap basis](star_basis.txt). Use `../../../.venv/bin/python -B -W error checks/network.py --triangles` on Wick to replay the 420 triangle cases.
 

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One hidden collision · Shannon C₇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#153539;font:16px/1.54 system-ui,sans-serif}main{width:min(1130px,94%);margin:28px auto}h1{font:500 clamp(32px,5vw,55px)/1.08 Georgia;margin:.3em 0}header{font:700 12px monospace;letter-spacing:.13em;color:#217364}section{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin:22px 0}article,aside{border-radius:15px;background:white;padding:20px}article{background:#0d292e;color:#def6ef}canvas{display:block;width:100%;aspect-ratio:1.2;touch-action:none;cursor:grab}select,button{border:1px solid #a4c2bc;background:white;color:inherit;font:inherit;padding:6px;border-radius:7px;cursor:pointer}select{display:block;width:100%;margin:4px 0 16px}button[aria-pressed=true]{background:#14635c;color:white}label{font-size:14px;font-weight:650}#steps{display:flex;gap:5px}#steps button{flex:1}h2{font-size:19px;margin:0 0 .6em}.card{display:flex;gap:10px}.card span{border-radius:8px;padding:12px;background:#e1f4ed;flex:1}.card b{display:block;font-size:20px}.card span+span{background:#ffe6d7}#detail,#caption{font:14px/1.5 monospace}#detail{padding-top:12px;margin-top:10px;border-top:1px solid #496266}small{color:#b7caca}summary{cursor:pointer}p{margin:.6em 0 1em}#notes{font-family:monospace} @media(max-width:820px){section{grid-template-columns:1fr}article,aside{padding:14px}}
+</style>
+<main>
+<header>SHANNON C₇ &nbsp; / &nbsp; SPECTRAL LAB &nbsp; / &nbsp; 7⁴ = 2,401</header>
+<h1>Four coordinates, one hidden collision</h1>
+<p>Two sets of nine words have identical projections onto every three coordinates. Only one has a confusable pair. Choose <b>+1</b> to reveal the difference, or select a tilted slice.</p>
+<section>
+<article>
+<div id="caption"></div>
+<canvas id="cube" width="1200" height="1000" aria-label="Rotatable seven by seven by seven array of Fourier modes"></canvas>
+<div id="legend"></div><div id="detail"></div>
+<small>Drag to rotate. Point at a mode to inspect it. Each axis runs from −3 to +3.</small>
+</article>
+<aside><h2>Slice the spectrum</h2>
+<label>What each point shows<select id="mode">
+<option value="diff">Difference in Fourier power</option>
+<option value="weight">Lovász kernel eigenvalue</option>
+<option value="adj">Strong product adjacency eigenvalue</option>
+<option value="A">Fourier power of set A</option>
+<option value="B">Fourier power of set B</option>
+</select></label>
+<label>View<select id="plane"><option value="flat">Fixed fourth frequency</option><option value="tilt">Tilted slice · k₄ = k₁</option><option value="three">Three uses of the channel</option></select></label>
+<div id="slider"><label>Fourth frequency k₄</label><div id="steps"></div></div>
+<p id="summary" aria-live="polite"></p>
+<h2>Actual 4D conflicts</h2>
+<div class="card"><span>A · odd parity<b>0 pairs</b></span><span>B · even parity<b>1 pair</b></span></div>
+<p>Split all words made of 0 and 2 by whether the number of 2s is odd or even. Add <code>6666</code> to both sets.</p>
+<p>Only B contains <code>0000</code>. On the circle, 6 is one step from 0. A single 2 separates the two words.</p>
+<details><summary>See both sets</summary><p id="notes"></p></details>
+<p><button id="reset">Reset view</button></p>
+</aside></section>
+<h2>What the slices mean</h2>
+<p>Dropping the fourth letter sums its counts, leaving the <code>k₄ = 0</code> slice of Fourier amplitudes. The tilted projection adds the first and fourth letters modulo seven before dropping the fourth. It reveals the modes <code>k₄ = k₁</code>. Other fixed frequencies use phase weights.</p>
+<p>The adjacency eigenvalues are products of <code>1 + 2 cos(2πk/7)</code> with one subtracted after multiplication. The Lovász kernel uses <code>1 + cos(2πk/7)/cos(π/7)</code> in each coordinate. It keeps only 625 of the 2,401 modes. Fourier power measures the word set. Eigenvalues depend only on the channel. The example illustrates information loss and does not determine capacity.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),C=$('cube'),g=C.getContext('2d'),F=[-3,-2,-1,0,1,2,3],tau=2*Math.PI/7;
+const words=[[],[]];
+for(let i=0;i<16;i++){let x=[0,1,2,3].map(j=>2*((i>>j)&1));words[x.reduce((a,b)=>a+b)/2%2].push(x)}
+for(let W of words)W.push([6,6,6,6]);
+$('notes').innerHTML=[1,0].map(i=>(i?'A · ':'B · ')+words[i].map(x=>x.join('')).join(' ')).join('<br>');
+let a=.63,b=.36,layer=0,pts=[],shown=[],grab=null;
+const fmt=x=>Math.abs(x)<1e-8?'0':x.toFixed(3);
+function power(i,k){let r=0,t=0;for(let x of words[i]){let z=tau*k.reduce((v,j,l)=>v+j*x[l],0);r+=Math.cos(z);t+=Math.sin(z)}return r*r+t*t}
+function update(){
+ let mode=$('mode').value,view=$('plane').value;
+ if(view==='three'&&!['weight','adj'].includes(mode)){mode='weight';$('mode').value=mode}
+ $('slider').hidden=view!=='flat';$('steps').innerHTML='';
+ for(let n of F){let btn=document.createElement('button');btn.textContent=(n>0?'+':'')+n;btn.setAttribute('aria-pressed',n===layer);btn.onclick=()=>{layer=n;update()};$('steps').append(btn)}
+ pts=[];
+ for(let x of F)for(let y of F)for(let z of F){
+  let k=[x,y,z];if(view!=='three')k.push(view==='tilt'?x:layer);
+  let weight=k.reduce((p,j)=>p*(1+Math.cos(j*tau)/Math.cos(Math.PI/7)),1);
+  let adj=k.reduce((p,j)=>p*(1+2*Math.cos(j*tau)),1)-1;
+  let A=power(1,k),B=power(0,k),diff=B-A;
+  let v=({diff,A,B,weight,adj})[mode];if(Math.abs(v)<1e-8)v=0;
+  pts.push({k,v,A,B})
+ }
+ let n=pts.filter(p=>p.v!==0).length;
+ $('caption').textContent=(view==='three'?'3D':view==='tilt'?'4D / k₄ = k₁':'4D / k₄ = '+layer)+' · '+n+' of 343 nonzero';
+ $('summary').textContent=mode==='diff'?(n===0?'All 343 modes agree. Try +1 or the tilted slice.':'The sets differ at '+n+' frequencies in this slice. The additional coordinate exposes their different parity.'):(mode==='weight'?'Zero eigenvalues remove those modes from the weighted collision test.':'Point size tracks magnitude on a square-root scale. Values use the unnormalized Fourier transform.');
+ $('legend').innerHTML='<span style="color:#53e2ce">●</span> '+(mode==='diff'?'More power in A':'Positive')+' &nbsp; <span style="color:#fda571">●</span> '+(mode==='diff'?'More power in B':'Negative')+' &nbsp; · Zero';
+ draw();inspect(shown.find(p=>p.k.slice(0,3).every(i=>i===1)))
+}
+function project([x,y,z]){let u=x*Math.cos(a)-y*Math.sin(a),v=x*Math.sin(a)+y*Math.cos(a);return {x:600+100*u,y:490+100*(v*Math.sin(b)-z*Math.cos(b)),depth:v*Math.cos(b)+z*Math.sin(b)}}
+function draw(){
+ g.clearRect(0,0,C.width,C.height);
+ g.strokeStyle='#3e6165';g.lineWidth=2;g.fillStyle='#afd4ca';g.font='26px monospace';
+ for(let j=0;j<3;j++){
+ for(let l of [-3,3])for(let n of [-3,3]){let u=[l,n];u.splice(j,0,-3);let f=project(u);u[j]=3;let q=project(u);g.beginPath();g.moveTo(f.x,f.y);g.lineTo(q.x,q.y);g.stroke()}
+ let u=[-3,-3,-3];u[j]=3.5;let p=project(u);g.fillText(['k₁','k₂','k₃'][j],p.x-12,p.y+6)
+ }
+ shown=pts.map(p=>({...p,...project(p.k)})).sort((x,y)=>x.depth-y.depth);
+ let max=Math.max(.01,...pts.map(p=>Math.abs(p.v)));
+ for(let p of shown){let v=p.v,r=v?5+18*Math.sqrt(Math.abs(v)/max):3.6;g.fillStyle=!v?'#779598':$('mode').value==='diff'?(v>0?'#fda571':'#53e2ce'):(v>0?'#53e2ce':'#fda571');g.globalAlpha=.78+.035*p.depth;g.beginPath();g.arc(p.x,p.y,r,0,2*Math.PI);g.fill()}
+ g.globalAlpha=1
+}
+function inspect(p){$('detail').textContent='k = ('+p.k.join(', ')+')    value '+fmt(p.v)+(p.k.length===4?'    A '+fmt(p.A)+'    B '+fmt(p.B):'')}
+C.onpointerdown=e=>{grab=[e.clientX,e.clientY,a,b];C.setPointerCapture(e.pointerId)};
+C.onpointerup=C.onpointercancel=()=>grab=null;
+C.onpointermove=e=>{if(grab){a=grab[2]+.01*(e.clientX-grab[0]);b=Math.max(-1.4,Math.min(1.4,grab[3]+.01*(e.clientY-grab[1])));draw()}let box=C.getBoundingClientRect(),x=(e.clientX-box.left)*C.width/box.width,y=(e.clientY-box.top)*C.height/box.height;let dist=p=>Math.hypot(x-p.x,y-p.y);inspect(shown.reduce((p,q)=>dist(p)<dist(q)?p:q))};
+$('mode').onchange=()=>{if($('plane').value==='three'&&!['weight','adj'].includes($('mode').value))$('plane').value='flat';update()};
+$('plane').onchange=update;$('reset').onclick=()=>{a=.63;b=.36;layer=0;$('mode').value='diff';$('plane').value='flat';update()};update()
+</script></html>

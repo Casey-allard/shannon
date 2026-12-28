@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [Two overlapping outputs](phase1_moves/OVERLAP.md) preserve ordinary theta. A repeated directed triangle loses it. [Network bounds](phase1_moves/NETWORK.md) force many short cycles and a positive density of sites beyond two signs, even with sublinear repairs. Two outputs per board is sharp for both excluded families. Neither unrestricted endpoint changes.
+**Live mechanism.** S4. [Interactive spectral slices](checks/slices.html) · [Physical example](phase1_moves/SLICES.md) · [Four-coordinate test](phase1_moves/FOURTH.md). A concrete triangle survives all moments through three scalar coordinates and fails at four. Both repeated directed triangles and the tested exchange-symmetric family lose theta. [Short cycles](phase1_moves/NETWORK.md) remain necessary in the sparse affine model. Neither unrestricted endpoint changes.
 
-**Next question.** Test heterogeneous short cycles for simultaneous harmonic compatibility and global separation. A sparse target needs [linearly many disjoint cycles of length at most 15](phase1_moves/NETWORK.md#how-many-cycles-are-necessary) and must beat the signed count. Can a heterogeneous cycle resolve a conflict from the tree argument while retaining ordinary theta? Keep unrestricted joint encoders, direct quotient codes and S1 independent.
+**Next question.** For fully asymmetric triangles, can the four-coordinate moment test on the six board entries prove strictness, or does an exact positive law survive? Test a surviving cycle against the private-incidence argument and full moment constraints. Keep unrestricted joint encoders, direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -103,6 +103,11 @@
 - **M100.80, B113.** [Overlap](phase1_moves/OVERLAP.md). Two letters sharing a board preserve theta by a 417-column positive certificate. A directed triangle repeating a fixed ordered pair of forms fails in all 420 normalized cases. This does not classify heterogeneous cycles.
 
 - **M100.81.** [G54 and elimination](phase3_audit/G54.md). The fully affine target has a minimum-degree-three remainder after sublinear peeling. All 12 separating pairs and 92 of 916 separating triples admit elimination by arbitrary offsets. Three active spokes force a Fourier obstruction. The proposed high-girth direction fails the independent cycle count.
+
+- **M100.82.** [Spectral slices](phase1_moves/SLICES.md) · [interactive cube](checks/slices.html) · [exact example](checks/slices.py). Nine words are minimal for opposite independence verdicts under identical three-coordinate deletions in dimension four. Eight fixed linear views recover full collision energy in any dimension at least two, or six more given the ordinary deletions. Both counts are sharp for energy recovery.
+- **M100.83, B114.** [Fourth-order test](phase1_moves/FOURTH.md) · [certificates](checks/fourth.py). One triangle has exact threshold four in this moment hierarchy. All 12150 normalized exchange-symmetric cases lose theta. This does not classify arbitrary triangles.
+
+- **M100.84.** [G55 and four-output dependence](phase3_audit/G55.md). A binary clique argument extends the three-output obstruction to four. After deleting sublinearly many positions a target encoder has no affine dependencies on at most four output letters. Two consecutive vertices can defeat the extra-zero screen at every cycle length.
 
 ## Reproduction
 
