@@ -34,7 +34,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) B91–92. Mixed partners on prescribed chords. Control repeated separations. | Primary upper |
+| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) B91–92. Many supports on both orbits. Test opposite predictions. | Primary upper |
 | **S2** | Asymptotics of three-color tracial NPA-2. The M95 test has $7<505^{1/3}<9$. | Open, secondary |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **S4** | [M98](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/README.md) B56–57. Quotient rigidity. Fixed bias feasible under shared checks. Test induced support graphs. | Equality route |

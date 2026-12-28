@@ -20,6 +20,8 @@ Check local changes and compare the upstream head with `git ls-remote origin ref
 
 ## Direct Gemini via agy
 
+Keep using specialist agents and Gemini via agy for focused subproblems to conserve quota. Divide the work by mathematical question, provide the relevant evidence and reserve independent review for consequential claims. Codex checks proofs and computations before integration. Quality takes priority over quota savings.
+
 Use Gemini for an independent derivation, a competing construction, a specific unresolved step or an adversarial audit. Match the task to the decision. Avoid asking the same reviewer to certify its own proposal. Codex remains responsible for accepting and correcting the result.
 
 Write a fresh short brief in the campaign for each new question. Include its ID, source revision or self-contained excerpt, role, notation, admissible objects, quantifiers, relevant failure, permitted actions, exact question and the output that could change the decision. Ask for a checkable derivation or a concrete witness, the first missing implication and any control that fails. For a blind derivation withhold the proposed solution. Give the proposed proof to an adversarial reviewer.
