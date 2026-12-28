@@ -27,6 +27,6 @@ python3 -B scripts/atlas_query.py --check
 
 - Concept atlas (8 domains): [`docs/MATHEMATICAL_ATLAS.md`](docs/MATHEMATICAL_ATLAS.md)
 - Open seams and the S5 closeout & cross-angle matrix: [`docs/SYNTHESIS_PLAYBOOK.md`](docs/SYNTHESIS_PLAYBOOK.md)
-- Machine-readable 51 buckets: [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json)
+- Machine-readable 52 buckets: [`docs/OBSTRUCTION_MATRIX.json`](docs/OBSTRUCTION_MATRIX.json)
 - Full campaign index: [`research/README.md`](research/README.md)
 - Decisions & history: [`DECISIONS.md`](DECISIONS.md) · [`docs/archive/`](docs/archive/) · [`memory/archive/`](memory/archive/)

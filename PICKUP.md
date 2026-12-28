@@ -9,7 +9,7 @@
 ```bash
 git status --short --branch
 python3 -B scripts/research_index.py --check   # expect: research_index: OK
-python3 -B scripts/atlas_query.py --check      # expect: atlas_query: OK (51 buckets, 8 domains, 5 open seams)
+python3 -B scripts/atlas_query.py --check      # expect: atlas_query: OK (52 buckets, 8 domains, 5 open seams)
 python3 -B scripts/atlas_query.py --open-seams # see the open seams (S1, S2, S3, S4, S6)
 ```
 
@@ -48,6 +48,6 @@ MANIFEST
 - branch: main                          check: git branch --show-current
 - tree clean: yes                       check: git status --short
 - research index: OK                    check: python3 -B scripts/research_index.py --check
-- obstruction matrix: OK (51 buckets)   check: python3 -B scripts/atlas_query.py --check
+- obstruction matrix: OK (52 buckets)   check: python3 -B scripts/atlas_query.py --check
 - repo health runs                      check: python3 -B scripts/repo_health.py >/dev/null
 ```

@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **51 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **52 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -110,6 +110,8 @@ Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-1
 ---
 
 ## Domain V — Fourier, Additive Combinatorics & Galois Structure
+
+- **B52.** [Move 96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) constructs a weighted code extractor and proves exponential loss for its guarantee at fixed interior weight when the second moments have linearly many bounded factors. This restriction applies to the method. The value of the capacity remains open.
 
 - **Exact Galois / non-Perron theorems:**
   - `proved (Lean)`: $\vartheta(C_7)^d$ is **never** rational or a Perron number ([`ShannonC7/CubicBounds.lean`](../ShannonC7/CubicBounds.lean), [`ShannonC7/NonPerronBarrier.lean`](../ShannonC7/NonPerronBarrier.lean)).
