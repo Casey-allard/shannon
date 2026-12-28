@@ -4,15 +4,13 @@ Started 2026-12-27 local time. Active. [Board](../../../docs/RESEARCH_BOARD.md) 
 
 ## Current decision
 
-**Owner.** Codex. Gemini [G01](G01.md) from 9a9c5fe8f via agy, conversation ef024531-8417-4135-acc3-a31efc431cdd, PID 2390, Codex session 22791. No Wick job. Use GitHub main as the source of truth. Preserve both the equality and strictness questions until a proof resolves one.
+**Owner.** Codex. G01 completed and was checked. No active Gemini or Wick jobs. Start at [GitHub main](https://github.com/Casey-allard/shannon/tree/main), the source of truth.
 
-**Last result.** [B56](EXTRACTION.md) requires exponential trellis width in every order for an exponential separation. [The extension](DENSITY.md) covers arbitrary dense partial fibers under a product mixture hypothesis. [The graph reformulation](EXTRACTION.md#exact-reformulation-for-unrestricted-supports) reduces the unrestricted problem to an integral biclique cover of nonedges and an alternating matrix on edges.
+**Last result.** [G01 controls](BOUNDARIES.md) give no exponential separation. The general [graph encoding](EXTRACTION.md) preserves the extraction obstruction, but its support rate is at most two. To address the necessary absolute rate, [the quotient theorem](FACE.md) proves uniform marginals at the theta endpoint. [The shared-check theorem](SECTORS.md) shows exactly why that conclusion does not transfer automatically to partial cosets.
 
-**Background.** [Move 97](../2026-12-27_move97-localized-extraction/REPLACEMENT.md) closed the proposed repair of the full-line test. In S4 the [exact shift criterion and dense-fiber theorem](FIBERS.md) allow arbitrary partial cosets. With one shared parity, every admissible support already has polynomial complement minrank in characteristic seven. The [triangle](FIBERS.md#one-parity-and-the-remaining-extraction-problem) defeats a global path-sum coloring.
+**Next question.** Can a single nonuniform quotient product law remain on the optimal theta face for every length with one shared check? Use [the six-frequency reduction](SECTORS.md#six-one-mode-tests-and-a-finite-length-trap). Every fixed length permits some bias at least proportional to $1/d$. Codex should bound the maximum amplitude using simultaneous sector positivity and edge constraints. Ask Gemini via [G02](G02.md) for a competing all-length construction after checking main, both indexes and live ownership. The first test is $(0,1)$. Sectorwise positivity of a one-letter extension alone does not imply tensor compatibility.
 
-**Next question.** For every sequence of supports $S\subseteq Q^n$ and coefficients $c\in\mathbb F_7^n$ with $\sum_i c_i\nu(y_i-x_i)\ne0$ on every distinct confusable pair, must $\alpha(Q^{\boxtimes n}[S])\ge |S|e^{-o(n)}$ uniformly? Recover G01 and check its construction against B56 and [the multiplicity constraint](EXTRACTION.md#a-necessary-overlap-condition-on-nonedges) before assigning further work. If it supplies no family, work on the equivalent graph problem. Can a graph on N vertices have both representation costs O(log N) and independence at most N^(1−ε) for fixed ε>0? In particular test whether the many zero-label nonedges forced in every large subset can be combined into one large independent set. A low-rank matrix or a bound on cliques alone does not establish this implication.
-
-**Decisions.** A proof reduces the one-parity rate to ordinary quotient capacity. Then address a growing number of checks, tracking the total loss. An exponential counterexample would disprove this extraction strategy. Compare its absolute support rate with the ordinary quotient lower rate before trying to amplify it. An internal separation alone gives no new C7 lower bound. Avoid repeating the quotient square, a finite keyed switch or the scalar small-field searches.
+**Decisions.** If all six amplitudes decay to zero, deduce asymptotic marginal uniformity for theta-rate one-check codes, then test whether actual supports can realize the required joint statistics. If any fixed positive bias survives, record the explicit extension and switch to a constraint on actual support words beyond the theta diagonal. Neither outcome by itself settles capacity. Keep the unrestricted extraction question open. Revisit it with a mechanism that handles B56, overlapping nonedge witnesses and the absolute rate. No quotient-square or finite feasibility sweep.
 
 ## Evidence
 
@@ -26,6 +24,19 @@ Started 2026-12-27 local time. Active. [Board](../../../docs/RESEARCH_BOARD.md) 
 
 - **M98.6, written argument.** [Separation counts](EXTRACTION.md#a-necessary-overlap-condition-on-nonedges) use the simultaneous representation, beyond the earlier single-letter Schur biclique enumeration. Every exponentially large subfamily has zero-label nonedges separated in linearly many positions. The exact local check crosses three powers of seven. Pairwise existence leaves the extraction question open.
 
+- **M98.7.** [G01](G01.md) via Gemini Neon High on 9a9c5fe8f returned boundary examples. [The checked results](BOUNDARIES.md) include the exponential-degree family, diamond estimate and line ceiling. The example's independence ratio is exactly one half. Codex also ruled out a direct norm graph by its large nonedge cover cost. No probabilistic impossibility claim from the reply is assumed.
+- **M98.8.** [Quotient face](FACE.md) with exact rank and deletion certificates. A separate Codex reviewer derived the quantitative weighted stability estimate. Codex verified the finite ranks, constructed the positive spectrum and adapted the Stage 26 argument to all powers.
+- **M98.9.** [Sector projection](SECTORS.md) and the affine dimension for arbitrary check subgroups. An independent Codex review verified the extension and sharpened the statement to prescribed physical marginals and weights. The all-length necessity and six-mode reduction are written derivations by Codex. Their limiting amplitude question is open.
+
 ## Reproduction
 
-From this directory run `python3 -B -W error checks/shifts.py` and `python3 -B -W error checks/representation.py` under the project environment. Run the calibration suite from the root. The proof specifies the controls and the precise missing inference.
+Run the four standard-library checks under the project environment from this directory.
+
+```sh
+python3 -B -W error checks/shifts.py
+python3 -B -W error checks/representation.py
+python3 -B -W error checks/boundaries.py
+python3 -B -W error checks/face.py
+```
+
+Run the calibration suite from the root. The optional numerical searches use NumPy and CVXPY with SCS. Run `python3 -B deletion.py quotient` for the ordinary quotient (reported scale seven) and `python3 -B deletion.py` for the physical deletion test. The latter imposes all nonzero sectors via the symmetry $(a,b,c)\mapsto(c,-a,b)$, multiplying the line direction by three. After correcting the rotation sign in the initial prototype all six nontrivial sectors agree. The physical search is numerical. Only the ordinary quotient has a strict rational deletion certificate. The proofs are outside Lean.

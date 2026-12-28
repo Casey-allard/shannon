@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **56 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **57 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (5 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -36,6 +36,8 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 **S4.** [Partial cosets](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FIBERS.md) permit conflicts on the quotient. Dense lifts require near-full fractional Haemers rank on the support over the field of seven elements.
 
 **B56.** [Trellis extraction](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/EXTRACTION.md) excludes exponential loss at subexponential width for one check. [Average density](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/DENSITY.md) suffices for arbitrary partial fibers at bounded width. The unrestricted graph problem couples an integral biclique cover of nonedges with an alternating matrix on edges.
+
+**B57.** [Ordinary quotient theta](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/FACE.md) forces uniform letter marginals. Deleting one vertex gives at most $729/140$. [Retaining a shared check](../research/08_open_exploration/2026-12-27_move98-quotient-fibers/SECTORS.md) restores physical marginal freedom on active positions. Every finite length admits small product biases. A fixed positive bias across all lengths remains open.
 
 ## Mandatory Calibration Quartet (`scripts/calibration_suite.py`)
 
