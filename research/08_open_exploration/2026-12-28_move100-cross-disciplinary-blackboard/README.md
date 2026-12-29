@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) and [G68](G68.md#audit) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B147](phase1_moves/ROOT_LAW.md) fixes the weighted joint law at a board. [B148](phase1_moves/MATCHED.md) matches the entire one-pool marginal. [B149](phase1_moves/RESTORE.md) proves the normalized two-pool extension loses Fourier positivity. The general pointwise question remains open.
+**Live mechanism.** S4. [B152](phase1_moves/JOIN.md) rules out the direct product of the two B151 corrections on expanding graphs. [B153](phase1_moves/SHARED_LETTERS.md) uses shared ternary inputs to give a fresh common positive core with the same .6 point. The actual other rows remain essential.
 
-**Next question.** Can a different signed triple factor agree with the positive factor on allowed outputs, retain the plateau on the row span and avoid the [B149](phase1_moves/RESTORE.md) gain from isolated second-pool labels? Test the freedom away from the span. Keep direct quotient codes and S1 independent.
+**Next question.** Use the actual ports 3–5 in [B131](phase1_moves/POOLS.md) to test the shared-letter contraction of [B153](phase1_moves/SHARED_LETTERS.md). Identify a quantitative constraint on coherent phases from the remaining signed rows. Do not infer a floor from the two global pools or spend another pass fitting the exact B151 strips. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -168,6 +168,12 @@
 - **M100.123, B148.** [Matched plateau](phase1_moves/MATCHED.md). The exact one-pool triple law and extensive cancellation still permit a .6 point in a replacement core.
 
 - **M100.124, B149.** [Restoring pool two](phase1_moves/RESTORE.md) · [checks](checks/root_law.py). Independent translations expose exponential amplification of the negative term in the matched ansatz.
+
+- **M100.125, B150.** [Extension off the row span](phase1_moves/EXTENSION.md) · [integer checks](checks/extension.py). Cancelling single and paired frequencies permits a uniform two-pool transform bound.
+- **M100.126, B151.** [Two positive lifts](phase1_moves/TWO_CORES.md). The B147 joint law and both separate tests coexist with a limiting .6 value. This leaves a common residual factor untested.
+
+- **M100.127, B152.** [Adjacent triples](phase1_moves/JOIN.md) · [checks](checks/extension.py). Multiplying the observed corrections gives exponential gain from a local excess on expanding graphs.
+- **M100.128, B153.** [Shared ternary lift](phase1_moves/SHARED_LETTERS.md) · [checks](checks/latent.py) · [G68 audit](G68.md). Multiplying before projection gives a common positive lift with a deficient frequency.
 
 ## Reproduction
 
