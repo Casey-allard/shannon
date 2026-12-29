@@ -2,7 +2,7 @@
 
 [Pulikkoonattu and Shivaram, pinned input](https://github.com/geekymode/shannon_capacity_graph_c7/tree/10a932dacede34df40c42ff605f6d847c3bb9eff/experiments/c7-cascade/ocean_325885888350982) · [Public status](https://teorth.github.io/optimizationproblems/constants/9a.html) · [Replay wrapper](../checks/ocean_route.py)
 
-**Provisional, conditional on Ocean's separation argument.** The construction, schedules and arithmetic routines are the authors'. We varied the depth and rate. Unlike the [Champagne audit](EXTERNAL.md), we have not independently reconstructed every public substitution. A successful arithmetic replay cannot alone validate that logic. No new unconditional project endpoint is claimed.
+**Historical first replay.** The [subsequent independent audit](OCEAN_AUDIT.md) supersedes this provisional status. The construction, schedules and arithmetic routines are the authors'. We varied the depth and rate. Unlike the [Champagne audit](EXTERNAL.md), in this first replay we had not independently reconstructed every public substitution. A successful arithmetic replay cannot alone validate that logic. No new unconditional project endpoint is claimed.
 
 ## Shortening and extending
 
