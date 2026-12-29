@@ -8,7 +8,7 @@
 
 **Live mechanism.** [Partial prices](phase1_moves/PARTIAL_PRICES.md) and [random masks](phase1_moves/HITTING.md) force long intersection tails under disjunctive loss near total weight one. [Diagonal folding](phase1_moves/HITTING.md#keeping-multiple-hits-by-diagonal-folding) sharpens the exponent. Actual letter restrictions still exclude almost all of a support-only countermodel. [G88](G88.md#adjudication) closes universal routing and shows that full retention alone cannot establish theta equality.
 
-**Next question.** Can restrictions on actual letters force an exponential loss on ordinary near-theta words or guide an equality construction? G89 challenges this direction independently. Do not infer a rate gap from a constant efficiency loss. Keep the [first increment](phase1_moves/RATIOS.md#the-required-endpoint), [bounded advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) available.
+**Next question.** Can restrictions on actual letters force an exponential loss on ordinary near-theta words or guide an equality construction? G89 challenges this direction independently. [B173](phase1_moves/COLORS.md) excludes direct rank and theta gains from adding a color to each block. Test how prices on different colored blocks interact at the same minimizing point. Do not infer a rate gap from a constant efficiency loss. Keep the [first increment](phase1_moves/RATIOS.md#the-required-endpoint), [bounded advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) available.
 
 ## Evidence
 
@@ -231,6 +231,7 @@
 - **M100.178 B171.** [Hitting sets](phase1_moves/HITTING.md) force a quantitative tail under disjunctive loss. Unlabelled supports pass all single-hit masks at near-unit weight while every separated subfamily has exponentially small weight.
 - **M100.179 B172.** [G88](G88.md#adjudication) yields the exact incidence forest test and a transitive 32-vertex control with full retention but strict theta gap. The proposed exchange of limits reverses an inequality.
 - **M100.180.** [Diagonal folding](phase1_moves/HITTING.md#keeping-multiple-hits-by-diagonal-folding) keeps multiple hits and strengthens the necessary tail exponent. The B171 countermodel survives all averaged folding inequalities simultaneously.
+- **M100.181.** [B173](phase1_moves/COLORS.md). Fractional Haemers takes the exact minimum with a complete distinguishability factor on every transitive base. Geometric interpolation violates that minimum on the heptagon square with 12 colors but remains above theta.
 
 ## Reproduction
 
