@@ -34,7 +34,7 @@ A useful upper control is $c\le 4-2\sqrt2$. In the G119 upper handle replace 5 b
 
 For necessity let $a=1.1101$, $b=.119$, $Y(x)=1+ax+bx^2$. Then for $0<x\le1/66$,
 $$
- Y(2x)-Y(x)^2+x^2=x^2[2b-(a+bx)^2]>0.
+ Y(2x)-Y(x)^2+x^2=x^2[1+2b-(a+bx)^2]>0.
 $$
 If $c<a$ then $f(x)\le Y(x)$ sufficiently close to zero. Double from arbitrarily small dyadic fractions of $1/66$ using the join inequality. If $c=a$, increase $a$ slightly and take a limit. Thus $32+330 f(1/66)\le362+5(a+b/66)<3.25885888402^5$.
 
@@ -46,7 +46,7 @@ To see simultaneous realizability, start instead from one microscopic pentagon w
 
 Join $t/(1024h)$ microscopic systems before the ten doublings. A join of systems $(x_i,x_i,1,1,x_i)/y_i$ gives $(x_1+x_2,y_1y_2-x_1x_2)$ in parameter notation, by summing the common prefix series of [G119](../G119.md). Each finite truncation uses aligned finite intervals with blanks. All denominators stay positive since $y_i\ge1+x_i$. Take truncation lengths to infinity at each fixed finite tree. The comparison $y\le Y(x)$ persists even at unequal splits since
 $$
- Y(x+z)-Y(x)Y(z)+xz=xz[2b-(a+bx)(a+bz)]\ge0
+ Y(x+z)-Y(x)Y(z)+xz=xz[1+2b-(a+bx)(a+bz)]\ge0
 $$
 in the initial range. As before use $a+\delta$ first if necessary. The upper estimates on denominators thus give simultaneous lower estimates on the available weights. All pattern sums are continuous, so it suffices to find a strict excess in the limit.
 
