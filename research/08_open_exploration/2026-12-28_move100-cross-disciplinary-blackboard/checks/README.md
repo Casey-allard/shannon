@@ -58,6 +58,8 @@ Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](
 
 [Middle](middle.py) checks the two middle directions, signed pairings and terminal implications. [Lift entropy](lift_entropy.py) verifies the local weights, triple windows and both entropy inequalities. The asymptotic proofs are in [lift entropy](../phase1_moves/LIFT_ENTROPY.md) and [distance](../phase1_moves/DISTANCE.md).
 
+[Loop mass](loop_mass.py) checks the one-site inequalities, fourth-moment subspaces and support differences for [dense](../phase1_moves/LOOPS.md), [perturbed](../phase1_moves/NOISE.md) and [folded](../phase1_moves/FOLD.md) spectra with `python3 -B -W error checks/loop_mass.py`.
+
 [Quadratic control](quadratic_control.py) verifies the spectrum and both binary ranks in [G62](../G62.md#review-and-strengthened-control).
 
 [Paths](paths.py) runs on Wick only with `.venv/bin/python -B -W error` from the repository root and the path to the script. [Edge factors](edge_factors.py) and [pools](pools.py) run locally. [Path proof](../phase1_moves/PATHS.md) · [pool proof](../phase1_moves/POOLS.md).

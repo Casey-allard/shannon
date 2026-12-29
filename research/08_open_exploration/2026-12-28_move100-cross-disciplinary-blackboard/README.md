@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B130](phase1_moves/PATHS.md) certifies both two-edge paths tight. [B131](phase1_moves/POOLS.md) achieves uniform distance with a bounded total output deficit and exponentially many missed differences despite subexponential weighted mass. Neither capacity bound changes.
+**Live mechanism.** S4. [B133](phase1_moves/LOOPS.md) proves exponential loss on dense random maps over the actual heptagon quotient. [B134](phase1_moves/NOISE.md) excludes independent random perturbations at fixed positive density. [B135](phase1_moves/FOLD.md) and [B136](G63.md) isolate why separate peaks and cubic alignment fail on B131. Neither unrestricted bound changes.
 
-**Next question.** Determine whether the [negative spectral mass](phase1_moves/SPECTRAL_MASS.md) of the off-diagonal product law is exponentially smaller than the positive part on pooled networks. Total variance alone cannot decide this. Preserve direct quotient codes and S1.
+**Next question.** On unperturbed pooled H compare the centered sixth moment with a positive witness that includes the mass of every short relation. [B135](phase1_moves/FOLD.md) forces their inclusion. The [separate peaks argument](phase1_moves/NOISE.md) and cubic alignment cannot be recycled. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -143,6 +143,11 @@
 - **M100.106.** [Spectral mass test](phase1_moves/SPECTRAL_MASS.md). Dense independent sets require many negative frequencies within a translated cube.
 
 - **M100.107, B132.** [Quadratic control](G62.md#review-and-strengthened-control) · [checker](checks/quadratic_control.py). Small weighted mass, linear distance and subexponential cliques can coexist with exponential loss on another alphabet.
+
+- **M100.108, B133.** [Twelfth moment](phase1_moves/LOOPS.md) · [interval checks](checks/loop_mass.py). Typical dense maps retain at most a $0.95^m$ fraction. Global ratios through order four miss this.
+- **M100.109, B134.** [Random perturbations](phase1_moves/NOISE.md). Sixth moments give exponential loss at any fixed positive density, with quantitative control down to superlogarithmic expected changes per row.
+- **M100.110, B135.** [Frequency overlaps](phase1_moves/FOLD.md). The independent-peak estimate fails exponentially on the original sparse network.
+- **M100.111, B136.** [G63 review](G63.md#audit). Uniform observation distance, a gap in cubic alignment and an entropy bound for fourth moments.
 
 ## Reproduction
 
