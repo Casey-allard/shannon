@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G87](G87.md#adjudication) and [Common Factor](phase1_moves/COMMON_FACTOR.md) identify two disjunctive code limits. Each tests a supremum of complement values on a minimizing face. [External conversion](phase1_moves/RATIOS.md#the-required-endpoint) needs the minimum. [Partial prices](phase1_moves/PARTIAL_PRICES.md) charge the disjunctive loss only on occupied sites. Tight total weight with a bounded shortest word would force conversion.
+**Live mechanism.** [G87](G87.md#adjudication) and [Common Factor](phase1_moves/COMMON_FACTOR.md) identify two disjunctive code limits. Each tests a supremum of complement values on a minimizing face. [External conversion](phase1_moves/RATIOS.md#the-required-endpoint) needs the minimum. [Partial prices](phase1_moves/PARTIAL_PRICES.md) charge the disjunctive loss only on occupied sites. [Random marks](phase1_moves/HITTING.md) force long intersection tails on every hitting set if the loss persists near total weight one.
 
-**Next question.** Can the partial price constraint force a loss for diffuse supports, or can one construct tight partial families? G88 independently challenges whether this route tests the right extremum. Retain the first increment, [bounded advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) as alternatives. Conversion alone does not prove equality.
+**Next question.** Can repeated restrictions using actual letters rule out the required hit tails, or can one construct tight partial families? G88 independently challenges whether this route tests the right extremum. Retain the first increment, [bounded advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) as alternatives. Conversion alone does not prove equality.
 
 ## Evidence
 
@@ -228,6 +228,7 @@
 - **M100.175.** [Common factors](phase1_moves/COMMON_FACTOR.md) give a monotone finite optimization for any two graphs. The strengthened heptagon code tests the largest complement value on the minimizing face. One ordinary letter per strengthened letter loses strictly.
 - **M100.176.** [G87](G87.md#adjudication) gives the finite sequential bound and an external two-slot delay. The coupled limit is exactly the inverse normalized supremum over selected minimizing points. Its shortfall alone would not refute conversion.
 - **M100.177.** [Partial prices](phase1_moves/PARTIAL_PRICES.md) give an occupied-column inequality, a joint adaptive list test and a bound on total weight in terms of the shortest word if disjunctive loss persists.
+- **M100.178 B171.** [Hitting sets](phase1_moves/HITTING.md) force a quantitative tail under disjunctive loss. Unlabelled supports pass all single-hit masks at near-unit weight while every separated subfamily has exponentially small weight.
 
 ## Reproduction
 
