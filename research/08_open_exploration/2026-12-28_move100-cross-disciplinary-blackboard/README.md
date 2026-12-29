@@ -6,9 +6,9 @@
 
 **Capacity status.** The [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) establishes **3.258858884** as a strict lower bound using the construction of Pulikkoonattu and Shivaram. This supersedes the [Champagne audit](phase1_moves/EXTERNAL.md) at 3.2588576710969. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Mobility](phase1_moves/MOBILITY.md) shows both directions blocked with probability above 77.75% in each uniformly sampled component of maximum codes for large lengths. At arbitrarily large lengths over 16.37% of positions are both recoverable and blocked in this sampling. [Escape](phase1_moves/ESCAPE.md) classifies all codes reachable from powers of the Ocean seed by nondecreasing changes removing up to four messages. Their number grows exponentially in the number of entries but their size stays fixed. An extensive menu of correlated changes alone cannot establish a rate improvement.
+**Live mechanism.** [Three deletions](phase1_moves/THREE.md) isolate the gain above 367 in the actual Ocean channel. At common positions different messages must use both exclusive rotation classes and the ten alternatives from [Escape](phase1_moves/ESCAPE.md). The sum of the least of these three probabilities at each position exceeds the expected occupied length divided by 3120 at the audited rate.
 
-**Next question.** [G118](G118.md) challenges the move-based direction. Can choices from distinct components combine at a positive rate after accounting for all cross conflicts? Require an asymptotic construction or a cost valid under arbitrary coding. [G117](G117.md#adjudication) shows why individual recovery and rigidity alone cannot contradict equality. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
+**Next question.** Can the 712 words from two adjacent seeds and the ten alternatives alone transmit above 367? The fractional cover jump alone cannot certify transmission. [G118](G118.md) independently challenges the route. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
 
 ## Evidence
 
@@ -333,6 +333,7 @@
 - **M100.253.** [Whole-word resampling](phase1_moves/MOBILITY.md) removes the tag loss for one-letter moves. [Checks](checks/mobility.py) include 1,795 individually recoverable Ocean positions, all blocked both ways.
 - **M100.254.** [Escape theorem](phase1_moves/ESCAPE.md) and [70,060 covers](checks/escape.py). A first nondecreasing exit needs a connected set of at least five seed indices within one block, even with changes across arbitrary products.
 - **M100.255.** [G117](G117.md#adjudication) verified the two formulations. Exact handle saturation forces all positions recoverable and no single-word replacement on every even pentagon maximum.
+- **M100.256.** [Simultaneous alternatives](phase1_moves/THREE.md) and [integer verification](checks/ocean_cover.py). Each of three deletions drops the restricted capacity from above 367.5596 to exactly 367 even with arbitrary coding.
 
 ## Reproduction
 

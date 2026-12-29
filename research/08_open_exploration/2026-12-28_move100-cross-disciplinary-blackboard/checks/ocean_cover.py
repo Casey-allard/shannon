@@ -109,3 +109,43 @@ centers = {
 }
 assert len(centers) == 45 and all(centers & box(i) for i in residual)
 print("PASS 322 core, 104 residual words, independence and clique cover both 45")
+
+# Three ways to delete a class. A common output certifies a clique.
+W = set().union(*(seed[k] for k in ("N", "A", "D")))
+X = [W]
+for _ in range(3):
+    X.append(set(map(rotate, X[-1])))
+assert len(W) == 367
+for s in X:
+    assert len(set().union(*map(box, s))) == 367 * 32
+owners = {j: x for x in W for j in box(x)}
+J = {
+    x
+    for x in range(7**5)
+    if x not in W and len({owners[j] for j in box(x) if j in owners}) == 1
+}
+assert len(J) == 10 and set(map(rotate, J)) == J and J <= library
+even, odd = X[0] | X[2], X[1] | X[3]
+assert not J & (even | odd)
+classes = [J, odd - even, even - odd]
+assert list(map(len, classes)) == [10, 580, 580]
+assert set(map(rotate, classes[1])) == classes[2]
+for name, omitted in zip(("noJ367.txt", "par367.txt"), classes):
+    denom, *lines = (data / name).read_text().splitlines()
+    D = int(denom)
+    weights = dict(tuple(map(int, line.split())) for line in lines)
+    assert len(weights) == len(lines) and min(weights.values()) > 0
+    assert all(0 <= j < 7**5 for j in weights)
+    assert sum(weights.values()) == 367 * D > 0
+    assert all(sum(weights.get(j, 0) for j in box(x)) >= D for x in library - omitted)
+    print(name, len(library - omitted), "covered")
+
+# A matching lower bound on the fractional price, counting overlaps twice.
+loads = [0] * 7**5
+for s in (X[0], X[1], J):
+    for x in s:
+        for j in box(x):
+            loads[j] += 1
+assert max(loads) == 2 and sum(loads) == 2 * 372 * 32
+assert 40 * (2937 * 10**45) ** 3120 < (8 * 3258858884**5) ** 3120
+print("PASS fractional price 372, three deletions 367, frequency 1/3120")
