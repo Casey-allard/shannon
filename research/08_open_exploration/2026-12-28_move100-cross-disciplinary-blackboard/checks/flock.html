@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven neighbors · C₇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#112f37;font:17px/1.5 system-ui}
+main{max-width:940px;margin:auto;padding:5vw 4vw}small{font:bold 12px monospace;letter-spacing:.13em;color:#126557}
+h1{font:normal clamp(32px,5vw,56px) Georgia;margin:12px 0}p{margin:0 0 1.3em}
+section{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:6%}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+button{font:inherit;cursor:pointer;border:none;border-radius:7px;background:#143c46;color:white;padding:10px 16px}
+#grid button{font:bold clamp(14px,2vw,22px) monospace;aspect-ratio:1;padding:0;background:#e0e7e2;color:#143c46}
+#grid .peer{background:#126557;color:white}#grid .target{background:#ffb44f;color:#162d36}
+button:hover,button:focus-visible{outline:2px solid #122d36;outline-offset:1px}
+#new{background:transparent;color:#126557;text-decoration:underline}
+h2{font:normal 30px Georgia;margin:10px 0}output{display:block;font:bold 17px/1.6 monospace;margin:18px 0;overflow-wrap:anywhere}
+footer{border-top:1px solid #a9bbb5;margin-top:36px;padding-top:16px;font-size:15px}
+@media(max-width:690px){section{display:block}aside{margin-top:24px}#grid{max-width:420px}main{padding:22px 5%}}
+</style>
+<main><small>C₇ &nbsp; / &nbsp; 64 PITCHES &nbsp; / &nbsp; ONE ERASURE</small>
+<h1>Seven neighbors, twice</h1>
+<p>Select any pitch to erase it. The orange cell listens to seven peers at a time. All cells exchange information simultaneously. Every sum wraps around at seven.</p>
+<section><div id="grid"></div><aside aria-live="polite"><small id="stage"></small><h2 id="title"></h2>
+<div id="detail"></div><output id="math"></output>
+<button id="next">Exchange rows</button><button id="new">New melody</button></aside></section>
+<footer>Each horizontal pair comes from the ten-square packing on the 7 × 7 torus. That rule keeps distinct melodies distinguishable through C₇. A separate rule makes their total zero modulo seven. It repairs a known erasure when the other 63 pitches are correct. This example illustrates communication, without improving the capacity bound.</footer></main>
+<script>
+const pairs=[[0,0],[0,2],[1,4],[2,6],[2,1],[3,3],[4,5],[4,0],[5,2],[6,4]];
+const sum=a=>a.reduce((x,y)=>(x+y)%7,0);
+function melody(){
+  let a;
+  do {a=Array.from({length:32},()=>pairs[Math.floor(Math.random()*10)]).flat()} while(sum(a));
+  return a;
+}
+function exchange(a,hole){
+  const raw=Array.from({length:64},(_,i)=>i===hole?0:a[i]);
+  const rows=Array.from({length:8},(_,r)=>raw.slice(8*r,8*r+8));
+  const totals=rows.map(sum);
+  const valid=rows.every(row=>[0,2,4,6].every(i=>pairs.some(([x,y])=>x===row[i]&&y===row[i+1])));
+  return {raw,rows,totals,recovered:(7-sum(totals))%7,accepted:valid&&sum(totals)===0};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let a=melody(),hole=19,step=0;
+function draw(){
+  const {raw,rows,totals,recovered}=exchange(a,hole);
+  const r=hole>>3,c=hole%8;
+  el('grid').replaceChildren(...raw.map((x,i)=>{
+    const b=document.createElement('button');
+    b.className=i===hole?'target':(step===1?i%8===c:(i>>3)===r)?'peer':'';
+    b.textContent=i===hole?(step===2?recovered:'?'):step===1?totals[i>>3]:x;
+    b.setAttribute('aria-label','Erase row '+(1+(i>>3))+', column '+(1+i%8)+', displayed '+b.textContent);
+    b.onclick=()=>{hole=i;step=0;draw()};return b;
+  }));
+  el('stage').textContent='ROW '+(r+1)+'  /  COLUMN '+(c+1)+'  ·  '+step+' OF 2';
+  el('title').textContent=['One pitch is missing','Each row knows its sum','The missing pitch is '+recovered][step];
+  el('detail').textContent=['Count the gap as zero. The green pitches supply the rest of this row. Every other row does the same calculation.','Cells now display row sums. The orange cell holds '+totals[r]+'. Its seven green peers carry the other rows. Add one value per row.','The 63 known pitches sum to '+sum(totals)+' modulo seven. Only one pitch brings the total back to zero. Select another cell to try again.'][step];
+  el('math').textContent=[rows[r].map((v,i)=>i===c?'[0]':v).join(' + '),totals.join(' + '),sum(totals)+' + '+recovered+' ≡ 0  (mod 7)'][step];
+  el('next').textContent=['Exchange rows','Exchange columns','Replay'][step];
+}
+el('next').onclick=()=>{step=(step+1)%3;draw()};
+el('new').onclick=()=>{a=melody();step=0;draw()};
+draw();
+</script></html>
