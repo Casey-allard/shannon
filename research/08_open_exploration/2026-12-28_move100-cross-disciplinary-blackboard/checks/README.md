@@ -58,6 +58,8 @@ Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](
 
 [Middle](middle.py) checks the two middle directions, signed pairings and terminal implications. [Lift entropy](lift_entropy.py) verifies the local weights, triple windows and both entropy inequalities. The asymptotic proofs are in [lift entropy](../phase1_moves/LIFT_ENTROPY.md) and [distance](../phase1_moves/DISTANCE.md).
 
+[Grid](grid.py) checks [B143](../phase1_moves/GRID.md) with `python3 -B -W error checks/grid.py`. [B144 replay](../phase1_moves/LINES.md) runs [line weights](line_tilt.py) with the modified cone verifier.
+
 [Pool projections](pool_tail.py) checks the [hard slots, fiber transform and star phases](../phase1_moves/POOL_TAIL.md) and the [replacement kernel](../phase1_moves/PLATEAU.md) with `python3 -B -W error checks/pool_tail.py`.
 
 [Loop mass](loop_mass.py) checks the one-site inequalities, fourth-moment subspaces and support differences for [dense](../phase1_moves/LOOPS.md), [perturbed](../phase1_moves/NOISE.md) and [folded](../phase1_moves/FOLD.md) spectra plus the [one-pool order](../phase1_moves/CORE.md), [Jensen factor](../phase1_moves/PARTIAL.md), [loop cost](../phase1_moves/ZERO_ROWS.md) and [linear cutoffs](../G64.md) with `python3 -B -W error checks/loop_mass.py`.

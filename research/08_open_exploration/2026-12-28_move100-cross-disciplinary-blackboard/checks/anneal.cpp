@@ -134,7 +134,9 @@ static bool interior(const array<Cone,3>& c){
 }
 static void prove(array<Cone,3>& c){
     ++nodes;
+#ifndef LINE_TILT
     if(c[0].zero&&c[1].zero&&c[2].zero){++near0;return;}
+#endif
     if(c[0].one&&c[1].one&&c[2].one){++near1;return;}
     if(interior(c)){++bulk;return;}
     int k=0;
