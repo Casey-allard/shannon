@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [B164 deterministic thinning](phase1_moves/THINNING.md) extends [B162 interpolation](phase1_moves/INTERPOLATION.md) to all signings and wirings with the strengthened small-set expansion. A putative large independent set forces tree marginals after sparse temporary deletion. Zero patches restore the omitted rows. Neither endpoint moved.
+**Live mechanism.** [B165 boundary closure](phase1_moves/BOUNDARY.md) rules out the original expanding B131 family for every signing and any fixed positive radius at expansion constant 1/34. [B164 thinning](phase1_moves/THINNING.md) gives local tree marginals. Rare failures are charged only on contact with a patch. [B162 interpolation](phase1_moves/INTERPOLATION.md) then gives exponential independent density loss. Neither endpoint moved.
 
-**Next question.** Does local convergence to trees alone exclude physical independent density exp(−o(m)) for the [B131](phase1_moves/POOLS.md) types at theta rate? The local law survives without expansion. The unresolved step is preventing a small set of seeds from forcing a large closure, or replacing the closure argument. The original single expansion parameter 1/34 need not provide the B164 budget. For [selective erasure](phase3_audit/RESET.md), test global compatibility beyond [four sources and per-victim distributions](phase1_moves/STARS.md). Does the 367 witness admit any saving with one or two erased sites per selected word?
+**Next question.** At theta rate, can a different construction exploit dense small subgraphs while retaining separation? Local convergence to trees still permits thinning without expansion. To escape B165 within that regime one needs a sequence of sublinear sets with more than 35/34 repeated hits per board, and a genuine high-density selection. A failure of expansion alone does not give a construction. For [selective erasure](phase3_audit/RESET.md), test global compatibility beyond [four sources and per-victim distributions](phase1_moves/STARS.md). Does the 367 witness admit any saving with one or two erased sites per selected word?
 
 ## Evidence
 
@@ -195,6 +195,7 @@
 - **M100.142, B163.** [Erasure neighborhoods](phase1_moves/STARS.md). Every power of the public 367 witness rules out a saving on up to four sources. Exact local distributions fail to certify global cost, and the first column excludes a common orthogonal certificate at 3.317. [Integer check](checks/erasure_stars.py).
 - **M100.143.** [Syndrome dispersion](phase1_moves/INTERPOLATION.md#consequence-for-unrestricted-codes) is necessary for any near-theta code in every coordinate ordering against the obstructed maps. Even a low-rank correction touching every output row cannot suffice.
 - **M100.144, B164.** [All signs under strengthened expansion](phase1_moves/THINNING.md). Greedy removal bounds dual partition ratios. Independent thinning then suppresses distant components even under a local twist. The patch restores all original rows. [G78](G78.md#adjudication) supplies a control against inferring interpolation from subspace tests alone.
+- **M100.145, B165.** [Original B131 expansion suffices](phase1_moves/BOUNDARY.md). A forest of directed failures yields disjoint small-message witnesses on connected sets. Boundary attachment has zero surplus cost, giving linear interpolation order for any fixed expansion radius. [Integer inequalities](checks/connected_failures.py).
 
 ## Reproduction
 
