@@ -241,6 +241,7 @@ def join(modes, spine):
                 sorted(w.translate(tr) for w in terms[x]) == ordinary[y]
                 for x, y in zip("TIG", "NAD")
             )
+    assert all(y != "*" for row in terms.values() for _, y in row)
     return terms
 
 

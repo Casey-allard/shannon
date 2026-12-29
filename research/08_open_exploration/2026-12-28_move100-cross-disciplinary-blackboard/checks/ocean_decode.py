@@ -91,6 +91,7 @@ def descend(i, w):
 
 sizes = list(map(len, book["routes"][0]))
 assert len(plans) == 4240 and wild not in leaves
+assert nodes[wild][0] == "constant"
 assert [(k, j) for k, j, p in plans] == [
     (k, j) for k, row in enumerate(book["tables"], 1) for j in range(len(row))
 ]
