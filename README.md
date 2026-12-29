@@ -12,6 +12,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 ## Start Here (Humans & AI Agents)
 
+[Fresh-window onboarding and full research handoff](docs/FRESH_START.md) includes the restart prompt, proof map, recent findings and unresolved implications.
+
 | If you want to… | Go to… |
 |---|---|
 | Resume the [live mechanism](docs/RESEARCH_BOARD.md#current-blackboard) and [research journal](docs/SHANNON_WORKFLOW.md#live-mechanism-and-research-journal) | Run `python3 -B scripts/shannon_turn.py` for the decision. Add `--journal` for the evidence and history command. |
