@@ -72,3 +72,15 @@ $$
 1874458398306673969727122649238488044934616099296658/2^{192}>0.
 $$
 This proves $\Theta(C_7)>3.25885888368975$ by the finite filling argument above. The difference from the public Ocean rate is 0.00000000017993. The extra digits measure slack in the same construction. They do not establish the optimal rate of this schedule.
+
+## Repeated final route
+
+At rate 3.258858884 the [instrumented comparison](OCEAN.md) on Wick gave the following signed excess numerators at scale $10^{50}$. Each round beyond 2,247 repeats the final route, reading only the previous round. The same separation induction applies at any finite depth.
+
+| Depth | Numerator |
+|---:|---:|
+| 2247 | -4096075675116895684032755205213694406585830782 |
+| 4282 | -1600455934998120317567513860948292406559786 |
+| 4283 | 1906498769922250047068425394176805364477836 |
+
+The positive result is provisional pending the second arithmetic run. A negative lower estimate does not determine the sign of the true weight. Reproduce at depth 4283 by changing the two arguments of ocean_mass.py to 3.258858884 and 4283 or using 4283 and 325885888400000 with ocean_route.py.
