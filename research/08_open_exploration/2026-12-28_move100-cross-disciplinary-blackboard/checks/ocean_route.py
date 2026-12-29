@@ -16,6 +16,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('ocean', type=Path)
 parser.add_argument('depth', type=int)
 parser.add_argument('numerator', type=int, help='units of 10^-14')
+parser.add_argument('--retuned', action='store_true')
 args = parser.parse_args()
 root = args.ocean.resolve()
 manifest = (root / 'SHA256SUMS').read_bytes()
@@ -28,6 +29,9 @@ for entry in manifest.decode().splitlines():
 doc = json.loads((root / 'witness/schedule.json').read_bytes())
 if not 0 < args.depth or not 3*10**14 < args.numerator < 4*10**14:
     parser.error('Expected positive depth and a test rate between 3 and 4')
+if args.retuned:
+    data = Path(__file__).resolve().parents[1] / 'data/ocean_terminal.json'
+    doc['terminal'] = json.loads(data.read_bytes())
 routes = doc['routes']
 doc['routes'] = routes[:args.depth] + [routes[-1]] * max(0, args.depth-len(routes))
 doc['depth'] = args.depth

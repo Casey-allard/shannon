@@ -8,7 +8,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 - **Lean 4 lower bound:** `3.258840066218353` ([`ShannonC7/Main.lean`](../ShannonC7/Main.lean), 74 files, 20,010 thms, `0 sorry`).
 - **`d = 700` `C23` lower checkpoint:** `3.2588407547461085`.
-- **Ocean audit:** [3.258858884](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/OCEAN_AUDIT.md#repeated-final-route) (two integer checks).
+- **Adaptive Ocean:** [3.25885888402](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/OCEAN_SLOTS.md) (two integer checks).
 - **Lovász theta upper:** `3.3176672073940954`.
 - **Status:** Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
@@ -39,7 +39,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **S4** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/JOINT_WINDOWS.md) Layered joint consistency (B165–167). | Equality |
 | **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
-| **S6** | M100.244–266 OCEAN_AUDIT.md, MOBILITY.md, ESCAPE.md, THREE.md, FLIP.md, G118–121, CONTACT.md, THREE_WINDOWS.md, REUSE.md. | Primary |
+| **S6** | M100.244–269 OCEAN_SLOTS.md, MOBILITY.md, ESCAPE.md, THREE.md, FLIP.md, G118–122, CONTACT.md, THREE_WINDOWS.md, REUSE.md. | Primary |
 
 ## Navigation Hub
 

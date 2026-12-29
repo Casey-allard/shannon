@@ -1,0 +1,86 @@
+# Use earlier choices when filling an Ocean slot
+
+**Strict lower bound.** The schedule below gives $\Theta(C_7)>3.25885888402$. It improves the previous [round-4,283 audit](OCEAN_AUDIT.md#repeated-final-route) by $2\cdot10^{-11}$. This remains well below the Lovász upper bound. The certificate is computational and the final transfer is a written proof.
+
+## What changed
+
+[Conditional reuse](REUSE.md) improved a five-group subalphabet. Its bottleneck was the assumption that choosing among those five groups would suffice to compete with the larger code. Apply the idea inside [Pulikkoonattu and Shivaram's Ocean construction](OCEAN.md) itself. Their [public benchmark and earlier optimization history](https://teorth.github.io/optimizationproblems/constants/9a.html) already include reverse-mode trajectory selection. Here the variable is which earlier family supplies **each active pair of alternatives inside a private tree**, even when the same public plan is used throughout. No new source alphabet or public communication is needed.
+
+Take the [audited inputs and conventions](OCEAN_AUDIT.md). A slot of width $k$ holds a family of partial words using $k$ public blocks and a finite private layout. A join in a private tree can replace an even/odd pair of alternatives by the two parts of such a slot on the left child's blocks. Both parts use the same source family. Which family is best depends on how much the rest of the tree uses each part. A family with a smaller total can give a larger final code.
+
+The immutable schedule fixes these private choices whenever a plan recurs. I first changed 94 active indices in the [terminal forest](../data/ocean_terminal.json) by maximizing its weight one address at a time using the archived split masses of the audited round 4283. Those changes help in that state but hurt in some earlier states. For example, at 3.258858884001 the original and changed margins in round 3 are approximately −0.000505733 and −0.000507132. This is why moving the same final assignment to the opening rounds is unsafe as an optimization heuristic.
+
+## The adaptive schedule
+
+Use the first 100 original routes. Then use the last route 1,182 times, changing the private choices in each repetition. Use the changed terminal forest with the last repetition's choices. The term adaptive refers to how the schedule was found. The entire codebook is specified before transmission.
+
+The [certificate](../artifacts/ocean_slots.json.xz) is XZ-compressed JSON containing two equally ordered arrays. Each of 10,073 keys gives the original subtree, mode, private encoding flag and first member p, r or u of the pair. The corresponding list gives one earlier slot number per repetition, numbered from zero. Start from the original template on every lookup, including the 94 changes when looking up a terminal node. No rewrite changes a leaf, a join, a public expression or an inactive index. At a join without slot positions both children are ordinary private trees. Otherwise recurse on the left in spine mode unless already plain, always unencoded. The right uses the parent's encoding flag and is plain unless the parent is in main mode. These conventions remove any dependence on traversal order.
+
+## Why the extra choices are legitimate
+
+Induct on the round. Each available source has the specified width, is internally separated, and has the four public signs in the audit. A private replacement at an active pair chooses **one** previous source of the left width. Split it at first sign −1. The two parts separate because they partition that source with a single common placement. The negative part separates from N because its public word can only meet the odd reference. This proves the required edges pq and qN, or their counterparts rs and sN, uv and vN. An arbitrary new choice for a different pair need not separate from this one. The join checks never use such a comparison.
+
+Different private choices can need different auxiliary lengths. At each node reserve space for the designated source, sharing it between its two parts. Pad unused positions by stars. Use disjoint private intervals for different product factors and keep the same private tree across all rows of a given plan. Thus a separating child stays aligned. Each exposed ordinary reference remains unchanged by the private choices. The checks of the full and plain relations in [the audit](OCEAN_AUDIT.md#private-coordinates) apply without alteration.
+
+The public plans, including their previous-round calls, rotations, filters and completions, are unchanged. They require the inductive guarantees of previous sources and the private relations just verified. In particular the public proof does not require the same private substitutions to recur at successive depths. This proves the induction. The terminal triples separate by the full relation. Each has a fixed block by descent through a nonempty right factor.
+
+For a finite layout of size $M$ let $d(w)$ count occupied pitches. A single strict test
+$$
+ \sum_w t^{-d(w)}>1
+$$
+is sufficient. Increase $t$ slightly while preserving the inequality. Fill the unused pitches of each word and the tail with a code of length $n-d(w)$. Induction on $n\ge M$ gives the strict bound on capacity as in the audit. No convergence of the slot iteration or of its search gradients is required.
+
+## Integer evidence
+
+At $t=3.25885888402$, starting with the initial reference products, the independent data-only calculation gave the following signed lower excesses. The common denominator is $2^{192}$.
+
+| Round | Numerator |
+|---:|---:|
+| 1,150 | −221033540044978199347374126050284690015413479975651896 |
+| 1,200 | 56982338450899067146553217425332070541094891618661588 |
+| 1,282 | 7019538841865057492246229672235492056870263251201833318 |
+
+The second calculation with Ocean's compiler and integer evaluator gave
+$$
+\frac{111827705488552851477451105725260295237951877141}{10^{50}}
+$$
+at round 1,282. The two lower estimates differ by less than $4.05\cdot10^{-31}$. Both full replays used the same compressed schedule, SHA-256 c0269ce1a4adae48defe8ea8d44ed089bc065b587fac7aac1dc5e20489c9bb2b. The search prototype and the standalone scripts have different input wrappers. The data-only standalone script was also compared at the changeover through round 150. The two full calculations share the mathematical construction. Neither is a Lean formalization.
+
+At 1,282 the excess exceeds 0.00111827. This is a weight margin, not an additive capacity gain. The public separation replay checked 4,240 plans and 14,049,866 cached comparisons. The private checker verifies the 9,983 plan keys and the complete 10,073 keys including the terminal, with every choice in range for its width. A negative lower estimate at an earlier depth has no upper-bound implication.
+
+## How the choices were found
+
+For exploration only, approximate the last route as a differentiable map of the vectors of four-sign bin masses. At a split with candidates $(p_j,q_j)$ and downstream sensitivities $(a,b)$ choose a common index maximizing $a p_j+b q_j$. Accumulate derivatives when the same subtree is reused. Propagate the masses forward and a normalized vector of sensitivities through the transpose of the current derivative. Recompute the choices each round. This is a heuristic for the nonlinear recursion. Holding the choices fixed across ten successive rounds failed in a pilot at 3.2588588841. Neither a negative pilot nor an improving derivative bounds what other schedules can do.
+
+The first search interpolated the opening state and gave some equal subtree keys separate variables because calls with implicit and explicit default arguments had different cache entries. Saving just one variable per key lost choices. The first 1,283-round export looked positive in memory but replayed with lower excess about −0.0289765 in both integer implementations. This failed export is excluded. The corrected search used the round-100 integer state at the tested rate and accumulated sensitivities at a single variable per key. Of the 10,073 keys, 9,333 change value during the schedule. A size or a derivative estimated during search is never used as a verification premise.
+
+## Reproduction
+
+Follow [Ocean reproduction](OCEAN_AUDIT.md#reproduction) through extraction and public decoding. In that same pinned directory run the following with the same checks and tmp variables.
+
+~~~bash
+python3 -I -B "$checks/ocean_mass.py" "$tmp/atoms.json" 3.25885888402 1282 --adaptive
+python3 -I -B "$checks/ocean_adaptive.py"
+~~~
+
+The [first implementation](../checks/ocean_mass.py) reads data only. It chooses each index at the split, checks the width, and uses integer units of $2^{-192}$. The [second implementation](../checks/ocean_adaptive.py) checks the external manifest and imports Ocean. It rewrites the private trees before evaluation and uses Ocean's original integer arithmetic at scale $10^{50}$. Its public plans are compiled before any rewrites. The two implementations share the input witness and differ in compilation, treatment of the private choices, rounding and scale.
+
+For the terminal-only control append --retuned to the original mass or route command instead. This leaves the routes unchanged. The [whole-block cover](OCEAN_AUDIT.md#how-far-can-tuning-go) still caps this alphabet at $372^{1/5}$, so the schedule cannot by itself resolve equality at the Lovász rate.
+
+## Where can another message fit?
+
+[CONTACT](CONTACT.md) discussed missing contacts at individual substitutions. Drop its requirement that every particular reference contact lift in the same half. Ask a weaker question across **all** halves and all public rows together, allowing the contacting message to change.
+
+**Public projection lemma.** Before expanding the two universal exits, fix any public plan from the 4,240 audited plans at any round. Consider any fully specified candidate on its public blocks such that each block separates from both exit words. Some member fails to separate from it everywhere on those blocks. This concerns the projection onto public coordinates only. The contacting member may differ on private positions. Consequently an additional message which leaves all private coordinates empty and obeys the same exit restriction cannot be inserted. The assertion extends to partial candidates admitting such a completion. It does not exclude a private distinction, a change of exits, or exchanges.
+
+**Proof.** Give a single block its set of contacts among the 124 physical lists. The [decision diagram check](../checks/ocean_projection.py) computes these from the exact binary output boxes for every eligible input. There are 1,704 different sets and 44 inclusion-minimal sets. Each eligible block also touches the initial reference, proving the base case. The exit set is invariant under the public rotation, so the induction hypothesis applies to rotated earlier slots by rotating the candidate back.
+
+At a fixed offset in the candidate choose one contacting member of each earlier source of the required width and orientation. Use the same choice in both halves of a call. A Boolean records the half receiving that witness. At a leaf the condition is membership of its list in the contact set. A wildcard accepts all. Products require both factors and sums require any summand. At each filter, given a contacting child, consistently select one such child witness for that expression, width and position before deciding which half accepts it. A Boolean for the child and the partition records this decision. When no child is available its Boolean is arbitrary. This construction proceeds in expression order. A filter never creates a contact on its own. The tests at this step refer to the raw expression before final completion.
+
+For each plan the union over its public rows is identically true in the diagram, even allowing arbitrary assignments of the Booleans to the shared keys. For fixed Booleans the tests are monotone in the contact sets, so testing minimal sets suffices. A true expression gives a real contact on all occupied blocks by the consistent choices just described. Each private role is nonempty. The leaf lists are nonempty and each join role contains at least one term that uses neither half of a slot, so induction suffices even when some halves are empty. For a completion on the unused blocks apply the induction hypothesis to that subsequence of the candidate, or use the initial reference, or leave it free, as its rule specifies. This completes the induction.
+
+Run the following in the pinned directory after extraction.
+
+~~~bash
+python3 -I -B "$checks/ocean_projection.py" "$tmp/atoms.json"
+~~~

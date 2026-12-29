@@ -1,6 +1,7 @@
 """Independent partial-code mass in units of 2^-192. Use after ocean_decode.py."""
 
 import json
+import lzma
 import sys
 import time
 from collections import Counter
@@ -32,6 +33,30 @@ wild, nodes, leaves, plans = load(
     sys.argv[1], "d8a178f266b873faebd135fa4d8d4593f5354af73d1245ec74e1d0d06c81dfa7"
 )
 
+
+adaptive = sys.argv[4:] == ["--adaptive"]
+active = None
+if adaptive or sys.argv[4:] == ["--retuned"]:
+    # Only existing active slots may change. Dimension checks occur in tree().
+    def changes(a, b):
+        if isinstance(a, list):
+            assert isinstance(b, list)
+            return sum(changes(x, y) for x, y in zip(a, b, strict=True))
+        if type(a) is int and a >= 0:
+            assert type(b) is int and b >= 0
+            return int(a != b)
+        assert type(a) is type(b) and a == b
+        return 0
+
+    root = Path(__file__).resolve().parents[1]
+    updated = load(
+        root / "data/ocean_terminal.json",
+        "4495eb8646f8589523f5556720493d0fe2332af278e6339b3f96d5293cc81630",
+    )
+    assert changes(book["terminal"], updated) == 94
+    book["terminal"] = updated
+elif sys.argv[4:]:
+    raise ValueError("Unknown option")
 
 rate = Fraction(sys.argv[2])
 depth = int(sys.argv[3])
@@ -132,6 +157,7 @@ def atom(turn, encoded):
         X=x["N"] | x["D"],
         J=x["N"] | x["A"],
     )
+    assert all(x.values())
     sets = {k: cover(v) for k, v in x.items()}
     assert all(not sets[i] & sets[j] for i, j in full | plain)
     return {k: len(v) * (extra if encoded else z) for k, v in x.items()} | {"*": one}
@@ -239,7 +265,13 @@ def tree(t, mode="main", encoded=True):
         right = tree(b, "main" if mode == "main" else "plain", encoded)
         for (p, q), j in zip(pairs, slots):
             if j != -1:
-                assert mode != "plain" and 0 <= j < len(current[width(a)])
+                if active is not None:
+                    j = series[t, mode, encoded, p][active]
+                assert (
+                    mode != "plain"
+                    and type(j) is int
+                    and 0 <= j < len(current[width(a)])
+                )
                 left[p], left[q] = split(width(a), j)
     else:
         assert mode == "main"
@@ -385,6 +417,45 @@ def terminal():
     return sum(cost(C, w) for w in doc["inner"][0])
 
 
+if adaptive:
+    data = (root / "artifacts/ocean_slots.json.xz").read_bytes()
+    assert sha256(data).hexdigest() == (
+        "c0269ce1a4adae48defe8ea8d44ed089bc065b587fac7aac1dc5e20489c9bb2b"
+    )
+    keys, streams = json.loads(lzma.decompress(data))
+    series = {freeze(k): bytes(v) for k, v in zip(keys, streams, strict=True)}
+    assert len(series) == len(keys) == 10073
+    assert depth <= 1282 and all(len(v) == 1182 for v in series.values())
+
+    @cache
+    def check_keys(t, mode="main", encoded=True):
+        if isinstance(t, str):
+            return
+        a, b, *slots = t
+        if not slots:
+            check_keys(a)
+            check_keys(b)
+            return
+        check_keys(a, "plain" if mode == "plain" else "spine", False)
+        check_keys(b, "main" if mode == "main" else "plain", encoded)
+        for pair, j in zip(pairs, slots, strict=True):
+            if j != -1:
+                key = (t, mode, encoded, pair[0])
+                assert mode != "plain" and max(series[key]) < len(current[width(a)])
+                used.add(key)
+
+    used = set()
+    for k, js in enumerate(book["routes"][-1], 1):
+        for j in set(js):
+            for template in specs(k, j):
+                if template is not None:
+                    check_keys(template)
+    assert len(used) == 9983
+    for template in freeze(book["terminal"]):
+        check_keys(template)
+    assert set(series) == used and sum(len(set(v)) > 1 for v in series.values()) == 9333
+    del keys, streams
+
 terminal_words = doc["inner"][0]
 assert len(book["terminal"]) == 3 and all(
     len(w) == 3 and "*" not in w for w in terminal_words
@@ -408,7 +479,11 @@ start = time.monotonic()
 for i in range(depth):
     for f in (tree, split, node, slot):
         f.cache_clear()
-    routes = book["routes"][min(i, len(book["routes"]) - 1)]
+    if adaptive and i >= 100:
+        active = i - 100
+        routes = book["routes"][-1]
+    else:
+        routes = book["routes"][min(i, len(book["routes"]) - 1)]
     current = {k: [slot(k, j) for j in js] for k, js in enumerate(routes, 1)}
     if i < 3 or (i + 1) % 50 == 0 or i + 1 == depth:
         tree.cache_clear()
@@ -419,3 +494,6 @@ for i in range(depth):
         )
 
 print("PASS" if margin > 0 else "No lower certificate", rate, depth, margin, one)
+
+if adaptive and depth == 1282 and rate == Fraction("3.25885888402"):
+    assert margin == 7019538841865057492246229672235492056870263251201833318
