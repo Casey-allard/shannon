@@ -6,7 +6,7 @@
 
 **Capacity status.** The [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) establishes **3.258858884** as a strict lower bound using the construction of Pulikkoonattu and Shivaram. This supersedes the [Champagne audit](phase1_moves/EXTERNAL.md) at 3.2588576710969. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G115](G115.md#adjudication) upgrades bipartite components to ordinary words. For any fixed deletion of up to six seeds exposing a short odd hole of length 7 through 13, arbitrary repetition of the available alphabet stays at 367. The [2,573 target](G113.md#a-gain-of-four-and-the-missing-offsets) is still open. Require physical assignments across overlaps before crediting any gain.
+**Live mechanism.** [Unchosen positions](phase1_moves/UNUSED.md) give an exact five-set formula for adding one note to any suffix graph. It recovers ten messages from nine and detects 48 previously absent suffixes in a 50-message seed slice. To improve on 367 with the five sets fixed, pay for at least two endpoint opportunities. Test joint changes by their net message gain and asymptotic cost. [Signed phase flips](phase1_moves/FLIPS.md) can close consistently but lose messages. Four lines force a 742-occurrence adjacent pair or an ordinary 368-word code at the [2,573 target](G113.md#a-gain-of-four-and-the-missing-offsets).
 
 **Next question.** [G116](G116.md) challenges this direction via the unrestricted [interior row test](../2026-12-27_move96-tilted-activity/README.md#2-the-tilted-sandwich-is-sharp-on-the-right). Does every fixed interior weight permit sets of Lovász exponential size with vanishing off-diagonal row sums? Yes at all weights implies equality by continuity, while failure at one proves strictness. The endpoint alone provably cannot distinguish the outcomes. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
 
@@ -326,6 +326,8 @@
 - **M100.246.** [Physical assignments](phase1_moves/PHASE_LIFT.md). Two-contact changes cannot gain. Three-contact gain of four requires 62 deletions. Disjoint parity contradictions exclude two integer proposals, even with asymmetric labels.
 - **M100.247.** [G114 review](G114.md#adjudication). A 790-word proposal would give 3.259359485. Three contacts allow only 781. Unless 368 ordinary words can be extracted, at least 392 occurrences belong to nonbipartite components.
 - **M100.248.** [G115](G115.md#adjudication) and [cycle checker](checks/phase_cycles.py). Enumerated 1,740 contact sets. Every covered neighborhood admits a 367-clique partition. Global consistency across a fixed alphabet survives arbitrary repetition. Move 96 refutes the proposed endpoint tensorization.
+- **M100.249.** [Flip loops](phase1_moves/FLIPS.md) and [checker](checks/phase_flips.py). A shared point permits reflection. Four flips close on an explicit family of 24 versus 28. Four-line extraction leaves 14 normalized patterns.
+- **M100.250.** [Two open positions](phase1_moves/UNUSED.md) and [checker](checks/unused.py). Exact gain after pricing displaced opportunities. Verified all 128 masks and 733 seed covers.
 
 ## Reproduction
 
