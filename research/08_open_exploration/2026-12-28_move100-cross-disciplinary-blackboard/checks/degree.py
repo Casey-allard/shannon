@@ -29,15 +29,15 @@ assert F(".22697") < t0 < t1 < F(".22698")
 assert b0 > F(".5")
 
 
-def path(a, b, t, tu, x, i, m):
+def path(a, b, t, tu, x, i, m, b_lower):
     assert a >= 2 * tu + x * x / (4 * t) and a >= 2 * x + (2 - s0) * tu
-    assert b / x > 2 * u1
+    assert b_lower <= b and b_lower / x > 2 * u1
     assert (a + s1 * tu) ** i.denominator * (b / x) ** i.numerator < m**i.denominator
 
 
 # Q at the Fourier endpoint. Use an upper diagonal in the cost.
 assert a0 > 2 * t1 + F(".251") ** 2 / (4 * t0) and a0 > 2 * F(".251") + (2 - s0) * t1
-path(a1, b1, t0, t1, F(".251"), F(".062"), 1)
+path(a1, b1, t0, t1, F(".251"), F(".062"), 1, b0)
 imax = F(".483435")
 assert 2 * b1 / w0 < imax
 jlo = d0 * t0 - (d1 * t1 - e0 * t0 * a0 / b1) * imax
@@ -77,7 +77,7 @@ m = S / w1 / (1 + v + v * v / (2 * (1 - v / 3)))
 actual = S * F("3.258858884") / 7
 assert actual > m
 assert m**20 > F("2.0054") ** 7 and actual**20 > F("2.0061") ** 7
-path(a, b, t, t, F(".3275"), F(".027"), m)
+path(a, b, t, t, F(".3275"), F(".027"), m, b)
 z = F(".12")
 E = max(a / (1 - d1 * z), b / (u0 - e1 * z))
 assert E < t / z and E**239 * (t / z) ** 11 < m**250
