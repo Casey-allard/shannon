@@ -8,7 +8,7 @@
 
 **Live mechanism.** [B162 interpolation](phase1_moves/INTERPOLATION.md) proves exponential independent density loss on the selected B131 maps and outside an exponentially rare event in the random ensemble. This closes arbitrary sublinear repair there. It uses the zero patches of [B160](phase1_moves/LINEAR_REPAIR.md). Neither capacity endpoint moved.
 
-**Next question.** Can a deliberately structured sequence at the [B131](phase1_moves/POOLS.md) rate evade interpolation and admit physical independent density exp(−o(m))? Any such set forces a polynomial of degree o(m) separating zero from all missed differences by the autocorrelation proof. Seek a construction supplying that separator and an actual set, or force local patches without random signs. A separator alone is insufficient. Reassess [selective erasure](phase3_audit/RESET.md) independently for unrestricted codes.
+**Next question.** Can a deliberately structured sequence at the [B131](phase1_moves/POOLS.md) rate evade interpolation and admit physical independent density exp(−o(m))? Any such set forces a polynomial of degree o(m) separating zero from all missed differences by the autocorrelation proof. Seek a construction supplying that separator and an actual set, or force local patches without random signs. A separator alone is insufficient. For [selective erasure](phase3_audit/RESET.md), test global compatibility beyond [four sources and per-victim distributions](phase1_moves/STARS.md). Does the 367 witness admit any saving with one or two erased sites per selected word?
 
 ## Evidence
 
@@ -192,6 +192,7 @@
 - **M100.139.** [G76](G76.md#adjudication). Shifted pentagon counterexample to the unperturbed mask inference. Single letters defeat the proposed unsigned test. Combining the signed test with B160 forces linear rank even after excluding extensive frequencies at a suitable threshold.
 - **M100.140, B161.** [Polarization](phase1_moves/POLARIZATION.md). Pinned Fourier decay preserves high analytic rank on selected directions. This excludes bounded lists of quartics alongside sublinear quadratics. [G77](G77.md#adjudication) reviewed B160.
 - **M100.141, B162.** [Closed-set interpolation](phase1_moves/INTERPOLATION.md). Consistent local zero patches and triangular inversion give exponential loss for arbitrary physical independent sets by two characteristic-seven arguments. Concentration extends this to all but exponentially rare B131 samples. A deliberately exceptional map or another construction is required.
+- **M100.142, B163.** [Erasure neighborhoods](phase1_moves/STARS.md). Every power of the public 367 witness rules out a saving on up to four sources. Exact local distributions fail to certify global cost, and the first column excludes a common orthogonal certificate at 3.317. [Integer check](checks/erasure_stars.py).
 
 ## Reproduction
 
