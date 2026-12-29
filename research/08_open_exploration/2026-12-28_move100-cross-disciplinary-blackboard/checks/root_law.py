@@ -109,3 +109,7 @@ for ks in product((0,2,-2),repeat=3):
 assert T.lo*F(".02")*F(".10")*F(".28")**2 > F(".0005")
 assert F(".86")**100*600*3 < 1
 print("Two-pool singleton gain and projection cost certified")
+
+# B156. Strict slack in the ternary fiber count at rank .732 r.
+assert u.hi < F(".555")
+assert 3**2680 * 555**5038 < 1000**5038

@@ -20,6 +20,8 @@ Check local changes and compare the upstream head with `git ls-remote origin ref
 
 ## Direct Gemini via agy
 
+At each strategic decision, have Gemini synthesize across the full indexed history on GitHub main. Include every campaign summary, the obstruction matrix with failed assumptions, and the live decision. Trace relevant hits to their proofs with the atlas and archive tools. Ask for a connection between strictness and equality, a premise that changes, and a test that distinguishes a real code or rate implication from another relaxation. Check that test independently. When an idea fails, record the counterexample and change the premise before assigning more work.
+
 Keep using specialist agents and Gemini via agy for focused subproblems to conserve quota. Divide the work by mathematical question, provide the relevant evidence and reserve independent review for consequential claims. Codex checks proofs and computations before integration. Quality takes priority over quota savings.
 
 Use Gemini for an independent derivation, a competing construction, a specific unresolved step or an adversarial audit. Match the task to the decision. Avoid asking the same reviewer to certify its own proposal. Codex remains responsible for accepting and correcting the result.

@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) and [G68](G68.md#audit) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) and [G68](G68.md#audit) returned. [G69](G69.md) and [G70](G70.md) in review. No active Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B152](phase1_moves/JOIN.md) rules out the direct product of the two B151 corrections on expanding graphs. [B153](phase1_moves/SHARED_LETTERS.md) uses shared ternary inputs to give a fresh common positive core with the same .6 point. The actual other rows remain essential.
+**Live mechanism.** S4. [B154](phase1_moves/PORT_GAIN.md) and [B155](phase1_moves/CAVITY.md) rule out uniform normalized restoration of the B153 replacement on the stated ensembles. [B156](phase1_moves/BINARY_TEST.md) controls binary families of rank at least .732r in the actual spectrum. Individual adaptive exceptions remain possible.
 
-**Next question.** Use the actual ports 3–5 in [B131](phase1_moves/POOLS.md) to test the shared-letter contraction of [B153](phase1_moves/SHARED_LETTERS.md). Identify a quantitative constraint on coherent phases from the remaining signed rows. Do not infer a floor from the two global pools or spend another pass fitting the exact B151 strips. Keep direct quotient codes and S1 independent.
+**Next question.** Determine whether an isolated low point of the actual product propagates to many others or can be bypassed in a direct independent set construction. The target is sublinear log density loss in [B131](phase1_moves/POOLS.md). Preserve S1 independently. More averages over fresh signs alone cannot handle an adaptive frequency.
 
 ## Evidence
 
@@ -174,6 +174,10 @@
 
 - **M100.127, B152.** [Adjacent triples](phase1_moves/JOIN.md) · [checks](checks/extension.py). Multiplying the observed corrections gives exponential gain from a local excess on expanding graphs.
 - **M100.128, B153.** [Shared ternary lift](phase1_moves/SHARED_LETTERS.md) · [checks](checks/latent.py) · [G68 audit](G68.md). Multiplying before projection gives a common positive lift with a deficient frequency.
+
+- **M100.129, B154.** [Separated rows](phase1_moves/PORT_GAIN.md) · [interval checks](checks/port_gain.py). Every allowed local ratio gives gain.
+- **M100.130, B155.** [Switching law](phase1_moves/CAVITY.md). Counterexamples with all residual rows active for a fixed rule. Growing girth and subexponential mass only.
+- **M100.131, B156.** [Binary families](phase1_moves/BINARY_TEST.md). Second moment for the original product after adaptive linear mixing and fresh signs.
 
 ## Reproduction
 

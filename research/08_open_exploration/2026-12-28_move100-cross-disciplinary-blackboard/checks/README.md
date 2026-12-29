@@ -60,6 +60,8 @@ Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](
 
 [Grid](grid.py) checks [B143](../phase1_moves/GRID.md) with `python3 -B -W error checks/grid.py`. [B144 replay](../phase1_moves/LINES.md) runs [line weights](line_tilt.py) with the modified cone verifier.
 
+[Residual rows](port_gain.py) checks [B154](../phase1_moves/PORT_GAIN.md) with `python3 -B -W error checks/port_gain.py`. The [root checker](root_law.py) also certifies the B156 counting slack.
+
 [Shared ternary lift](latent.py) checks [pair balancing and all operator bounds](../phase1_moves/SHARED_LETTERS.md) with `python3 -B -W error checks/latent.py`. The extension checker also verifies the [adjacent pair excess](../phase1_moves/JOIN.md).
 
 [Extension](extension.py) checks the [two-port correction and restricted norms](../phase1_moves/EXTENSION.md) and the [final translated bounds](../phase1_moves/TWO_CORES.md) with `python3 -B -W error checks/extension.py`.
