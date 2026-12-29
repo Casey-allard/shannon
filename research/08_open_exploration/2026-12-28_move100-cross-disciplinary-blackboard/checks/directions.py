@@ -163,3 +163,12 @@ ratio = (
 )
 assert ratio > F(".033")
 print("PASS alignment contamination ratio exponent above .033")
+
+# Three pair measurements. Independent of the choice of word law.
+gamma_upper = (1 + 2 * u1) * u1 / (1 + cos1[0] * u0)
+lam_upper = 16 * gamma_upper / (15 + gamma_upper)
+assert lam_upper < F(".706")
+assert (15 + a[1]) / 16 < 1 - F(".019")
+assert 2 * u1 * lam_upper**32 < F(".0000162")
+assert 2 * u1 * lam_upper**64 < F("2.34e-10")
+print("PASS three-energy Fourier interpolation and translated tree cap")
