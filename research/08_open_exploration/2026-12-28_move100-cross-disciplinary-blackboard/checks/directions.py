@@ -63,3 +63,36 @@ for j in range(7):
         lower += q * lo * 2 * sum(v**k / k for k in range(1, 24, 2))
     assert lower > F(".0803")
 print("PASS one-site entropy cost above .0803 nats")
+
+
+def neglog(x):
+    """Enclose -log(x) using the positive atanh series and a geometric tail."""
+    assert 0 < x <= 1
+    v = (1 - x) / (1 + x)
+    lower = 2 * sum(v**k / k for k in range(1, 50, 2))
+    return lower, lower + 2 * v**51 / (51 * (1 - v * v))
+
+
+def entropy_term(lo, hi):
+    return lo * neglog(hi)[0], hi * neglog(lo)[1]
+
+
+al, ah = 2 * b[0] / (1 + 2 * u1), 2 * b[1] / (1 + 2 * u0)
+bl, bh = 2 * c[0] / (1 + 2 * u1), 2 * c[1] / (1 + 2 * u0)
+terms = [(1 - ah - bh, 1 - al - bl, a), (al, ah, b), (bl, bh, c)]
+rate_lo = sum(x * neglog(q[1])[0] for x, _, q in terms)
+rate_hi = sum(y * neglog(q[0])[1] for _, y, q in terms)
+assert F(".78098") < rate_lo < rate_hi < F(".78100")
+assert neglog(1 / F("2.18363"))[1] < rate_lo
+assert entropy_term(al, ah)[1] + entropy_term(1 - ah, 1 - al)[1] < rate_lo
+signed = (
+    entropy_term(bl, bh)[1] + entropy_term(1 - bh, 1 - bl)[1] + bh * neglog(F(1, 2))[1]
+)
+assert signed < F(".66984") < rate_lo
+menu = (
+    (al + bl) * neglog(F(1, 2))[0]
+    + bl * neglog(bh / (1 - ah))[0]
+    + (1 - ah - bh) * neglog(1 - bl / (1 - al))[0]
+)
+assert menu > F(".83")
+print("PASS ambient rate, mask ceilings and single-center menu")
