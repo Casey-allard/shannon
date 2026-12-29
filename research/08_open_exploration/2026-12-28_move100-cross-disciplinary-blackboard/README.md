@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) and [twenty further rounds](phase1_moves/EXTERNAL.md#extending-the-final-forest) establish **3.2588576710969** as a strict lower bound. The construction is due to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Winding](phase1_moves/WINDING.md) replaces the long-time edge test by a single bipartite graph on separated words. Lovász equality is equivalent to achieving the shell minimum degree exponent 0.5226949. A strict phase certificate forces extensive winding rank on regularized witnesses and exponentially diffuse integer winding for the weighted closed walks of any target witness. Casey’s ten squares show rank alone is insufficient. [G108](G108.md#adjudication) rules out the ordinary doubly nonnegative trajectory bound and checks the reversible unit-jump subclass.
+**Live mechanism.** [Winding](phase1_moves/WINDING.md) makes Lovász equality equivalent to shell minimum degree exponent 0.5226949 on separated sides. [Endpoint prediction](phase1_moves/GAUGES.md) now tests the selected edges themselves. Even allowing arbitrary knowledge of each whole endpoint, their carries must escape every affine space of dimension below 0.37398n on regularized witnesses. Bounded length walks inside the shell inherit this constraint.
 
-**Next question.** Can separated sides realize the target degree together with the required winding distribution? Try to bound the cost of winding on paths that pass through overlapping four-letter neighborhoods, or construct a consistent graph by lifting independent windings. Keep the induced graph distinct from the thinned shell. Test any rank or entropy claim on products of the ten-square example. No advantage from changing a fixed packing over time survives the long-time limit.
+**Next question.** The ten-square product passes even this dispersion test. Seek a quantitative tradeoff with the number of separated neighbors, or a construction coupling these local choices across endpoints. Preserve the distinction between the selected graph and full support.
 
 ## Evidence
 
@@ -306,6 +306,9 @@
 - **M100.232.** [G108](G108.md#adjudication). Seven single-start horizons cannot force strictness. The ordinary trajectory relaxation reaches the critical value. Reversible unit jumps admit a drift obstruction, with separate conditions for noisy marks and directed probes.
 - **M100.233.** [All-separating neighbors](phase1_moves/WINDING.md). A one-step fixed-weight degree test characterizes equality. Binary jump labels may be made locally injective. Small vertex sets must expand.
 - **M100.234.** [Winding test](phase1_moves/WINDING.md#weighted-winding-cannot-concentrate) and [exact certificate](checks/winding.py). Fourier domination with a nontrivial phase forces an extensive span of short-cycle winding vectors on regularized graphs. Three-circle interpolation excludes concentration on subexponentially many windings on any target graph.
+
+- **M100.235.** [Selected edges](phase1_moves/GAUGES.md) and [rational checks](checks/gauges.py). Positive harmonic mixing survives arbitrary thinning. Conditioning signs on the annihilator extends the endpoint prediction bound to affine subspaces and bounded length walks on regularized shell graphs.
+- **M100.236.** [Control](phase1_moves/GAUGES.md#caseys-ten-squares-pass-even-the-subspace-test). All 48 twisted transition tests certify exponential dispersion for products of Casey’s ten squares, including conditioning on the exact shell. The tests alone cannot force high degree.
 
 ## Reproduction
 
