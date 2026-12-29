@@ -4,6 +4,8 @@
 
 Codex owns the proof strategy, integration and job coordination. Casey retains acceptance, external publication beyond this repository and material spending decisions. The goal is an exact, independently checkable value of $\Theta(C_7)$. A strict gap settles Lovász sharpness and still needs matching rates. An equality construction must have an asymptotic proof. Preserve the independent S4 route.
 
+The [standing research goal](RESEARCH_GOAL.md) defines the objective and the repeatable Codex–Gemini research process.
+
 ## Start from the last decision
 
 Run `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/shannon_turn.py`. It reads the [board](RESEARCH_BOARD.md) and registry and displays the active campaign's **Current decision**. That section is the only live queue. The command is read-only and starts no jobs. If a pointer disagrees, reconcile the campaign proof, Git history and board directly. Check the [live state](../memory/WORKING_STATE.md), [atlas](MATHEMATICAL_ATLAS.md), [playbook](SYNTHESIS_PLAYBOOK.md) and project rules. Older plans and transcripts supply evidence.

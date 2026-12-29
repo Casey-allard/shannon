@@ -75,7 +75,7 @@ def main():
         current(BOARD.read_text(), journal=args.journal)
     except (OSError, ValueError, KeyError) as exc:
         problems.append(str(exc))
-    print("\nRead memory/WORKING_STATE.md and docs/RESEARCH_BOARD.md. Check live ownership "
+    print("\nRead docs/RESEARCH_GOAL.md, memory/WORKING_STATE.md and docs/RESEARCH_BOARD.md. Check live ownership "
           "before assigning work. See docs/SHANNON_WORKFLOW.md. No jobs started.")
     for term in args.prior or ():
         run(sys.executable, "-B", "scripts/atlas_query.py", "--search", term)

@@ -4,7 +4,7 @@ Updated 2026-12-29 UTC. Casey sets the objective and accepts delivery. Codex dir
 
 **Delivery means an exact asymptotic value with a checkable proof.** A strict upper improvement would resolve the Lovász equality question while leaving the exact value to determine. No such improvement is established here.
 
-[Active campaign](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md)
+[Active campaign](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md) · [Workflow and Gemini assignments](SHANNON_WORKFLOW.md) · [Standing research goal](RESEARCH_GOAL.md)
 
 Run `python3 -B scripts/shannon_turn.py` for the current decision and next action. The campaign's **Current decision** owns the queue. Read [the research journal](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/README.md#evidence) with `python3 -B scripts/shannon_turn.py --journal` for the arguments, failed premises and checks behind the current mechanism.
 
