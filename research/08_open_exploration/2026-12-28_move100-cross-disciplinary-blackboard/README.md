@@ -6,9 +6,9 @@
 
 **Capacity status.** The [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) establishes **3.258858884** as a strict lower bound using the construction of Pulikkoonattu and Shivaram. This supersedes the [Champagne audit](phase1_moves/EXTERNAL.md) at 3.2588576710969. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Recursive phase changes](G119.md#codex-extension-by-balanced-recursion) reach above 367.516794 on 707 words. Use unequal-length choices that separate whenever lengths differ. [G120](G120.md#adjudication) shows the scalar kernel obstruction persists on codes approaching capacity even with a comparison chosen after the code.
+**Live mechanism.** [Three parts](phase1_moves/THREE_WINDOWS.md) allow a free middle interval. The fixed-orientation test has supremum between 367.521234 and 367.521235. An internal rotation gives above 367.521452 on the same 707-word alphabet. This still falls short of Ocean.
 
-**Next question.** Can different tree sizes and physical word choices beat 367.559604? [G121](G121.md) tests new assignments. Wick g7test.py PID 1589447 in the same directory seeks score 103 at length four for the 33-leaf transfer, check g7test.out before any rerun. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
+**Next question.** How can internal rotations and skipped intervals combine at multiple levels to beat 367.559604 per block? [G121](G121.md) tests new assignments. Wick g7test.py PID 1589447 in the same directory seeks score 103 at length four for the 33-leaf transfer, check g7test.out before any rerun. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
 
 ## Evidence
 
@@ -341,6 +341,7 @@
 - **M100.261.** [Private contact profiles](phase1_moves/CONTACT.md) and [physical check](checks/contact.py). Fill the finite all-prefix branch. Without slot substitutions every resulting terminal forest is maximal under insertion, at any depth.
 - **M100.262.** [G119 review](G119.md#adjudication) and [recursive transfer](checks/macro.py). The five-group bound improves again by balanced substitution. Exact counts 10 and 31 at the first two nontrivial weighted powers.
 - **M100.263.** [G120](G120.md#adjudication). Average projection size does not bound the maximum. Random independent row shifts give simultaneous box control on rate-optimal sequences for a prescribed split.
+- **M100.264.** [Nine patterns and an internal rotation](phase1_moves/THREE_WINDOWS.md). [Exact weights](checks/three_weights.py) and [167,089,496 maximal families](checks/three_outer.cpp) bound the fixed-orientation test for every tree size. The changed orientation exceeds its ceiling.
 
 ## Reproduction
 
