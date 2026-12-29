@@ -172,3 +172,9 @@ assert (15 + a[1]) / 16 < 1 - F(".019")
 assert 2 * u1 * lam_upper**32 < F(".0000162")
 assert 2 * u1 * lam_upper**64 < F("2.34e-10")
 print("PASS three-energy Fourier interpolation and translated tree cap")
+
+# G136 split and last active harmonic branching comparisons.
+assert 2 * c[1] < u0 and 2 * a[0] > 1 and 2 * b[0] > u1
+assert (1 + 2 * u1) ** 3 < 10 and 10**5 < 367**2
+assert (T1 * (15 + a[1]) / 16) ** 5 < 367
+print("PASS channel split and prefix branching controls")

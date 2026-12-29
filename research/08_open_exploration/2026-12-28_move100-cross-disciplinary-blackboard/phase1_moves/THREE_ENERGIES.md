@@ -52,9 +52,9 @@ One can choose the tree so that for every query $x$ in the $md$ positions,
 $$
  \sum_y S^{\otimes md}(x,y)\le K M T^{-md},
  \qquad K=7md(m+1)b ,
- \tag{4}
+ \tag{R}
 $$
-where $y$ runs over the leaves and $m\ge1$. For clarity, normalize each one-site row by multiplying by $T e^{-r}$. All entries are at most one since $(15+a)/16<e^{-.019}$, and a fresh uniform block has mean product $1/b$. Expand the $l$th moment of the normalized sum over ordered leaf indices with repetitions. When inserting path number $v$, condition on all earlier paths' translations. For longest common prefix length $k$ with a previous path there are at most $vb^{m-k}$ choices, each with remaining expected weight at most $b^{-(m-k-1)_+}$ after ignoring through the split block. The first path has fresh mean $b^{-m}$. Summing out paths in reverse order gives moment at most $[l(m+1)b]^l$. Take $l=md$ and sum over the $7^{md}$ queries to get (4). Every global translate preserves this bound.
+where $y$ runs over the leaves and $m\ge1$. For clarity, normalize each one-site row by multiplying by $T e^{-r}$. All entries are at most one since $(15+a)/16<e^{-.019}$, and a fresh uniform block has mean product $1/b$. Expand the $l$th moment of the normalized sum over ordered leaf indices with repetitions. When inserting path number $v$, condition on all earlier paths' translations. For longest common prefix length $k$ with a previous path there are at most $vb^{m-k}$ choices, each with remaining expected weight at most $b^{-(m-k-1)_+}$ after ignoring through the split block. The first path has fresh mean $b^{-m}$. Summing out paths in reverse order gives moment at most $[l(m+1)b]^l$. Take $l=md$ and sum over the $7^{md}$ queries to get (R). Every global translate preserves this bound.
 
 Prefix the two padded copies by 0 and 2 and translate the entire second suffix uniformly in $\mathbb Z_7^{n-1}$. Let $f$ be uniform on the union. Separation is automatic, so $E_C=1/(2M)$. The padding and prefix contribute at most one to each entry, hence $E_S\le K T^{-md}$. For some translation,
 $$
