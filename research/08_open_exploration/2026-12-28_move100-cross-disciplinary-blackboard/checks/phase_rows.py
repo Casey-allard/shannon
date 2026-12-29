@@ -78,3 +78,24 @@ if __name__ == "__main__":
     print("PASS no 22 labelled pairs among", count, "normalized boards")
     assert 74 * 10**6 < 7 * 3258**2
     assert 74 * 10**6 < 7 * 3259**2 < 75 * 10**6
+    from fractions import Fraction
+    from itertools import combinations
+
+    witness = "00/10/20/02 15 23 31 36 44 52 64/02 14 22 34 41 46 53 65/50/60"
+    words = [
+        (a, int(x), int(y))
+        for a, row in enumerate(witness.split("/"))
+        for x, y in row.split()
+    ]
+    assert len(words) == 21 and sum(a in (0, 2, 4) for a, _, _ in words) == 10
+    for (a, x, y), (b, z, w) in combinations(words, 2):
+        assert (
+            (a - b) % 7 in (1, 6)
+            or (x - z) % 7 in (2, 3, 4, 5)
+            or (y - w) % 7 in (2, 3, 4, 5)
+        )
+    t = Fraction("3.25855")
+    assert t**3 > max(6 * t + 15, 9 * t + 5, 33) and t**2 > t + 7
+    lo, hi = Fraction("3.26697"), Fraction("3.266975")
+    assert lo**3 < 7 * lo + 12 and hi**3 > 7 * hi + 12
+    print("PASS joint 21/10 slice and phase-tree thresholds")
