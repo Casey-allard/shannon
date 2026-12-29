@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md) assigned via agy on lower tails. No Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B139](phase1_moves/ZERO_ROWS.md) bounds simultaneous zero outputs using the true one-pool cost. [B140](G64.md#audit) identifies equal-weight shifts and three valid mean estimates for linear subtraction. The original sparse network and both unrestricted bounds remain open.
+**Live mechanism.** S4. [B141](phase1_moves/POOL_TAIL.md) gives exponential mean-square control inside every original pool coset on a selected B131 sequence. [B142](phase1_moves/PLATEAU.md) constructs an exceptional negative point for a replacement core satisfying the same estimates. Both unrestricted bounds remain open.
 
-**Next question.** For [one original triple pool](G64.md#grouping-before-the-cutoff), control the lower tail of the average of the truncated core spectrum over the remaining output labels, or exhibit a deficient coset. Preserve the degree-one line constraints. [B139](phase1_moves/ZERO_ROWS.md) gives a separate test of the sixth moment via loop marginals. Keep direct quotient codes and S1 independent.
+**Next question.** Use the exact product of the remaining signed rows to test whether a high-support phase bias like [B142](phase1_moves/PLATEAU.md) can occur in [B131](phase1_moves/POOLS.md). [B141](phase1_moves/POOL_TAIL.md) excludes explanations based on a deficient coset average. Seek pointwise lower control or a genuine wiring counterexample. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -154,6 +154,9 @@
 
 - **M100.114, B139.** [Simultaneous zeros](phase1_moves/ZERO_ROWS.md) · [interval checks](checks/loop_mass.py). Any successful sixth moment requires at least 0.51678 zero probability per output under the loop marginal. The true partial-fold cost strengthens the simultaneous exponent. A high-activity shell cannot give an exponential spectral floor.
 - **M100.115, B140.** [Gemini review and cutoff estimates](G64.md#audit). Unit-ratio flips occur at linear density under the reference tilt. Grouping an entire pool before cutting still gives exponential mean control. Cutting on just the core preserves all remaining row harmonics.
+
+- **M100.116, B141.** [Uniform pool projections](phase1_moves/POOL_TAIL.md) · [checks](checks/pool_tail.py). The original off-diagonal weight and a normalized convolution have exponentially small low-output mass. Every coset has exponential mean-square control at a sufficiently small cutoff. A separate family of star phase slices works at the original cutoff.
+- **M100.117, B142.** [Positive replacement kernel](phase1_moves/PLATEAU.md). A kernel dominated by the board product and surviving the projection tests has a point tending to .6. This separates the tests from the specific five-port factorization.
 
 ## Reproduction
 
