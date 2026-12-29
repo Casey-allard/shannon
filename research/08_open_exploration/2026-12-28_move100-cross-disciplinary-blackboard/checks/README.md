@@ -47,6 +47,7 @@ python3 -B -W error checks/feed.py
 python3 -B -W error checks/vertical.py
 python3 -B -W error checks/middle.py
 python3 -B -W error checks/lift_entropy.py
+python3 -B -W error checks/guard.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
 
