@@ -61,8 +61,10 @@ for j in range(7):
         assert 0 < lo <= hi < 1
         v = (1 - hi) / (1 + hi)
         lower += q * lo * 2 * sum(v**k / k for k in range(1, 24, 2))
-    assert lower > F(".0803")
-print("PASS one-site entropy cost above .0803 nats")
+    one_upper = sum(Q[i][1] * Q[3 * (i - j) % 7][1] * T1 / (1 + 2 * u0) for i in (1, 6))
+    assert lower > F(".0803516") + F(".101614") * one_upper
+assert F(".0803516") + F(".101614") * F(".062") > F(".08665")
+print("PASS one-site entropy cost affine bound and .08665 nats")
 
 
 def neglog(x):
@@ -96,3 +98,68 @@ menu = (
 )
 assert menu > F(".83")
 print("PASS ambient rate, mask ceilings and single-center menu")
+
+# Shifted clique estimate. The 367 words are checked in degree.py.
+q = F(".15")
+sl, sh = bl + q * al, bh + q * ah
+l2, h2 = neglog(F(1, 2))
+hql, hqh = [
+    sum(v) for v in zip(entropy_term(q, q), entropy_term(1 - q, 1 - q), strict=True)
+]
+il = entropy_term(sl, sh)[0] + entropy_term(1 - sh, 1 - sl)[0] + sl * l2 - ah * hqh
+ih = entropy_term(sl, sh)[1] + entropy_term(1 - sh, 1 - sl)[1] + sh * h2 - al * hql
+assert ih + F(".019") < rate_lo
+assert al * (q * l2 + (1 - q) * neglog(u1)[0]) + il - rate_hi > F(".106")
+# log(T/367^(1/5)) = log(T/4) + log(1024/367)/5
+gap = neglog(F(367, 1024))[1] / 5 - neglog(T1 / 4)[0]
+assert gap < F(".0182")
+assert gap + sh * neglog(2 / (1 + 2 * u1))[1] < F(".034")
+assert (1 + a[1]) / 2 < 1 - F(".019")
+assert al > F(3, 8) and ah + bh < 1
+
+
+def guard_dist(x, y):
+    return sorted(
+        min((i - j) % 7, (j - i) % 7) for i, j in zip(x, y, strict=True) if (i - j) % 7
+    )
+
+
+left = []
+right = []
+for k in range(17):
+    x = [0] * 25
+    x[:2] = [min(k, 3) + int(k > 4 and k % 2 == 1), int(k >= 4)]
+    if k in (0, 16):
+        y = x.copy()
+        y[:2] = [2, 6] if k == 0 else [1, 2]
+    else:
+        x[2 + (k - 1) // 2] = x[2 + k // 2] = 2
+        y = x.copy()
+        y[0] += 1
+        y[9 + k] = 2
+    assert guard_dist(x, y) == [1, 2]
+    if left:
+        assert guard_dist(left[-1], x) == [1, 2]
+    left.append(x)
+    right.append(y)
+guards = left + right
+for index, x in enumerate(guards):
+    for y in guards[:index]:
+        assert max(guard_dist(x, y)) >= 2
+assert {2 * k % 7 for k in range(-3, 4)} == set(range(7))
+assert [
+    sum(0 in (j, (j + 1) % 7) and x in ((j + 2) % 7, (j + 3) % 7) for j in range(7))
+    for x in range(7)
+] == [0, 1, 2, 1, 0, 0, 0]
+print("PASS alignment exponents, clique counts and all 561 guard pairs")
+
+assert F(".42") * (1 + 2 * u1) < 1 - F(".019")
+ratio = (
+    (1 - 2 * sh) * neglog(1 / (1 + 2 * u0))[0]
+    - sh * F(".019")
+    - (1 - al - bl) * neglog(F(".42"))[1]
+    - ah * (1 - q) * neglog(F(".29") / u1)[1]
+    + (q * al + sl) * l2
+)
+assert ratio > F(".033")
+print("PASS alignment contamination ratio exponent above .033")
