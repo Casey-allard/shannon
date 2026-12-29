@@ -18,7 +18,9 @@ words = [u + ending(*u) for u in product(F, repeat=3)]
 assert len(words) == 343
 assert all(any((x-y) % 7 in range(2, 6) for x, y in zip(a, b))
            for a, b in combinations(words, 2))
-D = {ending(*v) for v in product(T, repeat=3)}
+multiplicity = Counter(ending(*v) for v in product(T, repeat=3))
+assert Counter(multiplicity.values()) == {1: 19, 2: 4}
+D = set(multiplicity)
 assert len(D) == 23 and ending(1, 1, 1) == (2, 0)
 assert {a for a,b in D if b in (0,1,6)} == {0,2,3,4,5}
 assert {b for a,b in D if a in (0,1,6)} == {0,2,3,4,5}

@@ -28,16 +28,16 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **M67–50:** `K_n^Gal` SEALED; `Conv 12/14`; `Thm 54-A1/A2, 55-A1, 60-A1/61-A1/64-A1`; `62-A u>=0`; `63-A` Parseval; `L_6`-towers.
 - **Conv 10–11 · M24–49:** HALT `H_9/H_12`; `T4-KILL-1`; `Q_H^+`; `C_1>=0`; `B46/B51`.
 - **`wick` rule:** 32 CPU cores (`CUDA_VISIBLE_DEVICES=""`); **ZERO matmul** — ternary bitshifts+XOR+popcount+`uint8 Z/256Z` ONLY.
-- **Obstructions.** [156 records](../docs/OBSTRUCTION_MATRIX.json), with scope and evidence.
+- **Obstructions.** [157 records](../docs/OBSTRUCTION_MATRIX.json), with scope and evidence.
 
 ## Four open questions and two closed questions
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/COUNCIL.md) B102–103. Require a rate implication. | Upper |
+| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/RESET.md) Joint erasure and B157. | Upper |
 | **S2** | [Six-block root equals theta](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/TRACIAL.md). | Closed |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
-| **S4** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/BINARY_TEST.md) B154–156. Adaptive phases. | Primary equality |
+| **S4** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase3_audit/RESET.md) Physical repair on B131. | Primary equality |
 | **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
 | **S6** | Proportional rank in Track M. D2 requires a pentagon gap to seal the larger graph, with no converse. | Open |
 
