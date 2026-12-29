@@ -1,6 +1,6 @@
 # Reproduce the checks
 
-Use the project CPU settings and run from the Move 100 directory. Python 3.10+ and NumPy suffice. The only download is pinned data, authenticated before parsing. The tests do not execute downloaded code.
+Use the project CPU settings and run from the Move 100 directory. Python 3.10+ with NumPy and SciPy suffices. The only download is pinned data, authenticated before parsing. The tests do not execute downloaded code.
 
 ```sh
 set -e
@@ -39,12 +39,22 @@ python3 -B -W error checks/relation.py
 python3 -B -W error checks/boundary.py
 python3 -B -W error checks/residual.py
 python3 -B -W error checks/six_quotients.py
+python3 -B -W error checks/overlaps.py
+python3 -B -W error checks/regular.py
+python3 -B -W error checks/forest.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
 
 [All triangles](../phase1_moves/TRIANGLES.md) uses the local enumeration and the two [fifth-order certificates](fifth.txt). For the exhaustive replay on Wick use `TMPDIR=/home/callard/shannon/scratch OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ../../../.venv/bin/python -B -W error checks/asymmetric.py --all`. This compiles the C++17 OpenMP verifier in temporary storage, uses 32 threads there and then up to 24 separate single-threaded LP workers. The solver only proposes integer coefficients. [Relation](relation.py) tests the distinct question of dependent output blocks.
 
 Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](slices.py) verifies the physical example. [Fourth](fourth.py) verifies both sides of the moment threshold. Add `--family` on Wick for all 12150 normalized cases.
+
+[Forest](forest.py) verifies all five four-row residuals. The local overlap and regular checks cover elementary cases only. Run the full certificates on Wick from this campaign with single-threaded BLAS per worker. The overlap run uses eight workers.
+
+```sh
+../../../.venv/bin/python -B -W error checks/overlaps.py --all
+../../../.venv/bin/python -B -W error checks/regular.py --all
+```
 
 [Residual](residual.py) checks all separating triples, exceptional overlaps and the finite rate gap. [Six quotients](six_quotients.py) checks the independent physical classification. On Wick run `../../../.venv/bin/python -B -W error checks/residual_four.py` to check the 684-column equality example.
 
