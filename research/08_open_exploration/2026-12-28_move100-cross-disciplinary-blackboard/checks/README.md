@@ -42,12 +42,15 @@ python3 -B -W error checks/six_quotients.py
 python3 -B -W error checks/overlaps.py
 python3 -B -W error checks/regular.py
 python3 -B -W error checks/forest.py
+python3 -B -W error checks/surplus.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
 
 [All triangles](../phase1_moves/TRIANGLES.md) uses the local enumeration and the two [fifth-order certificates](fifth.txt). For the exhaustive replay on Wick use `TMPDIR=/home/callard/shannon/scratch OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ../../../.venv/bin/python -B -W error checks/asymmetric.py --all`. This compiles the C++17 OpenMP verifier in temporary storage, uses 32 threads there and then up to 24 separate single-threaded LP workers. The solver only proposes integer coefficients. [Relation](relation.py) tests the distinct question of dependent output blocks.
 
 Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](slices.py) verifies the physical example. [Fourth](fourth.py) verifies both sides of the moment threshold. Add `--family` on Wick for all 12150 normalized cases.
+
+[Surplus](surplus.py) checks the hard directions, finite tree recursion and local clique comparisons. The asymptotic counting argument is in [the proof](../phase1_moves/SURPLUS.md).
 
 [Forest](forest.py) verifies all five four-row residuals. The local overlap and regular checks cover elementary cases only. Run the full certificates on Wick from this campaign with single-threaded BLAS per worker. The overlap run uses eight workers.
 

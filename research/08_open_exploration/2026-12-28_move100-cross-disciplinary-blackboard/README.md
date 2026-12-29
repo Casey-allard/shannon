@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md) requested on global signed wiring. No Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B117](phase1_moves/RESIDUAL.md) excludes affine pairs. At width three [B121](phase1_moves/FOREST.md) shows every bounded board deletion can pass despite a global collision, even below the required output rate. The unrestricted corridor is unchanged.
+**Live mechanism.** S4. [B122](phase1_moves/SURPLUS.md) excludes the five-layer construction under arbitrary signs and within-layer rewiring at growing girth. The cost is at least 13/6 outputs per board asymptotically, including sublinear repairs. [B121](phase1_moves/FOREST.md) explains why bounded board deletions missed the obstruction. The unrestricted corridor is unchanged.
 
-**Next question.** What constraint on simultaneous assignments around cycles survives arbitrary incidence signs and wiring? Require it to detect the explicit B121 collision and distinguish the changed assignments after a sign flip. A collision in a chosen wiring cannot exclude other wirings. Keep joint attached-output tests, direct quotient codes and S1 independent. Avoid another bounded board deletion census.
+**Next question.** Can simultaneous choices among three or more nonternary evaluations force collisions in the mixed rows at the [boundary of B122](phase1_moves/SURPLUS.md#boundary-of-the-argument)? There every two-hard choice has a distinct leaf. A positive excess argument must change this premise. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -122,6 +122,8 @@
 - **M100.92, B119.** [Overlaps](phase1_moves/OVERLAPS.md) · [checker](checks/overlaps.py). Every multiply overlapping pair of the original four-form list collides or loses theta.
 - **M100.93, B120.** [Connected control](phase1_moves/REGULAR.md) · [checker](checks/regular.py). A different list passes single-output and two-board tests while missing a global difference.
 - **M100.94, B121.** [G58](G58.md) · [forest proof](phase1_moves/FOREST.md) · [checker](checks/forest.py). All five punctures verified. The obstruction to bounded board tests extends to arbitrary fixed size at width three.
+
+- **M100.95, B122.** [Signed cycle proof](phase1_moves/SURPLUS.md) · [finite checks](checks/surplus.py). Thinning at the cubic branching threshold and counting paired paths force an exponential clique. The obstruction survives sublinear nonlinear repairs, subexponential domain loss and sparse prediction errors.
 
 ## Reproduction
 
