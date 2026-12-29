@@ -206,6 +206,7 @@
 - **M100.153.** [G81](G81.md#adjudication) verifies the enlarged price ceiling. Leaf deletion and stationarity settle the one-coordinate graph question. [First failures](phase1_moves/PROFILES.md#opposite-pressure-on-the-output) obey strict change bounds. Neither a global spectral certificate nor a finite transfer counterexample follows.
 - **M100.154.** [Support symmetry](phase1_moves/SHELLS.md) forces a theta dual entry bound giving the many-input comparison for any chosen family of entire signed coordinate supports. Deleting only some directions invalidates the entry bound. The Fourier estimate without sign symmetry loses a square.
 - **M100.155.** [Gram equivalence](phase1_moves/GRAM_TEST.md) amplifies any weighted violation to a transitive graph witness. Correlation completion proves the one-input weighted test without a $K_4$ minor. [Rational check](checks/gram_angles.py). Minimal violations have no clique separator and obey a rank restriction.
+- **M100.156.** [Directional residuals](phase1_moves/GRAM_TEST.md#a-residual-estimate-and-its-shortfall) quantify the cost of missing contacts. The coefficient remains above one even for nonnegative Gram matrices, and signed cancellation needs separate control.
 
 ## Reproduction
 

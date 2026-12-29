@@ -74,3 +74,55 @@ $$
 must be scalar. Otherwise subtract a scalar to make $Z$ indefinite. The positive semidefinite segment $I+tZ$ has two finite singular endpoints and $I$ is their convex combination. Apply the square roots of the endpoints to the vectors, again absorbing norms into masses. The weighted average of left sides is unchanged. No new edge can appear and weighted Cauchy on each pair bounds the average of right sides by the original. Either endpoint giving a violation has smaller rank or fewer indices, impossible. In particular rank $k$ needs at least $k(k+1)/2-1$ unordered nonedges.
 
 Independent review verified the equivalence and cycle calculation. [Rational angle bounds](../checks/gram_angles.py) check the constants. These conclusions test the all-graph comparison and do not improve either endpoint for the heptagon.
+
+### A residual estimate and its shortfall
+
+We can remove the minor hypothesis from a weaker estimate if the Gram entries are nonnegative. After the same elimination, choose $b_0=2u-1$, $u=1/(2c)$ and $c=\cos(\pi/7)$. Write $M=I+W$, $A$ for its off-diagonal support, $N=\|p\|^2$ and $d=p^\top A p$. The target is
+$$
+ p^\top Wp\le (1-b)N+b d.
+$$
+If $d\le N$, use $W\le A$ entrywise. If $d>N$, it suffices to work at $b=b_0$ since $r\le T$.
+
+Let $U$ be diagonal with entries $\exp(6\pi i x_v/7)$ for the one-symbol input. The real part of $U^*MU$ is $I-cW$ by proper coloring. Hence $W\preceq I/c$ and $\Delta=N/c-p^\top Wp\ge0$. We need $\Delta\ge b_0(2N-d)$.
+
+On each of the seven adjacent color pairs $e$ let $p_e$ be the restricted vector and $W_e,A_e$ the restricted matrices. Include all vertices of those two colors, including isolated ones. At a vertex let $X,Y$ be the two incident entries of $W_e p_e-u p_e$, one for each neighboring color. The corresponding component of $U^*MU p$ has real part $-c(X+Y)$ and imaginary part $\pm\sqrt{1-c^2}(X-Y)$. Consequently
+$$
+ 2(1-c^2)\sum_e\|W_e p_e-u p_e\|^2
+ \le \|MU p\|^2\le (1+1/c)c\Delta.
+$$
+The second inequality uses $0\preceq M\preceq(1+1/c)I$.
+
+On a single pair, abbreviate $z=p_e$, $V=W_e$. Nonnegativity gives
+$$
+ \|Vz\|^2\ge\sum_{ij} V_{ij}^2 z_j^2
+ \ge\sum_{ij} V_{ij}^2 z_i z_j
+ \ge 2u z^\top Vz-u^2 z^\top A_e z,
+$$
+by symmetry and completing squares on edges. Thus
+$$
+ \|Vz-uz\|^2\ge u^2(\|z\|^2-z^\top A_e z).
+$$
+Each vertex appears twice and every edge once. Summing yields
+$$
+ b_0(2N-d)\le\frac{b_0(1+1/c)c}{2(1-c^2)u^2}\Delta=2c\Delta.
+$$
+
+This coefficient is strictly greater than one. The estimate by itself does not prove the desired result. For signed entries even the first inequality in the bound on $\|Vz\|^2$ can fail by cancellation.
+
+#### Charging the positive residuals
+
+The independent reviewer improved the factor while retaining nonnegativity. On a color pair let $h=Vz/u-z$. Then
+$$
+ \|z\|^2-z^\top A_e z\le\|h\|^2-\tfrac23\|h_+\|^2.
+$$
+For one edge with entries $x\le y$, $t=V_{ij}/u$, put $P=ty-x$, $Q=tx-y$. We need $P^2+Q^2-(x-y)^2\ge2(P_+^2+Q_+^2)/3$. If both residuals are nonpositive this follows from the previous argument. If both are positive then $t\ge1$ and $(1+t)(y-x)=P-Q$, proving the claim. When only $P>0$, divide by $y^2$ and write $s=x/y\le\min(t,1/t)$. The required nonnegative expression is
+$$
+ (t^2-2/3)s^2+(2-8t/3)s+t^2/3.
+$$
+For $t\ge1$ the discriminant is $4(1-t)^3(3+t)/3\le0$. For $0\le t\le1$ the endpoint values at $0,t$ are $t^2/3$ and $t(t-1)^2(t+2)$. The quadratic is concave or its derivative at $t$ is $2(t-1)(t^2+t-1)\le0$ in the convex case. To sum edges, at a vertex of mass $x$ combine nonnegative contributions $s_j$ to $Vz/u$. The function $s^2-2(s-x)_+^2/3$ is convex and vanishes at zero, hence superadditive on nonnegative arguments. The linear terms add exactly.
+
+Put $k=2c^2-1$ and $l=2-\sqrt{1+3k^2}$. The local squared residual $X^2+Y^2+2kXY$ dominates $l(X^2+Y^2-2(X_+^2+Y_+^2)/3)$. For opposite signs this is the smaller generalized eigenvalue against diagonal weights $1/3,1$, and equal signs are immediate. Thus the improved inequality reads
+$$
+ b_0(2N-d)\le \frac{b_0(1+c)}{u^2 l}\Delta.
+$$
+The coefficient is still about $1.28$. Improving it to one would solve this nonnegative case, with the signed and many-input cases still separate.
