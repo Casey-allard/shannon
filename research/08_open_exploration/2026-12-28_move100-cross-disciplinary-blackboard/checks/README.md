@@ -60,6 +60,8 @@ Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](
 
 [Grid](grid.py) checks [B143](../phase1_moves/GRID.md) with `python3 -B -W error checks/grid.py`. [B144 replay](../phase1_moves/LINES.md) runs [line weights](line_tilt.py) with the modified cone verifier.
 
+[Cancellation](cancellation.py) checks the [single-board dual, two-board envelope and exceptional triple costs](../phase1_moves/CANCELLATION.md) with `python3 -B -W error checks/cancellation.py`.
+
 [Pool projections](pool_tail.py) checks the [hard slots, fiber transform and star phases](../phase1_moves/POOL_TAIL.md) and the [replacement kernel](../phase1_moves/PLATEAU.md) with `python3 -B -W error checks/pool_tail.py`.
 
 [Loop mass](loop_mass.py) checks the one-site inequalities, fourth-moment subspaces and support differences for [dense](../phase1_moves/LOOPS.md), [perturbed](../phase1_moves/NOISE.md) and [folded](../phase1_moves/FOLD.md) spectra plus the [one-pool order](../phase1_moves/CORE.md), [Jensen factor](../phase1_moves/PARTIAL.md), [loop cost](../phase1_moves/ZERO_ROWS.md) and [linear cutoffs](../G64.md) with `python3 -B -W error checks/loop_mass.py`.

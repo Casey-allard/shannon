@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B143](phase1_moves/GRID.md) gives full spectral support for some sign choices. Separately [B144](phase1_moves/LINES.md) excludes concentration near prescribed lines on a B131 sequence. Neither gives a pointwise estimate near one.
+**Live mechanism.** S4. [B145–146](phase1_moves/CANCELLATION.md). A two-board lift retains the .6 exceptional point despite line escape. On selected actual maps, almost all off-diagonal weight has a linear number of occupied triples with zero output in both pools.
 
-**Next question.** Can the [B142](phase1_moves/PLATEAU.md) deficit survive if its support spreads over exponentially many line templates while respecting [B141](phase1_moves/POOL_TAIL.md) and [B144](phase1_moves/LINES.md)? Test coherent phases across directions using the actual signed rows. Keep direct quotient codes and S1 independent.
+**Next question.** At frequencies in the pool span the hidden inputs make no phase contribution. Use the other pool to test whether conditioning on those cancellations changes the projected output law enough to exclude the [B145](phase1_moves/CANCELLATION.md) deficit. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -160,6 +160,9 @@
 
 - **M100.118, B143.** [Full support](phase1_moves/GRID.md) · [checks](checks/grid.py). The spectral floor decays exponentially. Compatibility with B131 mass selection remains open.
 - **M100.119, B144.** [Prescribed lines](phase1_moves/LINES.md) · [checks](checks/line_tilt.py). Exponential escape from preselected lines gives two-choice shift averages.
+
+- **M100.120, B145.** [Two-board lift](phase1_moves/CANCELLATION.md) · [checks](checks/cancellation.py). A single-board Fourier dual forces vertical support. Complementary zeros evade that rigidity on two boards.
+- **M100.121, B146.** [Extensive cancellation](phase1_moves/CANCELLATION.md#block-consequence). Lifts with empty inputs over zero output on preassigned bounded blocks miss essentially all the real off-diagonal mass.
 
 ## Reproduction
 
