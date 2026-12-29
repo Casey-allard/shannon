@@ -325,7 +325,7 @@ prefix(
 assert (0, 2) in D and d(2 * 2 + 2) == 1
 assert all(max(d(2 * b), d(2 * a + b)) >= 2 for a, b in D[1:])
 print("Completion and tournament checks passed")
-if "--pairs" not in sys.argv:
+if __name__ == "__main__" and "--pairs" not in sys.argv:
     sys.exit(0)
 from scipy.optimize import linprog
 
@@ -361,29 +361,30 @@ def separation(E, L):
     return (y @ r[E[1:] @ L.T % 7]).min() > 2 * norm
 
 
-for u, v in combinations_with_replacement(list(product(range(4), repeat=2))[1:], 2):
-    h = u + v
-    if any(tuple(i * x % 7 for x in h) in S for i in (1, 2)):
-        continue
-    W = np.zeros(2401, bool)
-    W[((np.array(list(S))[:, None, :] + shifts * np.array(h)) % 7) @ index] = True
-    E0 = D0[np.abs((D0 @ h + 3) % 7 - 3) <= 1]
-    E1 = L0[~W[L0 @ index]]
-    for g in E1[~W[(2 * E1 % 7) @ index]]:
-        if (
-            tuple(
-                t
-                for v0 in sorted([tuple(map(d, g[:2])), tuple(map(d, g[2:]))])
-                for t in v0
-            )
-            < h
-        ):
+if __name__ == "__main__":
+    for u, v in combinations_with_replacement(list(product(range(4), repeat=2))[1:], 2):
+        h = u + v
+        if any(tuple(i * x % 7 for x in h) in S for i in (1, 2)):
             continue
-        total += 1
-        E = E0[np.abs((E0 @ g + 3) % 7 - 3) <= 1]
-        L = np.vstack(
-            (L0[:1], E1[~W[((E1[:, None, :] + shifts * g) % 7) @ index].any(axis=1)])
-        )
-        assert separation(E, L), (h, g)
-assert total == 13305
-print("Strict separating certificates verified for", total, "pair representatives")
+        W = np.zeros(2401, bool)
+        W[((np.array(list(S))[:, None, :] + shifts * np.array(h)) % 7) @ index] = True
+        E0 = D0[np.abs((D0 @ h + 3) % 7 - 3) <= 1]
+        E1 = L0[~W[L0 @ index]]
+        for g in E1[~W[(2 * E1 % 7) @ index]]:
+            if (
+                tuple(
+                    t
+                    for v0 in sorted([tuple(map(d, g[:2])), tuple(map(d, g[2:]))])
+                    for t in v0
+                )
+                < h
+            ):
+                continue
+            total += 1
+            E = E0[np.abs((E0 @ g + 3) % 7 - 3) <= 1]
+            L = np.vstack(
+                (L0[:1], E1[~W[((E1[:, None, :] + shifts * g) % 7) @ index].any(axis=1)])
+            )
+            assert separation(E, L), (h, g)
+    assert total == 13305
+    print("Strict separating certificates verified for", total, "pair representatives")

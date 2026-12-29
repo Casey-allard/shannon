@@ -37,4 +37,4 @@ The Wick replay with `--family` checks all of them. In 11991 cases there is an e
 
 For integer coefficients $y$ the check sums the two cosines for the orbit average, omitting a common positive factor of two. It encloses the scaled cosines within two units at scale $10^9$, requires strict margin greater than $4\|y\|_1$ and checks $\|y\|_1<5\cdot10^8$ before signed 64-bit multiplication. The solver only proposes coefficients.
 
-By the [same packing argument](OVERLAP.md), a positive density of disjoint triangles of these forms is excluded at the target. General asymmetric triangles and other short cycles remain open. The sharp dimension statement belongs to the displayed moment hierarchy. It does not show that four physical uses determine Shannon capacity.
+By the [same packing argument](OVERLAP.md), a positive density of disjoint triangles of these forms is excluded at the target. The later [asymmetric test](TRIANGLES.md) requires five in the worst case. Longer cycles remain open. The sharp dimension statement belongs to the displayed moment hierarchy. It does not show that four physical uses determine Shannon capacity.

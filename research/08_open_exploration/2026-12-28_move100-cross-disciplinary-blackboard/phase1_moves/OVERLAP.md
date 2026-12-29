@@ -6,7 +6,7 @@ B111 excludes mixing two outputs on the same pair at positive density. Change th
 $$2b_0+a_1+2b_1,\qquad 2b_0+a_2+2b_2.$$
 The induced graph on all $49^3$ inputs with these outputs has ordinary theta **exactly $t^3T^2$**. In contrast, for three boards arranged as a directed triangle with one fixed affine rule repeated cyclically,
 $$h_i=p\cdot x_i+q\cdot x_{i+1}+c_i,\qquad i\bmod 3,\quad p,q\ne0,$$
-ordinary theta is **strictly less than $t^3T^3$**. This includes changes of coordinates by board automorphisms and output reflections applied to the whole example. Arbitrary nonidentical rules remain open.
+ordinary theta is **strictly less than $t^3T^3$**. This includes changes of coordinates by board automorphisms and output reflections applied to the whole example. The later [full classification](TRIANGLES.md) covers arbitrary nonidentical affine rules.
 
 ## Verification
 

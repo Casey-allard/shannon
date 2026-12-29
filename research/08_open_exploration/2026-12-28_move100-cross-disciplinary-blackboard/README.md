@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](G56.md) requested on cycle propagation. No Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [Interactive spectral slices](checks/slices.html) · [Physical example](phase1_moves/SLICES.md) · [Four-coordinate test](phase1_moves/FOURTH.md). A concrete triangle survives all moments through three scalar coordinates and fails at four. Both repeated directed triangles and the tested exchange-symmetric family lose theta. [Short cycles](phase1_moves/NETWORK.md) remain necessary in the sparse affine model. Neither unrestricted endpoint changes.
+**Live mechanism.** S4. [All affine triangles](phase1_moves/TRIANGLES.md) lose theta. The last case passes the [four-coordinate test](phase1_moves/FOURTH.md) and fails at five. The [network count](phase1_moves/NETWORK.md) now forces cycles of lengths 4 through 15 at positive disjoint density. Neither unrestricted endpoint changes.
 
-**Next question.** For fully asymmetric triangles, can the four-coordinate moment test on the six board entries prove strictness, or does an exact positive law survive? Test a surviving cycle against the private-incidence argument and full moment constraints. Keep unrestricted joint encoders, direct quotient codes and S1 independent.
+**Next question.** Can we rule out a positive density of the required cycles by testing adjacent pairs of edges? B113's positive example repeats the center form. Test independent center forms and determine which local laws must be compatible around a cycle before enumerating longer cycles. Keep unrestricted joint encoders, direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -108,6 +108,9 @@
 - **M100.83, B114.** [Fourth-order test](phase1_moves/FOURTH.md) · [certificates](checks/fourth.py). One triangle has exact threshold four in this moment hierarchy. All 12150 normalized exchange-symmetric cases lose theta. This does not classify arbitrary triangles.
 
 - **M100.84.** [G55 and four-output dependence](phase3_audit/G55.md). A binary clique argument extends the three-output obstruction to four. After deleting sublinearly many positions a target encoder has no affine dependencies on at most four output letters. Two consecutive vertices can defeat the extra-zero screen at every cycle length.
+
+- **M100.85, B115.** [Affine triangles](phase1_moves/TRIANGLES.md) · [enumeration](checks/asymmetric.py) · [exact threshold](checks/fifth.py). All 1,492,010 normalized cases after single-edge pruning lose theta. The 294,504 without extra zero mass include two presentations of one example that requires five scalar entries. The corrected Wick replay checks all sign representatives.
+- **M100.86.** [Weight-five relations](phase3_audit/G55.md#the-sharp-limit-of-the-output-relation-test) · [checker](checks/relation.py). The output hyperplane with normal (1,1,2,2,3) attains full ordinary theta. The relation-only argument stops at four.
 
 ## Reproduction
 

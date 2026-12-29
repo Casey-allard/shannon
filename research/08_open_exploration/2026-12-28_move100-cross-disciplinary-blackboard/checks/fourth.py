@@ -329,44 +329,45 @@ def witness():
 
 
 witness()
-if "--family" not in sys.argv:
+if __name__ == "__main__" and "--family" not in sys.argv:
     sys.exit(0)
-from scipy.optimize import linprog
+if __name__ == "__main__":
+    from scipy.optimize import linprog
 
 
-def low(E, L, dim):
-    L = reps(L)
-    E = reps(E[(E != 0).sum(axis=1) <= dim])
-    if len(E) < 2:
-        return False
-    R = E[1:] @ L.T % 7
-    V = E[1:] @ L[:, [0, 1, 4, 5, 2, 3]].T % 7
-    M = co[R] + co[V]
-    z = linprog(
-        np.zeros(len(M)),
-        A_ub=-M.T,
-        b_ub=-np.ones(len(L)),
-        bounds=(None, None),
-        method="highs-ipm",
-    )
-    if not z.success:
-        return False
-    return strict(np.rint(z.x * 10000).astype(np.int64), R, V)
+    def low(E, L, dim):
+        L = reps(L)
+        E = reps(E[(E != 0).sum(axis=1) <= dim])
+        if len(E) < 2:
+            return False
+        R = E[1:] @ L.T % 7
+        V = E[1:] @ L[:, [0, 1, 4, 5, 2, 3]].T % 7
+        M = co[R] + co[V]
+        z = linprog(
+            np.zeros(len(M)),
+            A_ub=-M.T,
+            b_ub=-np.ones(len(L)),
+            bounds=(None, None),
+            method="highs-ipm",
+        )
+        if not z.success:
+            return False
+        return strict(np.rint(z.x * 10000).astype(np.int64), R, V)
 
 
-c = Counter()
-for H in gen():
-    V = U @ H % 7
-    W = V[:, ::2] * 7 + V[:, 1::2]
-    if np.isin(W, [7 * a + b for a, b in A]).all(axis=1).sum() > 1:
-        c[0] += 1
-        continue
-    E, L = triangle(H)
-    for dim in (3, 4):
-        if low(E, L, dim):
-            c[dim] += 1
-            break
-    else:
-        raise AssertionError(H)
-print(c)
-assert c[0] == 11991 and c[3] + c[4] == 159
+    c = Counter()
+    for H in gen():
+        V = U @ H % 7
+        W = V[:, ::2] * 7 + V[:, 1::2]
+        if np.isin(W, [7 * a + b for a, b in A]).all(axis=1).sum() > 1:
+            c[0] += 1
+            continue
+        E, L = triangle(H)
+        for dim in (3, 4):
+            if low(E, L, dim):
+                c[dim] += 1
+                break
+        else:
+            raise AssertionError(H)
+    print(c)
+    assert c[0] == 11991 and c[3] + c[4] == 159
