@@ -8,7 +8,7 @@
 
 **Live mechanism.** [Mixed capacity](G82.md#mixed-capacity-and-the-diagonal) equals the minimum spectral value on the face where the heptagon times its complement has value seven. Determine whether extra matched coordinates can increase the ordinary rate. The [first finite case](G82.md#a-finite-test-of-removing-one-copy) strips exactly. No endpoint moved.
 
-**Next question.** Can the [universal cost](G82.md#what-universal-stripping-costs) be attained with no loss, or does the projection need to exploit the external heptagon power? Compare Gemini G83's independent conversion. Keep the [weighted completion](phase1_moves/GRAM_TEST.md#completion-is-necessary-at-every-length) and [joint refill](phase1_moves/REFILL.md) open. A bound on the mixed rate alone gives an ordinary upper bound, while a mixed construction needs conversion.
+**Next question.** [Delay](phase1_moves/TRANSFER.md#delaying-the-second-component) proves universal removal of one matched pair. Can more than one pair synchronize? Parallel delay fails already on two. The [spectral test](phase1_moves/TRANSFER.md) asks whether the disjunctive powers of the complement lose exponential value relative to strong powers at the selected minimizer. Compare G83's independent conversion and keep [joint refill](phase1_moves/REFILL.md) open.
 
 ## Evidence
 
@@ -209,6 +209,8 @@
 - **M100.156.** [Directional residuals](phase1_moves/GRAM_TEST.md#a-residual-estimate-and-its-shortfall) quantify the cost of missing contacts. The coefficient remains above one even for nonnegative Gram matrices, and signed cancellation needs separate control.
 - **M100.157.** [Completion](phase1_moves/GRAM_TEST.md#completion-is-necessary-at-every-length) is necessary and sufficient for the weighted test. Ratio stationarity gives a degree bound at fixed input length.
 - **M100.158.** [G82](G82.md#adjudication) identifies the mixed rate and corrects one-input equality. [Exact search](checks/catalyst.py) gives 21 in the square times the complement. [Universal transfer](G82.md#what-universal-stripping-costs) isolates a disjunctive-power capacity.
+- **M100.159, B169.** [Joining lists](phase1_moves/TRANSFER.md) escapes the incompatible clique and cardinality costs of a single replacement. Successive minimization gives exact regularized complement identities simultaneously on vertex-transitive graphs and multiplicativity for lexicographic products.
+- **M100.160.** [Delayed components](phase1_moves/TRANSFER.md#delaying-the-second-component) give capacity equality for lexicographic and strong products. The single-letter disjunctive version proves $\alpha(XA)\le7\Theta(X)$ for every external graph and exposes the simultaneous separation gap.
 
 ## Reproduction
 
