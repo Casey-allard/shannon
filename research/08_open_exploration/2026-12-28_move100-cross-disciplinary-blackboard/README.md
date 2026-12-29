@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](G56.md) requested on cycle propagation. No Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [All affine triangles](phase1_moves/TRIANGLES.md) lose theta. The last case passes the [four-coordinate test](phase1_moves/FOURTH.md) and fails at five. The [network count](phase1_moves/NETWORK.md) now forces cycles of lengths 4 through 15 at positive disjoint density. Neither unrestricted endpoint changes.
+**Live mechanism.** S4. [All affine triangles](phase1_moves/TRIANGLES.md) lose theta, with one case requiring five scalar coordinates. [G56](phase3_audit/G56.md) bounds induced density among degree-three vertices by 63/62 up to sublinear error. [B112](phase1_moves/NETWORK.md) still requires many disjoint cycles of lengths 4 through 15. Neither unrestricted endpoint changes.
 
-**Next question.** Can we rule out a positive density of the required cycles by testing adjacent pairs of edges? B113's positive example repeats the center form. Test independent center forms and determine which local laws must be compatible around a cycle before enumerating longer cycles. Keep unrestricted joint encoders, direct quotient codes and S1 independent.
+**Next question.** Can the boundary argument control cycles through vertices of degree four and above? Test the cost of two exits on one board together with the incoming edge. Independent center forms alone can preserve theta. A bare cycle can pass the extra-zero test at every length. Keep unrestricted joint encoders, direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -111,6 +111,9 @@
 
 - **M100.85, B115.** [Affine triangles](phase1_moves/TRIANGLES.md) · [enumeration](checks/asymmetric.py) · [exact threshold](checks/fifth.py). All 1,492,010 normalized cases after single-edge pruning lose theta. The 294,504 without extra zero mass include two presentations of one example that requires five scalar entries. The corrected Wick replay checks all sign representatives.
 - **M100.86.** [Weight-five relations](phase3_audit/G55.md#the-sharp-limit-of-the-output-relation-test) · [checker](checks/relation.py). The output hyperplane with normal (1,1,2,2,3) attains full ordinary theta. The relation-only argument stops at four.
+
+- **M100.87.** [Two local controls](phase3_audit/G56.md#two-local-tests-that-cannot-suffice). Two independent center forms attain full ordinary theta by a [590-column certificate](checks/independent_basis.txt). Signed cycles pass the extra-zero test and local separation for every length.
+- **M100.88, B116.** [Deletion and lifting](phase3_audit/G56.md) · [integer checks](checks/boundary.py). Keeping outside cliques bounds incoming private claims. Freezing the exterior and lifting one adjacent board into another excludes all but six exit types on short cubic cycles and bounds the edge count induced by degree-three vertices.
 
 ## Reproduction
 

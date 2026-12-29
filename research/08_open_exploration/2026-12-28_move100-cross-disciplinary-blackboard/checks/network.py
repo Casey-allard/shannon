@@ -196,8 +196,14 @@ def star():
     n = len(E)
     assert n == len(basis) == 417 and len(L) == 6461 and basis[0] == 0
     assert len(set(basis)) == n and min(basis) == 0 and max(basis) < len(L)
-    R = [E @ z.T % 7 for z in orbit(L[basis])]
-    M = sum(co[r] for r in R) / 4
+    positive_basis(E, list(orbit(L[basis])))
+    print("Overlapping star verified with 417 positive orbit masses")
+
+
+def positive_basis(E, images):
+    n = len(E)
+    R = [E @ z.T % 7 for z in images]
+    M = sum(co[r] for r in R) / len(images)
     unit = 10**11
     B = np.array(
         [[int(y) for y in row] for row in np.rint(np.linalg.inv(M) * unit)],
@@ -215,19 +221,40 @@ def star():
     ]
     cosine_bounds(scale, vals)
     N = sum(np.array(vals, dtype=object)[r] for r in R)
-    denom = unit * 4 * scale
+    denom = unit * len(images) * scale
     e = max(
         abs(B @ N - denom * np.eye(n, dtype=object)).sum(axis=1)
-        + 8 * n * abs(B).sum(axis=1)
+        + 2 * len(images) * n * abs(B).sum(axis=1)
     )
     col = B[:, 0]
     assert e < denom and min(col) * (denom - e) > e * max(abs(col))
-    print("Overlapping star verified with 417 positive orbit masses")
+
+
+def independent_star():
+    # Swap the leaves and reflect the second axis of the center.
+    def swap(x):
+        return x[:, [0, 1, 4, 5, 2, 3]] * [1, -1, 1, 1, 1, 1] % 7
+
+    def canonical(x):
+        y = swap(x)
+        return x[(x @ idx <= y @ idx) & (x @ idx <= (-y % 7) @ idx)]
+
+    H = np.array([(2, 2, 2, 2, 0, 0), (2, -2, 0, 0, 2, 2)])
+    E, L = map(canonical, screen(H))
+    basis = list(
+        map(int, Path(__file__).with_name("independent_basis.txt").read_text().split())
+    )
+    assert len(E) == len(set(basis)) == len(basis) == 590 and len(L) == 16622
+    assert min(basis) == 0 and max(basis) < len(L)
+    positive_basis(E, [L[basis], swap(L[basis])])
+    print("Independent center forms preserve theta with 590 positive masses")
 
 
 local()
 elimination()
 star()
+if "--independent" in sys.argv:
+    independent_star()
 if "--triangles" not in sys.argv:
     sys.exit(0)
 from scipy.optimize import linprog
