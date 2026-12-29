@@ -6,7 +6,7 @@
 
 **Capacity status.** The [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) establishes **3.258858884** as a strict lower bound using the construction of Pulikkoonattu and Shivaram. This supersedes the [Champagne audit](phase1_moves/EXTERNAL.md) at 3.2588576710969. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Single positions and collective cost](phase1_moves/FRESH.md). At arbitrarily large lengths, many optimal messages have at least 23.7% individually determined positions. Independent binary displacement there leaves even the best separated subset below rate 3.256 with high probability. Correlated choices remain open. [Three paired rows](phase1_moves/UNUSED.md#reorienting-six-rows-at-once) give an exact path deletion formula with all orientations free. The original Ocean paired unions without deletion cannot gain.
+**Live mechanism.** [Mobility](phase1_moves/MOBILITY.md) shows both directions blocked with probability above 77.75% in each uniformly sampled component of maximum codes for large lengths. At arbitrarily large lengths over 16.37% of positions are both recoverable and blocked in this sampling. [Escape](phase1_moves/ESCAPE.md) classifies all codes reachable from powers of the Ocean seed by nondecreasing changes removing up to four messages. Their number grows exponentially in the number of entries but their size stays fixed. An extensive menu of correlated changes alone cannot establish a rate improvement.
 
 **Next question.** [G117](G117.md) challenges whether a theta-rate family must allow many distinct compatible rearrangements. [G116 counting](G116.md#adjudication) would rule out exponential freedom per message at fixed interior weight. Individual recoverability alone does not imply this, even on the pentagon. Seek a forced family or a correlated construction with a provable rate. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
 
@@ -330,6 +330,8 @@
 - **M100.250.** [Two open positions](phase1_moves/UNUSED.md) and [checker](checks/unused.py). Exact gain after pricing displaced opportunities. Verified all 128 masks and 733 seed covers.
 - **M100.251.** [G116](G116.md#adjudication) and [record-length theorem](phase1_moves/FRESH.md). Fixed the inverse and container reconstruction. Binary perturbations on disjoint lists yield a quantitative cost of independent changes. [Integer tests](checks/fresh.py).
 - **M100.252.** [Six-row reorientation](phase1_moves/UNUSED.md#reorienting-six-rows-at-once). Paths characterize the optimum for arbitrary suffix graphs after deletion. [Checker](checks/reorient.py) verifies all seven seed covers.
+- **M100.253.** [Whole-word resampling](phase1_moves/MOBILITY.md) removes the tag loss for one-letter moves. [Checks](checks/mobility.py) include 1,795 individually recoverable Ocean positions, all blocked both ways.
+- **M100.254.** [Escape theorem](phase1_moves/ESCAPE.md) and [70,060 covers](checks/escape.py). A first nondecreasing exit needs a connected set of at least five seed indices within one block, even with changes across arbitrary products.
 
 ## Reproduction
 
