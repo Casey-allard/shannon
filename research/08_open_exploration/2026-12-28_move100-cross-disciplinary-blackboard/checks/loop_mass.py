@@ -80,3 +80,25 @@ for values, dim in ((W,1),(U,2)):
     assert len({tuple((a-b)%7 for a,b in zip(x,y))
                 for x in support for y in support}) == 7**dim
 print("Local supports have full difference sets and unique maxima")
+
+# B137, retaining every row except one triple pool.
+from anneal import elementary
+
+
+def log_bounds(x):
+    return elementary("ln", interval(x))
+
+
+kappa, delta, decay, tail, order = F(1,3), F(".045"), F(".08"), F(".014"), 284
+budget = kappa*log_bounds(7/sum(L)).lo/10
+volume = delta*log_bounds(48/delta) + (1-delta)*log_bounds(1/(1-delta))
+assert volume.hi < 9*budget
+assert kappa*log_bounds(sum(L)/moment(L,2)).lo > decay
+assert -delta*log_bounds(F(".73")).hi > tail
+assert 2*tail < decay and order % 2 == 0
+assert log_bounds(49).hi/(order-2) < min(tail, decay/4, budget)
+
+# B138, Jensen constant for individual output labels at order six.
+gamma = moment([x*sum(L)/7 for x in W],5)
+assert F(".004") < gamma.lo < gamma.hi < F(".005")
+print("One triple pool: valid fixed order",order,"and Jensen factor",float(gamma.lo))
