@@ -102,3 +102,70 @@ assert log_bounds(49).hi/(order-2) < min(tail, decay/4, budget)
 gamma = moment([x*sum(L)/7 for x in W],5)
 assert F(".004") < gamma.lo < gamma.hi < F(".005")
 print("One triple pool: valid fixed order",order,"and Jensen factor",float(gamma.lo))
+
+# Unperturbed triple pool, exact uniform improvement over pure row cost.
+pure = sum(W)*moment(W,5)/(7*moment(W,6))
+assert F(".51678761549") < pure.lo <= pure.hi < F(".51678761550")
+w5 = [prod([x]*5) for x in W]
+mixed = sum(power((w5[i]+w5[(i+3)%7])/2,F(6,5))
+            for i in Q if w5[i].hi or w5[(i+3)%7].hi)
+deficit = 1-mixed/moment(W,6)
+ratios = []
+for a,b in ((2,2),(2,5),(-2,-2),(-2,-5)):
+    common = sum(min(U[7*x+y].lo,U[7*((x+3*a)%7)+(y+3*b)%7].lo)**6
+                 for x,y in product(Q,repeat=2))
+    ratios.append(common/sum(U).hi**6)
+gain = 2*deficit.lo*min(ratios)**3/power(7,F(6,5)).hi
+print("Pure zero probability",float(pure.lo),"strict cost gain at least",float(gain))
+assert gain > F("1e-19")
+
+# G64. A unit-ratio flip on either triple pool.
+# Track powers of W(1),W(2) exactly, using None for zero weight.
+def monomial(j):
+    return [(0,0),(1,0),(0,1),None][min(j%7,(-j)%7)]
+
+
+def exponents(j, sign):
+    labels = [monomial(j)]
+    for x,y in ((-1,-1),(-1,0),(-1,0)):
+        x -= 2*(j+1)
+        y = sign*(y-2*(j+1))
+        labels.extend(monomial(z) for z in (y,x+y,x-y))
+    if None in labels:
+        return None
+    return tuple(map(sum,zip(*labels)))
+
+
+for sign in (-1,1):
+    fibers = {j:exponents(j,sign) for j in range(-2,3)}
+    assert fibers == {-2:None,-1:(6,1),0:None,1:None,2:(6,1)}
+
+
+def tilt_energy(values):
+    return sum(-prod([v]*6)*log_bounds(v) for v in values if v.lo)/moment(values,6)
+
+
+energy = tilt_energy(U)+rho*tilt_energy(W)
+assert F(".224") < energy.lo < energy.hi < F(".225")
+assert F(".72")+log_bounds(Y[2]/49).hi+log_bounds(49).hi/10 < F("-.02")
+print("Unit flip weights W(1)^6 W(2), tilt energy",float(energy.hi))
+
+# Fold a full triple pool before thresholding. The three board correlations
+# are identical by reflection symmetry and by evenness.
+def correlation(shift):
+    row = sum(W[i]*W[(i+shift)%7] for i in Q)/moment(W,2)
+    board = sum(U[7*x+y]*U[7*((x+2*shift)%7)+(y+2*shift)%7]
+                for x,y in product(Q,repeat=2))/moment(U,2)
+    return row*board*board*board
+
+
+ratio = sum(correlation(i) for i in Q)
+assert F("1.06348") < ratio.lo <= ratio.hi < F("1.06349")
+one_pool = F(".72")+log_bounds(Y[2]/49).hi+log_bounds(49).hi/10+log_bounds(ratio).hi/3
+assert one_pool < F("-.003")
+# Opposite split. Only one triple pool left outside the fold.
+assert F(".04")+log_bounds(49).hi/100+log_bounds(moment(L,2)/sum(L)).hi/3 < F("-.009")
+print("One folded pool collision factor", float(ratio.hi), "mean exponent", float(one_pool))
+
+assert F(".005")+max(volume.hi-10*budget,delta*log_bounds(F(".73")).hi) < F("-.009")
+assert log_bounds(49).hi/500 < F(".009")
