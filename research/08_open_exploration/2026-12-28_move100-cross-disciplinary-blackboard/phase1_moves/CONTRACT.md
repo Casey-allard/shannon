@@ -40,3 +40,26 @@ $$
 Assuming $c\le1.102928$ gives excess above $2.62\cdot10^{-6}$, impossible at the normalized capacity price. The four-site intermediate comparison already gives $c>1.102885$.
 
 Exploratory checks at the previous sizes found no gain from reassigning a single column of the original table, including exposing its top two children and retaining the common repeats. The successful cancellation changes two columns together. In a separate floating calculation, projecting one column from each of two Ocean terminal triples and selecting compatible pairs among those projections did not reach mass one for any of the six column choices at the tested final state. That calculation is a search diagnostic only. Ocean's terminal roles have a different separation graph.
+
+## Three tables and an arbitrary chain
+
+Feed a third table into the first column of the 51 patterns. For incoming digit $i$ keep only rows with last digit $2i$ and delete both digits. The same comparison proves separation. The checker verifies all 9,045 pairs in the resulting 135 patterns. Leaf counts $(2,5,2,27,7,5,30,5)$ give excess above $2.31\cdot10^{-7}$ at 335.522973. Intensities
+$$
+(.02879,.07823,.02880,.39880,.10947,.07518,.44929,.07554)
+$$
+give excess above $5.9\cdot10^{-7}$ under $c\le1.102951$. Thus the two restricted lower certificates rise to **367.522973** and **1.102951** respectively.
+
+**No length of this chain reaches the full benchmark by this score.** Set the noncore price to $3.25885888402^5-32$, even slightly below today's threshold. A base vector is any unrotated binary tree of [G126](../G126.md#all-binary-splits) at that price, with blank weight one. Allow arbitrary sizes and splits and finite common repeats without an extra stopping choice. Start each of two chains at any cyclic rotation of a base vector. At each step take two fresh arbitrary base vectors $b,c$ and replace the current vector $u$ by
+$$
+ F(u,b,c)_i=\sum_{(r,s,t,2i)\text{ in the sixteen rows}} u_r b_s c_t,
+ \qquad b_*=1.
+$$
+Indeed if two output digits differ by two, the erased digits differ by one and could never have certified separation. The final test on the two outputs $v,w$ is $\sum_i v_i w_{2i+k}$ with arbitrary shift $k$, also allowing interchange of the chains. This includes the original pairing because the output index of digit $j$ is $3j$. All such scores are at most one.
+
+**Proof.** Use downward convex hulls in the nonnegative orthant. The twelve pairs in [chain.py](../checks/chain.py) give side generators $B$ by $(x,h)\mapsto(x,x,h,h,x)$ after division by $10^7$. For sizes through 115 the checker interpolates the G126 bounds between successive points. For larger sizes G126 gives $x\le1/2$ and $h\le1-3x/2$, covered by the segment between the first and last points. Finite truncations only decrease entries.
+
+The first section of [chain.txt](../data/chain.txt) lists 112 vectors $U$ in the same units. Their downward convex hull contains all 60 rotated generators and all $112\cdot12^2$ outputs $F(U,B,B)$. Monotonicity and affinity separately in each variable propagate the containment. In particular the constant blank term stays one under a convex combination. All 62,720 ordered terminal tests on $U$ pass by direct multiplication.
+
+To check containment, append the five negative unit vectors to $U$. Section two lists bases by zero-based index. Section three selects a basis per target in checker order. Solve in that basis by cofactors. Require nonnegative coefficients and sum at most one over the original generators, which suffices by downward closure. The generation heuristic took a polygon over the base curve, iterated the maps, rounded up and discarded dominated points. Only the supplied integer witnesses enter the proof. A coarser polygon passed the initial alignment but overshot one on a different shift.
+
+Run `python3 -I -B checks/chain.py` from the campaign. This tests a whole unbounded family under the specified wiring. Internal permutations, feeding derived outputs into several columns, physical refinements and arbitrary heptagon codes remain outside this upper test.

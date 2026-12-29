@@ -84,3 +84,37 @@ c = F("1.102928")
 s = doubled(list(map(t, [".11960", ".40509", ".11966", ".07349", ".45538", ".07373"])))
 print("paired sparse", float(s - 1))
 assert s > 1
+
+# Expose the first site of the paired table to a third copy.
+triple = [
+    p[:3] + q[1:]
+    for p in rows
+    for q in woven
+    if (int(p[3]) - 2 * int(q[0])) % 5 == 0
+]
+assert len(triple) == 135
+assert all(sep(a, b) for a, b in combinations(triple, 2))
+
+
+def third(sites):
+    return sum(
+        prod(s[int(x)] for s, x in zip(sites, w, strict=True) if x != "*")
+        for w in triple
+    )
+
+
+@cache
+def v3(n):
+    if n == 1:
+        return [F(a) / F("335.522973") for a in [5, 5, 330, 330, 5]]
+    return G["join"](v3(n // 2), v3(n - n // 2))
+
+
+s = third(list(map(v3, [2, 5, 2, 27, 7, 5, 30, 5])))
+print("three tables physical", float(s - 1))
+assert s > 1
+c = F("1.102951")
+values = ".02879 .07823 .02880 .39880 .10947 .07518 .44929 .07554"
+s = third(list(map(t, values.split())))
+print("three tables sparse", float(s - 1))
+assert s > 1
