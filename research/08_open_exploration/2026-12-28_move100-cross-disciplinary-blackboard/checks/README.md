@@ -106,3 +106,5 @@ On Wick run `../../../.venv/bin/python -B -W error checks/mixing.py --pairs` fro
 [Refill square](refill_square.py) checks the 23-word exclusion for [mixed-kernel conversion](../phase1_moves/HARDENING.md). Run `python3 -B checks/refill_square.py` in this campaign.
 
 [Profile moments](profile_moments.py) replays all square entries at four rational prices. Run `python3 -B checks/profile_moments.py` in this campaign. The [general argument](../phase1_moves/PROFILES.md) is symbolic.
+
+[Gram angle bounds](gram_angles.py) verifies the constants in the [weighted comparison](../phase1_moves/GRAM_TEST.md) using rational arithmetic. Run `python3 -B checks/gram_angles.py` here.

@@ -8,7 +8,7 @@
 
 **Live mechanism.** [G81](G81.md#adjudication) bounds the conversion price even with arbitrary replacements. Directly test whether the [finite graph parameter](phase1_moves/PROFILES.md#what-quantity-does-this-finite-test-compute) satisfies $F_r(C_7^{\boxtimes j})=r^j$ for every $j$. This implies $\Theta\le r$. [Support symmetry](phase1_moves/SHELLS.md) permits many inputs at arbitrary masses. The [one-input proof](G81.md#closing-the-irregular-graph-gap) at $T$ now applies to every graph. Neither endpoint moved.
 
-**Next question.** Can several input coordinates violate $F_T(H)\le\vartheta(H)$? Use the [pair law](G81.md#what-a-first-failure-needs), the [profile reduction](phase1_moves/PROFILES.md) and the [walk comparison](phase1_moves/HARDENING.md#paying-for-changes-around-a-walk). A failure on another graph need not transfer to heptagon powers. A proof at $T$ must expose what changes below it. Keep [joint refill](phase1_moves/REFILL.md) and selective erasure on actual codes open independently.
+**Next question.** Can several input coordinates violate $F_T(H)\le\vartheta(H)$? The [weighted Gram test](phase1_moves/GRAM_TEST.md) is equivalent across all lengths. Use the [pair law](G81.md#what-a-first-failure-needs), the [profile reduction](phase1_moves/PROFILES.md) and the [walk comparison](phase1_moves/HARDENING.md#paying-for-changes-around-a-walk). A failure on another graph need not transfer to heptagon powers. A proof at $T$ must expose what changes below it. Keep [joint refill](phase1_moves/REFILL.md) and selective erasure on actual codes open independently.
 
 ## Evidence
 
@@ -205,6 +205,7 @@
 - **M100.152.** [Walk comparison](phase1_moves/HARDENING.md#paying-for-changes-around-a-walk) charges simultaneous changes across cycles. [Profile reduction](phase1_moves/PROFILES.md) eliminates repeated multivalued coordinates by a nonnegative factorization, making the dual a finite test for each fixed output length and algebraic price. [Moment replay](checks/profile_moments.py). No uniform output bound follows.
 - **M100.153.** [G81](G81.md#adjudication) verifies the enlarged price ceiling. Leaf deletion and stationarity settle the one-coordinate graph question. [First failures](phase1_moves/PROFILES.md#opposite-pressure-on-the-output) obey strict change bounds. Neither a global spectral certificate nor a finite transfer counterexample follows.
 - **M100.154.** [Support symmetry](phase1_moves/SHELLS.md) forces a theta dual entry bound giving the many-input comparison for any chosen family of entire signed coordinate supports. Deleting only some directions invalidates the entry bound. The Fourier estimate without sign symmetry loses a square.
+- **M100.155.** [Gram equivalence](phase1_moves/GRAM_TEST.md) amplifies any weighted violation to a transitive graph witness. Correlation completion proves the one-input weighted test without a $K_4$ minor. [Rational check](checks/gram_angles.py). Minimal violations have no clique separator and obey a rank restriction.
 
 ## Reproduction
 
