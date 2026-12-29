@@ -108,3 +108,5 @@ On Wick run `../../../.venv/bin/python -B -W error checks/mixing.py --pairs` fro
 [Profile moments](profile_moments.py) replays all square entries at four rational prices. Run `python3 -B checks/profile_moments.py` in this campaign. The [general argument](../phase1_moves/PROFILES.md) is symbolic.
 
 [Gram angle bounds](gram_angles.py) verifies the constants in the [weighted comparison](../phase1_moves/GRAM_TEST.md) using rational arithmetic. Run `python3 -B checks/gram_angles.py` here.
+
+Run `python3 -B checks/catalyst.py` from the campaign for the [21-word result](../G82.md#a-finite-test-of-removing-one-copy). It compiles the C++17 search in a temporary directory and checks a positive control.

@@ -126,3 +126,27 @@ $$
  b_0(2N-d)\le \frac{b_0(1+c)}{u^2 l}\Delta.
 $$
 The coefficient is still about $1.28$. Improving it to one would solve this nonnegative case, with the signed and many-input cases still separate.
+
+### Completion is necessary at every length
+
+The earlier Caro–Wei argument (cycle25/sift) compared unweighted totals. Retain each vertex separately and test membership in the theta body. This also avoids assuming nonnegative Gram entries in the residual approach.
+
+Fix a graph $G$ whose edges map to confusable inputs. Put $K_{ij}=D^{\otimes m}(x_i,x_j)$ on the diagonal and edges, zero otherwise. Require the Gram test with this fixed right side for all unit Grams supported in $G$ and all masses. Allowing zero Gram entries on edges is harmless for the universal question by nonnegativity of $K$ and taking the exact support for the converse.
+
+**Equivalence.** For every strictly positive $p$, require a PSD completion with diagonal $(Kp)_i/p_i-1$ and edges $-1$. Equivalently, $p_i/(Kp)_i$ are the squared projections of unit vectors onto a common unit handle with adjacent vectors orthogonal. Indeed add $J$ to the completion by adjoining a common unit component and normalize. Conversely orient projections positively, scale to projection one and subtract the handle.
+
+Sufficiency follows by pairing with $Z=\operatorname{diag}(p)M\operatorname{diag}(p)$ and taking limits. For necessity, projections of PSD matrices to the specified entries form a closed cone since bounded diagonal bounds every entry. Separating a failed completion gives a PSD $Z$ supported in $G$ with negative pairing, by self-duality and filling unspecified positions of the separator with zeros. But with $s_i=\sqrt{Z_{ii}}$, normalize its nonzero rows and columns to a correlation matrix, supplying orthogonal unit vectors at zeros. The Gram test and AM–GM yield
+$$
+ \langle J,Z\rangle\le s^\top K s\le\sum_i s_i^2(Kp)_i/p_i,
+$$
+a contradiction. The last inequality pairs the two orientations of each edge.
+
+**Size of a neighborhood.** Independent review confirmed the equivalence and gave this additional restriction. For a minimum-order failure maximize the ratio $p^\top Mp/(p^\top Kp)$ for fixed Gram on the simplex. Its maximum $\rho>1$ is interior. Hence $\rho K-M$ is PSD by varying along every line through the maximizer in the positive cone. Its kernel is the span of the maximizer since any other direction in the kernel can be combined with it to reach the boundary of the simplex. Consequently $K$ is positive definite, as any null vector would also annihilate $M$ and the maximizing vector has positive energy.
+
+Adjacent equal inputs are excluded by the two-by-two minor. For any independent set $I$ in the neighborhood of $i$, the Schur complement now gives
+$$
+ \sum_{j\in I}(b/a)^{2d_H(x_i,x_j)}<1.
+$$
+For one coordinate the neighborhood is independent, so at $3\le r\le T$ every degree is at most 295 (use $b\ge 0.1099$). In general, neighbors with identical input form an independent set. Summing the bounds over possible nonzero differences gives degree below $(1+2(a/b)^2)^m-1$ for $m\ge1$. Order remains unbounded.
+
+**Projection.** If a set of $s$ coordinates meets every edge difference and $B^s\le a^m$ with $B=7/T$, completion is automatic. Tensor the heptagon primal unit representations on those positions, giving squared projection $B^{-s}$ and orthogonality on edges. After scaling to projection one, increase the diagonal independently with private orthogonal directions to reach $(Kp)_i/p_i\ge a^m$. This extends the single-coordinate exclusion in G82 to the weighted test.
