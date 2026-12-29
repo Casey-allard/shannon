@@ -176,6 +176,23 @@ assert pairs == 335**2 + 25 == 112250
 assert 2 * 32 * 335 + 32**2 + pairs == 134714
 print("PASS two adjacent seeds and", sorted(K), "give", pairs, "noncore pairs")
 
+# Keep both endpoints. Test every group pair against the actual channel.
+other = J - K
+a, b = [{x for x in s if box(x) & outputs(other)} for s in X[:2]]
+eight = [K, left, groups[2] - b, a, other, b, groups[3] - a, right]
+assert list(map(len, eight)) == [5, 5, 325, 5, 5, 5, 325, 5]
+assert len(set.union(common, *eight)) == 712
+eight_cells = list(map(outputs, eight))
+assert all(outputs(common).isdisjoint(t) for t in eight_cells)
+edges = {
+    (i, j)
+    for i in range(8)
+    for j in range(i + 1, 8)
+    if eight_cells[i] & eight_cells[j]
+}
+assert edges == {(i, i + 1) for i in range(7)} | {(0, 7), (0, 4), (2, 6)}
+print("PASS eight groups on 712 words, cycle plus two chords")
+
 # Search all possible neutral letters, including those touching multiple words.
 outputs_by_word = {x: box(x) for x in X[0] | X[1]}
 lookup = [{j: x for x in s for j in outputs_by_word[x]} for s in X[:2]]

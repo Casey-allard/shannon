@@ -73,6 +73,7 @@ def y(n):
 
 assert F("3.18004357") < 2 * y(33) < F("3.18004358")
 assert F("3.258858884") ** 5 < F("367.559604")
+assert 297 < (3 * y(22)) ** 4 < 298
 assert 102 < (2 * y(33)) ** 4 < 103
 
 # sqrt(A)+sqrt(B)>sqrt(2)
@@ -83,32 +84,36 @@ print("PASS Gemini window, recursive rate, 33-leaf threshold, handle")
 
 # Independent row dynamic program on the seven-vertex blowup.
 words = list(product(range(5), repeat=2))
-weights = [prod(2 if j in (2, 3) else 1 for j in w) for w in words]
 allow = [sum(1 << j for j, y in enumerate(words) if sep(x, y)) for x in words]
 
 
-def visit(left, mask, score, common):
+def visit(left, mask, score, common, weights):
     yield mask, score, common
     while left:
         j = (left & -left).bit_length() - 1
         left ^= 1 << j
         yield from visit(
-            left & allow[j], mask | (1 << j), score + weights[j], common & allow[j]
+            left & allow[j],
+            mask | (1 << j),
+            score + weights[j],
+            common & allow[j],
+            weights,
         )
 
 
 allbits = (1 << 25) - 1
-R = list(visit(allbits, 0, 0, allbits))
-assert len(R) == 1411 and max(row[1] for row in R) == 10
-adj = [[j for j, (t, _, _) in enumerate(R) if t & c == t] for s, p, c in R]
-assert sum(map(len, adj)) == 15171
 
 
-def maximum():
+def maximum(heavy, square):
+    weights = [prod(heavy if j in (2, 3) else 1 for j in w) for w in words]
+    R = list(visit(allbits, 0, 0, allbits, weights))
+    assert len(R) == 1411 and max(row[1] for row in R) == square
+    adj = [[j for j, (t, _, _) in enumerate(R) if t & c == t] for s, p, c in R]
+    assert sum(map(len, adj)) == 15171
     best = 0
     for start, (_, w, _) in enumerate(R):
         a = {start: w}
-        for f in [1, 2, 2, 1]:
+        for f in [1, heavy, heavy, 1]:
             b = {}
             for i, v in a.items():
                 for j in adj[i]:
@@ -120,5 +125,6 @@ def maximum():
     return best
 
 
-assert maximum() == 31
-print("PASS weighted square 10 and cube 31")
+assert maximum(2, 10) == 31
+assert maximum(3, 17) == 70
+print("PASS weighted square 10 and cube 31, square 17 and cube 70")
