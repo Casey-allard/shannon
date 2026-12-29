@@ -6,7 +6,7 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Partial prices](phase1_moves/PARTIAL_PRICES.md) and [random masks](phase1_moves/HITTING.md) force long intersection tails under disjunctive loss near total weight one. Actual letter restrictions exclude almost all of a support-only countermodel. [G88](G88.md#adjudication) closes universal routing and shows that full retention alone cannot establish theta equality.
+**Live mechanism.** [Partial prices](phase1_moves/PARTIAL_PRICES.md) and [random masks](phase1_moves/HITTING.md) force long intersection tails under disjunctive loss near total weight one. [Diagonal folding](phase1_moves/HITTING.md#keeping-multiple-hits-by-diagonal-folding) sharpens the exponent. Actual letter restrictions still exclude almost all of a support-only countermodel. [G88](G88.md#adjudication) closes universal routing and shows that full retention alone cannot establish theta equality.
 
 **Next question.** Can restrictions on actual letters force an exponential loss on ordinary near-theta words or guide an equality construction? G89 challenges this direction independently. Do not infer a rate gap from a constant efficiency loss. Keep the [first increment](phase1_moves/RATIOS.md#the-required-endpoint), [bounded advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) available.
 
@@ -230,6 +230,7 @@
 - **M100.177.** [Partial prices](phase1_moves/PARTIAL_PRICES.md) give an occupied-column inequality, a joint adaptive list test and a bound on total weight in terms of the shortest word if disjunctive loss persists.
 - **M100.178 B171.** [Hitting sets](phase1_moves/HITTING.md) force a quantitative tail under disjunctive loss. Unlabelled supports pass all single-hit masks at near-unit weight while every separated subfamily has exponentially small weight.
 - **M100.179 B172.** [G88](G88.md#adjudication) yields the exact incidence forest test and a transitive 32-vertex control with full retention but strict theta gap. The proposed exchange of limits reverses an inequality.
+- **M100.180.** [Diagonal folding](phase1_moves/HITTING.md#keeping-multiple-hits-by-diagonal-folding) keeps multiple hits and strengthens the necessary tail exponent. The B171 countermodel survives all averaged folding inequalities simultaneously.
 
 ## Reproduction
 

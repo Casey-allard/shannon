@@ -72,3 +72,36 @@ $$
 Since $\tfrac12\log(7/2)+0.43<\log 3$, multiplying by $c^{-D}$ and summing over groups proves the claim.
 
 This is a hereditary test on supports with a common core and sparse extra incidences. It makes no independence assumption on the chosen letters and uses actual pairwise separation. The unrestricted score construction works for the pentagon too. No conclusion about the value of $u$ follows from the countermodel.
+
+## Keeping multiple hits by diagonal folding
+
+B171 discarded every word with two or more hits. Instead independently rotate the letter alphabet at each marked site. Retain a word if its occupied marked letters now all agree, replacing them by a single copy on a common column (blank for no hits). A separation inside the mask persists under the common rotation of its witnessing site and hence after folding. A word with $j>0$ hits survives with probability $7^{1-j}$, saving $j-1$ occupied letters. Apply Partial Prices and average. With $\sigma=c/7$ this gives
+$$
+ M_0(U)+\gamma\sum_{j\ge1}\sigma^{j-1}M_j(U)\le1. \tag{2}
+$$
+The inequality holds for every mask. In particular (1) alone cannot account for the positive contribution from all multiple hits.
+
+For the same random subset of a hitting set as before, put $r=1-\sigma$ and $v=1-\sigma/\gamma$. Averaging (2) gives
+$$
+ 1-F(p)+(\gamma/\sigma)(F(p)-F(rp))\le1,\qquad F(rp)\ge v F(p).
+$$
+When $\gamma>1$ the resulting exponent
+$$
+ \theta_0=\frac{\log v}{\log r}<1/\gamma
+$$
+is strictly smaller by strict concavity of log applied to $v=(1-1/\gamma)+r/\gamma$. For $p\le1/m$, choose $n\ge0$ so $r^{n+1}/m<p\le r^n/m$. Then
+$$
+ F(p)\ge F(r^{n+1}/m)\ge a v^{n+1}\ge a v(mp)^{\theta_0}.
+$$
+Thus both spread estimates above hold with $(a,\beta)$ replaced by $(av,\theta_0)$. In particular the exponent of $1/\delta$ in the mean-to-minimum bound increases from $\gamma-1$ to $1/\theta_0-1$.
+
+### The same obstruction survives
+
+Choose $0<\lambda<\theta_0$ in the Sibuya construction. For fixed $U$ let $V$ be its independent thinning at retention $r$, and let $Z(V)$ be the base probability of hitting $V$, so $\mathbb E Z\ge rp$ where $p$ is the base probability of hitting $U$. We have $\operatorname{Var} Z\le\epsilon$. Indeed the variance is bounded by the sum of expected conditional variances over single bits given all others (expand in the orthogonal products of centered normalized bits). For bit $i$ its conditional variance is $r(1-r)$ times the squared hit increment, and the increment is at most $\epsilon$. Summing gives at most $\epsilon$ times the expected sum of decrements for deleting present bits. That sum counts the base probability of a unique hit, at most one.
+
+Consequently $\mathbb E Z^\lambda\ge (rp)^\lambda-\epsilon^{\lambda/2}$ by the Hölder continuity of the power and Jensen. For the random union $D$, the score in (2) has expectation
+$$
+ 1-p^\lambda+(\gamma/\sigma)(p^\lambda-\mathbb E Z^\lambda)
+ \le 1+(\gamma/\sigma)\epsilon^{\lambda/2},
+$$
+since $r^\lambda>v$. The difference of hit probabilities counts a nonempty intersection with $U$ entirely missed by $V$. Use this new error allowance in the scaling before rounding. All scores remain in $[0,\gamma]$, so the same simultaneous concentration, truncation and pinning proofs apply. Thus even (2) on every mask can coexist with exponentially little labelable weight. The improved exponent is a necessary condition on actual families, not an ordinary rate estimate.
