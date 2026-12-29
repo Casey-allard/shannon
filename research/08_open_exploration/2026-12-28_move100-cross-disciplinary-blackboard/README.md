@@ -8,7 +8,7 @@
 
 **Live mechanism.** [G90](G90.md#adjudication) tested the [Domination](phase1_moves/DOMINATION.md) criterion. [Cube planes](phase1_moves/CUBE_PLANES.md) reconstructs the full problem from all coordinate planes. Even ten missing partners per axis can defeat the target rate. [Cross rank](phase1_moves/CROSS_RANK.md) improves the complementary block bound outside characteristic three. [Circulant](phase1_moves/CIRCULANT.md) rules out the translation-invariant rank-19 proposal in all fields. Both lower estimates still have asymptotic root two. [Endpoint](phase1_moves/ENDPOINT.md) corrects the older strict-product inference.
 
-**Next question.** [Arbitrary hits](phase1_moves/ARBITRARY_HITS.md) supplies near-capacity codes meeting arbitrary large sets and balanced partitions. Can these representatives carry coupled labels that force a rate conversion, or can signed conditional tests detect a deficit? [G91](G91.md#adjudication) limits the direct Fourier approach. Keep the [ordered tree](phase1_moves/ORDERED_TREE.md) and [joint refill](phase1_moves/REFILL.md) available.
+**Next question.** [Joint colors](phase1_moves/JOINT_COLORS.md) preserves capacity while enforcing simultaneous labels on whole words. Move 98 reduces to one lift per quotient point. Can added cliques push complementary fractional Haemers above the threshold where complementary theta provably cannot? Test the alternative that oblique fits obey a similar maximum formula. Keep the [ordered tree](phase1_moves/ORDERED_TREE.md) and [joint refill](phase1_moves/REFILL.md) available.
 
 ## Evidence
 
@@ -244,6 +244,7 @@
 - **M100.190.** [Many orders](phase1_moves/MANY_ORDERS.md). A single near-capacity tree covers a positive fraction of orders at every fixed subcritical depth and a polynomial fraction near the threshold. A cyclic second moment gives simultaneous span loss at most n^(1+o(1)) relative to the counting envelope after symmetrization. This transfers the unknown rate.
 - **M100.191.** [G91 audit](G91.md#adjudication). Sharp simultaneous Fourier zero pattern in characteristic two. The claimed broader impossibility does not follow. Ordered padding and the four-coordinate antihole embedding check.
 - **M100.192.** [Arbitrary hits](phase1_moves/ARBITRARY_HITS.md) B177. One distribution of actual codes hits every subset at the counting rate up to polynomial factors. Robust separation gives joint hits for arbitrary large sets at subexponential loss through o(n/log n) tests. This transfers the unknown rate.
+- **M100.193.** [Joint colors](phase1_moves/JOINT_COLORS.md) B178. Chromatic number and complementary theta each obey a maximum formula at exponential scale after arbitrary clique additions of subexponential incidence load. Near-capacity codes simultaneously inject into the Move 98 quotient and every prescribed long cyclic window. Dense image at exponential scale does not imply surjectivity.
 
 ## Reproduction
 
