@@ -48,6 +48,7 @@ python3 -B -W error checks/vertical.py
 python3 -B -W error checks/middle.py
 python3 -B -W error checks/lift_entropy.py
 python3 -B -W error checks/guard.py
+python3 -B -W error checks/balance.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
 
@@ -56,6 +57,8 @@ python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.
 Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](slices.py) verifies the physical example. [Fourth](fourth.py) verifies both sides of the moment threshold. Add `--family` on Wick for all 12150 normalized cases.
 
 [Middle](middle.py) checks the two middle directions, signed pairings and terminal implications. [Lift entropy](lift_entropy.py) verifies the local weights, triple windows and both entropy inequalities. The asymptotic proofs are in [lift entropy](../phase1_moves/LIFT_ENTROPY.md) and [distance](../phase1_moves/DISTANCE.md).
+
+[Balance](balance.py) checks the original cuts and the redistributed row masses in [B128](../phase1_moves/BALANCE.md).
 
 [Mixed rows](feed.py) verifies port counts, the tail collision, triple probabilities and the two G59 controls. [Vertical](vertical.py) verifies all slab inclusions and six integer moment separators.
 
