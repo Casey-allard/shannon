@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Binomial inputs](phase1_moves/BINOMIAL.md) give monotone one-letter optimizations converging to the ordinary capacity. The inactive symbol bypasses the [fixed-length winding restriction](phase1_moves/DIAGONAL.md#what-a-positive-increment-needs). Each finite primal law converts directly to ordinary codes. The [first step](phase1_moves/BINOMIAL.md#the-first-step-genuinely-mixes-lengths) needs both lengths in one square. The reverse supremum remains 7/2.
+**Live mechanism.** [Binomial inputs](phase1_moves/BINOMIAL.md) give monotone one-letter optimizations converging to the ordinary capacity. The inactive symbol bypasses the [fixed-length winding restriction](phase1_moves/DIAGONAL.md#what-a-positive-increment-needs). Each finite primal law converts directly to ordinary codes. The [first step](phase1_moves/BINOMIAL.md#the-first-step-genuinely-mixes-lengths) needs both lengths in one square, but the [limiting rates](phase1_moves/ADVANCE.md) coincide when advances are unrestricted. The reverse supremum remains 7/2.
 
-**Next question.** Can the finite minimax approach theta by mixing lengths at each step, or does one dual law per length certify a uniform strict gap? Test the price with [complementary types](phase1_moves/TYPES.md) and G85. Keep [G84's lexicographic tests](G84.md#lexicographic-amplifications) and [joint refill](phase1_moves/REFILL.md) open. A mixed construction still requires conversion.
+**Next question.** Can rules with one or two letters of net advance approach theta as absolute lengths grow? Alternatively, can the weighted rule inequality be proved uniformly below theta for all positive advances? Test the price with [complementary types](phase1_moves/TYPES.md) and G85. Keep [G84's lexicographic tests](G84.md#lexicographic-amplifications) and [joint refill](phase1_moves/REFILL.md) open. A mixed construction still requires conversion.
 
 ## Evidence
 
@@ -217,6 +217,7 @@
 - **M100.164.** [G84](G84.md#adjudication) yields a depth-dependent efficiency loss under catalytic gain. The 21-word certificate excludes every proposed 15-vertex intermediate graph.
 - **M100.165.** [Binomial one-letter growth](phase1_moves/BINOMIAL.md) converges to ordinary capacity. The finite minimax, joint price for mixed input lengths and simultaneous ratio approximation distinguish this from a single fixed length.
 - **M100.166.** [First binomial certificate](checks/binomial.py) attains the matching upper 28/9 by a mixed square, beating the exact 40/13 componentwise optimum. The asymptotic effect is undecided.
+- **M100.167.** [First passage](phase1_moves/ADVANCE.md) converts every strict violation into a positive-advance rule at the same output length. The bounded-advance binomial limit follows for advances up to any D ≥ 2. At D = 1 the empty input forces three.
 
 ## Reproduction
 
