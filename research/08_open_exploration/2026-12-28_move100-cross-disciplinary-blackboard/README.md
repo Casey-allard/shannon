@@ -8,7 +8,7 @@
 
 **Live mechanism.** [G90](G90.md#adjudication) tested the [Domination](phase1_moves/DOMINATION.md) criterion. [Cube planes](phase1_moves/CUBE_PLANES.md) reconstructs the full problem from all coordinate planes. Even ten missing partners per axis can defeat the target rate. [Cross rank](phase1_moves/CROSS_RANK.md) improves the complementary block bound outside characteristic three. [Circulant](phase1_moves/CIRCULANT.md) rules out the translation-invariant rank-19 proposal in all fields. Both lower estimates still have asymptotic root two. [Endpoint](phase1_moves/ENDPOINT.md) corrects the older strict-product inference.
 
-**Next question.** [Overlap rank](phase1_moves/OVERLAP_RANK.md) reduces adaptation to the [Joint colors](phase1_moves/JOINT_COLORS.md) added cliques to two sufficient costs. Can fits of the complementary powers achieve both H at root at most 7/T and Hp at root one? Does this imply an ordinary code at theta rate for this fixed alphabet? Exact saturation forces commutation. Varying graphs defeat numerical-only rounding. Keep the single-valued Move 98 lift and [ordered tree](phase1_moves/ORDERED_TREE.md) available.
+**Next question.** [Helper cost](phase1_moves/HELPER_COST.md) characterizes supports with vanishing complementary cost and bounds the [augmented rank](phase1_moves/OVERLAP_RANK.md) test. Do the linear nonedge cover and actual heptagon coordinates allow extraction from large supports with simultaneous small complementary theta and rank? The unrestricted orthogonality example needs quadratically many bicliques. Test also whether efficient overlap implies such supports. Keep the single-valued Move 98 lift and [ordered tree](phase1_moves/ORDERED_TREE.md) available.
 
 ## Evidence
 
@@ -247,6 +247,7 @@
 - **M100.193.** [Joint colors](phase1_moves/JOINT_COLORS.md) B178. Chromatic number and complementary theta each obey a maximum formula at exponential scale after arbitrary clique additions of subexponential incidence load. Near-capacity codes simultaneously inject into the Move 98 quotient and every prescribed long cyclic window. Dense image at exponential scale does not imply surjectivity.
 - **M100.194.** [Overlap rank](phase1_moves/OVERLAP_RANK.md). A dimension filtration bounds average oblique overlap in every field. Equality is exactly balanced simultaneous diagonalization. Prefix pruning bounds the cost of arbitrary extra clique constraints. A varying-graph control precludes direct exponential rounding.
 - **M100.195.** [G92 audit](G92.md#adjudication). Both arbitrary-set results survived review. The exterior comparison already follows from coloring. The external capacity ratio admits an infimum over all minimal points, including nontransitive inputs. The two-row pentagon fixed-lane ceiling is twenty.
+- **M100.196.** [Helper cost](phase1_moves/HELPER_COST.md) B179. A penalty on external graphs gives an exact induced-support formula under clone scaling and a minimax ceiling on augmented fractional rank. A composite-dimension forbidden-distance graph defeats simultaneous extraction for unrestricted graphs even with all fields. Its nonedge cover is too large for a fixed alphabet at positive rate.
 
 ## Reproduction
 
