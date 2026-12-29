@@ -133,3 +133,31 @@ $$
  ((a+2b)^2-12t)(\|g\|^2-1/49)\ge0
 $$
 since $b\le4/33$, $a\le2$ and $a+2b\ge2$. For many-to-one maps the output squared norm can increase, invalidating this last step.
+
+### Paying for changes around a walk
+
+One can allow a large discrepancy on a single edge. Work on the occurrence graph with edges for confusable labels. All statements here use $r=T$, $q=a-1$. For input coordinate $i$ keep **only edges where this input changes**, forming $E_i$. Choose unit vectors $v_i(p)$ at occurrences. Use
+$$
+ \prod_i(1+q\langle v_i(p),v_i(p')\rangle)
+$$
+as the Gram comparison above. An unchanged input costs nothing regardless of this choice since the factor never exceeds $a$. On $E_i$ we want the vectors almost opposite.
+
+One exact test uses pairwise disjoint output position sets $S_i$. Suppose on every closed walk in $E_i$ the parity of its length equals the parity of the total number of changes in $S_i$. Then signs at vertices may be chosen whose product along each edge is $(-1)^{1+d_i}$ where $d_i$ counts those output changes on that edge. Propagate signs along a spanning forest, with the walk condition checking the other edges. Use that sign times the tensor of the heptagon vectors $v_z$ above for those output symbols. The inner product is $-c^{d_i}$. The ratio to $b$ is at most $u^{-d_i}$ since
+$$
+ (1-qc^d)/b\le 1+dq(1-c)/b=1+d(1/u-1)\le u^{-d}.
+$$
+Summing the counts across changed inputs uses at most the output Hamming distance. This also handles several changes charged entirely to other edges of a walk. In particular any bipartite $E_i$ needs no position.
+
+For example take output labels on both coordinate axes in the square plus $(1,1),(2,2),(3,2)$. Inputs agree with the labels except the last, whose input is $(3,3)$. Both axes wind. The last label has just one neighbor among the others, namely $(2,2)$. Both inputs change on that edge while only one output changes. It is a bridge, so the parity test works with $S_i=\{i\}$. This illustrates the comparison and is no claim of a good code.
+
+A continuous version gives an exact feasibility test for a specified choice of winding numbers. Assign angles $0\le\delta_{ie}\le\pi$ on $e\in E_i$ so that on each edge the product over changed inputs of $(1-q\cos\delta_{ie})/b$ is at most $u^{-d_H(z,w)}$. Fix antisymmetric odd integers $k_{ie}$ on directed changed edges. If for every oriented cycle $P$ of $E_i$
+$$
+ \pi\left|\sum_{e\in P} k_{ie}\right|\le\sum_{e\in P}\delta_{ie},
+$$
+then there are angles $\phi_i$ at vertices satisfying
+$$
+ |\phi_i(p')-\phi_i(p)-\pi k_{ie}|\le\delta_{ie}.
+$$
+Indeed upper bounds on both oriented differences are a shortest path system with no negative cycle. Use a new source with zero arcs to all vertices and take distances. Conversely summing the inequalities gives the cycle condition. Planar vectors at these angles suffice by the ratio bound. The ordinary seven-cycle assignment uses three full rotations around an axis, or equivalently an angular deficit $\pi/7$ from antipodality per step.
+
+This last test cannot handle arbitrary repetitions. On a single seven-cycle with two inputs both copying its label, every odd-integer choice needs at least $\pi$ total deficit per input. Each edge allows at most $\pi/7$ individually, since its only output changes once. Equality everywhere for both would cost $u^{-2}$ per edge. Yet the paired-coordinate Gram above handles the duplication for free. Thus failure of angular allocation alone cannot witness a violation of the dual.

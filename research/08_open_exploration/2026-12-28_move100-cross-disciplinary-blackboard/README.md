@@ -8,7 +8,7 @@
 
 **Live mechanism.** [G80](G80.md#adjudication) redirects attention to proportional mixed kernels. [B168](phase1_moves/HARDENING.md) computes the exact loss when retaining coordinates. A general dual inequality for new labels at price $r<7/2$ would imply $\Theta\le r$ by the parity construction. At $T$ it holds for full label range, one-letter outputs and [one winding input](phase1_moves/HARDENING.md#one-winding-coordinate-at-theta-with-arbitrary-fibers). The endpoints are unchanged.
 
-**Next question.** Can simultaneous changes beyond the [cosine comparison](phase1_moves/HARDENING.md#matching-several-changes-including-correlated-fibers) on nonextendible partial label ranges violate the [dual inequality](phase1_moves/HARDENING.md#changing-the-labels) at $T$? A violation improves the conversion price. A proof must quantify its dependence on $r$ to yield strictness. [Joint refill](phase1_moves/REFILL.md) provides an independent test on actual codes. Keep selective erasure on 367 open. Revisit the [layered control](phase1_moves/JOINT_WINDOWS.md) with evidence linking global extension to the rate.
+**Next question.** Can simultaneous changes beyond the [cosine comparison](phase1_moves/HARDENING.md#matching-several-changes-including-correlated-fibers) on nonextendible partial label ranges violate the [dual inequality](phase1_moves/HARDENING.md#changing-the-labels) at $T$? The [profile theorem](phase1_moves/PROFILES.md) bounds input dimension at each fixed output length. A violation improves the conversion price. A proof must quantify its dependence on $r$ to yield strictness. [Joint refill](phase1_moves/REFILL.md) provides an independent test on actual codes. Keep selective erasure on 367 open. Revisit the [layered control](phase1_moves/JOINT_WINDOWS.md) with evidence linking global extension to the rate.
 
 ## Evidence
 
@@ -202,6 +202,7 @@
 - **M100.149.** [Joint refill](phase1_moves/REFILL.md) characterizes gains across copies by a common spectral point. Absence of a gain on 367 requires a full-dimensional maximizing region on every power. This does not decide selective erasure.
 - **M100.150, B168.** [G80 review](G80.md#adjudication) verifies the contact bound and mixed sandwich. [Exact conversion price](phase1_moves/HARDENING.md) prevents a balanced value alone from certifying a gain by projections. The [full-range argument](phase1_moves/HARDENING.md#a-complete-test-for-full-label-range) reduces a possible dual violation to partial ranges.
 - **M100.151.** [Weighted comparisons](phase1_moves/HARDENING.md#one-winding-coordinate-at-theta-with-arbitrary-fibers) prove the dual for one winding input at theta, and down to 3.3 with two output letters in that case. [Square check](checks/refill_square.py) excludes the 23-word mixed product. Two-by-two injective maps also pass down to 3.3.
+- **M100.152.** [Walk comparison](phase1_moves/HARDENING.md#paying-for-changes-around-a-walk) charges simultaneous changes across cycles. [Profile reduction](phase1_moves/PROFILES.md) eliminates repeated multivalued coordinates by a nonnegative factorization, making the dual a finite test for each fixed output length and algebraic price. [Moment replay](checks/profile_moments.py). No uniform output bound follows.
 
 ## Reproduction
 
