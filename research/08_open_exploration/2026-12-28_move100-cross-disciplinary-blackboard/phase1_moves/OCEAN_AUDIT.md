@@ -83,4 +83,12 @@ At rate 3.258858884 the [instrumented comparison](OCEAN.md) on Wick gave the fol
 | 4282 | -1600455934998120317567513860948292406559786 |
 | 4283 | 1906498769922250047068425394176805364477836 |
 
-The positive result is provisional pending the second arithmetic run. A negative lower estimate does not determine the sign of the true weight. Reproduce at depth 4283 by changing the two arguments of ocean_mass.py to 3.258858884 and 4283 or using 4283 and 325885888400000 with ocean_route.py.
+The independent run at the same rate gave the exact lower excess
+$$
+119672867371915279861625733116548711669722053130716/2^{192}>1.90649\cdot10^{-8}
+$$
+at depth 4,283. The numerator at 4,282 was $-100462247269866137905723879469263175568488361817817$. The wrapper used the committed evaluator with only the loop, reporting and exit condition changed to continue until positive or no longer increasing after the schedule. The 2,084 common checkpoints agreed in sign, with absolute discrepancy below $1.3\cdot10^{-27}$ by integer cross multiplication. These checks include every round from 2,247 through 4,283. Only the positive lower certificate at the specified finite depth is needed.
+
+**Conclusion.** $\Theta(C_7)>3.258858884$. This exceeds the [public Ocean figure](https://teorth.github.io/optimizationproblems/constants/9a.html) by 0.00000000049018, using 2,036 additional copies of the last route. The unrestricted upper bound remains unchanged. This computation is outside the Lean project.
+
+A negative lower estimate does not determine the sign of the true weight. Reproduce at depth 4283 by changing the two arguments of ocean_mass.py to 3.258858884 and 4283 or using 4283 and 325885888400000 with ocean_route.py.
