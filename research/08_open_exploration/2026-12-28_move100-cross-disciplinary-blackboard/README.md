@@ -8,7 +8,7 @@
 
 **Live mechanism.** [Three deletions](phase1_moves/THREE.md) isolate the gain above 367 in the actual Ocean channel. At common positions different messages must use both exclusive rotation classes and the ten alternatives from [Escape](phase1_moves/ESCAPE.md). The sum of the least of these three probabilities at each position exceeds the expected occupied length divided by 3120 at the audited rate.
 
-**Next question.** Can the 712 words from two adjacent seeds and the ten alternatives alone transmit above 367? The fractional cover jump alone cannot certify transmission. [G118](G118.md) independently challenges the route. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
+**Next question.** [Two seeds and five alternatives](phase1_moves/THREE.md#a-construction-on-707-words) already transmit above 367.0373. Can correlated choices enlarge the effective group size beyond five and beat the audited 367.5596 benchmark? [G118](G118.md) independently challenges the route. Wick scratch/phase.GYOdWJKI has necessary adjacent-pair tests 1266202 and 1286647 and marked row 1289783. Check outputs introw.out, rotrow.out and aware.out before any new run. Feasibility alone gives no rate.
 
 ## Evidence
 
@@ -334,6 +334,7 @@
 - **M100.254.** [Escape theorem](phase1_moves/ESCAPE.md) and [70,060 covers](checks/escape.py). A first nondecreasing exit needs a connected set of at least five seed indices within one block, even with changes across arbitrary products.
 - **M100.255.** [G117](G117.md#adjudication) verified the two formulations. Exact handle saturation forces all positions recoverable and no single-word replacement on every even pentagon maximum.
 - **M100.256.** [Simultaneous alternatives](phase1_moves/THREE.md) and [integer verification](checks/ocean_cover.py). Each of three deletions drops the restricted capacity from above 367.5596 to exactly 367 even with arbitrary coding.
+- **M100.257.** [707-word construction](phase1_moves/THREE.md#a-construction-on-707-words). Releasing the old fixed core realizes the G110–111 pentagon on actual alternatives. Pairing noncore sites gives a strict asymptotic gain over the seed.
 
 ## Reproduction
 

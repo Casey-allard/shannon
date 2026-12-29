@@ -34,3 +34,19 @@ For a partial family with $\sum R^{-b}>1$, normalize these weights to a probabil
 Choose at each site the least probable of the three classes under that law. The **sum of the sitewise minima** exceeds $\mathbb E b/3120$. In particular more than $\mathbb E b/1040$ sites support all three classes because each minimum is at most a third. Permitting the alternatives only at times reserved for one family of rotations loses the gain. This concerns different messages at a common site. It does not require a particular time order within a message.
 
 The fractional jump already occurs on 712 words $X_0\cup X_1\cup J$. Whether these alone transmit above 367 remains a separate construction question. The proof uses specific heptagon lists and implies no stronger universal upper bound or analogous deletion pattern on the calibration graphs.
+
+## A construction on 707 words
+
+Yes. The [G110 pentagon](../G110.md) and [G111 common core](../G111.md) work together once we release the fixed 322-word core. Use the actual intersection $S=X_0\cap X_1$ of size 32. Pick the smaller endpoint of each of the five conflict edges in $J$ to form $K=\{6110,12277,13158,13358,13677\}$. Let $A,B$ be the words touching $K$ in $X_0,X_1$ respectively. Order the groups as
+$$
+ K,\quad A,\quad X_1\setminus(S\cup B),\quad X_0\setminus(S\cup A),\quad B.
+$$
+Each group is separated internally and from $S$. Nonconsecutive groups are separated, including $A$ from $B$. Use all ordered pairs of words in rectangles $(0,3),(1,0),(2,2),(3,4),(4,1)$. For any two rectangles with consecutive first indices, the second indices differ by two modulo five. The checker also verifies the output disjointness of every rectangle pair directly.
+
+The sizes are $5,5,330,330,5$. Thus the noncore pair count is
+$$
+5\cdot330+5^2+330^2+330\cdot5+5^2=335^2+25.
+$$
+Use $X_0$ for pairs with either entry in $S$, giving $367^2+25=134714$ messages in total. For an arbitrary number of blocks choose the core positions freely, put any core words there, and pair the remaining sites in order. Distinct choices of core positions separate automatically. With $r$ remaining sites the count there is $112250^{\lfloor r/2\rfloor}335^{r\bmod 2}$, at least $335/\sqrt{112250}$ times $(\sqrt{112250})^r$. The binomial theorem therefore gives capacity at least $32+\sqrt{112250}>367.0373$ on 707 words. Removing any of the three marked classes gives at most 367 by the previous certificates. This proves sufficiency for some gain, well below the audited Ocean rate.
+
+More generally with core size $s$, seed size $m$, and group sizes $k,k,m-s-k,m-s-k,k$ satisfying the same separations, the rate is at least $s+\sqrt{(m-s)^2+k^2}$. With $s=32,m=367$, beating the audited benchmark requires $k\ge20$ in this formula. The five disjoint edges cap a separated subset of $J$ at five. A larger construction needs to change the groups or the decoding rule.

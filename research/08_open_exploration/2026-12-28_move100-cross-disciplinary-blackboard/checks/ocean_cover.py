@@ -149,3 +149,28 @@ for s in (X[0], X[1], J):
 assert max(loads) == 2 and sum(loads) == 2 * 372 * 32
 assert 40 * (2937 * 10**45) ** 3120 < (8 * 3258858884**5) ** 3120
 print("PASS fractional price 372, three deletions 367, frequency 1/3120")
+
+
+# Select one end of each conflict edge. Verify the five rectangles directly.
+def outputs(words):
+    result = set().union(*map(box, words))
+    assert len(result) == 32 * len(words)
+    return result
+
+
+K = {x for x in J if all(x <= y or box(x).isdisjoint(box(y)) for y in J)}
+common = X[0] & X[1]
+left, right = [{x for x in s if not box(x).isdisjoint(outputs(K))} for s in X[:2]]
+groups = [K, left, X[1] - common - right, X[0] - common - left, right]
+assert len(common) == 32 and list(map(len, groups)) == [5, 5, 330, 330, 5]
+cells = list(map(outputs, groups))
+assert all(outputs(common).isdisjoint(c) for c in cells)
+rectangles = [(i, (2 * i + 3) % 5) for i in range(5)]
+for i, j in rectangles:
+    for k, l in rectangles:
+        if i != k:
+            assert cells[i].isdisjoint(cells[k]) or cells[j].isdisjoint(cells[l])
+pairs = sum(len(groups[i]) * len(groups[j]) for i, j in rectangles)
+assert pairs == 335**2 + 25 == 112250
+assert 2 * 32 * 335 + 32**2 + pairs == 134714
+print("PASS two adjacent seeds and", sorted(K), "give", pairs, "noncore pairs")
