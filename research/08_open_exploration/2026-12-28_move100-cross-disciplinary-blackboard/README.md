@@ -8,7 +8,7 @@
 
 **Live mechanism.** [Capacity ratios](phase1_moves/RATIOS.md) determine the cost of supplying a fraction of matched pairs. The [external conversion](phase1_moves/RATIOS.md#the-required-endpoint) requires controlling the first increment. Log concavity only controls those beyond the finite independence deficit.
 
-**Next question.** Can one pass from the one-shot diagonal inequality to the first capacity increment by exploiting the external letters across repetitions? G87 challenges the conversion. Keep [one or two advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) open independently.
+**Next question.** Can one pass from the one-shot diagonal inequality to the first capacity increment by exploiting the external letters across repetitions? [Common factors](phase1_moves/COMMON_FACTOR.md) instead test the largest complement value among minimizing points. Can correlated codes retain the full price when a group of coordinates is strengthened to disjunctive adjacency? G87 challenges the conversion. Keep [one or two advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) open independently.
 
 ## Evidence
 
@@ -225,6 +225,7 @@
 - **M100.172.** [Wire games](phase1_moves/WIRE_GAMES.md) translate guessing functions into clique losses. Each edge-disjoint cycle costs at least a factor four for unrestricted subsets of wired messages.
 - **M100.173.** [G86 adjudication](G86.md#adjudication) gives uniform convergence to the inverse price for complements after powering. The proposed Fourier pivot still requires a global estimate beyond stationarity.
 - **M100.174.** [Capacity ratios](phase1_moves/RATIOS.md) have explicit limiting witnesses. Supplying any fixed fraction short of all matched pairs leaves the universal exponential obstruction intact. For the external code, a gain at the first increment would persist for every width despite vanishing bulk increments.
+- **M100.175.** [Common factors](phase1_moves/COMMON_FACTOR.md) give a monotone finite optimization for any two graphs. The strengthened heptagon code tests the largest complement value on the minimizing face. One ordinary letter per strengthened letter loses strictly.
 
 ## Reproduction
 
