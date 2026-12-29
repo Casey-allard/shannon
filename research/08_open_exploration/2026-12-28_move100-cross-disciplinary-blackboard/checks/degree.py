@@ -146,3 +146,15 @@ entropy = (
 assert sum(entropy**j / factorial(j) for j in range(14)) > F("2.185")
 assert 1 + s0 * t > F("2.18363") * F(".6947")
 print("PASS pure path obstruction")
+
+# Worst prediction cost over the narrowed rectangle.
+assert 2 * t1 < a0 < a1 < b0 / u1 < b1 / u0 < 1
+jmin = F(".21514")
+cost = (
+    (1 - imax - jmin) * log_lower(1 / a1)
+    + imax * log_lower(u0 / b1)
+    + jmin * log_lower(1 / (2 * t1))
+)
+assert cost > F(".347") and cost + jmin * log_lower(F(2)) > F(".496")
+assert sum(F(".694") ** k / factorial(k) for k in range(8)) > 2
+print("PASS conditional mask entropy and list cutoff")
