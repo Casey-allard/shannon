@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) and [G68](G68.md#audit) returned. [G69](G69.md) interrupted and [G70](G70.md) returned with a conditional proposal. [G71](G71.md), [G72](G72.md) and [G73](G73.md) returned. [G74](G74.md) and [G75](G75.md) returned. No live assignments. [Fresh-window handoff](../../../docs/FRESH_START.md).
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) and [G68](G68.md#audit) returned. [G69](G69.md) interrupted and [G70](G70.md) returned with a conditional proposal. [G71](G71.md), [G72](G72.md) and [G73](G73.md) returned. [G74](G74.md) and [G75](G75.md) returned. [G76](G76.md) returned. [G77](G77.md) pending, agy PID 65528, temporary directory basename `tmp.AXA9SGVxRJ`, output `a77`. Verify END77T. [Fresh-window handoff](../../../docs/FRESH_START.md).
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Independent council](phase3_audit/RESET.md). S4 retains the B131 signed encoder and allows partial fibers. S1 independently tests simultaneous selective erasure. [B157](phase3_audit/OBSERVATION.md) separates Shannon information from fifth moments on shuffled trees. [Partial mixing](phase1_moves/POOL_MIX.md) defeats repair even changing a random fixed fraction of a single prescribed pool. [G74](G74.md#review) reduces one possible deterministic obstruction to a seven-letter graph. Neither endpoint moved.
+**Live mechanism.** [Local flexibility](phase1_moves/FLEXIBLE.md) and [B160](phase1_moves/LINEAR_REPAIR.md) apply on a selected B131 sequence with unchanged sparse rows. No repair from sublinearly many additive measurements of individual physical triples plus global quadratics. This permits arbitrary postprocessing. Extensive Fourier characters decay exponentially. [Selective erasure](phase3_audit/RESET.md) remains the independent S1 challenge. Neither endpoint moved.
 
-**Next question.** Can some [B131](phase1_moves/POOLS.md) sequence be repaired on all physical inputs by appending o(m) letters? Equivalently color its physical conflict graph with exp(o(m)) colors. Success proves equality. Uniform exponential loss redirects work to changing the encoder. Failure for whole fibers alone is insufficient. Keep the sparse basis fixed. The [mask estimate](phase1_moves/MASK.md) controls squared input mass for most cuts. Can one replace uniform fresh row images in the moment proof with a bound on the signed error for those cuts? The pentagon requires using more than small mass alone.
+**Next question.** Can some [B131](phase1_moves/POOLS.md) sequence be repaired on all physical inputs by appending o(m) letters? Equivalently color its physical conflict graph with exp(o(m)) colors. Success proves equality. Uniform exponential loss redirects construction. On the selected sequence test whether an actual independent set can meet [the spectral inequality for every affine subspace](phase1_moves/LINEAR_REPAIR.md#what-arbitrary-independent-sets-would-have-to-do). By [G76](G76.md#a-stronger-rank-requirement-from-b160) negative frequencies above each exponentially small threshold must span linear dimension. Test whether the original product admits this at arbitrarily small support fractions. Failure of one class of measurements does not imply a chromatic bound.
 
 ## Evidence
 
@@ -186,7 +186,23 @@
 - **M100.135.** [G74 matching and corrected transfer](G74.md#review) · [G75 audit](G75.md#review). The seven-letter test needs a strict value beyond ordinary theta. Reviewed the physical moment proof and clarified its assumptions.
 - **M100.136, B159.** [Squared mass on random coordinate sets](phase1_moves/MASK.md) · [physical consequence](phase1_moves/POOL_MIX.md). Written proof with independent Codex review of interpolation and softening. Any prescribed linear pool can supply the random combinations. A fixed positive fraction of its rows is chosen uniformly to change. This still leaves deterministic sparse encoders open.
 
+- **M100.137.** [Tree recursion and character cancellation](phase1_moves/FLEXIBLE.md) · [exact arithmetic](checks/flexible.cpp) · [local checks](checks/flexible.py). On selected unmodified maps, every physical character involving a fixed positive fraction of boards has exponentially small off-zero transform. Written proof with independent Codex audit of tree transfer and recurrence.
+- **M100.138, B160.** [Closure, packing and nonlinear checks](phase1_moves/LINEAR_REPAIR.md). On the same sequence any sublinear list of sums over individual boards plus global quadratics admits a collision. Arbitrary sublinear linear checks retain subexponential weighted mass. Independent Codex audit of closure and switch geometry. Uses external matroidal Hall and Keevash additive basis results as stated.
+
+- **M100.139.** [G76](G76.md#adjudication). Shifted pentagon counterexample to the unperturbed mask inference. Single letters defeat the proposed unsigned test. Combining the signed test with B160 forces linear rank even after excluding extensive frequencies at a suitable threshold.
+
 ## Reproduction
+
+For M100.137–138 run from this directory with the project settings. The last minimum numerator is 99998267960963 at scale 10^14. These finite checks do not verify the asymptotic argument.
+
+```bash
+set -eu
+dir=$(mktemp -d)
+trap 'rm -f "$dir/flexible"; rmdir "$dir"' EXIT
+python3 -B -W error checks/flexible.py
+clang++ -std=c++17 -O3 checks/flexible.cpp -o "$dir/flexible"
+"$dir/flexible"
+```
 
 From this directory run `python3 -B -W error checks/stopped_prefix.py` for B157. The examples check the finite reduction. The asymptotic proof is written.
 
