@@ -21,6 +21,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | Cycle24A `d = 700` local update (500M+ side pairs) | `3.258840754748926697…` | `computer-assisted (exact)` | [`meshulam-scaling-and-c24a-d700`](../research/08_open_exploration/2026-12-19_meshulam-scaling-and-c24a-d700/) |
 | External row-dependent `d = 700` | `3.258840854198368...` | Historical Python replay and exact root interval | [December 17 record](../research/08_open_exploration/2026-12-18_founding_lab/checks/external_record/README.md) |
 | Champagne sixty-round partial code | `3.2588576710968` | external, exact replay | [Move 100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/EXTERNAL.md) |
+| Champagne with 20 additional rounds | `3.2588576710969` | exact integer extension | [Move 100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/EXTERNAL.md) |
 | Lovász theta upper bound $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$ | `3.3176672073940954` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
 | Complement Lovász bound $\vartheta(\overline{C_7}) = 1 + \sec(\pi/7)$ | `2.109916264174742...` | `proved (Lean)` | [`ShannonC7/LovaszC7.lean`](../ShannonC7/LovaszC7.lean) |
 

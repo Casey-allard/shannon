@@ -138,7 +138,7 @@ def tree(node, leaves, previous, yz):
     return k+j, weights, relation
 
 
-def evaluate(data, numerator):
+def evaluate(data, numerator, extra=0):
     z = U * 10**65 // numerator**5
     base = {a:geometry(c) for a,c in data['seed'].items()}
     coeff = public(data, z, base)
@@ -177,6 +177,10 @@ def evaluate(data, numerator):
             depth += 1
     patterns, roots = data['inner']
     assert depth == 60 and all(set(p)-{'*'} for p in patterns)
+    forests = data["later"][-1][1]
+    for _ in range(extra):
+        previous = [process(t, tests, rows) for t,(rows,tests)
+                    in zip(forests,coeff,strict=True)]
     final = process(roots, combinations(patterns,2), [(p,[U,0]) for p in patterns])
     return final[0]-U
 
@@ -188,3 +192,6 @@ if __name__ == '__main__':
     print('PASS 60 rounds, lower margin in units 2^-224:', margin)
     assert evaluate(data, 32588576710969) < 0
     print('PASS adjacent threshold fails this lower certificate')
+    extended = evaluate(data, 32588576710969, extra=20)
+    assert extended * 10**16 > 970*U
+    print('PASS 80 rounds, lower margin in units 2^-224:', extended)
