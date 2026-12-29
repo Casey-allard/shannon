@@ -2,6 +2,7 @@
 
 import json
 import sys
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
@@ -174,3 +175,42 @@ pairs = sum(len(groups[i]) * len(groups[j]) for i, j in rectangles)
 assert pairs == 335**2 + 25 == 112250
 assert 2 * 32 * 335 + 32**2 + pairs == 134714
 print("PASS two adjacent seeds and", sorted(K), "give", pairs, "noncore pairs")
+
+# Search all possible neutral letters, including those touching multiple words.
+outputs_by_word = {x: box(x) for x in X[0] | X[1]}
+lookup = [{j: x for x in s for j in outputs_by_word[x]} for s in X[:2]]
+possible = set()
+for x in range(7**5):
+    z = box(x)
+    a, b = [{table[j] for j in z if j in table} for table in lookup]
+    if all(outputs_by_word[p].isdisjoint(outputs_by_word[q]) for p in a for q in b):
+        possible.add(x)
+assert possible == J
+
+# Labels 1 and 4 are markers. Their own backgrounds are 3 and 2.
+signs = [1, 4]
+background = [3, 2]
+for i in range(2):
+    assert cells[signs[i]].isdisjoint(cells[background[i]])
+    assert cells[0].isdisjoint(cells[background[i]])
+    for j in range(2):
+        assert cells[signs[i]].isdisjoint(cells[background[1 - j]]) or cells[
+            background[i]
+        ].isdisjoint(cells[signs[j]])
+
+
+def mass(k, n, r):
+    h = Fraction(335 - k) / r
+    z = Fraction(k) / r
+    return 2 * n * z * h ** (n - 1) + sum(
+        (j - 1) * z * z * h ** (j - 2) for j in range(2, n + 1)
+    )
+
+
+r = Fraction(335452343, 10**6)
+assert mass(5, 112, r) > 1
+for k, n in [(5, 108), (6, 93), (7, 81)]:
+    t = Fraction(3258858884, 10**9) ** 5 - 32
+    assert (mass(k, n, t) > 1) == (k == 7)
+    assert mass(k, n - 1, t) < mass(k, n, t) > mass(k, n + 1, t)
+print("PASS exact variable-length rate above", 32 + r, "and full neutral set")
