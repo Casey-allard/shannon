@@ -57,3 +57,15 @@ First the proof above succeeds with probability bounded below. We need only fixe
 Now $Y=\log(N/\alpha_{\rm phys})$ changes by at most $j\log7$ on replacing any $j$ output rows. Keep the largest fiber of the old values on those rows in an old independent set. Every distinction survives on unchanged positions. Reverse roles for the other inequality. Reveal the at most $5m$ permutation images and $5m$ signs one at a time. Conditional completions for two possible next images couple by a transposition changing at most two rows, and a sign changes one. Thus the conditional expectation martingale has increments bounded by $2\log7$. Azuma gives exponentially small tails on either side at every fixed linear deviation. Since $Y\ge\kappa m$ with probability bounded below, eventually $\mathbb EY\ge\kappa m/2$. Take $a=\kappa/4$.
 
 Consequently even conditioning on an event of probability $e^{-o(m)}$, searching a subexponential list of such samples, or changing $o(m)$ output rows adaptively cannot typically restore equality. An adversarial choice among exponentially rare maps remains possible.
+
+## Consequence for unrestricted codes
+
+Fix any encoder $F$ satisfying the exponential conclusion with exponent $a$, and write a word as $(x,y,z)$ on $3m,k,j$ positions respectively. For an arbitrary separated code $C$ in these coordinates and every syndrome $b$,
+$$
+|{(x,y,z)in C:y-F(x)=b}|le (7/2)^j7^{3m}e^{-am}.
+$$
+Indeed choose a uniform translate of the binary cube on the last $j$ positions. Among retained words of one syndrome, all distinctions must survive in the first two blocks. Translation by $b$ preserves separation in the output. The surviving inputs thus form an independent set, and expected retention is $(2/7)^j$.
+
+Since $7^{3m}=T^{3m+k+O(1)}$, if $j=O(m)$ and $|C|=T^{3m+k+j}e^{-o(m)}$, the syndrome of a uniform codeword has min-entropy at least
+$$am-jlog(7/(2T))-o(m)$$
+in nats. The estimate holds for every ordering of the coordinates and every coordinatewise cycle symmetry, even chosen after seeing $C$. It permits an arbitrary nonlinear encoder on the code side. In particular, at $j=o(m)$ no subexponential menu of corrections with subexponential image can work. A linear correction of rank $o(m)$ is included even if it changes every row. The same holds for a correction within $o(m)$ output positions of such a menu per word, by the subexponential volume of each Hamming ball. This is a necessary dispersion condition. No general upper estimate on syndrome entropy follows.

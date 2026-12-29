@@ -193,6 +193,7 @@
 - **M100.140, B161.** [Polarization](phase1_moves/POLARIZATION.md). Pinned Fourier decay preserves high analytic rank on selected directions. This excludes bounded lists of quartics alongside sublinear quadratics. [G77](G77.md#adjudication) reviewed B160.
 - **M100.141, B162.** [Closed-set interpolation](phase1_moves/INTERPOLATION.md). Consistent local zero patches and triangular inversion give exponential loss for arbitrary physical independent sets by two characteristic-seven arguments. Concentration extends this to all but exponentially rare B131 samples. A deliberately exceptional map or another construction is required.
 - **M100.142, B163.** [Erasure neighborhoods](phase1_moves/STARS.md). Every power of the public 367 witness rules out a saving on up to four sources. Exact local distributions fail to certify global cost, and the first column excludes a common orthogonal certificate at 3.317. [Integer check](checks/erasure_stars.py).
+- **M100.143.** [Syndrome dispersion](phase1_moves/INTERPOLATION.md#consequence-for-unrestricted-codes) is necessary for any near-theta code in every coordinate ordering against the obstructed maps. Even a low-rank correction touching every output row cannot suffice.
 
 ## Reproduction
 
