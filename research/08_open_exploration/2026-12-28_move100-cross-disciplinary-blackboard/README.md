@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) and [twenty further rounds](phase1_moves/EXTERNAL.md#extending-the-final-forest) establish **3.2588576710969** as a strict lower bound. The construction is due to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Six outer clues](phase1_moves/DIAMOND.md) · [Playable cube](checks/diamond.html) · [G98 coupled target](G98.md#adjudication). Exact wave readings recover membership at every length. [Full trees](phase1_moves/PHASE_TREES.md#closing-the-exception-without-deciding-its-existence) cannot beat 3.2584. Partial internal rules remain separate.
+**Live mechanism.** [Stripe classification](phase1_moves/STRIPE.md) · [Diamond](phase1_moves/DIAMOND.md) · [Playable cube](checks/diamond.html). The 160 target has only four multiplicity patterns up to symmetry and needs at least 153 distinct outputs. [G98](G98.md#adjudication) adds three simultaneous odd-cycle tests.
 
-**Next question.** Can 160 occurrences coexist on two input and three output notes? This would give 160/49. Combine the missing cube clue across translated tens with the three simultaneous odd-cycle requirements. Keep [damped waves](phase1_moves/WAVES.md) open for arbitrary lengths.
+**Next question.** Can the required matchings coexist in the output cubes? A valid 160-occurrence assignment gives 160/49. Keep [damped waves](phase1_moves/WAVES.md) open for arbitrary lengths.
 
 ## Evidence
 
@@ -271,6 +271,8 @@
 - **M100.208.** [Larger hull](phase1_moves/PHASE_TREES.md#closing-the-exception-without-deciding-its-existence). All 40 support tests pass at 3.2584, even with hypothetical 73/33 nodes. Full ternary phase trees are below the audited rate.
 - **M100.209.** [Diagonal cube](phase1_moves/DIAMOND.md). Six binary windows recover the seventh. Five exact wave readings determine the full line and the positive conjugate decides membership. Fixed tolerance fails. [Interactive instrument](checks/diamond.html).
 - **M100.210.** [G98 review](G98.md#adjudication). At 160 each input difference mask needs at least 112 vertices in nonbipartite components. The six neighboring label sets force the seventh. Multiplicities alone allow 161.
+
+- **M100.211.** [Stripe](phase1_moves/STRIPE.md). Two solvers force a single neighboring pair of rows with four copies per input, three elsewhere, minus one copy. Directed exchanges on the tight tens leave at most seven repeated outputs. Feasibility remains open.
 
 ## Reproduction
 
