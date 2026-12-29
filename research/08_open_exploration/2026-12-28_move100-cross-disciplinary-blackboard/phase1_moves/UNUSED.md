@@ -36,3 +36,27 @@ Run [unused.py](../checks/unused.py) with the [audit input](OCEAN_AUDIT.md#repro
 python3 -B checks/unused.py "$OCEAN/pairpass3/strongest.json"
 ~~~
 It checks all 128 membership masks by disjoint edge enumeration and verifies the nine- and ten-message families directly. The general identity uses no heptagon-specific assumption on the suffix graph. The numerical checks refer only to the stated heptagon examples.
+
+## Reorienting six rows at once
+
+Drop the five fixed sets. Take independent suffix sets $A,B,C$ for the three row pairs $(1,2),(3,4),(5,6)$ and an independent set $Z$ for row zero. Within each pair we may send each listed suffix on either row. Form a layered directed graph
+$$
+ Z\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow Z
+$$
+with arcs for confusability, including equality. Vertices are separate copies in each layer. Let $k$ be the least number of internal vertices hitting all full paths. The two ends need not be the same suffix. Then
+$$
+ \alpha(C_7\boxtimes H)=\max_{A,B,C,Z}
+ (|A|+|B|+|C|+|Z|-k).
+$$
+
+Indeed contact with row zero forces a suffix in the first pair to the right. Every internal arc propagates this implication. Contact with row zero from the final pair requires the left row. After deleting a minimum cut, assign every reachable internal vertex right and the others left. Every possible interference across pairs has been excluded. Conversely any code gives three adjacent unions and the zero row with no full path. One may require inclusion-maximal $A,B,C$ since extra vertices can always be deleted at unit cost. This reasoning does not require maximal $Z$.
+
+For fixed internal sets and no deletions, exclude a candidate $z$ if a path runs from it to itself. Join two remaining candidates for physical conflict or a path in either direction. The independence number of this graph gives the exact best size of row zero, with **all** orientations free. This allows an entire chain of changes after a single decision.
+
+In the [Ocean seed](OCEAN_AUDIT.md) take the three actual paired unions. Rotating the choice of row zero leaves 146, 127, 116, 124, 145, 175 and 171 candidates respectively. Each graph has a clique cover of size equal to the retained row, so no increase is possible by reorienting the six rows alone. This is distinct from the earlier 733 covers. Here the pairs are fixed but their individual rows may change. The [checker](../checks/reorient.py) verifies covers and compares propagation with exhaustive assignment for all 4,096 patterns with two occurrences per internal layer. Run it with the same input as unused.py.
+
+For $H=C_7^n$ and $a=\alpha(H)$ the normalized excess above three is the maximum of
+$$
+ (|Z|-k-(a-|A|)-(a-|B|)-(a-|C|))/a .
+$$
+The geometric mean of three plus these successive excesses tends to capacity by telescoping. A single ratio need not be below Lovász theta. A global argument must control the accumulated gain, including deletions and the choice of the three internal sets.
