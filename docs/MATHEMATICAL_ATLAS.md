@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
 **Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **173 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **175 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (4 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -207,7 +207,7 @@ Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **
 ## Mandatory Calibration Quartet (`scripts/calibration_suite.py`)
 
 Every new upper bound or structural claim MUST pass all four controls before consuming compute:
-1. **`W32.3` Complement-Sacrifice Window:** Any multiplicative $\phi$ with $\phi(C_5)=\sqrt{5}$ and $\phi(C_7)<\vartheta(C_7)$ must satisfy $\phi(\overline{C_7}) \in (2.109916264, \sqrt{5}]$.
+1. **`W32.3` Complement-Sacrifice Window:** Any multiplicative $\phi$ with $\phi(C_5)=\sqrt{5}$ and $\phi(C_7)<\vartheta(C_7)$ must satisfy $\phi(\overline{C_7}) \in (2.109916264, \sqrt{5}]$. The [product endpoint](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/ENDPOINT.md) remains closed in the necessary interval.
 2. **`C_5` Non-Overkill (`G1`):** Must not push $C_5^{\boxtimes 2m}$ below $5^m$, including the nonlinear keyed-flat $C_5^{\boxtimes 4}$ code ($M=25$).
 3. **Ghost & Null Separation (`G0`, `A38-3`):** Must separate exact zero-conflict codes from positive-conflict flat random ghosts and size-matched random-MIS nulls.
 4. **Positive Control ($G_{27}$):** Haemers $\mathrm{SRG}(27,10,1,5)$ obeys $\Theta(G_{27}) \le 7 < 9 = \vartheta(G_{27})$; an engine should be capable of detecting a known strict gap.
