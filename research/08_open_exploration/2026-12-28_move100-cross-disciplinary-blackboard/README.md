@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. [G62](G62.md#review-and-strengthened-control) returned. [G63](G63.md#audit) returned. [G64](G64.md#audit) returned. [G65](G65.md#audit) and [G66](G66.md#audit) returned. [G67](G67.md#audit) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B145–146](phase1_moves/CANCELLATION.md). A two-board lift retains the .6 exceptional point despite line escape. On selected actual maps, almost all off-diagonal weight has a linear number of occupied triples with zero output in both pools.
+**Live mechanism.** S4. [B147](phase1_moves/ROOT_LAW.md) fixes the weighted joint law at a board. [B148](phase1_moves/MATCHED.md) matches the entire one-pool marginal. [B149](phase1_moves/RESTORE.md) proves the normalized two-pool extension loses Fourier positivity. The general pointwise question remains open.
 
-**Next question.** At frequencies in the pool span the hidden inputs make no phase contribution. Use the other pool to test whether conditioning on those cancellations changes the projected output law enough to exclude the [B145](phase1_moves/CANCELLATION.md) deficit. Keep direct quotient codes and S1 independent.
+**Next question.** Can a different signed triple factor agree with the positive factor on allowed outputs, retain the plateau on the row span and avoid the [B149](phase1_moves/RESTORE.md) gain from isolated second-pool labels? Test the freedom away from the span. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -163,6 +163,11 @@
 
 - **M100.120, B145.** [Two-board lift](phase1_moves/CANCELLATION.md) · [checks](checks/cancellation.py). A single-board Fourier dual forces vertical support. Complementary zeros evade that rigidity on two boards.
 - **M100.121, B146.** [Extensive cancellation](phase1_moves/CANCELLATION.md#block-consequence). Lifts with empty inputs over zero output on preassigned bounded blocks miss essentially all the real off-diagonal mass.
+
+- **M100.122, B147.** [Joint law](phase1_moves/ROOT_LAW.md) · [checks](checks/root_law.py). The activity in the second pool rises from .5038241 to .5042150 given cancellation in the first. Sample disjoint pairs of stars before the Fourier bound.
+- **M100.123, B148.** [Matched plateau](phase1_moves/MATCHED.md). The exact one-pool triple law and extensive cancellation still permit a .6 point in a replacement core.
+
+- **M100.124, B149.** [Restoring pool two](phase1_moves/RESTORE.md) · [checks](checks/root_law.py). Independent translations expose exponential amplification of the negative term in the matched ansatz.
 
 ## Reproduction
 
