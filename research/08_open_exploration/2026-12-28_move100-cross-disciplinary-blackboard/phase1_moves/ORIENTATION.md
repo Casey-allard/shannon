@@ -2,7 +2,7 @@
 
 [Physical moment proof](PHYSICAL.md) · [B131](POOLS.md) · [Port forms](FEED.md)
 
-**Written theorem.** Fix any B131 sequence. For each $m$ let $C$ denote its entire linear suffix map from $3m$ physical letters to $k$ outputs. For uniform $R\in GL(k,7)$ there is a constant $c>0$ such that
+**Written theorem.** Fix any sequence satisfying the B131 wiring, growing girth and $Z=e^{o(m)}$. For each $m$ let $C$ denote its entire linear suffix map from $3m$ physical letters to $k$ outputs. There is a constant $c>0$ such that for uniform $R\in GL(k,7)$
 $$
  \Pr\{\alpha(\text{physical conflict graph of }RC)>343^m e^{-cm}\}\le e^{-cm}
 $$
@@ -24,7 +24,7 @@ Take independent rows $A$ spanning $C$, so $C=DA$ with $D$ injective. Split phys
 $$
  f(x)=T^k L^{\otimes3m}(x)/B^{3m},\qquad B=7/T.
 $$
-Let $F$ be its marginal on $d$. Since $B^{3m}=T^{\rho m}$, the origin and the B131 mass $Z$ bound $F(0)$ below and above by $T^{k-\rho m}$ and $T^{k-\rho m}Z$ respectively. Thus $F(0)=e^{o(m)}$. Only this upper estimate on the zero fiber and the rank surplus are needed.
+In the split coordinates every normalized transform slice is nonnegative since the linear change of basis just permutes the entries of $W^{\otimes3m}$. Let $F$ be its marginal on $d$. Since $B^{3m}=T^{\rho m}$, the origin and the B131 mass $Z$ bound $F(0)$ below and above by $T^{k-\rho m}$ and $T^{k-\rho m}Z$ respectively. Thus $F(0)=e^{o(m)}$. Only this upper estimate on the zero fiber and the rank surplus are needed.
 
 For $u(a)=W^{\otimes3m}(A^\top a)$ we have $u=\widehat F/T^k\ge0$. Hence
 $$
@@ -35,7 +35,7 @@ By injectivity, frequencies of physical weight below $\delta m$ number at most $
 
 ## Applying the moment proof
 
-This marginal need not decay pointwise with observed weight. Delete $d=0$ and every fiber with $F(d)>e^{-am/2}$. Their total mass divided by $T^k$ is at most $F(0)/T^k+e^{-am/2}$ by the square estimate. This symmetric cut replaces the small ball. The uncut $D_2$ is at most $e^{-am}$ since $T\sum L^2/7<1$. The truncated $D'_v$ gains the additional factor $e^{-(v-2)am/2}$ for $v\ge2$. Choose the fixed even order in the slice proof large enough that $\log343/(q-2)<\min(a/4,\rho\log T/2)$ as well. Then the discarded fraction times $Y_{q-1}/Y_q$ is exponentially small.
+This marginal need not decay pointwise with observed weight. Delete $d=0$ and every fiber with $F(d)>e^{-am/2}$. Their total mass divided by $T^k$ is at most $F(0)/T^k+e^{-am/2}$ by the square estimate. This symmetric cut replaces the small ball. The uncut $D_2$ is at most $e^{-am}$ since $T\sum L^2/7<1$. The truncated $D'_v$ gains the additional factor $e^{-(v-2)am/2}$ for $v\ge2$. Use $d_*=a/3$ in B137. Choose the fixed even order in the slice proof large enough that $\log343/(q-2)<\min(a/4,\rho\log T/2)$ as well. Then the discarded fraction times $Y_{q-1}/Y_q$ is exponentially small.
 
 For clarity, the following are all uses of observed geometry in the remaining [B137 argument](CORE.md).
 
