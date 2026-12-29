@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Consecutive lengths](phase1_moves/WINDOW_PRICES.md) give an exact common minimizer for bounded advances and a necessary one-letter ratio for two-letter saturation. [G85](G85.md#adjudication) identifies the least additive partition price and its normalized extension. The universal one-step induction fails on the complement.
+**Live mechanism.** The [regularized price](phase1_moves/PRICE_CURVE.md) removes all mixed input lengths at the capacity endpoint. For the complement, every excess over the diagonal below theta converts by cyclic shifts to an ordinary mixed code. The [one-step induction](G85.md#adjudication) fails.
 
-**Next question.** Can the normalized extension be controlled below theta without assuming a capacity bound? Track its value on the complement and relate it to [complementary types](phase1_moves/TYPES.md). In parallel test whether [one or two positive advances](phase1_moves/ADVANCE.md) can approach theta. Keep [joint refill](phase1_moves/REFILL.md) open.
+**Next question.** Can the complementary letters themselves be eliminated, exploiting correlations in the residual lists beyond [single replacements and parallel delay](phase1_moves/TRANSFER.md)? Challenge this with G86. In parallel test whether [one or two advances](phase1_moves/WINDOW_PRICES.md) can approach theta. Keep [joint refill](phase1_moves/REFILL.md) open.
 
 ## Evidence
 
@@ -220,6 +220,7 @@
 - **M100.167.** [First passage](phase1_moves/ADVANCE.md) converts every strict violation into a positive-advance rule at the same output length. The bounded-advance binomial limit follows for advances up to any D ≥ 2. At D = 1 the empty input forces three.
 - **M100.168.** [Window prices](phase1_moves/WINDOW_PRICES.md) recover all advances from consecutive input lengths. Two-letter saturation forces a limiting single increment above 3.03432952. No finite positive rule attains theta.
 - **M100.169.** [G85 adjudication](G85.md#adjudication) gives the exact exponential price transition and least scaling extension. The diagonal on the complement defeats the unnormalized induction.
+- **M100.170.** [Price curve](phase1_moves/PRICE_CURVE.md) gives the lower convex boundary up to its leftmost minimum. [Cyclic shifts](phase1_moves/PRICE_CURVE.md#finite-conversion-by-cyclic-shifts) give a finite mixed code from each strict diagonal excess with only polynomial loss for a fixed rule.
 
 ## Reproduction
 
