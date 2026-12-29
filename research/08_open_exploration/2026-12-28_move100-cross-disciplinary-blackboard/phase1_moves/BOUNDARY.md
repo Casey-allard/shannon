@@ -70,3 +70,24 @@ Use the [same preselected port-zero witnesses](INTERPOLATION.md#one-local-rule-f
 At most $11^{20}|U|<m/2$ boards change, so the resulting difference is nonzero. Each board still depends only on membership bits within radius 19, with the sample fixed. The full marked set gives zero. The extra seed allowance is linear, so [triangular interpolation and the two rank arguments](INTERPOLATION.md#interpolation-at-the-missing-point) give the contradiction.
 
 **Scope.** Independent Codex review checked the upward witnesses, forest integration, connected partition, closure accounting and patch lengths. The exact arithmetic uses the rational tree certificate. This written result rules out the original expanding B131 route, including sublinear repairs or arbitrary physical selections at subexponential loss. It leaves wirings lacking the expansion radius and other encoder designs open. The pentagon controls have no such five-port recursion, and the argument supplies no graph functional for G27.
+
+## A necessary growth order without expansion
+
+There is a stronger test than just finding one sublinear set violating expansion. Keep the socket and local tree hypotheses, drop expansion, and suppose independent density $\exp(-o(m))$. There must be an ordering of **all** boards such that every prefix $U$ satisfies, uniformly,
+$$h(U)\ge \left(1+\frac{21}{704}\right)|U|-o(m).$$
+
+To see this, take $K$ tending to infinity sufficiently slowly in the local argument above. More explicitly for each fixed $K$ choose deletion rate and then a size threshold so some sample has contaminated fraction below $K^{-3}$ and exceptional fraction below $1/K$. This follows by the same expectation estimates. Also seed one board per connected component, at cost $o(m)$ since bounded components contain cycles and almost every fixed neighborhood is a tree. Slow the diagonal so the total mandatory seeds times $K$ are $o(m)$.
+
+By the [autocorrelation proof](INTERPOLATION.md#two-proofs-of-exponential-loss), there is a polynomial $P$ of degree $d=o(m)$ nonzero at zero and vanishing on every nonzero missed difference. Indeed one may choose an integer $h=o(m)$ with $h^2/(216m)>\log(2N/|I|)$ there. Slow the diagonal also so $Kd=o(m)$.
+
+Run boundary closure without a size limit. The local patch rule remains valid even for large closed sets. For **any proper** closed superset of the seeds there is a boundary row by the component seeds. The outside directed tree of an incident outside board has full message. At least one of its fixed leaves is nonzero. Otherwise peel from the leaves inward. Every nonzero ternary board has at least two ports outside $J$ by the [hard-port check](FEED.md), hence at least one away from its parent. With zero children it cannot satisfy that outward row. This would leave only zero at the root. The nonzero leaf remains unchanged by the overlap proof above. Therefore every proper closed superset gives a nonzero missed difference.
+
+If every closure after at most $11^{20}d$ extra seeds were proper, triangular interpolation would now contradict $P(0)\ne0$. Thus some $s=o(m/K)$ seeds grow to the whole graph. Order by seed and addition times, breaking ties arbitrarily. At completed steps the same connected partition bounds bad attachments by $|U|/22+o(m)$. The number of paths is at least $(21|U|/22-o(m))/32$, so the surplus estimate proves the claim. Partial steps of at most 32 boards and the initial seeds are absorbed by the uniform error.
+
+In particular a deficit below this slope by a fixed amount on even **one** prescribed positive fraction, for every set of that size, rules out near equality. The converse is open. A growth order alone neither constructs a code nor guarantees a separator.
+
+## Why passing to a cover cannot be assumed to preserve success
+
+One might try to improve expansion by lifting the wiring and carrying a successful selection along. Even a connected cyclic cover of a simple incidence graph can destroy the rate. On two physical letters take rows $x+y,2x+4y$. No nonzero ternary pair survives. A single active input fails the second row, equal signs fail the first, and opposite signs fail the second.
+
+In an $l$-sheet cyclic lift take rows $x_i+y_i,2x_i+4y_{i+1}$. For each of $\lfloor l/2\rfloor$ disjoint adjacent sheet pairs one can switch $x_i=y_{i+1}$ from zero to one with all other entries zero. Any difference of switch patterns remains ternary at input and output, since the second row gives $\pm6$ or zero and the first rows do not overlap. This gives a clique of size $2^{\lfloor l/2\rfloor}$ and hence independent density at most its reciprocal by translation averaging. The example also works for powers of seven sheets. It tests a general lifting inference only.

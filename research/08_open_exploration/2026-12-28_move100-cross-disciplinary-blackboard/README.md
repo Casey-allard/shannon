@@ -8,7 +8,7 @@
 
 **Live mechanism.** [B165 boundary closure](phase1_moves/BOUNDARY.md) rules out the original expanding B131 family for every signing and any fixed positive radius at expansion constant 1/34. [B164 thinning](phase1_moves/THINNING.md) gives local tree marginals. Rare failures are charged only on contact with a patch. [B162 interpolation](phase1_moves/INTERPOLATION.md) then gives exponential independent density loss. Neither endpoint moved.
 
-**Next question.** At theta rate, can a different construction exploit dense small subgraphs while retaining separation? Local convergence to trees still permits thinning without expansion. To escape B165 within that regime one needs a sequence of sublinear sets with more than 35/34 repeated hits per board, and a genuine high-density selection. A failure of expansion alone does not give a construction. For [selective erasure](phase3_audit/RESET.md), test global compatibility beyond [four sources and per-victim distributions](phase1_moves/STARS.md). Does the 367 witness admit any saving with one or two erased sites per selected word?
+**Next question.** At theta rate, can a different construction exploit dense small subgraphs while retaining separation? Local convergence to trees still permits thinning without expansion. To escape B165 within that regime one needs a [simultaneous growth order](phase1_moves/BOUNDARY.md#a-necessary-growth-order-without-expansion) with high repeated-hit counts on every macroscopic prefix and a genuine high-density selection. A failure of expansion alone does not give a construction. For [selective erasure](phase3_audit/RESET.md), test global compatibility beyond [four sources and per-victim distributions](phase1_moves/STARS.md). Does the 367 witness admit any saving with one or two erased sites per selected word?
 
 ## Evidence
 
@@ -196,6 +196,7 @@
 - **M100.143.** [Syndrome dispersion](phase1_moves/INTERPOLATION.md#consequence-for-unrestricted-codes) is necessary for any near-theta code in every coordinate ordering against the obstructed maps. Even a low-rank correction touching every output row cannot suffice.
 - **M100.144, B164.** [All signs under strengthened expansion](phase1_moves/THINNING.md). Greedy removal bounds dual partition ratios. Independent thinning then suppresses distant components even under a local twist. The patch restores all original rows. [G78](G78.md#adjudication) supplies a control against inferring interpolation from subspace tests alone.
 - **M100.145, B165.** [Original B131 expansion suffices](phase1_moves/BOUNDARY.md). A forest of directed failures yields disjoint small-message witnesses on connected sets. Boundary attachment has zero surplus cost, giving linear interpolation order for any fixed expansion radius. [Integer inequalities](checks/connected_failures.py).
+- **M100.146.** [Beyond expansion](phase1_moves/BOUNDARY.md#a-necessary-growth-order-without-expansion). A proper seeded closure retains a nonzero leaf. A sublinear separator therefore forces a single growth order with surplus at least 21/704 per board up to a sublinear error. A connected cyclic lift can destroy even full independence.
 
 ## Reproduction
 
