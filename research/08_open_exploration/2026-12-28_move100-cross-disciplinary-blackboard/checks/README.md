@@ -9,6 +9,9 @@ trap 'unlink "$cert"' EXIT
 curl -fsSL 'https://raw.githubusercontent.com/champagnej/c7-matching-9a/57c1bb18934af4b8b1a687f8e63d58e58edd6140/sixty/iter.json' -o "$cert"
 python3 -B -W error checks/cover.py "$cert"
 python3 -B -W error checks/sixty.py "$cert"
+python3 -B -W error checks/waves.py "$cert"
+python3 -B -W error checks/transposition.py
+python3 -B -W error checks/board_square.py
 python3 -B -W error checks/band.py "$cert"
 python3 -B -W error checks/trace_cover.py
 python3 -B -W error checks/prediction.py
@@ -112,3 +115,5 @@ On Wick run `../../../.venv/bin/python -B -W error checks/mixing.py --pairs` fro
 Run `python3 -B checks/catalyst.py` from the campaign for the [21-word result](../G82.md#a-finite-test-of-removing-one-copy). It compiles the C++17 search in a temporary directory and checks a positive control.
 
 For the first [binomial increment](../phase1_moves/BINOMIAL.md#the-first-step-genuinely-mixes-lengths), run `python3 -B checks/binomial.py` for the lower certificate and `python3 -B checks/catalyst.py` for the matching upper bound.
+
+[Seven shifts](waves.html) runs offline. [Waves](waves.py) verifies the embedded sets and patterns against the pinned input, checks all set separations and certifies the three response comparisons in [Waves](../phase1_moves/WAVES.md).
