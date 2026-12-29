@@ -8,7 +8,7 @@
 
 **Live mechanism.** The [regularized price](phase1_moves/PRICE_CURVE.md) removes all mixed input lengths at the capacity endpoint. For the complement, every excess over the diagonal below theta converts by cyclic shifts to an ordinary mixed code. The [one-step induction](G85.md#adjudication) fails.
 
-**Next question.** Can the complementary letters themselves be eliminated, exploiting correlations in the residual lists beyond [single replacements and parallel delay](phase1_moves/TRANSFER.md)? Challenge this with G86. In parallel test whether [one or two advances](phase1_moves/WINDOW_PRICES.md) can approach theta. Keep [joint refill](phase1_moves/REFILL.md) open.
+**Next question.** Can the complementary letters themselves be eliminated, exploiting correlations in the residual lists beyond [single replacements and parallel delay](phase1_moves/TRANSFER.md)? The [projection obstruction](phase1_moves/TRANSVERSAL.md) requires context-dependent small fibers or a different use of the external code. Challenge this with G86. In parallel test whether [one or two advances](phase1_moves/WINDOW_PRICES.md) can approach theta. Keep [joint refill](phase1_moves/REFILL.md) open.
 
 ## Evidence
 
@@ -221,6 +221,7 @@
 - **M100.168.** [Window prices](phase1_moves/WINDOW_PRICES.md) recover all advances from consecutive input lengths. Two-letter saturation forces a limiting single increment above 3.03432952. No finite positive rule attains theta.
 - **M100.169.** [G85 adjudication](G85.md#adjudication) gives the exact exponential price transition and least scaling extension. The diagonal on the complement defeats the unnormalized induction.
 - **M100.170.** [Price curve](phase1_moves/PRICE_CURVE.md) gives the lower convex boundary up to its leftmost minimum. [Cyclic shifts](phase1_moves/PRICE_CURVE.md#finite-conversion-by-cyclic-shifts) give a finite mixed code from each strict diagonal excess with only polynomial loss for a fixed rule.
+- **M100.171 B170.** [Independent transversals](phase1_moves/TRANSVERSAL.md) bound correlated almost affine codes and a broader class with nonuniform fibers sharply by seven to the number of rows minus one. Parallel stripping requires a different encoder.
 
 ## Reproduction
 
