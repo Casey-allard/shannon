@@ -64,3 +64,31 @@ If $M=73,L=33$ then on any axis the seven adjacent slices sum to 146 labelled wo
 | 6 | 60 |
 
 The [checker](../checks/phase_rows.py) verifies every pair and the triple $0,2,4$. To eliminate the exception via slicing would require compatibility across slices.
+
+## Closing the exception without deciding its existence
+
+**Improved theorem.** The same full trees have rate at most $t=3.2584$, even allowing the hypothetical 73/33 count pair. This is below the [audited lower bound](EXTERNAL.md). The earlier argument forced every node back into the original hull. Instead retain the excess in one new type of generator, tracking how much of it is concentrated on a neighboring pair. No classification of optimal cubes is needed.
+
+Put $U=\mathbf1/t$, let $E$ range over the seven edge indicators, and add
+$$
+ V_E=aU+bE,\qquad a=7/t^2,\quad b=12/t^3.
+$$
+Use the downward convex hull of all three types. Although $a+b>1$, these weights are linked. A child carrying the excess also puts weight $b$ on an edge, which reduces the number of active notes in part of the parent's calculation.
+
+To test membership take any nonzero nonnegative functional $w$ scaled to maximum edge sum one. Write $c=\sum w_i$, so $c\le7/2$. The required support is
+$$
+ H(c)=\max(1,c/t,ac/t+b).
+$$
+If $c<3$, the capped edge polytope with cap three is integral by the vertex argument above. Thus it suffices there to test independent triples, all at $c=3$, by nonnegativity. For $3\le c\le7/2$ the same argument with cap $c$ bounds a pure output with $k$ uniform inputs and any number of edge inputs by
+$$
+ f_k(c)=\frac{(c-3)M_k+(7-2c)L_k}{t^k}.
+$$
+Indeed the integral tests cost at most $L_k/t^k$, covered since $M_k\ge2L_k$ for the **table bounds** above. At the endpoints use continuity or the integral and half-vector tests directly. In order these functions are $1,c/t,(c+7)/t^2,ac/t+b$.
+
+By positivity and multilinearity it suffices to check generator inputs. Erase the edge inputs as before. If $i$ of the remaining $k$ inputs are of type $V$, expanding their two terms gives the upper bound
+$$
+ \sum_{j=0}^i {i\choose j} a^{i-j}b^j f_{k-j}(c).
+$$
+It is affine in $c$. Compare with $H$ at three, $(t^3-12)/7$, $12/(t^2-7)$ and $7/2$, the endpoints and the two changes of slope. The [rational checker](../checks/phase_hull.py) verifies all 40 comparisons. This proves preservation. At three the support is one, and at $7/2$ it is $7/(2t)$, giving both root bounds as before.
+
+This closes the full tree route at the audited rate. Blanks evaluated as one at an internal node would change the expansion because $a+b\ne1$. Joint rules that consult several incoming phases also fall outside the argument.

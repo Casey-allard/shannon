@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six clues · C₇ wave lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163842;font:17px/1.5 system-ui}main{max-width:960px;margin:auto;padding:4vw}h1{font:normal clamp(36px,6vw,63px)/1.1 Georgia;margin:.25em 0}small{letter-spacing:.13em;font-size:12px;font-weight:700}section{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:3%}svg{width:100%;font:bold 15px monospace;text-anchor:middle}line{stroke:#a2b6b0;stroke-width:2}button{padding:11px 14px;border:1px solid #adc5bd;border-radius:9px;background:white;color:inherit;font:inherit;cursor:pointer;margin:3px 0}button[aria-pressed=true],#play{color:white;background:#22675f}button:hover{outline:2px solid #ce8033}#keys{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#keys button{padding:16px 0}output{display:block;min-height:5em;padding:15px 0;font-weight:600}hr{border:0;border-top:1px solid #ccdad4}summary{cursor:pointer} @media(max-width:650px){section{display:block}svg{max-height:345px}}
+</style>
+<main><small>HEPTAGON LAB　 /　 01 — 07</small><h1>Can you hear the center?</h1>
+<p>Six readings surround one hidden pitch. The three bits give its address modulo seven. The spokes show the cube projection. Pitch neighbors follow numerical order around C₇.</p>
+<section><svg id="plot" viewBox="0 0 420 440" role="img" aria-label="Projected cube with six readings and a hidden center"></svg>
+<div><small>CHOOSE A READING</small><br><button id="edge">Pair clues</button> <button id="wave">Wave overlap</button>
+<p id="help"></p><small>EDIT THE CHORD</small><div id="keys"></div>
+<div id="status" aria-live="polite"></div>
+<button id="play">♪ Play six</button> <button id="solve">Reveal center</button> <button id="next">Next chord</button>
+<output id="answer" aria-live="polite"></output></div></section>
+<hr><details open><summary>Why the center is recoverable</summary>
+<p>Each selected pitch lights two neighboring pair clues. An even total fixes the missing bit. Alternating the seven clues and dividing by two recovers the original selection at pitch zero.</p>
+<p>Each wave reading adds 1 for a selected pitch and 0.554958… for each selected neighbor. The third harmonic vanishes. Multiply the six readings at pitches j by −cos(6πj/7) and sum to recover pitch zero’s reading. A reading of exactly 1 means the pitch is selected.</p>
+<p>The sounds use seven equal steps per octave. Volume follows the reading. The two tones used here are a fundamental and its octave, with phase set by the pitch address. Sound is illustrative. The calculation uses the unrounded readings.</p></details>
+</main>
+<script>
+const el=id=>document.getElementById(id), range=[0,1,2,3,4,5,6], u=.5/Math.cos(Math.PI/7)
+let mask=21, wave=false, solved=false, ctx
+const bit=(j,m=mask)=>(m>>((j+7)%7))&1
+const legal=m=>range.every(i=>bit(i,m)+bit(i+1,m)<=1)
+function clues(){return range.map(i=>bit(i)+(wave?u*(bit(i-1)+bit(i+1)):bit(i+1)))}
+function recover(y){
+ const c=y.slice(1).reduce((a,v,j)=>a+(wave?-Math.cos(6*Math.PI*(j+1)/7)*v:v),0)
+ const value=wave?c:c%2
+ return [value,wave?Number(Math.abs(value-1)<1e-8):(value+y.slice(1).reduce((a,v,j)=>a+(j%2?1:-1)*v,0))/2]
+}
+function draw(){
+ const y=clues(),[v,on]=recover(y),fmt=x=>wave?(Math.abs(x)<1e-9?0:x).toFixed(3):x
+ el('wave').setAttribute('aria-pressed',wave);el('edge').setAttribute('aria-pressed',!wave)
+ el('help').textContent=wave?'Each node measures overlap with the chord. Listen for both a fundamental and its octave.':'Each node checks pitches j and j + 1. Pitches 6 and 0 wrap around.'
+ const pos=range.slice(1).map((b,i)=>[b,210+160*Math.sin(i*Math.PI/3),220-160*Math.cos(i*Math.PI/3)])
+ // Binary place values 4, 2, 1. Top 110, upper right 100, then 101, 001, 011, 010.
+ const order=[6,4,5,1,3,2]
+ const lines=pos.map(([,x,y],i)=>[pos[(i+1)%6],[0,210,220]].map(([,a,b])=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`).join('')).join('')
+ el('plot').innerHTML=lines+[...pos,[0,210,220]].map(([,x,z],i)=>{
+ const j=order[i]||0,lab=j?j.toString(2).padStart(3,'0'):'000 / 111'
+ return `<g transform="translate(${x},${z})"><circle r="${j?46:55}" fill="${j?'#22675f':'#a85024'}"/><text y="-14" fill="white">${lab}</text><text y="8" fill="#f3daaa">${j?'j = '+j:'j = 0'}</text><text y="30" fill="white">${j?fmt(y[j]):solved?fmt(v):'?'}</text></g>`
+ }).join('')
+ range.forEach(j=>el('k'+j).setAttribute('aria-pressed',!!bit(j)))
+ el('answer').textContent=solved?`Center reading ${fmt(v)}. Pitch 0 is ${on?'selected':'absent'}. ${wave?'The third harmonic cancels.':'The seven clues sum to '+y.reduce((a,b)=>a+b,0)+'.'}`:'The decoder only receives the six outer readings.'
+}
+function play(js){
+ ctx??=new AudioContext();ctx.resume()
+ const y=clues()
+ js.forEach((j,i)=>{
+ const t=ctx.currentTime+.34*i,f=220*2**(j/7)
+ for(const h of [1,2]){
+ const o=ctx.createOscillator(),g=ctx.createGain(),a=2*Math.PI*j*h/7
+ o.setPeriodicWave(ctx.createPeriodicWave(new Float32Array([0,Math.cos(a)]),new Float32Array([0,-Math.sin(a)])))
+ o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.11*y[j]/h,t+.018);g.gain.linearRampToValueAtTime(0,t+.32)
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.33)
+ }
+ })
+}
+function change(){solved=false;el('status').textContent='';draw()}
+range.forEach(j=>{let b=document.createElement('button');b.id='k'+j;b.textContent=j;b.onclick=()=>{let m=mask^(1<<j);if(!legal(m)){el('status').textContent='Adjacent pitches overlap. Deselect the neighbor first.';return}mask=m;change()};el('keys').append(b)})
+el('play').onclick=()=>play(range.slice(1));el('solve').onclick=()=>{solved=true;draw();play([0])}
+el('edge').onclick=()=>{wave=false;change()};el('wave').onclick=()=>{wave=true;change()}
+el('next').onclick=()=>{do{mask=(mask+1)%128}while(!legal(mask));change()}
+draw()
+</script></html>
