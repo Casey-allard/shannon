@@ -78,3 +78,58 @@ Suppose $s$ distinct label coordinates were copied with multiplicities $l_1,\ldo
 If $j=1$ and some label is absent, each adjacent pair of labels covers at most one input edge per coordinate. To see the fold even when a single missing label leaves two end sets, take the path of six remaining positions. Its five consecutive pairs cover every occurrence, including within a label, by at most five input edges in each coordinate (an empty pair needs none). A proper subgraph of a seven-cycle is bipartite. Fold it to binary and apply the same argument with $s=0$.
 
 Thus any violating term at theta requires a partial range in at least two letters with no such extension. The actual obstruction to folding is a closed walk with odd winding in an input coordinate that is not a copied label.
+
+### One winding coordinate at theta, with arbitrary fibers
+
+At $r=T$ even arbitrary partial ranges satisfy the dual when only one input coordinate remains after binary folding. Allow nonnegative weights on **occurrences**, so a label may have multiple inputs and vice versa. Binary factors can always be removed by their nonnegative rank-one decompositions on the folded bits. Each term merely reweights the occurrences, and the sum of squared masses dominates the original squared mass by minimum binary energy one. Equality of folded and original factors is needed only for confusable labels.
+
+For the last coordinate normalize the weights to total one. Condition on a used output label $z$. Its inputs lie in an edge. Write $p_z$ for label mass, $i_z$ for the more probable input symbol (break ties arbitrarily), and $t_z\in[0,1]$ for the absolute probability difference on the edge, equal to one for a singleton. Let $c=\cos(\pi/7)$ and $v_i=(\cos(6\pi i/7),\sin(6\pi i/7))$. Use the Gram matrix
+$$
+ G_{zw}=1+(a-1)t_z t_w\langle v_{i_z},v_{i_w}\rangle.
+$$
+On each confusable pair of labels the two conditional laws lie on a common edge. Their mean $D$ entry for independent draws is $1\pm(a-1)t_z t_w$, with plus for equal majorities. For equal majorities this equals $G_{zw}$. For different majorities the labels are distinct, so $L^{\otimes j}_{zw}\le u$. With $s=t_z t_w$ one has
+$$
+ 1-(a-1)s\ge u(1-c(a-1)s),
+$$
+by linearity from $s=0,1$, since $u(1-c(a-1))=b$ at theta. Thus the tested energy dominates the energy for $L^{\otimes j}\circ G$ including on the diagonal. The latter dominates the all-$L$ energy by the Schur product theorem since $G-J$ is PSD. This proves $T^{-j}$ for every length. Multiple simultaneous changes cannot each spend the same factor $u$.
+
+### A strict-price test independent of the cosine comparison
+
+Keep one input coordinate and take $j=2$. Let $E$ be ordinary confusability energy of the label law and $F$ its contribution from pairs with equal input symbols, including self pairs. By support the tested energy is $bE+(a-b)F$. One has $E\ge1/10$. Also
+$$
+ F\ge1/\alpha(C_7^{\boxtimes2}\boxtimes\overline{C_7})\ge1/22.
+$$
+Indeed on confusable labels, confusability in the complement for the two input symbols is precisely equality by the support condition. Apply Motzkin–Straus to the joint law. This gives
+$$
+ bE+(a-b)F\ge (8+7/r)/110\ge 1/r^2
+ \qquad(3.3\le r\le 7/2).
+$$
+The last comparison is $8r^2+7r\ge110$. Thus this case survives even below theta.
+
+[Finite verification](../checks/refill_square.py). If 23 words exist, group their square positions by the last symbol. Each cyclic triple of groups $i,i+2,i+4$ forms a square code, hence has total at most ten. The seven deficits sum to one, forcing the group sizes $4,4,3,3,3,3,3$ up to rotation by successive differences of totals. The checker enumerates all 980 ten-word squares, uses their three orbits for groups 0,2,4, then fills groups 5,3,1,6 in order. Only separation from nonconsecutive groups is imposed. No completion exists. A second search in C++ confirmed this in order 0,2,5,3,1,6 fixing only the origin in group zero by translation. No sharpness of 22 is needed.
+
+### Matching several changes, including correlated fibers
+
+The reviewer extended the cosine proof. Choose a reference symbol $r_{zi}$ in the input fiber projection for each label $z$ and position $i$. For occurrence $(z,x)$ write $\sigma_i=1$ when $x_i=r_{zi}$ and $-1$ otherwise. Use the kernel on occurrences
+$$
+ G((z,x),(w,y))=\prod_i(1+(a-1)\sigma_i\tau_i\langle v_{r_{zi}},v_{r_{wi}}\rangle)
+$$
+with $\tau$ the signs at $(w,y)$. Expansion gives $G-J\succeq0$. For confusable labels the relevant symbols at each site share an edge. Equal references give the exact $D$ factor. Different references with equal actual symbols give at most $a$. When both change the factor is $1-c(a-1)=b/u$. Thus it suffices that the number of sites where **both** change never exceed $d_H(z,w)$ on confusable pairs. Then $L^{\otimes j}\circ G$ on occurrences fits entrywise and the same PSD proof applies. No conditional independence between coordinates is required.
+
+More generally choose any unit vectors $t_{zi}$ in place of $v_{r_{zi}}$. At a changed actual symbol put $\lambda_i=\epsilon_i\langle t_{zi},t_{wi}\rangle$ where $\epsilon_i$ is positive one for equal references and negative one otherwise. The ratio to the available factor is $(1-(a-1)\lambda_i)/b$ since $\sigma_i\tau_i=-\epsilon_i$. At unchanged symbols the ratio is at most one. The product of the changed ratios need only be at most $u^{-d_H(z,w)}$. Also a pair of identical input coordinates can be handled for free at theta. On confusable symbols $D(i,j)^2\ge1+\langle v_i,v_j\rangle/c$ by $a^2\ge1+1/c$ and the zero adjacent value. The right side again dominates $J$ in PSD order.
+
+### An independent two-by-two comparison
+
+For a map on two inputs with two outputs that is injective on its support there is a separate proof for all $3.3\le r\le7/2$. Normalize $g$ to mass one and write $p$ for its pushforward. Put $t=ab$. On the input square the matrix $D^{\otimes2}$ equals
+$$
+ (a^2-t)I+t Q^{\otimes2}-B,
+$$
+where $B$ is nonnegative, supported on pairs differing by one cycle step in both coordinates, with row sum $4(t-b^2)$. After testing confusability of the outputs, the identity remains unchanged and the $Q$ term gives the full output energy by the support hypothesis. Dropping the test from the subtracted term and using its row sum gives the lower bound
+$$
+ t p^\top Q^{\otimes2}p + ((a+2b)^2-9t)\|g\|^2.
+$$
+The least eigenvalue of $Q^{\otimes2}$ is at least $-3$ since $Q$ has spectrum in $[-1,3]$. The constant eigenvalue is nine. By injectivity $\|p\|=\|g\|$. Subtracting the target $r^{-2}=(a+2b)^2/49$ therefore leaves at least
+$$
+ ((a+2b)^2-12t)(\|g\|^2-1/49)\ge0
+$$
+since $b\le4/33$, $a\le2$ and $a+2b\ge2$. For many-to-one maps the output squared norm can increase, invalidating this last step.

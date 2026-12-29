@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G80](G80.md#adjudication) redirects attention to proportional mixed kernels. [B168](phase1_moves/HARDENING.md) computes the exact loss when retaining coordinates. A general dual inequality for new labels at price $r<7/2$ would imply $\Theta\le r$ by the parity construction. At $T$ it holds for full label range and one-letter outputs. The endpoints are unchanged.
+**Live mechanism.** [G80](G80.md#adjudication) redirects attention to proportional mixed kernels. [B168](phase1_moves/HARDENING.md) computes the exact loss when retaining coordinates. A general dual inequality for new labels at price $r<7/2$ would imply $\Theta\le r$ by the parity construction. At $T$ it holds for full label range, one-letter outputs and [one winding input](phase1_moves/HARDENING.md#one-winding-coordinate-at-theta-with-arbitrary-fibers). The endpoints are unchanged.
 
-**Next question.** Can nonextendible partial label ranges violate the [dual inequality](phase1_moves/HARDENING.md#changing-the-labels) at $T$? A violation improves the conversion price. A proof must quantify its dependence on $r$ to yield strictness. [Joint refill](phase1_moves/REFILL.md) provides an independent test on actual codes. Keep selective erasure on 367 open. Revisit the [layered control](phase1_moves/JOINT_WINDOWS.md) with evidence linking global extension to the rate.
+**Next question.** Can simultaneous changes beyond the [cosine comparison](phase1_moves/HARDENING.md#matching-several-changes-including-correlated-fibers) on nonextendible partial label ranges violate the [dual inequality](phase1_moves/HARDENING.md#changing-the-labels) at $T$? A violation improves the conversion price. A proof must quantify its dependence on $r$ to yield strictness. [Joint refill](phase1_moves/REFILL.md) provides an independent test on actual codes. Keep selective erasure on 367 open. Revisit the [layered control](phase1_moves/JOINT_WINDOWS.md) with evidence linking global extension to the rate.
 
 ## Evidence
 
@@ -201,6 +201,7 @@
 - **M100.148, B167.** [Joint windows](phase1_moves/JOINT_WINDOWS.md) retain exponentially many compatible choices on large tested sets through width $\Omega(m^{3/4})$ on suitable G79 chains. Even B165 expanders admit linear width despite exponential density loss. The gap is global extension.
 - **M100.149.** [Joint refill](phase1_moves/REFILL.md) characterizes gains across copies by a common spectral point. Absence of a gain on 367 requires a full-dimensional maximizing region on every power. This does not decide selective erasure.
 - **M100.150, B168.** [G80 review](G80.md#adjudication) verifies the contact bound and mixed sandwich. [Exact conversion price](phase1_moves/HARDENING.md) prevents a balanced value alone from certifying a gain by projections. The [full-range argument](phase1_moves/HARDENING.md#a-complete-test-for-full-label-range) reduces a possible dual violation to partial ranges.
+- **M100.151.** [Weighted comparisons](phase1_moves/HARDENING.md#one-winding-coordinate-at-theta-with-arbitrary-fibers) prove the dual for one winding input at theta, and down to 3.3 with two output letters in that case. [Square check](checks/refill_square.py) excludes the 23-word mixed product. Two-by-two injective maps also pass down to 3.3.
 
 ## Reproduction
 
