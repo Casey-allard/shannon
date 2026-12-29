@@ -8,7 +8,7 @@
 
 **Live mechanism.** [Mixed capacity](G82.md#mixed-capacity-and-the-diagonal) equals the minimum spectral value on the face where the heptagon times its complement has value seven. Determine whether extra matched coordinates can increase the ordinary rate. The [first finite case](G82.md#a-finite-test-of-removing-one-copy) strips exactly. No endpoint moved.
 
-**Next question.** [Delay](phase1_moves/TRANSFER.md#delaying-the-second-component) proves universal removal of one matched pair. Can more than one pair synchronize? Parallel delay fails already on two. The [spectral test](phase1_moves/TRANSFER.md) asks whether the disjunctive powers of the complement lose exponential value relative to strong powers at the selected minimizer. Test the [complementary type exponent](phase1_moves/TYPES.md) at uniform heptagon and weighted pentagon laws at the same point. Use the [exact cost](G83.md#exact-cost-at-every-proposed-ordinary-rate) and G84's challenge to the selected point. Keep [joint refill](phase1_moves/REFILL.md) open.
+**Next question.** [Delay](phase1_moves/TRANSFER.md#delaying-the-second-component) proves universal removal of one matched pair. Can more than one pair synchronize? Parallel delay fails already on two. The [spectral test](phase1_moves/TRANSFER.md) asks whether the disjunctive powers of the complement lose exponential value relative to strong powers at the selected minimizer. Test the [complementary type exponent](phase1_moves/TYPES.md) at uniform heptagon and weighted pentagon laws at the same point. Use the [exact cost](G83.md#exact-cost-at-every-proposed-ordinary-rate) and G84's challenge to the selected point. For a direct lower route, can the [guaranteed increments](phase1_moves/DIAGONAL.md#what-a-positive-increment-needs) approach the ordinary rate despite the majority winding requirement? Keep [joint refill](phase1_moves/REFILL.md) open.
 
 ## Evidence
 
@@ -213,6 +213,7 @@
 - **M100.160.** [Delayed components](phase1_moves/TRANSFER.md#delaying-the-second-component) give capacity equality for lexicographic and strong products. The single-letter disjunctive version proves $\alpha(XA)\le7\Theta(X)$ for every external graph and exposes the simultaneous separation gap.
 - **M100.161.** [G83](G83.md#adjudication) independently recovers one-pair removal and gives a finite conversion. The exact extra-pair cost forces a uniform deficit on every ordinary power if catalysts help. A 30-vertex control defeats removal without transitivity.
 - **M100.162.** [Complementary types](phase1_moves/TYPES.md) identify the exact fixed-frequency gap and worst positive-integer blowup gap. The heptagon minimizer also bounds the Step 19 pentagon at all weighted theta optimizers.
+- **M100.163.** [Diagonal profiles](phase1_moves/DIAGONAL.md) have an exact converse, including rigid extremizers for surplus input. A one-letter increment above 13/4 requires a majority of lines to copy an input coordinate on every output axis. The mixed kernel still loses a factor.
 
 ## Reproduction
 
