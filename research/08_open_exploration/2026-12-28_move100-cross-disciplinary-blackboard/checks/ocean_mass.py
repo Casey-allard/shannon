@@ -498,3 +498,6 @@ print("PASS" if margin > 0 else "No lower certificate", rate, depth, margin, one
 
 if adaptive and depth == 1282 and rate == Fraction("3.25885888402"):
     assert margin == 7019538841865057492246229672235492056870263251201833318
+
+if adaptive and depth == 1282 and rate == Fraction("3.2588588840205"):
+    assert margin == 2577773127029483179241532990229864981826396221153486689

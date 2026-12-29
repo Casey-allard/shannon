@@ -1,6 +1,6 @@
 # Use earlier choices when filling an Ocean slot
 
-**Strict lower bound.** The schedule below gives $\Theta(C_7)>3.25885888402$. It improves the previous [round-4,283 audit](OCEAN_AUDIT.md#repeated-final-route) by $2\cdot10^{-11}$. This remains well below the Lovász upper bound. The certificate is computational and the final transfer is a written proof.
+**Strict lower bound.** The schedule below gives $\Theta(C_7)>3.2588588840205$. It improves the previous [round-4,283 audit](OCEAN_AUDIT.md#repeated-final-route) by $2.05\cdot10^{-11}$. This remains well below the Lovász upper bound. The certificate is computational and the final transfer is a written proof.
 
 ## What changed
 
@@ -66,6 +66,21 @@ python3 -I -B "$checks/ocean_adaptive.py"
 The [first implementation](../checks/ocean_mass.py) reads data only. It chooses each index at the split, checks the width, and uses integer units of $2^{-192}$. The [second implementation](../checks/ocean_adaptive.py) checks the external manifest and imports Ocean. It rewrites the private trees before evaluation and uses Ocean's original integer arithmetic at scale $10^{50}$. Its public plans are compiled before any rewrites. The two implementations share the input witness and differ in compilation, treatment of the private choices, rounding and scale.
 
 For the terminal-only control append --retuned to the original mass or route command instead. This leaves the routes unchanged. The [whole-block cover](OCEAN_AUDIT.md#how-far-can-tuning-go) still caps this alphabet at $372^{1/5}$, so the schedule cannot by itself resolve equality at the Lovász rate.
+
+## Finer threshold on the same schedule
+
+At $3.2588588840205$, the two lower excesses at round 1282 were respectively
+$$
+\frac{2577773127029483179241532990229864981826396221153486689}{2^{192}},
+\qquad
+\frac{41066295174052770316991617214162216074359094168}{10^{50}}.
+$$
+Both exceed .00041066 and their difference in absolute value is below $8\cdot10^{-31}$. This raises the previous certified threshold by $5\cdot10^{-13}$. No plan or choice changed. The first run supplied the trial as a decimal and the second used a wrapper on f2f0eab5 changing only the trial numerator and testing positivity in place of the old expected integer. Both integers are now pinned. In the same pinned directory run
+
+~~~bash
+python3 -I -B "$checks/ocean_mass.py" "$tmp/atoms.json" 3.2588588840205 1282 --adaptive
+python3 -I -B "$checks/ocean_adaptive.py" --fine
+~~~
 
 ## Where can another message fit?
 

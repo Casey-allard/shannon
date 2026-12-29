@@ -101,16 +101,22 @@ class Schedule:
             yield raw["routes"][-1]
 
 
+if sys.argv[1:] not in ([], ["--fine"]):
+    raise SystemExit("usage: ocean_adaptive.py [--fine]")
+fine = sys.argv[1:] == ["--fine"]
 doc, original, _, _, width, compiler = data
 tables = list(map(list, original))
 excess = (
     w.weight(
         (doc, tables, forest, 100 + n, width, compiler),
         Schedule(),
-        325885888402000,
+        325885888402050 if fine else 325885888402000,
         overrides=raw["continuations"],
     )
     - 10**50
 )
 print(excess)
-assert excess == 111827705488552851477451105725260295237951877141
+if fine:
+    assert excess == 41066295174052770316991617214162216074359094168
+else:
+    assert excess == 111827705488552851477451105725260295237951877141
