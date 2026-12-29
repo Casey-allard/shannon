@@ -60,3 +60,20 @@ In fact the reviewer showed this for **every** fixed nonempty graph $Y$ replacin
 ### Simultaneous approximation
 
 Every [selected point](TRANSFER.md) is a pointwise limit of $\alpha(XW)/\alpha(W)$ with the same auxiliary sequence for all finite $X$. The reviewer supplied this separation proof. On any finite list, failure to lie in the closed convex hull would give a strict rational separating inequality (the ratios are bounded by $|X|$). Split it into disjoint unions with integer coefficients, using the unit graph for constants. This gives $\alpha(UW)\le\alpha(VW)$ for all $W$ but $f(U)>f(V)$. Iterate substitution on powers with arbitrary external factors to obtain $\Theta(UW)\le\Theta(VW)$ for all $W$. Taking suprema after division by $f(W)$ contradicts the selection identity in Transfer. Finite convex mixtures of ratios are approximated by disjoint unions of the auxiliary graphs with multiplicities proportional to mixture weights divided by their independence numbers. Diagonalize over the enumeration.
+
+### The first step genuinely mixes lengths
+
+For $G=C_7$ we obtain **$R_1=28/9$**. In the infimum take $W=\overline G$. The denominator is $2+7$ and the numerator is $7+21$ by the [square certificate](../G82.md#a-finite-test-of-removing-one-copy).
+
+In the finite maximization the output graph has components $G$ and $G^2$. Use the diagonal with the seven active input labels on $G$. On the square choose between two sets.
+
+* With probability $2/9$ take outputs $(i,j)$ labeled $i$ for $j=0,2,4$ and $i$ arbitrary.
+* With probability $7/9$ use four inactive labels over $(0,3),(1,1),(2,4),(3,2)$ and thirteen active occurrences. In order of labels $0$ through $6$ their output sets are
+$$
+ \{40,60\},\{30,51\},\{26,52\},\{16,53\},\{05,44\},\{45,65\},\{56\},
+$$
+where each two-digit string gives the two coordinates. Rotate all active labels uniformly.
+
+The [checker](../checks/binomial.py) verifies separation and counts. The inactive mean is $4\cdot7/9$. Each active mean is $1+(2\cdot21+7\cdot13)/63$. Both equal $28/9$.
+
+If each component may use only a single length in each realization, the optimum drops to $40/13$. Price the inactive input at $21/10$ and each active one at one before normalization. The two component values are at most $\max(3\cdot21/10,7)$ and $\max(10\cdot21/10,21)$, giving $28/(7+21/10)=40/13$. Attain this using the small diagonal and assigning the square to a ten-word ordinary code with inactive label with probability $4/13$, otherwise using the 21 active occurrences. This separates the two models at the first step. It does not prove that the loss remains positive in the limit.

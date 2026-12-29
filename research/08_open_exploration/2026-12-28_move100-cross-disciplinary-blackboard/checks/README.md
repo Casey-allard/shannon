@@ -110,3 +110,5 @@ On Wick run `../../../.venv/bin/python -B -W error checks/mixing.py --pairs` fro
 [Gram angle bounds](gram_angles.py) verifies the constants in the [weighted comparison](../phase1_moves/GRAM_TEST.md) using rational arithmetic. Run `python3 -B checks/gram_angles.py` here.
 
 Run `python3 -B checks/catalyst.py` from the campaign for the [21-word result](../G82.md#a-finite-test-of-removing-one-copy). It compiles the C++17 search in a temporary directory and checks a positive control.
+
+For the first [binomial increment](../phase1_moves/BINOMIAL.md#the-first-step-genuinely-mixes-lengths), run `python3 -B checks/binomial.py` for the lower certificate and `python3 -B checks/catalyst.py` for the matching upper bound.

@@ -6,7 +6,7 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Binomial inputs](phase1_moves/BINOMIAL.md) give monotone one-letter optimizations converging to the ordinary capacity. The inactive symbol bypasses the [fixed-length winding restriction](phase1_moves/DIAGONAL.md#what-a-positive-increment-needs). Each finite primal law converts directly to ordinary codes. The reverse supremum remains 7/2.
+**Live mechanism.** [Binomial inputs](phase1_moves/BINOMIAL.md) give monotone one-letter optimizations converging to the ordinary capacity. The inactive symbol bypasses the [fixed-length winding restriction](phase1_moves/DIAGONAL.md#what-a-positive-increment-needs). Each finite primal law converts directly to ordinary codes. The [first step](phase1_moves/BINOMIAL.md#the-first-step-genuinely-mixes-lengths) needs both lengths in one square. The reverse supremum remains 7/2.
 
 **Next question.** Can the finite minimax approach theta by mixing lengths at each step, or does one dual law per length certify a uniform strict gap? Test the price with [complementary types](phase1_moves/TYPES.md) and G85. Keep [G84's lexicographic tests](G84.md#lexicographic-amplifications) and [joint refill](phase1_moves/REFILL.md) open. A mixed construction still requires conversion.
 
@@ -216,6 +216,7 @@
 - **M100.163.** [Diagonal profiles](phase1_moves/DIAGONAL.md) have an exact converse, including rigid extremizers for surplus input. A one-letter increment above 13/4 requires a majority of lines to copy an input coordinate on every output axis. The mixed kernel still loses a factor.
 - **M100.164.** [G84](G84.md#adjudication) yields a depth-dependent efficiency loss under catalytic gain. The 21-word certificate excludes every proposed 15-vertex intermediate graph.
 - **M100.165.** [Binomial one-letter growth](phase1_moves/BINOMIAL.md) converges to ordinary capacity. The finite minimax, joint price for mixed input lengths and simultaneous ratio approximation distinguish this from a single fixed length.
+- **M100.166.** [First binomial certificate](checks/binomial.py) attains the matching upper 28/9 by a mixed square, beating the exact 40/13 componentwise optimum. The asymptotic effect is undecided.
 
 ## Reproduction
 
