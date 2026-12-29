@@ -58,6 +58,8 @@ Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](
 
 [Middle](middle.py) checks the two middle directions, signed pairings and terminal implications. [Lift entropy](lift_entropy.py) verifies the local weights, triple windows and both entropy inequalities. The asymptotic proofs are in [lift entropy](../phase1_moves/LIFT_ENTROPY.md) and [distance](../phase1_moves/DISTANCE.md).
 
+[B129](../phase1_moves/NORM.md#arithmetic-and-replay) gives the paired replay command for [interval coefficients](anneal.py) and [global cones](anneal.cpp). Run both stages together.
+
 [Balance](balance.py) checks the original cuts and the redistributed row masses in [B128](../phase1_moves/BALANCE.md).
 
 [Mixed rows](feed.py) verifies port counts, the tail collision, triple probabilities and the two G59 controls. [Vertical](vertical.py) verifies all slab inclusions and six integer moment separators.

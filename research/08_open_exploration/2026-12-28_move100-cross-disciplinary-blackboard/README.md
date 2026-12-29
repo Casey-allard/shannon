@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md) requested on independent density. No Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. [G58](phase1_moves/FOREST.md) returned. [G59](G59.md#review) returned. [G60](G60.md#audit-and-quantitative-guard-bound) returned. [G61](G61.md#review) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [B128](phase1_moves/BALANCE.md) excludes sublinear repairs on the original B123 covers, including B126–127. Redistributing the root pairs passes all subset counts. No unrestricted bound changes.
+**Live mechanism.** S4. [B129](phase1_moves/ANNEAL.md) gives balanced four-level covers with subexponential product kernel mass. [B128](phase1_moves/BALANCE.md) still excludes the original contiguous covers. Neither capacity bound changes.
 
-**Next question.** Does weighted collision mass force exponential [density loss](phase1_moves/DISTANCE.md#exact-remaining-target) on the redistributed covers? A small mass would leave the density question open. Keep direct quotient codes and S1 independent.
+**Next question.** Test [joint attached theta](G61.md#review) for two consecutive root rows. A strict gap repeats linearly. If tight, retain the certificate and target actual independent density beyond product mass. Keep direct quotient codes and S1 independent.
 
 ## Evidence
 
@@ -135,6 +135,8 @@
 - **M100.101.** [Guard pricing](G60.md#audit-and-quantitative-guard-bound) · [checker](checks/guard.py). An explicit unary loss for distinct guarded boards and the scope of causal peeling.
 
 - **M100.102, B128.** [Subset deficit and redistribution](phase1_moves/BALANCE.md) · [checker](checks/balance.py). Every original signing loses independent density exponentially. A fractional allocation protects all subsets after rewiring.
+
+- **M100.103, B129.** [Average weighted mass](phase1_moves/ANNEAL.md) · [five norm inequalities](phase1_moves/NORM.md) · [G61 review](G61.md#review). Redistributing the long paths at V evades the product kernel rate test.
 
 ## Reproduction
 
