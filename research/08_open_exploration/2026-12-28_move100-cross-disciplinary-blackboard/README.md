@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G90](G90.md#adjudication) tested the [Domination](phase1_moves/DOMINATION.md) criterion. [Cross rank](phase1_moves/CROSS_RANK.md) improves the complementary block bound outside characteristic three. [Circulant](phase1_moves/CIRCULANT.md) rules out the translation-invariant rank-19 proposal in all fields. Both lower estimates still have asymptotic root two. [Endpoint](phase1_moves/ENDPOINT.md) corrects the older strict-product inference.
+**Live mechanism.** [G90](G90.md#adjudication) tested the [Domination](phase1_moves/DOMINATION.md) criterion. [Cube planes](phase1_moves/CUBE_PLANES.md) reconstructs the full problem from all coordinate planes. Even ten missing partners per axis can defeat the target rate. [Cross rank](phase1_moves/CROSS_RANK.md) improves the complementary block bound outside characteristic three. [Circulant](phase1_moves/CIRCULANT.md) rules out the translation-invariant rank-19 proposal in all fields. Both lower estimates still have asymptotic root two. [Endpoint](phase1_moves/ENDPOINT.md) corrects the older strict-product inference.
 
-**Next question.** Can simultaneous constraints across axes turn these dimension losses into an exponential factor beyond two? Check actual subspaces before treating a local loss as iterable. The independent construction route is the [ordered tree](phase1_moves/ORDERED_TREE.md) on ordinary powers. Arbitrary external graphs force the sharp factor 7/2. Keep [joint refill](phase1_moves/REFILL.md) available.
+**Next question.** Can one track a dimension cost through successive line splittings that retains compatibility with every remaining axis? Parity and density of tested pairs alone fail by B176. The independent construction route is the [ordered tree](phase1_moves/ORDERED_TREE.md) on ordinary powers. Arbitrary external graphs force the sharp factor 7/2. Keep [joint refill](phase1_moves/REFILL.md) available.
 
 ## Evidence
 
@@ -238,6 +238,7 @@
 - **M100.185, B174.** [Ordered tree](phase1_moves/ORDERED_TREE.md) has an exact spectral limit and a finite stopping test. The complementary strong powers force 7/2 growth at every step before the last matched position.
 - **M100.186, B175.** [G90](G90.md#adjudication) and [circulant obstruction](phase1_moves/CIRCULANT.md). Scalar translation-invariant fits of the complementary fourth power have rank at least 20 over every field.
 - **M100.187.** [Cross rank](phase1_moves/CROSS_RANK.md). Two overlapping tubes improve the unrestricted fractional floor at the square, with a stronger cancellation in characteristic two. No uniform exponential improvement follows yet.
+- **M100.188.** [Cube planes](phase1_moves/CUBE_PLANES.md) B176. Exact reconstruction by plane witnesses or successive linear systems. Grouped stripes pass simultaneous characteristic-two sums and almost all plane tests at root below 7/T. They fail the full test.
 
 ## Reproduction
 
