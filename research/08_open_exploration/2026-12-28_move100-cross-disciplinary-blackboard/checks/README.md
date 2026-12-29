@@ -37,12 +37,16 @@ python3 -B -W error checks/fourth.py
 python3 -B -W error checks/asymmetric.py
 python3 -B -W error checks/relation.py
 python3 -B -W error checks/boundary.py
+python3 -B -W error checks/residual.py
+python3 -B -W error checks/six_quotients.py
 python3 -B -W error ../2026-12-27_move99-configuration-entropy/checks/constants.py
 ```
 
 [All triangles](../phase1_moves/TRIANGLES.md) uses the local enumeration and the two [fifth-order certificates](fifth.txt). For the exhaustive replay on Wick use `TMPDIR=/home/callard/shannon/scratch OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ../../../.venv/bin/python -B -W error checks/asymmetric.py --all`. This compiles the C++17 OpenMP verifier in temporary storage, uses 32 threads there and then up to 24 separate single-threaded LP workers. The solver only proposes integer coefficients. [Relation](relation.py) tests the distinct question of dependent output blocks.
 
 Open [the offline cube](slices.html) and compare frequency zero to +1. [Slices](slices.py) verifies the physical example. [Fourth](fourth.py) verifies both sides of the moment threshold. Add `--family` on Wick for all 12150 normalized cases.
+
+[Residual](residual.py) checks all separating triples, exceptional overlaps and the finite rate gap. [Six quotients](six_quotients.py) checks the independent physical classification. On Wick run `../../../.venv/bin/python -B -W error checks/residual_four.py` to check the 684-column equality example.
 
 [Boundary](boundary.py) checks the signed cycle, the unary prices and the linear lifting test. On Wick use `../../../.venv/bin/python -B -W error checks/network.py --independent` to verify the independent center forms with 590 basis columns.
 

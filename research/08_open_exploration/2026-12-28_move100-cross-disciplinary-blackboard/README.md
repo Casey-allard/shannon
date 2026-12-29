@@ -2,13 +2,13 @@
 
 ## Current decision
 
-**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. No active Gemini or Wick assignment.
+**Owner.** Codex integrates. [GitHub main](https://github.com/Casey-allard/shannon/tree/main) owns results and history. Gemini G47–49 returned. [Product review](phase1_moves/PRODUCT_PRICES.md#g47-audit-and-generalization) · [strategy challenge](phase3_audit/G48.md) · [S2 review and council](phase3_audit/COUNCIL.md). [G50](phase3_audit/G50.md) and [G51](phase3_audit/G51.md) returned. [G52](phase3_audit/G52.md) returned. [G53](phase3_audit/G53.md) returned. [G54](phase3_audit/G54.md) returned. [G55](phase3_audit/G55.md) returned. [G56](phase3_audit/G56.md) returned. [G57](phase1_moves/RESIDUAL.md#g57-boundary-review) returned. No active Gemini or Wick assignment.
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** S4. [All affine triangles](phase1_moves/TRIANGLES.md) lose theta, with one case requiring five scalar coordinates. [G56](phase3_audit/G56.md) bounds induced density among degree-three vertices by 63/62 up to sublinear error. [B112](phase1_moves/NETWORK.md) still requires many disjoint cycles of lengths 4 through 15. Neither unrestricted endpoint changes.
+**Live mechanism.** S4. [Residual graphs](phase1_moves/RESIDUAL.md) exclude the entire fully affine pair model. Every such encoder needs more than 1.8923 outputs per board, above the target 1.86777. With arbitrary affine widths almost every board needs degree at least four. One four-port residual graph attains its ceiling. [Six-letter quotients](phase1_moves/SIX_QUOTIENTS.md) also bound joint high-occupancy fibers in arbitrary codes. The unrestricted corridor is unchanged.
 
-**Next question.** Can the boundary argument control cycles through vertices of degree four and above? Test the cost of two exits on one board together with the incoming edge. Independent center forms alone can preserve theta. A bare cycle can pass the extra-zero test at every length. Keep unrestricted joint encoders, direct quotient codes and S1 independent.
+**Next question.** Can two or more overlapping degree-four boards retain the exact single-board residual value when outputs use three inputs? A single deletion can be tight. Check compatibility on shared rows and the required density of overlaps. Separately test whether dense sublinear repairs can defeat the quotient argument. Keep arbitrary joint encoders, direct quotient codes and S1 independent. Do not continue the cycle census for fully affine pair encoders.
 
 ## Evidence
 
@@ -114,6 +114,10 @@
 
 - **M100.87.** [Two local controls](phase3_audit/G56.md#two-local-tests-that-cannot-suffice). Two independent center forms attain full ordinary theta by a [590-column certificate](checks/independent_basis.txt). Signed cycles pass the extra-zero test and local separation for every length.
 - **M100.88, B116.** [Deletion and lifting](phase3_audit/G56.md) · [integer checks](checks/boundary.py). Keeping outside cliques bounds incoming private claims. Freezing the exterior and lifting one adjacent board into another excludes all but six exit types on short cubic cycles and bounds the edge count induced by degree-three vertices.
+
+- **M100.89, B117.** [Affine deletion](phase1_moves/RESIDUAL.md) · [integer checker](checks/residual.py). Linear recombination handles 914 of 916 separating triples. The two exceptions cannot overlap and cost less than 3.389 by a translation kernel. The resulting rate gap resolves the pair model without cycle assumptions.
+- **M100.90.** [Sharp limitation](phase1_moves/RESIDUAL.md#why-degree-four-differs) · [Wick certificate](checks/residual_four.py). A degree-four board attains full residual theta with 684 positive weights.
+- **M100.91, B118.** [Six-letter quotients](phase1_moves/SIX_QUOTIENTS.md) · [checker](checks/six_quotients.py). For 35,642 normalized admissible rank-three cases, 35,604 admit one-letter compression. Two certified graphs handle the rest. Joint majority fibers lose an exponential factor.
 
 ## Reproduction
 
