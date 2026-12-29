@@ -12,6 +12,8 @@ python3 -B -W error checks/sixty.py "$cert"
 python3 -B -W error checks/waves.py "$cert"
 python3 -B -W error checks/transposition.py
 python3 -B -W error checks/board_square.py
+python3 -B -W error checks/phase_rows.py
+python3 -B -W error checks/phase_partial.py
 python3 -B -W error checks/band.py "$cert"
 python3 -B -W error checks/trace_cover.py
 python3 -B -W error checks/prediction.py
@@ -117,3 +119,5 @@ Run `python3 -B checks/catalyst.py` from the campaign for the [21-word result](.
 For the first [binomial increment](../phase1_moves/BINOMIAL.md#the-first-step-genuinely-mixes-lengths), run `python3 -B checks/binomial.py` for the lower certificate and `python3 -B checks/catalyst.py` for the matching upper bound.
 
 [Seven shifts](waves.html) runs offline. [Waves](waves.py) verifies the embedded sets and patterns against the pinned input, checks all set separations and certifies the three response comparisons in [Waves](../phase1_moves/WAVES.md).
+
+[Phase rows](phase_rows.py) proves the two-note upper bound by propagation. [Partial phrases](phase_partial.py) checks the rational counts and joint marginal exclusions in the [proof](../phase1_moves/PHASE_ROWS.md).
