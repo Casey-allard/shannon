@@ -6,9 +6,9 @@
 
 **Capacity status.** At entry the project used 3.2588407547461085 as its lower checkpoint. [Exact replay of Jason Champagne's partial code](phase1_moves/EXTERNAL.md) establishes **3.2588576710968** as a strict lower bound. Credit belongs to Champagne. Higher [public candidates](https://teorth.github.io/optimizationproblems/constants/9a.html) remain outside this audit. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G86](G86.md#adjudication) and [Price Curve](phase1_moves/PRICE_CURVE.md) distinguish the exact regularized price of complements after powering from the unresolved price of powers of the complement. [Projection ranks](phase1_moves/TRANSVERSAL.md) exclude almost affine parallel stripping. [Wire games](phase1_moves/WIRE_GAMES.md) constrain arbitrary subsets, leaving high girth open.
+**Live mechanism.** [Capacity ratios](phase1_moves/RATIOS.md) determine the cost of supplying a fraction of matched pairs. The [external conversion](phase1_moves/RATIOS.md#the-required-endpoint) requires controlling the first increment. Log concavity only controls those beyond the finite independence deficit.
 
-**Next question.** Can one strip matched pairs using the external code's own separations, as opposed to requiring universal replacement? G87 challenges the conversion. On the independent equality route keep [one or two advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) open.
+**Next question.** Can one pass from the one-shot diagonal inequality to the first capacity increment by exploiting the external letters across repetitions? G87 challenges the conversion. Keep [one or two advances](phase1_moves/WINDOW_PRICES.md) and [joint refill](phase1_moves/REFILL.md) open independently.
 
 ## Evidence
 
@@ -224,6 +224,7 @@
 - **M100.171 B170.** [Independent transversals](phase1_moves/TRANSVERSAL.md) bound correlated almost affine codes and a broader class with nonuniform fibers sharply by seven to the number of rows minus one. Parallel stripping requires a different encoder.
 - **M100.172.** [Wire games](phase1_moves/WIRE_GAMES.md) translate guessing functions into clique losses. Each edge-disjoint cycle costs at least a factor four for unrestricted subsets of wired messages.
 - **M100.173.** [G86 adjudication](G86.md#adjudication) gives uniform convergence to the inverse price for complements after powering. The proposed Fourier pivot still requires a global estimate beyond stationarity.
+- **M100.174.** [Capacity ratios](phase1_moves/RATIOS.md) have explicit limiting witnesses. Supplying any fixed fraction short of all matched pairs leaves the universal exponential obstruction intact. For the external code, a gain at the first increment would persist for every width despite vanishing bulk increments.
 
 ## Reproduction
 
