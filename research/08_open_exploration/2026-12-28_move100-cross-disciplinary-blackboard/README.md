@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Dual spiral](phase1_moves/ROTATING_PHASE.md) · [interactive decoder](checks/dual_spiral.html). The first and third harmonics alone have a cycle ceiling below the known rate. Use both the selected and unused cells. There are exactly three types of recoverable folded contacts. [G179](G179.md#adjudication) and [wave uncertainty](phase1_moves/WAVE_GAP.md) exclude cancellation-free spectra, leaving the physical subspace question open. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Seven phases](phase1_moves/SEVEN_PHASES.md) · [dual spiral](phase1_moves/ROTATING_PHASE.md). Omitting one relative phase has a certified strict cost. [G180](G180.md#adjudication) shows why the relaxed folded contacts themselves cannot prove a gap. Track the same messages across the ordered graphs of assigned distinguishing pairs. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can the complementary path restore exponentially many folded collisions while avoiding new overlaps at the [prefix deadline](phase1_moves/HARMONIC_TIME.md)? Test the full coupled code against the shift-averaged pair count, including rotations of both signs. Require a construction at the target rate or a uniform cost on unrestricted codes. Compare with the [stationary entropy criterion](phase1_moves/FLOW_PRICE.md). Apply the standing review before scaling.
+**Next question.** Can one force a linear sum of trace weights in [the local matrix test](phase1_moves/SEVEN_PHASES.md#a-local-matrix-test-on-the-same-messages) for some order and assignment on every near-target family? This would prove strictness. A local argument has to survive indecomposable PSD matrices and the 367 obstruction. In parallel, try coordinated punctures using the actual continuation sets, or exploit their failure to build [balanced transitions](phase1_moves/FLOW_PRICE.md). A construction needs real separation at the target rate. Apply the standing review before scaling.
 
 ## Evidence
 
@@ -461,6 +461,7 @@
 - **M100.381.** [Harmonic time](phase1_moves/HARMONIC_TIME.md) and [interactive reconstruction](checks/harmonic_time.html). Exact fractal dimension at sublinear delay. Sparse late checks fake dimension one under mere eventual recovery. No capacity interval change.
 - **M100.382.** [G179](G179.md#adjudication) · [wave uncertainty](phase1_moves/WAVE_GAP.md) · [checks](checks/wave_gap.py). Subspace rank excludes the interference-free route and yields an exponential hard collision penalty on paired Fourier laws. No physical-only gap.
 - **M100.383.** [Rotating phase and dual spiral](phase1_moves/ROTATING_PHASE.md) · [checks](checks/rotating_phase.py) · [decoder](checks/dual_spiral.html). Five-residue windows fold to the 21-cycle. The complement creates three recovery types. Quantified necessary path entropy and folded contacts for unrestricted codes.
+- **M100.384.** [G180 review](G180.md#adjudication) · [seven phases](phase1_moves/SEVEN_PHASES.md) · [integer certificate](checks/six_phase.py). A relaxed pair law passes both rotations. Omitting one residue costs strictly at theta, even with arbitrary redesign on a positive fraction of pairs. A telescoping PSD test charges local omissions. The 367 example defeats one-pair induction while its products permit coordinated replacements.
 
 
 
