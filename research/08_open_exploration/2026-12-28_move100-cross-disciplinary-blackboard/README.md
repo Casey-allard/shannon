@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** Codex integrates. [G210](G210.md#review) returned. [Reverse simulation](phase1_moves/REVERSE_QUOTIENT.md) loses exponentially with one image per label for every positive density of the two tight quotients, even with ordinary coordinates. [Sharp entropy contraction](phase1_moves/EDGE_ENTROPY.md) gives the strict comparison. This excludes a universal transfer method, not direct joint codes. No change to either capacity endpoint.
+**Live mechanism.** [G211 and edge completion](G211.md#repeated-images-cannot-repair-reverse-simulation) close universal reverse simulation even for repeated labels. The [single-valued gap](phase1_moves/REVERSE_QUOTIENT.md) persists at every positive density of the two quotient types. [Small masks](phase1_moves/SMALL_MASK.md) instead constrain direct degree-22 codes. Neither endpoint changes.
 
-**Next question.** Can repeated labels support a full-rate reverse simulation? A near-full profile needs exponential image cliques per occupied label and nearly uniform noisy reports despite linear label entropy deficit. Test the joint constraints on these cliques. A construction would make mixed quotient equality equivalent to physical equality. An exponential deficit would rule out this comparison and leave direct constructions open. Independently challenge whether the regularized Schrijver gap for degree 22 can survive growing powers, since [the spectator identity](G210.md#review) removes the other letters exactly for that test.
+**Next question.** For direct codes, test simultaneous positivity across partner sets at a common center. A regularized Schrijver gap would exclude degree-22 full periods at positive density. [Projection surplus](G210.md#what-survives-on-unrestricted-codes) is still required for unrestricted strictness. Constructions tailored to individual physical codes remain open. Do not retry the universal occurrence conversion.
 
 ## Evidence
 
@@ -516,6 +516,10 @@
 - **M100.436.** [G210](G210.md#review) and [positive primal check](checks/edge_entropy.py). Schrijver theta factors exactly over degree 26 and free heptagons. Unrestricted codes incur a cross-coset term.
 - **M100.437.** [Sharp contraction](phase1_moves/EDGE_ENTROPY.md). Written derivation from Frank–Ivanisvili's cubic cycle inequality with integer margin checks. Both quotient edge channels contract strictly more than ordinary letters.
 - **M100.438.** [Reverse simulation](phase1_moves/REVERSE_QUOTIENT.md). Written exponential loss for single-valued pullbacks and subexponential menus. Repeated labels can evade the prior entropy premise only with exponential multiplicity.
+- **M100.439.** [Ring readout](phase1_moves/RING_READOUT.md). One exact nonconstant complex harmonic and the total determine integer counts. Precision scales quadratically in inverse block length. Sublinear histogram advice cannot raise capacity.
+- **M100.440.** [Small masks](phase1_moves/SMALL_MASK.md). One signed factor forces extensive strict edges with all separators inside a common mask of size at most 1040 times the natural log deficit. Subcode argument yields multiple disjoint masks per typical word.
+- **M100.441.** [Profile composition](phase1_moves/PROFILE_SUM.md). The projected clique of a maximal multiplicity family must fill the entropy deficit of an independent label law under every fixed additive graph automorphism.
+- **M100.442.** [G211](G211.md#review) identified fixed edges across reports. [Edge completion](G211.md#repeated-images-cannot-repair-reverse-simulation) charges every varying fiber position by Bessel, excluding all full-rate occurrence laws in M100.441. [Exact local checks](checks/edge_completion.py) include the binary harmonic test.
 
 
 
