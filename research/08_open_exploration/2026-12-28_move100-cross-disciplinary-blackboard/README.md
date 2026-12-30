@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G205](G205.md#review) returned. [Moment lift](phase1_moves/MOMENT_LIFT.md) reduces the two-sided harmonic profile question to unrestricted fixed-degree feasibility at theta. [Mixed squares](phase1_moves/PINNED_SQUARE.md) require exponentially large variance in a direction missed by the [cycle repair](phase1_moves/CYCLE_EXTENSION.md). The capacity interval is unchanged.
+**Live mechanism.** [Row dilation](phase1_moves/ROW_DILATION.md) realizes the clipped triples by ordered pairs at theta rate. The relative squared swap error can be arbitrarily small, but is of exact order k/q throughout the optimal tensor construction. [G206](G206.md) pending via agy PID 44544. Capacity unchanged.
 
-**Next question.** Can one symmetric nonnegative fourth density with the [modified triple marginals](phase1_moves/CLIPPED_TRIANGLES.md) dominate the full [Schur correction](phase1_moves/PINNED_SQUARE.md#exact-test-for-arbitrary-pair-data) in every translation character at theta rate? Enforce repeated indices and all three pairings simultaneously. Success would rule out a degree-four rate improvement. Failure for these triples alone would leave the unrestricted question open.
+**Next question.** Can the [clipped triples](phase1_moves/CLIPPED_TRIANGLES.md) attain exact swaps in the unrestricted row Gram problem at theta rate? A negative result would exclude every fourth completion for these triples and require a test on arbitrary marginals. With exact swaps, impose all three disjoint pairings and their nonnegativity. Success there would exclude degree-four strictness by [moment lift](phase1_moves/MOMENT_LIFT.md).
 
 ## Evidence
 
@@ -497,6 +497,7 @@
 - **M100.417.** [Cycle extension](phase1_moves/CYCLE_EXTENSION.md) · [integer checks](checks/cycle_extension.py). Repair all H-centered pair squares at once. Full positivity fails.
 - **M100.418.** [Mixed squares](phase1_moves/PINNED_SQUARE.md). A uniformly close pair law forces a centered variance factor above 1.30 to the n up to subexponential loss. The original triple also forces a density peak. Full spherical degree six or seven on the ring recovers lower modes but preserves the mixed test.
 - **M100.419.** [Clipped triangles](phase1_moves/CLIPPED_TRIANGLES.md). A different fourth law passes signed affine tests through two pins and removes the individual large Fourier coefficients behind the peak argument. Simultaneous mixed positivity remains open.
+- **M100.420.** [Orthogonal rows](phase1_moves/ROW_DILATION.md). Manuscript. All tests with pair blocks restricted to confusable first words pass simultaneously for ordered pairs, including arbitrary mixed terms with singles. The tensor lift has a sharp swap deficit even when the handle and residual filling vary. Exact swaps require a different construction.
 
 
 
