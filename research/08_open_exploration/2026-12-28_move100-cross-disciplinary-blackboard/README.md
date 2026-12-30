@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Posterior returns](phase1_moves/LABEL_RETURN.md) · [Contracting priors](phase1_moves/CONTRACTING_PRIOR.md) · [G252](G252.md). Flatness alone cannot supply the label surplus. At equality, separated priors of entropy n log T − o(n) must satisfy (1)–(3) simultaneously, even with contraction coefficient tending to 11/12 from above.
+**Current assignment.** [Tilted expansion](phase1_moves/TILTED_EXPANSION.md) · [Posterior returns](phase1_moves/LABEL_RETURN.md) · [Contracting priors](phase1_moves/CONTRACTING_PRIOR.md) · [G252](G252.md). Flatness alone cannot supply the label surplus. At equality, separated priors of entropy n log T − o(n) must satisfy (1)–(3) simultaneously, even with contraction coefficient tending to 11/12 from above.
 
-**Next decision.** Test the stationarity equation against reweightings on correlated subsets. A uniform positive per-letter entropy deficit on all these priors at fixed 14/15 forces strictness by the factor 56 comparison. If the conditions remain feasible near theta, seek realizable supports. In parallel [Tree padding](phase1_moves/TREE_PADDING.md) leaves open a smaller first-order loss via placements beyond full blocking cylinders. The earlier midpoint has already been exceeded.
+**Next decision.** Test simultaneous Rényi entropy and neighborhood expansion on the tilted support. A linear deficit for all separated priors with this expansion forces strictness by (2) of Tilted expansion. Check concentrated subsets before inferring any counting expansion. In the original channel test stationarity against correlated reweightings. A uniform positive per-letter entropy deficit on all these priors at fixed 14/15 forces strictness by the factor 56 comparison. If the conditions remain feasible near theta, seek realizable supports. In parallel [Tree padding](phase1_moves/TREE_PADDING.md) leaves open a smaller first-order loss via placements beyond full blocking cylinders. The earlier midpoint has already been exceeded.
 
 ### Independent question
 
-Does exact contraction combined with constant divergence minus scaled self-information on a separated support force a linear entropy deficit from n log T? Account for nonlinear products and vanishing individual weights.
+For every subset A let D(A) consist of support words within two cyclic steps in every position of some word of A. Can separated laws P have order-12/11 Rényi entropy n log T − o(n) while P(D(A)) ≥ P(A)^(21/22) simultaneously for all A?
 
 ## Evidence
 
@@ -581,9 +581,11 @@ Does exact contraction combined with constant divergence minus scaled self-infor
 - **M100.487.** [Posterior returns](phase1_moves/LABEL_RETURN.md) · [G252](G252.md). Certified 11/12 contraction relative to the 367 reference. Flat shifted products defeat the universal label guarantee, including arbitrary pruning at bounded size loss under the placement estimate. Their rates stay below Ocean.
 - **M100.488.** [Contracting priors](phase1_moves/CONTRACTING_PRIOR.md). Optimizing the entropy difference transfers equality to exact contraction for every reweighting plus stationarity and a boundary condition. The support may shrink. Test the joint conditions at near-theta entropy.
 
+- **M100.489.** [Tilted expansion](phase1_moves/TILTED_EXPANSION.md). Independently checked variational cost, Euler equation and posterior norm. Interpolation also bounds the order-12/11 input moment. Look for a mass obstruction to simultaneous expansion. The tilted channel may differ from the ordinary one.
+
 ## Reproduction
 
-Run `python3 -B -W error checks/label_return.py` with NumPy for M100.487. M100.488 is analytic.
+Run `python3 -B -W error checks/label_return.py` with NumPy for M100.487. M100.488–489 are analytic.
 
 Run `python3 -I -B -W error checks/tree_padding.py` for M100.485–486.
 
