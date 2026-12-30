@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Shared parents](phase1_moves/SHARED_PARENTS.md) gives a sharp limit for joint tests on several words, even with causal choices. [Decoder parity](phase1_moves/DECODER_PARITY.md) reaches joint observers and signs fixed by actual noise. The translated tree beats the proposed contradiction simultaneously for all prescribed masks. [G216](G216.md#review) and [G217](G217.md#review) challenged necessity and factorization. No capacity change.
+**Live mechanism.** [Degree seven on the sphere](phase1_moves/HARMONIC_RECOVERY.md) recovers the entire separated four-use packing, even with equal radii. [G218](G218.md#review) gives an exact capacity criterion via the minimum softened output field. Adaptive parity alone still admits the ambient exponent as an upper estimate on translated trees. No capacity change.
 
-**Next question.** Which geometric constraint forces a large score beyond the shared-parent bounds? Test the case where the competing words themselves determine which coordinates to inspect, so the factors depend on future letters. Check the cost of describing that choice and rule out gains due solely to a rare tuple. Preserve the [radius route](phase1_moves/DEEPEST_HOLE.md) for an independent construction.
+**Next question.** Can confusable-shift sign constraints force a deficit in the minimum field at the theta transition, or construct packings attaining zero exponential deficit there? Require an estimate independent of assumed capacity. Recovery of the codebook alone supplies neither. Keep the [radius route](phase1_moves/DEEPEST_HOLE.md) as a construction control.
 
 ## Evidence
 
@@ -532,6 +532,8 @@
 - **M100.452.** [Bulk sign](phase1_moves/BULK_SIGN.md) couples exact partial colorings to random signs and bounds the signed triple sum by a tilted norm. [Checks](checks/common_messages.py) cover the tilt, positive message exponent, orbit count and ten-square spectral controls.
 - **M100.453.** [Decoder parity](phase1_moves/DECODER_PARITY.md) and [rational checks](checks/decoder_parity.py) bound joint prediction under the three-word law on one actual code. [G216](G216.md#review) and [G217](G217.md#review) document the two changes of premise.
 - **M100.454.** [Shared parents](phase1_moves/SHARED_PARENTS.md) controls joint adaptive products on translated trees. Codes of root three already pass the parity tests. The optimal score at general local bounds locates the threshold but still depends on the unknown rate.
+- **M100.455.** [G218 review](G218.md#review) bounds adaptive parity by threshold products and proves the exact softened covering transition using shell counts and branching multiplicity.
+- **M100.456.** [Harmonic recovery](phase1_moves/HARMONIC_RECOVERY.md) combines aliasing with forbidden shifts. Joint degree 2n minus one identifies separated packings for n at least four. Separate block marginals fail.
 
 
 
@@ -543,7 +545,7 @@
 
 ## Reproduction
 
-Run `python3 -I -B checks/decoder_parity.py` for M100.453–454.
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
