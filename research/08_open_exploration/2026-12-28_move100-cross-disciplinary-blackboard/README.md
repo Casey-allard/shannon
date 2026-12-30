@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Two complex phases](phase1_moves/POLAR.md) test which sites can be replaced together by triangular torus steps. [Interactive view](checks/polar.html). [G166](G166.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Distinct domains](phase1_moves/FOREST_MASKS.md#exact-cost-of-distinct-domains) give an exact density test for the capacity gap. [G167](G167.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can a positive fraction of sites be replaced simultaneously on hypothetical theta-rate codes, allowing subexponential coloring of missed pairs? Challenge this on the one-site residual graph of [color pressure](phase1_moves/COLOR_PRESSURE.md) at small penalty. A triangle is allowed. Find what prevents global phase assignments across overlapping triangles and whether it consumes exponential resources. Keep nonlinear functions available since all-affine replacement fails on the 343 control.
+**Next question.** At the critical density where binary entropy equals density times log theta, can an exponentially non-negligible family of occupied sets be labeled to separate each pair on its intersection? Seek either a labeling on an exp(−o(n)) fraction or an exponential density loss. Test whether incidence information at the intersection forces constraints beyond counting supports. The tree direction already assumes the input rate. Any return to polar replacement must permit deliberate pruning since rare branches defeat every full-code cut simultaneously.
 
 ## Evidence
 
@@ -432,6 +432,8 @@
 - **M100.352.** [G165](G165.md#adjudication) validates the translate bound and records why exponential partner thinning misses a compulsory unique label.
 - **M100.353.** [G166](G166.md#adjudication) separates projection from unused-position tests. [Nested cuts](G166.md#coupling-nested-cuts) share one matrix across subcuts and translations.
 - **M100.354.** [Two phases](phase1_moves/POLAR.md) cost exactly 3.228808374… in theta per replacement. [Check](checks/polar.py) verifies 1,372 exclusive pairs and rules out full affine replacement. [Projection](checks/polar.html).
+- **M100.355.** [G167](G167.md#adjudication) gives a winding obstruction with one-edge repair. [Random decision trees](phase1_moves/FOREST_MASKS.md#the-unpruned-phase-strategy-fails-on-every-linear-cut-at-once) force exponential repair on all linear cuts at once. Selective pruning defeats them.
+- **M100.356.** [Distinct domains](phase1_moves/FOREST_MASKS.md#exact-cost-of-distinct-domains) and the all-cut covering exponent follow from one second moment. [Exact checks](checks/forest_masks.py).
 
 
 
