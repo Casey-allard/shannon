@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Phase balance](phase1_moves/PHASE_BALANCE.md) · [G201 returned](G201.md#gemini-return-and-delayed-construction). The three signed sums cannot balance. A uniform penalty holds at all path lengths even with 50 labels. Polynomially many extra words defeat unconditional worst-cut density in every order. The numerical corridor is unchanged.
+**Live mechanism.** [Hidden guards](phase1_moves/HIDDEN_GUARDS.md) · [G202](G202.md). Every preselected subexponential order menu and prescribed sublinear advice budget can miss the loss on almost every message, even at root one. The signed test transfers to an average physical Gram matrix for actual nested prefixes. The numerical corridor is unchanged. Gemini G202 pending via agy PID 10072, session 85038.
 
-**Next question.** Can one force the uniform penalty on a positive average fraction of steps after conditioning at sublinear information cost? Test substantial prefix components against the delayed construction in G201. If a high-mass obstruction survives, track the information needed to carry its ambiguity to later cuts. A density theorem on arbitrary near-endpoint codes would give strictness.
+**Next question.** Can one choose a code-dependent order and optimal prefix representations whose triple Gram averages approach the signed test hull on a positive fraction of steps? Test the choice on delayed origins and hidden guards. Uniform proximity would force strictness. A counterexample must survive reading the guards first and comparing the before-and-after representations.
 
 ## Evidence
 
@@ -486,6 +486,7 @@
 - **M100.406.** [Phase support](phase1_moves/PHASE_SUPPORT.md) · [G201](G201.md#adjudication) · [checks](checks/phase_support.py). Fractional Gram support and cubic arithmetic force at least 52 physical triples. Adaptive first separation rules out local prediction with vanishing exceptions even under sublinear information. Fully coupled origins remain open.
 - **M100.407.** [Phase chains](phase1_moves/PHASE_CHAIN.md) · [integer checker](checks/phase_chain.py). Signed cancellation excludes finite saturation with one confusable pair per separator. Repeated physical labels merge and the remaining three sums exactly test uniform loss. Two agents audited the positive bag argument and the matching construction respectively. Codex reduced the latter from four coordinates to three. Membership remains open.
 - **M100.408.** [Phase balance](phase1_moves/PHASE_BALANCE.md) · [checks](checks/phase_balance.py) · [G201](G201.md#gemini-return-and-delayed-construction). The kernel weights strictly separate the signed sums by incompatible layer and degree counts. Independent review checked the mixed case. Worst-cut density fails. Delayed origins recover the true supremum as memory grows, using optimal seeds.
+- **M100.409.** [Hidden guards](phase1_moves/HIDDEN_GUARDS.md) · [checks](checks/hidden_guards.py) · [G202](G202.md). Quadratic incidence masks hide even the distributional loss for prescribed budgets and menus. On the same root-one examples the mean one-letter prefix certificate tends to one. A compact signed-matrix test tolerates small trace error. No rate change.
 
 
 
@@ -496,6 +497,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/hidden_guards.py` here for M100.409. The simultaneous-order and entropy arguments are written.
 
 Run `python3 -B checks/phase_balance.py` here for M100.408. The proof of uniform separation is written.
 
