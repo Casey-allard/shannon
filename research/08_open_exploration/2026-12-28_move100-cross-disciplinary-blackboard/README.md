@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** Codex integrates. [G208](G208.md#review) returned. [Last occurrence](phase1_moves/SURVIVAL.md) separates measurements P from survival tests F, avoiding an exponential overcharge. Under flatness and mixing, a near-theta quotient forces [a large commuting subgroup](G208.md#separate-tests-still-force-a-large-commuting-subgroup). Mixing can be imposed on classical codes by thinning. No change to the capacity interval.
+**Live mechanism.** Codex integrates. [G209](G209.md#review) returned. [Block extraction](phase1_moves/BLOCK_EXTRACTION.md) reduces the separate survival test under flatness and mixing to an exact classical quotient rate criterion. Large blocks require a classical period of almost the same dimension. No change to either capacity endpoint. The period can be trivial, so restricted quotient obstructions cannot give universal strictness.
 
-**Next question.** Can a separate test reach theta rate using a proper subgroup with exponentially large point-basis blocks, without a known code as input? Construct such blocks with small closed-neighborhood cost or show how to split them into classical subsets at the same rate. If splitting is forced, seek the obstruction directly on the classical supports. Any strict upper argument must include the full-group case.
+**Next question.** For the degree-22 and degree-26 quotients of S4, can joint encoding with each other or with free seven-cycle coordinates attain ordinary theta at a positive density of quotient coordinates? Test a genuine construction against whole-coset lifting and the degree-22 exceptional contacts from [Melody](phase1_moves/MELODY.md). Equality would solve C7. A strict product deficit excludes that period pattern even inside larger periods. Challenge the restriction independently by testing which constraints on quotient supports survive when all periods are removed.
 
 ## Evidence
 
@@ -510,6 +510,9 @@
 - **M100.430.** [Last occurrence bound](phase1_moves/SURVIVAL.md). Written proof and small numerical controls. Separate tests recover full root rate on flat orbits with quadratic commutator cost. The example needs a code as input.
 - **M100.431.** [G208 review](G208.md#review). Disconnected blocks refute global phase rigidity. A Poincaré gap restores a quantitative form for small C. Random thinning enforces a constant gap for classical codes without rate loss.
 - **M100.432.** [Commuting subgroup](G208.md#separate-tests-still-force-a-large-commuting-subgroup). Written extension with separate tests. A summed estimate removes incompatible phases from generator selection. Proper subgroups retain a multiplicity problem.
+- **M100.433.** [Block extraction](phase1_moves/BLOCK_EXTRACTION.md). Written proof for gap at least an inverse rank power of exponent below one half. Average away the noncentral phases and charge each approximation error at the source. The argument covers pentagons.
+- **M100.434.** [G209 and tagged wave](G209.md#review). A mixing projection can stay far from every rephased classical projection while its separate test transfers exactly the input rate. Small numerical controls in [block_extraction.py](checks/block_extraction.py).
+- **M100.435.** [Prescribed blocks](phase1_moves/BLOCK_EXTRACTION.md#exact-rate-test-for-a-prescribed-block-family). Exact criterion and descent to subgroups recover S4 for repeated line patterns. [Partial periods](phase1_moves/BLOCK_EXTRACTION.md#partial-periods-that-need-not-contain-any-local-line) bound the density of checked pair directions but pay fractional clique cover on the remaining letters.
 
 
 
@@ -520,6 +523,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/block_extraction.py` here for the numerical phase controls and integer lift counts. Run `python3 -B checks/melody.py` for the line certificates.
 
 Run `python3 -B checks/survival.py` here for the numerical history expansion and orbit controls (NumPy).
 
