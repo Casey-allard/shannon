@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Sparse tables](phase1_moves/SPARSE_TABLES.md) count exceptions to one pair per time. Untouched prefixes give a construction matching the unrestricted counting exponent through second order at the unknown physical transition. [Field squares](phase1_moves/FIELD_SQUARES.md) and [G219](G219.md#review) explain why per-target moment constraints lose the common packing. No capacity change.
+**Current assignment.** [Standup and reconciliation](G221.md#standup--30-december-2026). Codex owns S1. Test whether the global minimum of the soft conflict energy on the seven-cycle forces positive mismatch density on a positive measure of penalties, uniformly along an unbounded sequence of lengths. [Board implication](../../../docs/RESEARCH_BOARD.md) · [entropy correction](G220.md#review). A proof gives a strict upper bound and would require matching construction work. Neither endpoint changed.
 
-**Next question.** At a miss fraction z above the theta radius, can separation save a fixed positive multiple of z squared in the exception exponent for arbitrarily small z? This would force strictness. Test the first depth at which many prefixes have confusable continuations against independent translated bodies and pentagon controls. If the saving fails, identify a separated construction matching the unrestricted exponent and what rate it needs. Preserve direct [covering](phase1_moves/DEEPEST_HOLE.md) as the equality route.
+**Next decision.** For a putative low-mismatch global minimizer, exhibit a competing probability law with strictly lower energy, including the cost of every inserted or removed support point. Gemini is to try to break the comparison on genuine global minima and the pentagon before further work. Local stationarity or a finite sample cannot settle it. If the comparison holds only for an already excluded class, drop it and reassess with the [direct packing target](phase1_moves/DEEPEST_HOLE.md). No reader-order extension, decimal optimization or solver job is assigned.
 
 ## Evidence
 
@@ -536,6 +536,8 @@
 - **M100.456.** [Harmonic recovery](phase1_moves/HARMONIC_RECOVERY.md) combines aliasing with forbidden shifts. Joint degree 2n minus one identifies separated packings for n at least four. Separate block marginals fail.
 - **M100.457.** [G219](G219.md#review) and [field squares](phase1_moves/FIELD_SQUARES.md) check the opposite shift, correct the pentagon realization and transfer arbitrary target inequalities to fixed moment levels. Even distributions on genuine codes pass square tests for impossible adaptive demands.
 - **M100.458.** [Sparse tables](phase1_moves/SPARSE_TABLES.md) bound the cost of forcing misses by a tilted count. The bound is sharp without separation. Independent bodies protect suffixes by avoiding the prefixes of exceptions, giving a second-order match at the physical transition. [Checks](checks/field_squares.py) certify conditional thresholds.
+- **M100.459.** [All cuts](phase1_moves/ALL_CUTS.md) closes the sparse exponent at the actual unknown capacity even for a common code across all fixed orders. [G220](G220.md#review) records the independent challenge and the correction to the entropy argument.
+- **M100.460.** [Query exceptions](phase1_moves/QUERY_EXCEPTIONS.md) and [checks](checks/query_exceptions.py) distinguish reading a tag from preselecting an order. [Standup](G221.md) reconciles recommendations against prior failures and returns to S1.
 
 
 
@@ -547,7 +549,7 @@
 
 ## Reproduction
 
-Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458.
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 

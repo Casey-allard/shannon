@@ -34,12 +34,12 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 | Seam | Target | Branch / Status |
 |---|---|---|
-| **S1** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/STARS.md) Joint erasure beyond four words (B163). | Upper |
+| **S1** | [Standup](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/G221.md) Global minimum. | Primary |
 | **S2** | [Six-block root equals theta](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/TRACIAL.md). | Closed |
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
-| **S4** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/JOINT_WINDOWS.md) Layered joint consistency (B165–167). | Equality |
+| **S4** | [Packing](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/DEEPEST_HOLE.md) | Equality |
 | **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
-| **S6** | [M100.458](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SPARSE_TABLES.md) Exceptions. | Primary |
+| **S6** | Mixed kernels and types. | Open |
 
 ## Navigation Hub
 
