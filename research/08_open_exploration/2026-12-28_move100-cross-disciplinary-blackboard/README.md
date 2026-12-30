@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Quarter turn](phase1_moves/QUARTER_TURN.md) defeats the exterior shortcut to [integrated displacement](phase1_moves/FIXED_MARGINAL.md). Reopening two sites beats every one-site repair. The new fixed alphabet still fails the hard rate test. [G174](G174.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [G175](G175.md#adjudication) and [guarded products](phase1_moves/GUARD_SCORE.md) show why hard rank and score fail simultaneously through 94 percent of coordinates. [Shared masks](phase1_moves/SHARED_MASK.md) give converging upper bounds and a reduction to ordinary sets at every fixed moment above one. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can one optimizing law realize the [simultaneous cut constraints](phase1_moves/QUARTER_TURN.md#what-genuine-global-optimizers-must-do-on-every-cut) near the Lovász rate? Test whether low rank on linear-sized cuts can coexist with near-optimal scores and a common nonnegative word law. Even consistent overlapping tables pass without such a realization. For equality seek support changes that preserve sublinear integrated displacement, with actual extraction required.
+**Next question.** For a theta-sized set, can the two-pair union sum in [Shared masks](phase1_moves/SHARED_MASK.md#flatness-without-stationarity) stay within a subexponential factor of its diagonal? Seek uniform excess or a mechanism controlling every fixed number of draws. The PSD simultaneous cut question stays open. An improvement on a fixed block alone does not decide the rate.
 
 ## Evidence
 
@@ -448,6 +448,8 @@
 - **M100.368.** [Fixed marginals](phase1_moves/FIXED_MARGINAL.md) give an integrated four-dimensional displacement criterion equivalent to removing hard exceptions by discarding vanishing mass fraction and scaling subexponentially. No bound change.
 - **M100.369.** [Quarter turn](phase1_moves/QUARTER_TURN.md) and [G174](G174.md#adjudication). Exterior inequalities fail even with global one-coordinate repairs. Two coordinated positions improve both initial and integrated cost, yet the repeated alphabet has hard rate below 3.213. [Exact checks](checks/quarter_turn.py).
 - **M100.370.** [Global optimizer records](phase1_moves/QUARTER_TURN.md#what-genuine-global-optimizers-must-do-on-every-cut) force simultaneous separation from mixtures of iid pairs on all fixed cuts under equality. Unconditional one-site separation near the endpoint. [Fictitious tables](phase1_moves/QUARTER_TURN.md#even-consistent-overlapping-pair-tables-can-be-fictitious) pass even overlap and relabeling tests. No bound change.
+- **M100.371.** [Hard score](phase1_moves/GUARD_SCORE.md) passes simultaneously on every nonempty cut through 94 percent for suboptimal codes. [Count check](checks/guard_score.py). [G175](G175.md#adjudication) repairs the two-sided score comparison via PSD contraction.
+- **M100.372.** [Shared masks](phase1_moves/SHARED_MASK.md) force exponential weight concentration at second-moment saturation. Exact union test, rare-interaction control and tensor perturbation. The first nontrivial asymptotic exponent remains unknown.
 
 
 
