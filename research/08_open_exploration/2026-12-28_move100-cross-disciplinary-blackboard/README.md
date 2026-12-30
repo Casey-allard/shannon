@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Global error](phase1_moves/GLOBAL_ERROR.md) · [Priority laws](phase1_moves/PRIORITY_LAWS.md) · [G248](G248.md). Aggregate error at most M exp(o(n)) on an unbounded sequence at theta root size would give equality. Independent fourth-root phases miss by an exponential factor. Signing can hide every peak until squaring.
+**Current assignment.** [Flat bases](phase1_moves/FLAT_BASES.md) · [G249](G249.md). Bases separating a fixed midpoint set have fraction at most exp(−.03393 n²) eventually. A single exceptional basis still suffices. In every successful basis the Fourier algebra norm of each proper partial neighborhood omitting at most .048n sites is exponentially large.
 
-**Next decision.** Seek separated headers at bias exponent s₀ = 0.43016111… or positive laws with that exponent and local conflict mass at most exp(−2s₀h+o(h)) along unbounded header lengths h. Parseval and translated Ocean bodies would defeat the midpoint test. An obstruction for headers alone would leave the general midpoint open. Test variable padding or a direct upper estimate on every midpoint law in that case. An exponential excess in the minimum normalized global error would instead give strictness. Neither restricted failure proves a gap.
+**Next decision.** Test whether for every midpoint candidate there is a proper coordinate subset whose neighborhood supports a real function with absolute mean divided by Fourier algebra norm at least exp(−(log(7/3)/4−ε)n) for fixed ε>0. This contradicts the unused translate identity and would force strictness by [Priority](phase1_moves/PRIORITY.md). If the candidate test incurs exponential cancellation, seek aligned constructions using [headers](phase1_moves/PRIORITY_LAWS.md) with bias exponent 0.43016111… or varying padding. A successful header would defeat the midpoint converse alone. The [aggregate error](phase1_moves/GLOBAL_ERROR.md) equality target remains open.
 
 ### Independent question
 
@@ -570,7 +570,11 @@ For separated subsets of the nth strong power of the seven-cycle whose maximum n
 - **M100.480.** [Global error](phase1_moves/GLOBAL_ERROR.md) · [checks](checks/global_error.py). The minimum aggregate error plus baseline has root T/Θ after normalization, even with near-Parseval Fourier caps. Common sum's random phases have root distance √(3/7). Written and independently reviewed.
 - **M100.481.** [Priority laws](phase1_moves/PRIORITY_LAWS.md) · [G248](G248.md) · [checks](checks/global_error.py). Local mass thinning preserves bias. Random padded shifts typically saturate their bias scale, and deterministic common padding with the standard placement count also fails below half. A stronger header exponent suffices without a size assumption. Written proof with separate reviews of rounding and fluctuations.
 
+- **M100.482.** [Flat bases](phase1_moves/FLAT_BASES.md) · [checks](checks/flat_bases.py) · [G249](G249.md). Independently reviewed arbitrary-basis counting bound and specialist quadratic derivative obstruction. The written fiber estimate makes the Fourier norm cost exponential for every near-full proper coordinate subset at the midpoint. Neither rarity nor the quadratic rank restriction excludes exceptional constructions.
+
 ## Reproduction
+
+Run `python3 -I -B checks/flat_bases.py` for M100.482.
 
 Run `python3 -I -B checks/global_error.py` for M100.480–481.
 
