@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Systematic shears](phase1_moves/SHEARED_SECTIONS.md) · [Private batches](phase1_moves/PRIVATE_BATCHES.md) · [GLn and reviews](G265.md). Arbitrary repetition of a systematic seed admits a structured distribution hitting every fixed graph test with probability bounded away from zero. The header costs only logarithmically many sites. This preserves the seed rate. Parallel feedback attains the capacity exponent with any diverging number of private batches. Its current proof still charges the unknown independence numbers.
+**Current assignment.** [Layer decoding](phase1_moves/LAYER_DECODING.md) · [G266](G266.md). Two scalar slopes permit exponentially many simultaneous patterns with vanishing deletions and no header. A binary channel gives the exact optimal surviving count for every family of binary product patterns. With unrestricted deletions the best binary root is already attained at one block. Three equal layers can exhibit a strict product gain. The four sum-3 changes and their reflections together stay below benchmark even if all previous words remain available.
 
-**Next decision.** Seek an increase in message count under the shear. Can several choices coexist with separation across choices without paying for a separate header for each? For a seed with t pivots and s exterior sites the union at m repetitions and h extra sites must exceed 3.2588588840205 raised to m(t+s)+h to change the lower benchmark, with a verified comparison to Ocean. Check the four sum-3 replacements against the full completion before counting any gain. For the converse seek an estimate of the batch cost P on actual powers independent of the unknown capacity. Along unbounded n with pivot rate R, an nth root below T/R would improve Lovász by [graph avoidance](phase1_moves/AVOIDANCE_GAME.md). The public complement comparison alone cannot establish this.
+**Next decision.** Seek a joint construction across three or more layers whose pairwise optimal partitions do not admit simultaneous likelihood decoding. Check the actual marker and heavy interfaces in [Interfaces](phase1_moves/INTERFACES.md) and their matched edges before using new labels. A physical family of length 5m with more than the Ocean rate raised to 5m would improve the lower bound. Count survivors and any extra coordinates explicitly. For the converse, patterns retaining over half of each equal layer are separated on the graph of perfect matchings. To use this for all codes requires controlling the contribution of sparse patterns at an exponential scale. [Private batches](phase1_moves/PRIVATE_BATCHES.md) still requires a bound independent of the unknown independence numbers on actual powers.
 
 ### Independent question
 
@@ -612,6 +612,9 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.509.** [Private batches](phase1_moves/PRIVATE_BATCHES.md) · [checks](checks/private_batches.py). A short private schedule suffices for parallel feedback. Public schedules cost exponentially more on an auxiliary complement.
 - **M100.510.** [Systematic shears](phase1_moves/SHEARED_SECTIONS.md) · [checks](checks/sheared_sections.py) · [G265](G265.md). Uniform hits through all products and a four-for-one change to the retained core. No net gain against the completed construction established.
+
+- **M100.511.** [Layer decoding](phase1_moves/LAYER_DECODING.md) · [integer controls](checks/layer_decoding.py) · [G266](G266.md). Exact binary packing and a clock bound for many layers. Three equal layers already permit a product gain over their own one-block optimum.
+- **M100.512.** [Simultaneous substitutions](G266.md#the-four-replacements-with-all-original-options-restored) · [integer tables](checks/four_trade.py). Fractional covers include the old residual, every retained center and both sets of four substitutions. Capacity bounds unchanged.
 
 ## Reproduction
 
