@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Cubic inventory](phase1_moves/CUBIC_INVENTORY.md) · [G261](G261.md). The rational norm determines the signed cubic choices for every feasible line. Positivity is automatic off an exponentially small fraction at positive rate. The repeated 367 seed loses exactly one sextic dimension per block pair. Passed cubic tests persist under products.
+**Current assignment.** [Divisible packets](phase1_moves/DIVISIBLE_PACKETS.md) · [Odd inventory](phase1_moves/ODD_INVENTORY.md) · [G262](G262.md). We can assume a reserved zero and disjoint separated packets of exact size q=7^k, with vanishing Fourier digits through floor(0.736n) on each packet. For any fixed 3.2562 < b < 3.2588588840205 take k=floor(n log₇ b). If Lₙ is the maximum packet count, capacity equals b times the limit of its nth root. The reduction applies to arbitrary high-rate codes.
 
-**Next decision.** Determine what compatibility [local phases](phase1_moves/LOCAL_PHASES.md) requires of the next odd digit conditional on one shared cubic. Seek a constraint across whole candidate pair tables that survives products and can exclude every mass above a fixed exponential rate below Lovász for all sufficiently large lengths. A small inventory alone gives no exclusion. On the construction side seek joint choices whose projection lift realizes a larger support, alongside the [weighted square](phase1_moves/WEIGHTED_SQUARE.md) targets. The [branch switch](phase1_moves/BRANCH_SWITCH.md) control prices insertion costs.
+**Next decision.** Use the off-diagonal difference counts between packets. They vanish on the entire ternary cube, have double divisibility and form one rank-at-most-one matrix with the diagonal tables at each frequency. Test what constraints on the number of packets survive B51 and the B50 norm-floor objection. A bound below T/b in nth-root rate for every sufficiently large n would improve the unrestricted upper bound. For construction seek many jointly separated packets or improvements to [weighted square](phase1_moves/WEIGHTED_SQUARE.md) with all physical costs. Do not assume packets are linear or require a generic nonzero cubic.
 
 ### Independent question
 
@@ -603,8 +603,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.500.** [Prime lines](phase1_moves/PRIME_LINES.md) · [certificate](checks/prime_lines.py) · [G260](G260.md). Classified all sets of mass 367^k with the specified single-block measurements, hence all homometric mates of the repeated seed. The exact interpolant is one on the 367 words and below 19/20 elsewhere. No assumption of product support or a two-element inventory.
 - **M100.501.** [Local phases](phase1_moves/LOCAL_PHASES.md) · [Branch switch](phase1_moves/BRANCH_SWITCH.md) · [controls](checks/local_phases.py). Proved an arbitrary-length lift from nonnegative integral projections, digit branching and a histogram entropy bound. A fractional example comes within one dimension. Verified 62 released insertions and 64 under pure translation. Capacity bounds unchanged.
 - **M100.502.** [Cubic inventory](phase1_moves/CUBIC_INVENTORY.md) · [integer checks](checks/cubic_inventory.py) · [G261](G261.md). Derived the rational norm formula, positivity threshold, product closure and exact sextic rank loss. Verified 1,301 signed square-forcing seed directions. Capacity bounds unchanged.
+- **M100.503.** [Odd inventory](phase1_moves/ODD_INVENTORY.md) · [arithmetic](checks/odd_inventory.py). Derived the correlated quintic choices via Jacobi sums and proved conditional full rank on every repeated seed.
+- **M100.504.** [Divisible packets](phase1_moves/DIVISIBLE_PACKETS.md) · [counting](checks/divisible_packets.py) · [G262](G262.md). Proved exact-size extraction, a linear number of prescribed phase digits and two capacity equivalences. The quantitative bound remains open.
 
 ## Reproduction
+
+Run `python3 -B checks/odd_inventory.py` and `python3 -B checks/divisible_packets.py` here for M100.503–504.
 
 Run `python3 -B checks/cubic_inventory.py` here for M100.502.
 
