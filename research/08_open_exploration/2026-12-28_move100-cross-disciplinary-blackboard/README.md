@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Divisible packets](phase1_moves/DIVISIBLE_PACKETS.md) · [Odd inventory](phase1_moves/ODD_INVENTORY.md) · [G262](G262.md). We can assume a reserved zero and disjoint separated packets of exact size q=7^k, with vanishing Fourier digits through floor(0.736n) on each packet. For any fixed 3.2562 < b < 3.2588588840205 take k=floor(n log₇ b). If Lₙ is the maximum packet count, capacity equals b times the limit of its nth root. The reduction applies to arbitrary high-rate codes.
+**Current assignment.** [Label lists](phase1_moves/LABEL_LISTS.md) · [G263](G263.md). Uniform onto H at rank t gives an exact test. If p is the probability no separated section exists, p Aₙ ≤ 49 n^(log₂ 7) 7^t for t ≤ n−ceil(log₂ n). The median feasible rank recovers capacity. For 3 < R < capacity and 7^(t/n) → R, typical kernels are separated and every label can have almost the mean list size at once. [Packets](phase1_moves/DIVISIBLE_PACKETS.md) can be imposed inside fibers with the revised costs.
 
-**Next decision.** Use the off-diagonal difference counts between packets. They vanish on the entire ternary cube, have double divisibility and form one rank-at-most-one matrix with the diagonal tables at each frequency. Test what constraints on the number of packets survive B51 and the B50 norm-floor objection. A bound below T/b in nth-root rate for every sufficiently large n would improve the unrestricted upper bound. For construction seek many jointly separated packets or improvements to [weighted square](phase1_moves/WEIGHTED_SQUARE.md) with all physical costs. Do not assume packets are linear or require a generic nonzero cubic.
+**Next decision.** For 3 < R < T, seek a family of maps with no section of probability at least (γ−o(1))^n for γ > R/T on unbounded lengths. This suffices to improve Lovász. Use the exact dependencies of ternary shifts. Nonseparated kernel alone does not obstruct sections, and exclusions along a walk do not compose. Conversely one success at each rank approaching the endpoint suffices for equality along unbounded lengths. For construction [sum cliques](phase1_moves/SUM_CLIQUES.md) isolates three consecutive omitted sums for the four-class 343 core or a different core for five universal classes. Check the physical compatibility and product rate before a search.
 
 ### Independent question
 
@@ -605,8 +605,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.502.** [Cubic inventory](phase1_moves/CUBIC_INVENTORY.md) · [integer checks](checks/cubic_inventory.py) · [G261](G261.md). Derived the rational norm formula, positivity threshold, product closure and exact sextic rank loss. Verified 1,301 signed square-forcing seed directions. Capacity bounds unchanged.
 - **M100.503.** [Odd inventory](phase1_moves/ODD_INVENTORY.md) · [arithmetic](checks/odd_inventory.py). Derived the correlated quintic choices via Jacobi sums and proved conditional full rank on every repeated seed.
 - **M100.504.** [Divisible packets](phase1_moves/DIVISIBLE_PACKETS.md) · [counting](checks/divisible_packets.py) · [G262](G262.md). Proved exact-size extraction, a linear number of prescribed phase digits and two capacity equivalences. The quantitative bound remains open.
+- **M100.505.** [Label lists](phase1_moves/LABEL_LISTS.md) · [checks](checks/label_lists.py) · [G263](G263.md). Proved failure-probability and median-rank bounds, simultaneous concentration, separated tilings and inside-fiber extraction. No estimate on failure probability in the unresolved range.
+- **M100.506.** [Sum cliques](phase1_moves/SUM_CLIQUES.md) · [checks](checks/sum_cliques.py). Derived conditional 12-class gain and certified exact completion limits for all one- and two-sum omissions and nonconsecutive triples at every block count. Bounds unchanged.
 
 ## Reproduction
+
+Run `python3 -B checks/label_lists.py` and `python3 -B checks/sum_cliques.py` here for M100.505–506.
 
 Run `python3 -B checks/odd_inventory.py` and `python3 -B checks/divisible_packets.py` here for M100.503–504.
 
