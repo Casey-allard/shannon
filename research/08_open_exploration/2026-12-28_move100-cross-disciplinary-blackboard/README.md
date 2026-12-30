@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Two phases](phase1_moves/FIXED_MARGINAL.md) express the exact cost of restoring full conflicts while preserving both word marginals. [G173](G173.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Quarter turn](phase1_moves/QUARTER_TURN.md) defeats the exterior shortcut to [integrated displacement](phase1_moves/FIXED_MARGINAL.md). Reopening two sites beats every one-site repair. The new fixed alphabet still fails the hard rate test. [G174](G174.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** For fixed overlaps just above the positive semidefinite endpoint, can global soft minimizers be selected whose mean squared phase displacement stays sublinear at every fixed intermediate overlap? This suffices for equality. Exploit the exterior inequalities missing in the rare spectrum example. Uniform input at the endpoint fails. Keep the arbitrary weighted spectral construction open.
+**Next question.** Can one optimizing law realize the [simultaneous cut constraints](phase1_moves/QUARTER_TURN.md#what-genuine-global-optimizers-must-do-on-every-cut) near the Lovász rate? Test whether low rank on linear-sized cuts can coexist with near-optimal scores and a common nonnegative word law. Even consistent overlapping tables pass without such a realization. For equality seek support changes that preserve sublinear integrated displacement, with actual extraction required.
 
 ## Evidence
 
@@ -446,6 +446,8 @@
 - **M100.366.** [Split edges](phase1_moves/EDGE_SPLIT.md) and [clip odds](phase1_moves/ODDS_CLIP.md) to remove soft exceptions with sharp additive loss of base two under subexponential hard exception count. [Finite checks](checks/edge_split.py).
 - **M100.367.** [Rare hard conflicts](phase1_moves/RARE_SPECTRUM.md) defeat starting entropy even at a strict face minimum. Exterior inequalities fail.
 - **M100.368.** [Fixed marginals](phase1_moves/FIXED_MARGINAL.md) give an integrated four-dimensional displacement criterion equivalent to removing hard exceptions by discarding vanishing mass fraction and scaling subexponentially. No bound change.
+- **M100.369.** [Quarter turn](phase1_moves/QUARTER_TURN.md) and [G174](G174.md#adjudication). Exterior inequalities fail even with global one-coordinate repairs. Two coordinated positions improve both initial and integrated cost, yet the repeated alphabet has hard rate below 3.213. [Exact checks](checks/quarter_turn.py).
+- **M100.370.** [Global optimizer records](phase1_moves/QUARTER_TURN.md#what-genuine-global-optimizers-must-do-on-every-cut) force simultaneous separation from mixtures of iid pairs on all fixed cuts under equality. Unconditional one-site separation near the endpoint. [Fictitious tables](phase1_moves/QUARTER_TURN.md#even-consistent-overlapping-pair-tables-can-be-fictitious) pass even overlap and relabeling tests. No bound change.
 
 
 
