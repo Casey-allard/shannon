@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Tree padding](phase1_moves/TREE_PADDING.md) · [Noisy labels](phase1_moves/NOISY_LABELS.md) · [G251](G251.md). Write R = log Θ, b = log(7/3), t = log T. The limsup of (R−A(s))/s as s decreases to zero is at most (R−b)/b. This halves the earlier loss coefficient and is sharp for variable singleton padding at the reciprocal-volume placement count. The unrestricted slope is open.
+**Current assignment.** [Posterior returns](phase1_moves/LABEL_RETURN.md) · [Contracting priors](phase1_moves/CONTRACTING_PRIOR.md) · [G252](G252.md). Flatness alone cannot supply the label surplus. At equality, separated priors of entropy n log T − o(n) must satisfy (1)–(3) simultaneously, even with contraction coefficient tending to 11/12 from above.
 
-**Next decision.** Seek an arbitrary-code bound A(s) ≤ t − cs along some sequence s decreasing to zero, with c > (t−b)/b = .41539586… . This would force strictness. Test how much information can survive the ternary observation in [Noisy labels](phase1_moves/NOISY_LABELS.md) for exponentially flat codes. A label with conditional entropy under one fifteenth of its entropy by more than (14/15)csn would suffice by (1). Check the actual information margin before attempting a uniform label construction. Seek competing placements retaining separated pieces beyond the reciprocal neighborhood count or bypassing fixed atoms. Larger iid lists with full cylinders and the earlier midpoint test cannot resolve this.
+**Next decision.** Test the stationarity equation against reweightings on correlated subsets. A uniform positive per-letter entropy deficit on all these priors at fixed 14/15 forces strictness by the factor 56 comparison. If the conditions remain feasible near theta, seek realizable supports. In parallel [Tree padding](phase1_moves/TREE_PADDING.md) leaves open a smaller first-order loss via placements beyond full blocking cylinders. The earlier midpoint has already been exceeded.
 
 ### Independent question
 
-For separated subsets in powers of the seven-cycle let A(s) be the supremum of limsup log sizes per coordinate along sequences with maximum normalized nonconstant Fourier coefficient at most exp(−sn+o(n)). Is log Θ(C₇) − A(s) = o(s) as s decreases to zero? Prove a transfer from arbitrary optimal codes or a converse accounting for all lengths.
+Does exact contraction combined with constant divergence minus scaled self-information on a separated support force a linear entropy deficit from n log T? Account for nonlinear products and vanishing individual weights.
 
 ## Evidence
 
@@ -578,7 +578,12 @@ For separated subsets in powers of the seven-cycle let A(s) be the supremum of l
 - **M100.485.** [Tree padding](phase1_moves/TREE_PADDING.md) · [controls](checks/tree_padding.py) · [G251](G251.md). Written, independently reviewed singleton transfer and atom bound. Last active block averaging and weighted mask estimates halve the near-zero loss coefficient. General seed inequality (1) allows infimizing after the limit.
 - **M100.486.** [Noisy labels](phase1_moves/NOISY_LABELS.md). Written consequence of Clues. Under equality the general seed estimate cannot certify a coefficient below 1/14. Changing padding inside a placement using a theta-rate prefix costs extra blocking volume when pattern entropy is linear. This leaves smaller actual blockers open.
 
+- **M100.487.** [Posterior returns](phase1_moves/LABEL_RETURN.md) · [G252](G252.md). Certified 11/12 contraction relative to the 367 reference. Flat shifted products defeat the universal label guarantee, including arbitrary pruning at bounded size loss under the placement estimate. Their rates stay below Ocean.
+- **M100.488.** [Contracting priors](phase1_moves/CONTRACTING_PRIOR.md). Optimizing the entropy difference transfers equality to exact contraction for every reweighting plus stationarity and a boundary condition. The support may shrink. Test the joint conditions at near-theta entropy.
+
 ## Reproduction
+
+Run `python3 -B -W error checks/label_return.py` with NumPy for M100.487. M100.488 is analytic.
 
 Run `python3 -I -B -W error checks/tree_padding.py` for M100.485–486.
 
