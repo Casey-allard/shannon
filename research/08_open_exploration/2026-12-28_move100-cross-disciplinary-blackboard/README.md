@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Local phases](phase1_moves/LOCAL_PHASES.md) · [Prime lines](phase1_moves/PRIME_LINES.md) · [G260](G260.md). For any proposed mass M and pair table, one common choice of line histograms giving nonnegative integer projections through dimension min(n,1+floor(log₇(6M+1))) is necessary and sufficient. The pinned 367 seed and its powers are now classified from 969 directions per block. That certificate is specific to this seed.
+**Current assignment.** [Cubic inventory](phase1_moves/CUBIC_INVENTORY.md) · [G261](G261.md). The rational norm determines the signed cubic choices for every feasible line. Positivity is automatic off an exponentially small fraction at positive rate. The repeated 367 seed loses exactly one sextic dimension per block pair. Passed cubic tests persist under products.
 
-**Next decision.** Derive a restriction on the inventories themselves for candidate pair tables at rates above the benchmark. A first concrete question is whether line powers forcing the square of the cubic can be recognized in aggregate, without enumerating all line histograms, and whether their values extend to a square sextic. Track rank loss under products explicitly. A converse needs exclusion of all common assignments above one fixed exponential rate at every sufficiently large length. For a construction seek compatible histograms which invert to a larger support, or exploit the [weighted square](phase1_moves/WEIGHTED_SQUARE.md) targets. The [branch switch](phase1_moves/BRANCH_SWITCH.md) control prices why an insertion count alone is insufficient. Avoid a search for a new phase of a repeated 367 seed with the same powers.
+**Next decision.** Determine what compatibility [local phases](phase1_moves/LOCAL_PHASES.md) requires of the next odd digit conditional on one shared cubic. Seek a constraint across whole candidate pair tables that survives products and can exclude every mass above a fixed exponential rate below Lovász for all sufficiently large lengths. A small inventory alone gives no exclusion. On the construction side seek joint choices whose projection lift realizes a larger support, alongside the [weighted square](phase1_moves/WEIGHTED_SQUARE.md) targets. The [branch switch](phase1_moves/BRANCH_SWITCH.md) control prices insertion costs.
 
 ### Independent question
 
@@ -602,8 +602,11 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.500.** [Prime lines](phase1_moves/PRIME_LINES.md) · [certificate](checks/prime_lines.py) · [G260](G260.md). Classified all sets of mass 367^k with the specified single-block measurements, hence all homometric mates of the repeated seed. The exact interpolant is one on the 367 words and below 19/20 elsewhere. No assumption of product support or a two-element inventory.
 - **M100.501.** [Local phases](phase1_moves/LOCAL_PHASES.md) · [Branch switch](phase1_moves/BRANCH_SWITCH.md) · [controls](checks/local_phases.py). Proved an arbitrary-length lift from nonnegative integral projections, digit branching and a histogram entropy bound. A fractional example comes within one dimension. Verified 62 released insertions and 64 under pure translation. Capacity bounds unchanged.
+- **M100.502.** [Cubic inventory](phase1_moves/CUBIC_INVENTORY.md) · [integer checks](checks/cubic_inventory.py) · [G261](G261.md). Derived the rational norm formula, positivity threshold, product closure and exact sextic rank loss. Verified 1,301 signed square-forcing seed directions. Capacity bounds unchanged.
 
 ## Reproduction
+
+Run `python3 -B checks/cubic_inventory.py` here for M100.502.
 
 Run `python3 -B checks/prime_lines.py` and `python3 -B checks/local_phases.py` here for M100.500–501.
 
