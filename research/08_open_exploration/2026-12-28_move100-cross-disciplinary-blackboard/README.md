@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Label lists](phase1_moves/LABEL_LISTS.md) · [G263](G263.md). Uniform onto H at rank t gives an exact test. If p is the probability no separated section exists, p Aₙ ≤ 49 n^(log₂ 7) 7^t for t ≤ n−ceil(log₂ n). The median feasible rank recovers capacity. For 3 < R < capacity and 7^(t/n) → R, typical kernels are separated and every label can have almost the mean list size at once. [Packets](phase1_moves/DIVISIBLE_PACKETS.md) can be imposed inside fibers with the revised costs.
+**Current assignment.** [All sections](phase1_moves/ALL_SECTIONS.md) · [Avoidance game](phase1_moves/AVOIDANCE_GAME.md) · [G264](G264.md). Even one impossible surjection on each of an unbounded sequence of lengths with label rate R implies capacity at most R. This extends to adaptive row permutations. A family of F graph tests covering every code by misses gives an upper bound of R times the lower limit of the nth root of log F. The [random bound](phase1_moves/LABEL_LISTS.md) still estimates a finite Aₙ.
 
-**Next decision.** For 3 < R < T, seek a family of maps with no section of probability at least (γ−o(1))^n for γ > R/T on unbounded lengths. This suffices to improve Lovász. Use the exact dependencies of ternary shifts. Nonseparated kernel alone does not obstruct sections, and exclusions along a walk do not compose. Conversely one success at each rank approaching the endpoint suffices for equality along unbounded lengths. For construction [sum cliques](phase1_moves/SUM_CLIQUES.md) isolates three consecutive omitted sums for the four-class 343 core or a different core for five universal classes. Check the physical compatibility and product rate before a search.
+**Next decision.** Seek a graph-test distribution or a cover by functions using dependencies of confusable rows, with negative log worst miss (or log family size) growing at a base below T/R. It must work for all separated codes with t+m=n along unbounded lengths. The feedback identity evaluates the same unknown capacity at smaller lengths. A finite improvement without a composition rule is insufficient. For construction one successful section at each rank approaching Lovász would settle equality. [Consecutive sums](phase1_moves/CONSECUTIVE.md) closes the residual alphabet retaining four standard sum classes even in products. A new construction must change that premise, for example by replacing individual centers or changing the parity code.
 
 ### Independent question
 
@@ -607,8 +607,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.504.** [Divisible packets](phase1_moves/DIVISIBLE_PACKETS.md) · [counting](checks/divisible_packets.py) · [G262](G262.md). Proved exact-size extraction, a linear number of prescribed phase digits and two capacity equivalences. The quantitative bound remains open.
 - **M100.505.** [Label lists](phase1_moves/LABEL_LISTS.md) · [checks](checks/label_lists.py) · [G263](G263.md). Proved failure-probability and median-rank bounds, simultaneous concentration, separated tilings and inside-fiber extraction. No estimate on failure probability in the unresolved range.
 - **M100.506.** [Sum cliques](phase1_moves/SUM_CLIQUES.md) · [checks](checks/sum_cliques.py). Derived conditional 12-class gain and certified exact completion limits for all one- and two-sum omissions and nonconsecutive triples at every block count. Bounds unchanged.
+- **M100.507.** [All sections](phase1_moves/ALL_SECTIONS.md) · [Avoidance game](phase1_moves/AVOIDANCE_GAME.md) · [checks](checks/all_sections.py) · [G264](G264.md). Removed the probability cost asymptotically. Derived the exact feedback value, static family rate and corrected one-letter bound.
+- **M100.508.** [Consecutive sums](phase1_moves/CONSECUTIVE.md) · [certificate](checks/consecutive.py). Covered the remaining 343 residual alphabets at weights below the benchmark. Capacity bounds unchanged.
 
 ## Reproduction
+
+Run `python3 -B checks/all_sections.py` and `python3 -B checks/consecutive.py` here for M100.507–508.
 
 Run `python3 -B checks/label_lists.py` and `python3 -B checks/sum_cliques.py` here for M100.505–506.
 
