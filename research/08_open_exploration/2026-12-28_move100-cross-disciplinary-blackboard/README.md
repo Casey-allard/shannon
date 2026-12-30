@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G175](G175.md#adjudication) and [guarded products](phase1_moves/GUARD_SCORE.md) show why hard rank and score fail simultaneously through 94 percent of coordinates. [Shared masks](phase1_moves/SHARED_MASK.md) give converging upper bounds and a reduction to ordinary sets at every fixed moment above one. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Free sites](phase1_moves/FREE_NOTE.md) force every finite moment strictly above capacity if capacity is below theta. [G176](G176.md#adjudication) supplies a scalar comparison. [Mask tilts](phase1_moves/MASK_TILTS.md) separates measurements on fixed sets. [Pinning](phase1_moves/PIN_TILT.md) separates the permutation average from the square-root scalar rate whenever the latter is below theta. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** For a theta-sized set, can the two-pair union sum in [Shared masks](phase1_moves/SHARED_MASK.md#flatness-without-stationarity) stay within a subexponential factor of its diagonal? Seek uniform excess or a mechanism controlling every fixed number of draws. The PSD simultaneous cut question stays open. An improvement on a fixed block alone does not decide the rate.
+**Next question.** Does the optimized second moment lose an exponential factor relative to its permutation average? A positive answer forces strictness via the guard comparison. A removable exceptional component cannot decide this. Test the common-marginal coupling formula against changes of support and the symmetric-difference identity on scalar optimizers. Keep ordinary-set extraction through all fixed moments open.
 
 ## Evidence
 
@@ -450,6 +450,9 @@
 - **M100.370.** [Global optimizer records](phase1_moves/QUARTER_TURN.md#what-genuine-global-optimizers-must-do-on-every-cut) force simultaneous separation from mixtures of iid pairs on all fixed cuts under equality. Unconditional one-site separation near the endpoint. [Fictitious tables](phase1_moves/QUARTER_TURN.md#even-consistent-overlapping-pair-tables-can-be-fictitious) pass even overlap and relabeling tests. No bound change.
 - **M100.371.** [Hard score](phase1_moves/GUARD_SCORE.md) passes simultaneously on every nonempty cut through 94 percent for suboptimal codes. [Count check](checks/guard_score.py). [G175](G175.md#adjudication) repairs the two-sided score comparison via PSD contraction.
 - **M100.372.** [Shared masks](phase1_moves/SHARED_MASK.md) force exponential weight concentration at second-moment saturation. Exact union test, rare-interaction control and tensor perturbation. The first nontrivial asymptotic exponent remains unknown.
+- **M100.373.** [Guard-selected free positions](phase1_moves/FREE_NOTE.md) and ordinary-set sampling at every fixed order. If capacity is strictly smaller than theta no fixed order attains it.
+- **M100.374.** [G176 comparison](G176.md#adjudication) and [mask tilts](phase1_moves/MASK_TILTS.md). Same scalar curve and exponentially different moments at the target cardinality. [Finite checks](checks/mask_tilts.py). Optimized separation remains open.
+- **M100.375.** [Endpoint pinning and the common-law formula](phase1_moves/PIN_TILT.md). Averaged and physical tests have different quantifiers. No change to the capacity corridor.
 
 
 
