@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) price the gap. [One table](phase1_moves/CUT_TABLE.md) defeats simultaneous matching and aggregate lower tests. [The joint law](phase1_moves/CUT_LAW.md) adds a ceiling and positivity across cuts. [G170](G170.md) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Scalar counterexample](phase1_moves/CUT_TRANSPORT.md) closes the scalar tag-rate test. [Average phase](phase1_moves/AVERAGE_PHASE.md) gives a different matrix test with additive extraction. [Spectral exceptions](phase1_moves/SPECTRAL_EXCEPTIONS.md) allow arbitrary bounded weights and subexponentially many eigenvalues above one. [G171](G171.md) and [G172](G172.md) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can a full table with exponential tag cost pass the scalar avoidance law including its empty atom? Test all cut differences on one assignment. A failure of sufficiency must pass both bounds, unlike the shifted tilt. Compare the matrix law if the scalar version fails. Keep the genuine full-bin construction as a control. The existence of partners on overlapping blocks no longer warrants a search.
+**Next question.** Can correlated weights of theta-rate mass suppress all but subexponentially many large eigenvalues of the diagonally scaled hard confusability matrix? Seek a construction from soft optimizers or prove exponential multiplicity uniformly below theta. Uniform weights and repeated fixed products with a second positive mode fail. The original fixed matrix subset question remains open. Greedy extraction already shows why nearly symmetric noisy sets cannot meet the additive target.
 
 ## Evidence
 
@@ -440,6 +440,9 @@
 - **M100.360.** [Adaptive phase matchings](phase1_moves/PHASE_MATCH.md) survive previously used pairs. [Exact margins](checks/phase_match.py) · [rotation audit](G169.md#adjudication).
 - **M100.361.** [G170](G170.md) and [one table](phase1_moves/CUT_TABLE.md) separate adaptive overlap and aggregate weight from actual tag cost. [Checks](checks/cut_table.py).
 - **M100.362.** [Joint law](phase1_moves/CUT_LAW.md) on every cut excludes both deficient and excessive weight. Sufficiency is open.
+- **M100.363.** [Telescoping transfers](phase1_moves/CUT_TRANSPORT.md) pass every scalar atom at polynomial cost despite exponential genuine cost. [Matrix clique control](G171.md) · [rational checks](checks/cut_transport.py).
+- **M100.364.** [Weak product](phase1_moves/WEAK_MATRIX.md) controls cliques and induced matchings. [Average phase](phase1_moves/AVERAGE_PHASE.md) loses at most $4n2^n$ ordinary words. [G172 audit](G172.md) including the balanced frame obstruction.
+- **M100.365.** [Exceptional eigenvalues](phase1_moves/SPECTRAL_EXCEPTIONS.md) give fractional extraction by separated letter slices and mass merging. The threshold exponent is unevaluated.
 
 
 
