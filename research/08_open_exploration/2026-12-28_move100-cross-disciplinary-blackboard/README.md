@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** Direct attack on unrestricted hard energy. [Wave rounding](phase1_moves/WAVE_ROUNDING.md) and [G244](G244.md) separate local subset consistency from global realization and exclude typical local Gaussian rounding. Neither changes the interval. [Every guard](phase1_moves/EVERY_GUARD.md) keeps singleton conditional lines in scope.
+**Current assignment.** [Priority](phase1_moves/PRIORITY.md) · [G245](G245.md). Allowing collisions before pruning gives an unrestricted transfer to exponentially small Fourier bias. The singleton obstruction rules out a single improved slope over all biases. The capacity interval is unchanged.
 
-**Next decision.** Codex tests global Fourier constraints on a single actual indicator. With unnormalized transform F on the full torus, enforce F * F = 7^n F and all hard displacement zeros together. Determine whether these force an exponential loss below theta, without hypothesizing a product spectrum. Gemini attacks the same minimum from the construction side using global choices, including S4. Require an unrestricted rate implication. Avoid repeating local rounding and the signed [four-word repairs](phase1_moves/STAR_ROWS.md).
+**Next decision.** Test an interior bias exponent, initially s = log(7/3)/4. Codex attacks the joint shifted convolution identities for actual indicators with every nonconstant normalized Fourier coefficient at most exp(−sn+o(n)). A strict root ceiling below sqrt(7T/3) in this class implies an unrestricted gap. Gemini independently tries to meet or exceed that line by coordinated placement. If the midpoint fails, test the full transfer curve before extrapolating. Preserve the independent equality route in the original hard energy.
 
 ### Independent question
 
-For arbitrary word length n take any probability law supported on words summing to zero modulo seven. Let E be the probability two independent draws differ by at most one cyclic step at every position. Can E reach ϑ(C₇) to the power −n times a subexponential factor along unbounded lengths? Give an explicit construction or a uniform exponential obstruction. The sum class costs at most a factor seven in code size. Do not assume local freedom or robustness to erasing coordinates.
+For separated subsets of the nth strong power of the seven-cycle whose maximum nonconstant Fourier bias is at most (3/7)^(n/4) times a subexponential factor, can the root size reach sqrt(7ϑ(C₇)/3)? Prove a strict gap or exhibit a construction. The endpoint at bias (3/7)^(n/2) permits root size 7/3.
 
 ## Evidence
 
@@ -564,6 +564,7 @@ For arbitrary word length n take any probability law supported on words summing 
 - **M100.474.** [Common conditional distributions](phase1_moves/SHARED_LINES.md) · [controls](checks/shared_lines.py) · [G239](G239.md) · [G240](G240.md) · [G241](G241.md) · [G242](G242.md). Grouping exterior words before spectral interpolation removes cancellation at the wrong scale. A theta-rate law with thick lines would require an erasure jump despite vanishing ordinary conditional ambiguity.
 - **M100.475.** [Every guard](phase1_moves/EVERY_GUARD.md) · [checks](checks/every_guard.py) · [G243](G243.md). A singleton erasure at any site can raise conflict probability exponentially at full rate. The example lacks uniform thickness. Shift the primary question to the minimum over all word laws with no local flexibility assumption.
 - **M100.476.** [Wave rounding](phase1_moves/WAVE_ROUNDING.md) · [checks](checks/wave_rounding.py) · [G244](G244.md). Subexponential local subset laws can imitate theta with PSD global covariance. Gaussian waves with local decisions of radius n/2500 typically cannot beat uniform hard energy at exponential scale. Global realization remains open.
+- **M100.477.** [Priority](phase1_moves/PRIORITY.md) · [checks](checks/priority.py) · [G245](G245.md). Pruning translated copies transfers any attainable rate to a quantitative range of exponentially small Fourier biases. A strict upper gain at one interior exponent transfers back to every code.
 
 
 
@@ -572,6 +573,8 @@ For arbitrary word length n take any probability law supported on words summing 
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/priority.py` for M100.477.
 
 Run `python3 -I -B checks/wave_rounding.py` for M100.476.
 
