@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Color pressure](phase1_moves/COLOR_PRESSURE.md) measures the exact log gap by the colors needed on optimizing supports. The same mass pays for shared contacts and unused positions on every cut. [G165](G165.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Two complex phases](phase1_moves/POLAR.md) test which sites can be replaced together by triangular torus steps. [Interactive view](checks/polar.html). [G166](G166.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can the joint deletion and exterior inequalities force positive graph entropy per letter at one fixed interior penalty? Test whether the common mass and the disjoint separating sets constrain multiple cuts beyond separate theta bounds. Conversely, subexponential colors at penalties tending to zero would extract codes attaining theta rate. Occupied span alone cannot decide this.
+**Next question.** Can a positive fraction of sites be replaced simultaneously on hypothetical theta-rate codes, allowing subexponential coloring of missed pairs? Challenge this on the one-site residual graph of [color pressure](phase1_moves/COLOR_PRESSURE.md) at small penalty. A triangle is allowed. Find what prevents global phase assignments across overlapping triangles and whether it consumes exponential resources. Keep nonlinear functions available since all-affine replacement fails on the 343 control.
 
 ## Evidence
 
@@ -430,6 +430,8 @@
 - **M100.350.** [Shared helpers](phase1_moves/SHARED_HELPERS.md) supply all growing occupied block tests at any attainable rate. [Replay](checks/shared_helpers.py).
 - **M100.351.** [Color pressure](phase1_moves/COLOR_PRESSURE.md) gives an exact integral for the gap and a simultaneous deletion and exterior comparison. The color exponent remains unknown.
 - **M100.352.** [G165](G165.md#adjudication) validates the translate bound and records why exponential partner thinning misses a compulsory unique label.
+- **M100.353.** [G166](G166.md#adjudication) separates projection from unused-position tests. [Nested cuts](G166.md#coupling-nested-cuts) share one matrix across subcuts and translations.
+- **M100.354.** [Two phases](phase1_moves/POLAR.md) cost exactly 3.228808374… in theta per replacement. [Check](checks/polar.py) verifies 1,372 exclusive pairs and rules out full affine replacement. [Projection](checks/polar.html).
 
 
 
