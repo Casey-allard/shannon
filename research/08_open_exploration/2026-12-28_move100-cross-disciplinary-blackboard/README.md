@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Hidden guards](phase1_moves/HIDDEN_GUARDS.md) · [G202](G202.md). Every preselected subexponential order menu and prescribed sublinear advice budget can miss the loss on almost every message, even at root one. The signed test transfers to an average physical Gram matrix for actual nested prefixes. The numerical corridor is unchanged. Gemini G202 pending via agy PID 10072, session 85038.
+**Live mechanism.** [Origin splicing](phase1_moves/ORIGIN_SPLICE.md) · [G202 returned with truncated input](G202.md#review). With only the displayed rotation as state, exact frame growth is max(A_m, sqrt(A_(m−1) A_(m+1))). For triples this falls below the known lower rate even under vanishing average conditional dependence. The unrestricted interval is unchanged.
 
-**Next question.** Can one choose a code-dependent order and optimal prefix representations whose triple Gram averages approach the signed test hull on a positive fraction of steps? Test the choice on delayed origins and hidden guards. Uniform proximity would force strictness. A counterexample must survive reading the guards first and comparing the before-and-after representations.
+**Next question.** How much of the forced dependence across successive origins is reused? Sublinear shared advice is already removable. Seek a bound on fresh information per cut from the actual before-and-after representations, testing a resliced product of the 367 code against delayed tags. A bound tying that information to theta loss could imply strictness. A family recycling it without such loss would force a different construction test.
 
 ## Evidence
 
@@ -487,6 +487,7 @@
 - **M100.407.** [Phase chains](phase1_moves/PHASE_CHAIN.md) · [integer checker](checks/phase_chain.py). Signed cancellation excludes finite saturation with one confusable pair per separator. Repeated physical labels merge and the remaining three sums exactly test uniform loss. Two agents audited the positive bag argument and the matching construction respectively. Codex reduced the latter from four coordinates to three. Membership remains open.
 - **M100.408.** [Phase balance](phase1_moves/PHASE_BALANCE.md) · [checks](checks/phase_balance.py) · [G201](G201.md#gemini-return-and-delayed-construction). The kernel weights strictly separate the signed sums by incompatible layer and degree counts. Independent review checked the mixed case. Worst-cut density fails. Delayed origins recover the true supremum as memory grows, using optimal seeds.
 - **M100.409.** [Hidden guards](phase1_moves/HIDDEN_GUARDS.md) · [checks](checks/hidden_guards.py) · [G202](G202.md). Quadratic incidence masks hide even the distributional loss for prescribed budgets and menus. On the same root-one examples the mean one-letter prefix certificate tends to one. A compact signed-matrix test tolerates small trace error. No rate change.
+- **M100.410.** [Origin splicing](phase1_moves/ORIGIN_SPLICE.md) · [checks](checks/origin_splice.py) · [G202](G202.md#review). Reading exposed rotations first resolves the guard and three-tag controls. Two norms determine exact growth for changing tables. Approximate closure under suffix swaps still caps triples below 3.233 per site. Arbitrary good codes require residual information beyond the displayed rotation.
 
 
 
@@ -497,6 +498,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/origin_splice.py` here for M100.410. The norm and entropy arguments are written.
 
 Run `python3 -B checks/hidden_guards.py` here for M100.409. The simultaneous-order and entropy arguments are written.
 

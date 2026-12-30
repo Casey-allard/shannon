@@ -39,7 +39,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 | **`S3`** | Global non-PSD / non-positive-map / non-rank Vrana point escaping B16+B38+B39 | Upper ($\Theta < \vartheta$) |
 | **S4** | [M100](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/JOINT_WINDOWS.md) Layered joint consistency (B165–167). | Equality |
 | **`S5`** | Coupled `vt_3^{S_3}` all-$d$ (`>=0.591009*vt^d`, [`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md)) & `alpha*(C_7^2)=10, alpha*(C_7^3)<=35` | **CLOSED** (`S5(a)` Proved / `S5(b)` Certified) |
-| **S6** | [M100.409](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/HIDDEN_GUARDS.md) Guards. | Primary |
+| **S6** | [M100.410](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/ORIGIN_SPLICE.md) Memory. | Primary |
 
 ## Navigation Hub
 
