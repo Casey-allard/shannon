@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Phase walks](phase1_moves/PHASE_WALKS.md) · [G191](G191.md#adjudication). Acyclic assignments recover the left limit of circular capacities. Every fixed phase resolution costs exponentially on a genuine product code at rate √7. The capacity corridor is unchanged.
+**Live mechanism.** [Opposite demands](phase1_moves/OPPOSITE.md) · [G192](G192.md#adjudication). Capacity can be approached without any forced steps. At every fixed target between 3.167185 and capacity there are codes where every sparse family of demands passes the phase test and every global choice fails exponentially on average. The corridor is unchanged.
 
-**Next question.** Can forced cycles occur densely at near-T rates? Test whether the coset argument survives replacement of exact fibers by overlapping walks with controlled multiplicities. A strict upper needs uniform loss. For equality, constructions approaching T from the left suffice. Keep [regular transitions](phase1_moves/REGULAR_ARCS.md) and the [suffix route](phase1_moves/SPHERE_LISTS.md).
+**Next question.** Can the opposing requirements at shared words force an entropy loss for the actual code? Seek a global inequality that survives the high-distance construction and separates the degree-22 quotient from the pentagon. Keep [strict records](phase1_moves/RECORD.md) distinct from arbitrary near-optimal sequences and retain [regular transitions](phase1_moves/REGULAR_ARCS.md) for construction.
 
 ## Evidence
 
@@ -474,6 +474,7 @@
 - **M100.394.** [G189](G189.md#adjudication) · [matching harmonic exponents after testing optimal extraction](phase1_moves/HEAVY_SLICES.md) · [checks](checks/heavy_slices.py). Independent samples at different cuts defeat extraction despite all preassigned positive growth tests. Prefix multiplicities expose the construction after deletion.
 - **M100.395.** [G190](G190.md#adjudication) · [paths](phase1_moves/SEVEN_PATHS.md) · [regular arcs](phase1_moves/REGULAR_ARCS.md) · [exact certificates](checks/seven_paths.py). Counting disjoint paths across all seven slices detects bottlenecks even when every individual letter-pair graph is balanced, connected and dense.
 - **M100.396.** [Phase walks](phase1_moves/PHASE_WALKS.md) · [G191](G191.md#adjudication) · [checks](checks/phase_walks.py). One harmonic recovers proper nonempty binary subsets. Exact walk criterion for projection, fixed-height obstruction on all powers of L, common chord price corrected to three. No capacity change.
+- **M100.397.** [Opposite demands](phase1_moves/OPPOSITE.md) · [G192](G192.md#adjudication) · [checks](checks/opposite.py). Distance amplification defeats forced-cycle necessity and subexponential local tests. The degree-22 quotient defeats a theta-only penalty for dense cycles. No bound change.
 
 
 
