@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Distinct domains](phase1_moves/FOREST_MASKS.md#exact-cost-of-distinct-domains) give an exact density test for the capacity gap. [G167](G167.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Full binary schedules](phase1_moves/FULL_SCHEDULES.md) turn the gap into the number of tags needed for every input. [Three-code recovery](phase1_moves/SCHEDULE_COUNT.md) removes ordering from the configuration count. [G168](G168.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** At the critical density where binary entropy equals density times log theta, can an exponentially non-negligible family of occupied sets be labeled to separate each pair on its intersection? Seek either a labeling on an exp(−o(n)) fraction or an exponential density loss. Test whether incidence information at the intersection forces constraints beyond counting supports. The tree direction already assumes the input rate. Any return to polar replacement must permit deliberate pruning since rare branches defeat every full-code cut simultaneously.
+**Next question.** For one tag of theta rate the two bit slides and the original code recover almost all input bits per word. Every slot-dependent rotation also has to preserve separation. Can this family of simultaneous shifts encode that much address information without losing rate? Test conditional freedom across many shifts on the same labeled code or construct compatible shifts at subexponential tag cost. Marginals, small conditional biases and bounded clique sizes miss the verified random injection obstruction. Fixed query depth is insufficient and unbounded depth alone is inconclusive.
 
 ## Evidence
 
@@ -434,6 +434,9 @@
 - **M100.354.** [Two phases](phase1_moves/POLAR.md) cost exactly 3.228808374… in theta per replacement. [Check](checks/polar.py) verifies 1,372 exclusive pairs and rules out full affine replacement. [Projection](checks/polar.html).
 - **M100.355.** [G167](G167.md#adjudication) gives a winding obstruction with one-edge repair. [Random decision trees](phase1_moves/FOREST_MASKS.md#the-unpruned-phase-strategy-fails-on-every-linear-cut-at-once) force exponential repair on all linear cuts at once. Selective pruning defeats them.
 - **M100.356.** [Distinct domains](phase1_moves/FOREST_MASKS.md#exact-cost-of-distinct-domains) and the all-cut covering exponent follow from one second moment. [Exact checks](checks/forest_masks.py).
+- **M100.357.** [G168](G168.md#adjudication) filling identity and the empirical sampling obstruction to a new entropy cost at positive slack.
+- **M100.358.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) give the exact asymptotic tag cost, slot-conditional inequalities and a parity-query restriction. [Replay](checks/full_schedules.py).
+- **M100.359.** [Three ordinary codes](phase1_moves/SCHEDULE_COUNT.md) recover unordered schedule assignments. Injective labels can require exponential tags despite bounded cliques and conditional wave cancellation.
 
 
 
