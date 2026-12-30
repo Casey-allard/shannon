@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Signed prices](G268.md) bound simultaneous insertions for every deficit, with an exponential cost per outside letter. On 707 letters a rate above Ocean needs deficit greater than 358 to the m for all sufficiently large witnessing lengths. Deficit comparable with 367 to the m remains possible.
+**Current assignment.** [Unrestricted phase formula](phase1_moves/CLIFFORD_PHASE.md) · [signed flow](phase1_moves/RESIDUAL_FLOW.md) · [pattern construction](G269.md). The simultaneous response to all positive arrays recovers the log gap up to log 16 per word. The per-site error vanishes. The limiting response is unknown.
 
-**Next decision.** Address this large-deficit regime. On the construction side use the actual conflicts between surviving fibers of mixed blocks, counting both survivors after deletions. On the converse side seek a joint price for the other rotations and J. A cover of mass 367 with zero J price cannot do this. Compare any construction after all costs with the Ocean rate per block. A bound on a restricted alphabet alone leaves the exact goal open.
+**Next decision.** For arbitrary correlated q, can the phase response improve exponentially on the constant response when the local-minimum clock mass is large? Any strict converse must include arrays approaching codes. Test the vector-valued SDP dual for a product rule or a construction of arrays with subexponential optimum. Such arrays imply theta attainment via clock extraction. On the construction side suppress the actual competing label pair types in G269, including the full cost of the patterns. The independent sampling threshold concerns near-total retention only.
 
 ### Independent question
 
@@ -620,6 +620,9 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.514.** [Mixed comparisons and unique filling](phase1_moves/ONE_HOLE.md). A minimal witness using d missing comparisons costs at least 3d−1 messages on both tested layer pairs. Under completed separation the uncovered tests determine the filling uniquely for deficits below 335. Unrestricted insertion is priced at deficit one and conditionally at two. Neither unrestricted bound changes.
 
 - **M100.515.** [G268](G268.md) · [integer checks](checks/signed_prices.py). Ten disjoint cycles give positive signed prices even for varying masks. Every physical outsider costs at least 1/32 and the ten alternatives cost 4/15 in the 712-letter restriction. The exponential deficit threshold uses G267 on 707 letters.
+
+- **M100.516.** [G269](G269.md). Simultaneous deletions have an exact near-total retention threshold for iid constant-composition samples. Clock duality caps the guaranteed rate. The designed-family criterion uses conditional type counts.
+- **M100.517.** [Residual flow](phase1_moves/RESIDUAL_FLOW.md) yields individual signed capacities and a common output type carrying two entropy estimates. [Clifford phases](phase1_moves/CLIFFORD_PHASE.md) · [controls](checks/clifford_phase.py) give two unrestricted variational formulas. Both directions require evaluation at unbounded lengths. No numerical endpoint changes.
 
 ## Reproduction
 
