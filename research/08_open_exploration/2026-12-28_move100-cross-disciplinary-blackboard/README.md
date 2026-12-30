@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Distinct rivals and a seventh-root wave](phase1_moves/RIVAL_WAVES.md) gives an exact optimization for list size versus rival degree. Odd third-frequency waves beat the uniform interpolation but leave an extensive loss. Staying in the third band everywhere gives effective root below 2.8. [G233](G233.md) · [G234](G234.md) · [G235](G235.md).
+**Current assignment.** [Four waves and the failure at five](phase1_moves/LINE_CONES.md) gives a strict loss through degree four. At five every finite block cross comparison of the stated kind fails, while separated supports still lose rate under projection. [G236](G236.md) · [G237](G237.md).
 
-**Next decision.** Test overlapping waves. Account for frequency mixing on shared sites and the peak box cost. Seek a bound on the rate for arbitrary laws, or a construction with high hard energy exponent B. Codex tests conditional frequency constraints and Gemini should challenge with phase cancellations and exact separated examples. A better gain ratio near uniform alone cannot move the rate.
+**Next decision.** Determine whether the projection argument has a quantitative version for arbitrary laws. Codex tests how the conditional lines from a common law interact when hard conflicts are rare. Gemini should attack with pentagon, line mixtures and sparse conflicts. A general inequality must survive singleton lines or identify a way to create thickness at controlled cost. No further tuning of the four-wave constants.
 
 ### Independent question
 
-For a probability law p on words modulo seven, let B be minus the log probability per letter that two independent words are confusable. Can a superposition of interacting third-frequency factors reach log Lovász in B? Seek an obstruction that applies to arbitrary laws or an asymptotic construction. Track the first and second harmonics created on overlaps. Check the pentagon.
+Let two independent words have the same law p on the seven-cycle power. Suppose at each of a positive fraction of sites every conditional distribution given all other letters has largest atom at most a fixed a below one. Can the probability of confusability be as low as ϑ(C₇) to the power −n times a subexponential factor? Seek a proof using the common law or a counterexample. Separate the exact support case from the probability question.
 
 ## Evidence
 
@@ -558,9 +558,13 @@ For a probability law p on words modulo seven, let B be minus the log probabilit
 - **M100.468.** [Full-rate private distance and covering](phase1_moves/SAFE_CENTERS.md) · [checks](checks/safe_centers.py) · [G229](G229.md) · [G230](G230.md). Greedy thinning and two shifts per site give safe centers without tag costs. This yields exact weakest field exponents, binary box counts and a unit-change covering radius formula. The numerical bounds are unchanged.
 - **M100.469.** [Static product channels and exact rivals](phase1_moves/PRODUCT_OBSERVATIONS.md) · [checks](checks/product_observations.py) · [G231](G231.md) · [G232](G232.md). Branch choices and independent subtrees give simultaneous saturation even under sublinear entropy loss. At root 10/3 bounded lists and vanishing average binary error coexist with exponential rival degree. Retain exact corner incidences.
 - **M100.470.** [Rival tradeoff and heptagon harmonics](phase1_moves/RIVAL_WAVES.md) · [rational replay](checks/rival_waves.py) · [G233](G233.md) · [G234](G234.md) · [G235](G235.md). Finite subset bound, sampling converse, divergent wave gain ratio and conditional-line obstruction. Paired probes require hyperbolic dimension at least the length for an exact common threshold.
+- **M100.471.** [Conditional line comparison](phase1_moves/LINE_CONES.md) · [196 ordered tests](checks/line_cones.py) · [G236](G236.md) · [G237](G237.md). The effective root is below 3.15 with second harmonic at most 1/2000 on all lines. Four continuous factors still force loss. Five exposes the difference between a universal cross test and projection of separated supports.
+
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/line_cones.py` for M100.471.
 
 Run `python3 -I -B checks/rival_waves.py` for M100.470.
 
