@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) price the capacity gap. [Phase matchings](phase1_moves/PHASE_MATCH.md) require different partners even under changing gap tests. [G169](G169.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) price the gap. [One table](phase1_moves/CUT_TABLE.md) defeats simultaneous matching and aggregate lower tests. [The joint law](phase1_moves/CUT_LAW.md) adds a ceiling and positivity across cuts. [G170](G170.md) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can the same label table serve all intersecting small linear blocks cheaply? The full-length matching theorem already applies at the known lower rate. Test compatibility across blocks on one assignment, with the [block construction](phase1_moves/FULL_SCHEDULES.md) as a required control. Independent rotations alone recover the definition.
+**Next question.** Can a full table with exponential tag cost pass the scalar avoidance law including its empty atom? Test all cut differences on one assignment. A failure of sufficiency must pass both bounds, unlike the shifted tilt. Compare the matrix law if the scalar version fails. Keep the genuine full-bin construction as a control. The existence of partners on overlapping blocks no longer warrants a search.
 
 ## Evidence
 
@@ -438,6 +438,8 @@
 - **M100.358.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) give the exact asymptotic tag cost, slot-conditional inequalities and a parity-query restriction. [Replay](checks/full_schedules.py).
 - **M100.359.** [Three ordinary codes](phase1_moves/SCHEDULE_COUNT.md) recover unordered schedule assignments. Injective labels can require exponential tags despite bounded cliques and conditional wave cancellation.
 - **M100.360.** [Adaptive phase matchings](phase1_moves/PHASE_MATCH.md) survive previously used pairs. [Exact margins](checks/phase_match.py) · [rotation audit](G169.md#adjudication).
+- **M100.361.** [G170](G170.md) and [one table](phase1_moves/CUT_TABLE.md) separate adaptive overlap and aggregate weight from actual tag cost. [Checks](checks/cut_table.py).
+- **M100.362.** [Joint law](phase1_moves/CUT_LAW.md) on every cut excludes both deficient and excessive weight. Sufficiency is open.
 
 
 
