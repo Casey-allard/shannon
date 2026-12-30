@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Four windows](phase1_moves/FOUR_WINDOW.md) · [Power insertion](phase1_moves/POWER_INSERTION.md) · [G255](G255.md). Additive preselection fails even on cuts in every maximum code at small ε. A direct map still amplifies those cuts. On the 367 seed all nontrivial coordinate interval cuts of widths 1–4 have a theta ceiling for the ternary neighborhood, including products restricting every block.
+**Current assignment.** [Ordered fields](phase1_moves/ORDERED_FIELDS.md) · [G256](G256.md). One code handles every mixed schedule with exact cut prices to polynomial factors. One hard position per ten gives a rational score J with scaled supremum R. The coupled 343 pair improves J exponentially on repetition even though the original law is stationary to first order on every power. Energy stays fixed.
 
-**Next decision.** Test what changes when retaining a separated exterior B and admitting its entire unblocked region U, or when the cut couples blocks. For any physical length n the target is Θ(U) > t^n − |B| at t = 3.2588588840205. A finite j-power witness counts at its jth root by (1). B empty only restates the original problem. Seek a provable family or an upper obstruction before substantial search. For the converse still test uniform amplification of arbitrary cuts, accounting for conditional supports that evade common coordinate maps. Even a positive power gain would require a further rate implication.
+**Next decision.** Construct a coupling that lowers hard energy. For two block laws retain their marginals and vary the joint law on the full alphabets, including confusable alternatives. On separated marginal supports the Cartesian product already attains the size ceiling. For total length n and t = 3.2588588840205 seek E < t^(-n), which directly rounds, or prove a repeatable gain with every cost included. For the converse a uniform J ≤ (r/D)^n over all laws at all sufficiently large multiples of ten gives Θ ≤ r. First-order stationarity alone cannot certify this. [Power insertion](phase1_moves/POWER_INSERTION.md) remains available for larger unblocked regions.
 
 ### Independent question
 
@@ -591,7 +591,11 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.493.** [Four windows](phase1_moves/FOUR_WINDOW.md) · [G255](G255.md). Binary products disprove the full proposed range of additive preselection. Shattering shows failure inside every maximum at small ε. A direct branching operation gains (3/2)^k on the four-letter cuts.
 - **M100.494.** [Power insertion](phase1_moves/POWER_INSERTION.md). Mixing all positions prices a region by its capacity. Checked 20,511,148 interval descriptions for the 367 seed. Products of nontrivial restrictions cannot profit by this insertion. The larger unblocked region remains open.
 
+- **M100.495.** [Ordered fields](phase1_moves/ORDERED_FIELDS.md) · [G256](G256.md) · [integer checks](checks/ordered_fields.py). Joint cut bounds, a rational variational formula, a criterion for ascent on any power and a coupled construction raising the floor from 187/512 to 189/512. No numerical capacity change.
+
 ## Reproduction
+
+Run `python3 -B checks/ordered_fields.py` here to replay the two field counts and all syndrome inequalities.
 
 Run `python3 -I -B -W error checks/four_window.py` and `python3 -I -B -W error checks/window_cover.py` for M100.493–494.
 
