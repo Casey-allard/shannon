@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Order mixtures](phase1_moves/ORDER_MIXTURE.md) give the exact log gap to theta as the exponent of entrywise domination by a completely positive pair law. A single code can realize all signed difference types of the target within subexponential factors if theta is attainable. [G203](G203.md#review) and [G204](G204.md#review) returned. The unrestricted interval is unchanged.
+**Live mechanism.** [G205](G205.md#review) returned. [Moment lift](phase1_moves/MOMENT_LIFT.md) reduces the two-sided harmonic profile question to unrestricted fixed-degree feasibility at theta. [Mixed squares](phase1_moves/PINNED_SQUARE.md) require exponentially large variance in a direction missed by the [cycle repair](phase1_moves/CYCLE_EXTENSION.md). The capacity interval is unchanged.
 
-**Next question.** Can a symmetric fourth moment completion of the order mixture obey all positive squares on pairs, including repeated indices, at mass T^(n−o(n))? Use [Pair square](phase1_moves/PAIR_SQUARE.md) with the **full family** of completions and subexponential pair distortion allowed by (3). Excluding all such completions proves strictness. A feasible family would displace this relaxation in favor of a constructive factorization. The distinct-index sample test already fails.
+**Next question.** Can one symmetric nonnegative fourth density with the [modified triple marginals](phase1_moves/CLIPPED_TRIANGLES.md) dominate the full [Schur correction](phase1_moves/PINNED_SQUARE.md#exact-test-for-arbitrary-pair-data) in every translation character at theta rate? Enforce repeated indices and all three pairings simultaneously. Success would rule out a degree-four rate improvement. Failure for these triples alone would leave the unrestricted question open.
 
 ## Evidence
 
@@ -493,6 +493,10 @@
 - **M100.413.** [Reading order](phase1_moves/READING_ORDER.md) · [G203](G203.md#review) · [G204](G204.md#review). Every feasible single-order information trajectory is realized including its derivative. A tagged code protects any prescribed sublinear mask entropy budget but exposes its order to another sublinear budget.
 - **M100.414.** [Branch order](phase1_moves/BRANCH_ORDER.md) · [checks](checks/branch_order.py). One sequence works for every reader whose mask reveals sublinear information. The worst projection moment has a matching formula on the tree class. A reader following the tree pays linear information in the mask. The fixed-size collision threshold gives the exact rate, with no numerical evaluation.
 - **M100.415.** [Order mixtures](phase1_moves/ORDER_MIXTURE.md). Combining orders before nonnegative factorization changes the exponent from log(T/3) to log(T/c). All seven signed difference counts can be matched simultaneously on the exponential scale at any attainable root rate from 3 up. Distinct-index sampling alone loses the diagonal constraint. Move to joint constraints with repetitions.
+- **M100.416.** [Moment lift](phase1_moves/MOMENT_LIFT.md) · [G205](G205.md#review). Tree products retain positive squares at every fixed degree. A prescribed first separation order already costs rate at degree four.
+- **M100.417.** [Cycle extension](phase1_moves/CYCLE_EXTENSION.md) · [integer checks](checks/cycle_extension.py). Repair all H-centered pair squares at once. Full positivity fails.
+- **M100.418.** [Mixed squares](phase1_moves/PINNED_SQUARE.md). A uniformly close pair law forces a centered variance factor above 1.30 to the n up to subexponential loss. The original triple also forces a density peak. Full spherical degree six or seven on the ring recovers lower modes but preserves the mixed test.
+- **M100.419.** [Clipped triangles](phase1_moves/CLIPPED_TRIANGLES.md). A different fourth law passes signed affine tests through two pins and removes the individual large Fourier coefficients behind the peak argument. Simultaneous mixed positivity remains open.
 
 
 
@@ -503,6 +507,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/cycle_extension.py` here for the finite certificates in M100.417 and M100.419. The asymptotic arguments are manuscript proofs.
 
 Run `python3 -B checks/branch_order.py` here for the G203 projections and small C5 and C7 collision checks. M100.413–415 are mathematical proofs, outside the Lean development.
 
