@@ -14,14 +14,14 @@ pairs = [(x,y) for x in Z for y in Z if (x-y)%7 in (0,1,6)]
 ten = {(0,0),(0,2),(1,4),(2,6),(2,1),(3,3),(4,5),(4,0),(5,2),(6,4)}
 
 
-def model(n, strength):
+def model(n, strength, drift=(0,)):
     # Open chain. One unary and two factors per incident edge.
     wave = [1-strength*cos(6*pi*j/7) for j in Z] if strength is not None else None
     first = wave if wave else [1.]*7
     def edge(t,x,y):
         if wave is None:
             return float(t%2 == 1 or (x,y) in ten)
-        return wave[y]*wave[(y-x)%7]*wave[(x+y-1)%7]
+        return wave[y]*wave[(y-x-drift[t%len(drift)])%7]*wave[(x+y-1)%7]
     steps = [[[edge(t,x,y) for y in Z] for x in Z] for t in range(n-1)]
     # Backward normalization gives an exact sequential sampler.
     h = [1.]*7
@@ -176,12 +176,14 @@ if __name__ == '__main__':
     parser.add_argument('--draws',type=int,default=4096)
     parser.add_argument('--seed',type=int,default=236)
     parser.add_argument('--look',type=int,default=8)
+    parser.add_argument('--drift', type=int, nargs='+', default=[0],
+                        help='cyclic sequence of edge phase shifts, e.g. 1 -1')
     args = parser.parse_args()
     if args.n<2 or args.n%2 or args.draws<2 or args.look<0:
         parser.error("use even n >= 2, draws >= 2 and look >= 0")
     check()
     for j,strength in enumerate((None,0,.5,1)):
-        p,steps = model(args.n,strength)
+        p,steps = model(args.n,strength,args.drift)
         rng = Random(args.seed+j)
         (hx,sx),(amb,sa) = ordinary(p,steps,args.draws,rng)
         true,mc,err,ess = rare(p,steps,args.draws,rng,args.look)
