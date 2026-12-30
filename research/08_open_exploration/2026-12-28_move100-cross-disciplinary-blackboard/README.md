@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Common sum](phase1_moves/COMMON_SUM.md) · [G247](G247.md). At theta root size, exact common-sum equations and all bias caps allow unit pair phases within .81^n of one global phase assignment. The missing constraint is exact multiplication across sums. The [Priority](phase1_moves/PRIORITY.md) midpoint remains open.
+**Current assignment.** [Global error](phase1_moves/GLOBAL_ERROR.md) · [Priority laws](phase1_moves/PRIORITY_LAWS.md) · [G248](G248.md). Aggregate error at most M exp(o(n)) on an unbounded sequence at theta root size would give equality. Independent fourth-root phases miss by an exponential factor. Signing can hide every peak until squaring.
 
-**Next decision.** Test the exact rank-one condition through cross-sum identities on the same frequency pairs. Codex seeks an aggregate obstruction that can see exponentially small entrywise phase errors. Gemini challenges the necessity of the corrections with globally consistent constructions. Avoid treating the separate sums, or their entrywise approximation alone, as sufficient.
+**Next decision.** Seek separated headers at bias exponent s₀ = 0.43016111… or positive laws with that exponent and local conflict mass at most exp(−2s₀h+o(h)) along unbounded header lengths h. Parseval and translated Ocean bodies would defeat the midpoint test. An obstruction for headers alone would leave the general midpoint open. Test variable padding or a direct upper estimate on every midpoint law in that case. An exponential excess in the minimum normalized global error would instead give strictness. Neither restricted failure proves a gap.
 
 ### Independent question
 
@@ -567,14 +567,12 @@ For separated subsets of the nth strong power of the seven-cycle whose maximum n
 - **M100.477.** [Priority](phase1_moves/PRIORITY.md) · [checks](checks/priority.py) · [G245](G245.md). Pruning translated copies transfers any attainable rate to a quantitative range of exponentially small Fourier biases. A strict upper gain at one interior exponent transfers back to every code.
 - **M100.478.** [Seed volume](phase1_moves/SEED_VOLUME.md) · [integer checks](checks/seed_volume.py) · [G246](G246.md). The merged-slice recursion excludes all omitted-letter seeds from improving the transfer guarantee, and direct midpoint seeds through four sites. The tracial pair row passes all the proposed bias caps.
 - **M100.479.** [Common sum](phase1_moves/COMMON_SUM.md) · [controls](checks/common_sum.py) · [G247](G247.md). Exact shifted equations with unit pair phases survive all Fourier bias caps at theta root size, with exponentially small corrections to common phases. No actual code follows.
-
-
-
-
-
-
+- **M100.480.** [Global error](phase1_moves/GLOBAL_ERROR.md) · [checks](checks/global_error.py). The minimum aggregate error plus baseline has root T/Θ after normalization, even with near-Parseval Fourier caps. Common sum's random phases have root distance √(3/7). Written and independently reviewed.
+- **M100.481.** [Priority laws](phase1_moves/PRIORITY_LAWS.md) · [G248](G248.md) · [checks](checks/global_error.py). Local mass thinning preserves bias. Random padded shifts typically saturate their bias scale, and deterministic common padding with the standard placement count also fails below half. A stronger header exponent suffices without a size assumption. Written proof with separate reviews of rounding and fluctuations.
 
 ## Reproduction
+
+Run `python3 -I -B checks/global_error.py` for M100.480–481.
 
 Run `python3 -I -B checks/common_sum.py` for M100.479.
 
