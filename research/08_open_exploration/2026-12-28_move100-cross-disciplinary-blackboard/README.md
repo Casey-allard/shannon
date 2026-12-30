@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Additive cuts](phase1_moves/ADDITIVE_CUT.md) · [Shift guards](phase1_moves/SHIFT_GUARDS.md) · [G254](G254.md). A positive power of inverse neighborhood density is available for affine cuts and more generally with explicit losses for low additive energy or large sumsets. A negligible set of guards can defeat every greedy shift order at rates approaching capacity. The example may fail to embed in exact optimizers.
+**Current assignment.** [Four windows](phase1_moves/FOUR_WINDOW.md) · [Power insertion](phase1_moves/POWER_INSERTION.md) · [G255](G255.md). Additive preselection fails even on cuts in every maximum code at small ε. A direct map still amplifies those cuts. On the 367 seed all nontrivial coordinate interval cuts of widths 1–4 have a theta ceiling for the ternary neighborhood, including products restricting every block.
 
-**Next decision.** Test preselection in the original cut before shifts. For V=N(A) of density v, the last section of Shift guards gives a sufficient subcode criterion with both costs included. Test whether a sequence can defeat it even when the sparsity is concentrated in few coordinates or conditional fibers. For a maximum code, an insertion exceeding |D(A)| inside V forces a contradiction. Under theta equality that violation must hold for all candidate optimal sequences to establish strictness. For constructions count the full net gain and root rate. Retain [Tree padding](phase1_moves/TREE_PADDING.md) as the competing transfer.
+**Next decision.** Test what changes when retaining a separated exterior B and admitting its entire unblocked region U, or when the cut couples blocks. For any physical length n the target is Θ(U) > t^n − |B| at t = 3.2588588840205. A finite j-power witness counts at its jth root by (1). B empty only restates the original problem. Seek a provable family or an upper obstruction before substantial search. For the converse still test uniform amplification of arbitrary cuts, accounting for conditional supports that evade common coordinate maps. Even a positive power gain would require a further rate implication.
 
 ### Independent question
 
-Does every separated A have a subcode A′ with |A′| ≥ v^ε |A| and h(A′) ≥ v^ε for some fixed ε below half the exponent c in Additive cuts? If this fails, can one still pack |A| v^(−γ) words into V for a fixed γ > 0? A power gain alone is structural and still requires a rate obstruction.
+For a separated A of length n and ternary neighborhood V of fraction v, is α(V) ≥ |A| v^(−γ) for some absolute γ > 0? Contrast conditional asymptotic amplification under theta equality with the required finite insertion. The affine preselection criterion cannot be assumed.
 
 ## Evidence
 
@@ -588,7 +588,13 @@ Does every separated A have a subcode A′ with |A′| ≥ v^ε |A| and h(A′) 
 - **M100.491.** [Additive cuts](phase1_moves/ADDITIVE_CUT.md) · [G254](G254.md). Bounded-torsion polynomial Freiman–Ruzsa and a multiplicative affine intersection score control the energy of every ternary neighborhood. Two packing arguments give power expansion with losses and no theta deficit. The exponent is existential.
 - **M100.492.** [Shift guards](phase1_moves/SHIFT_GUARDS.md). A vanishing guard fraction spoils all greedy ternary shift orders even with only retained blockers. Removing the guards first restores growth. This changes the preselection question without changing the corridor.
 
+- **M100.493.** [Four windows](phase1_moves/FOUR_WINDOW.md) · [G255](G255.md). Binary products disprove the full proposed range of additive preselection. Shattering shows failure inside every maximum at small ε. A direct branching operation gains (3/2)^k on the four-letter cuts.
+- **M100.494.** [Power insertion](phase1_moves/POWER_INSERTION.md). Mixing all positions prices a region by its capacity. Checked 20,511,148 interval descriptions for the 367 seed. Products of nontrivial restrictions cannot profit by this insertion. The larger unblocked region remains open.
+
 ## Reproduction
+
+Run `python3 -I -B -W error checks/four_window.py` and `python3 -I -B -W error checks/window_cover.py` for M100.493–494.
+
 
 Run `python3 -I -B -W error checks/additive_cut.py` for finite controls on M100.491–492.
 
