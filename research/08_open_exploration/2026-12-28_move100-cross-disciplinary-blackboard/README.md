@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Common messages](phase1_moves/COMMON_MESSAGES.md) determines the exact cost of the two orientation requests relative to the actual rate. Both hidden halves can carry all messages. [Bulk sign](phase1_moves/BULK_SIGN.md) shows that even the typical signed spectral energy and exponentially small signed orientation sums coexist. [G215](G215.md#review) prompted the spectral test. No capacity change.
+**Live mechanism.** [Shared parents](phase1_moves/SHARED_PARENTS.md) gives a sharp limit for joint tests on several words, even with causal choices. [Decoder parity](phase1_moves/DECODER_PARITY.md) reaches joint observers and signs fixed by actual noise. The translated tree beats the proposed contradiction simultaneously for all prescribed masks. [G216](G216.md#review) and [G217](G217.md#review) challenged necessity and factorization. No capacity change.
 
-**Next question.** Can the physical decoder force a particular signing with both low-frequency zeros and a large signed orientation sum? The tilted bound forbids these together at theta rate. A freely chosen split cannot force the latter. Check a proposed rule on the permuted tree construction and control the cost of correcting its low moments before inferring anything about capacity. Keep the [radius construction](phase1_moves/DEEPEST_HOLE.md) independent.
+**Next question.** Which geometric constraint forces a large score beyond the shared-parent bounds? Test the case where the competing words themselves determine which coordinates to inspect, so the factors depend on future letters. Check the cost of describing that choice and rule out gains due solely to a rare tuple. Preserve the [radius route](phase1_moves/DEEPEST_HOLE.md) for an independent construction.
 
 ## Evidence
 
@@ -530,6 +530,8 @@
 - **M100.450.** [Hidden octave](phase1_moves/HIDDEN_OCTAVE.md) proves a simultaneous split with matching moments inside any sufficiently large packing. [Checks](checks/octave.py) include the ten-square example and stage order.
 - **M100.451.** [Common messages](phase1_moves/COMMON_MESSAGES.md) solves the full ambient extension test, including signed halves, and addresses the dependence of discards on the rotation. [G215](G215.md#review) reviewed the endpoint.
 - **M100.452.** [Bulk sign](phase1_moves/BULK_SIGN.md) couples exact partial colorings to random signs and bounds the signed triple sum by a tilted norm. [Checks](checks/common_messages.py) cover the tilt, positive message exponent, orbit count and ten-square spectral controls.
+- **M100.453.** [Decoder parity](phase1_moves/DECODER_PARITY.md) and [rational checks](checks/decoder_parity.py) bound joint prediction under the three-word law on one actual code. [G216](G216.md#review) and [G217](G217.md#review) document the two changes of premise.
+- **M100.454.** [Shared parents](phase1_moves/SHARED_PARENTS.md) controls joint adaptive products on translated trees. Codes of root three already pass the parity tests. The optimal score at general local bounds locates the threshold but still depends on the unknown rate.
 
 
 
@@ -540,6 +542,8 @@
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
