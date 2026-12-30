@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Spherical harmonics and consistent labels](phase1_moves/SPHERE_LISTS.md) convert the capacity into the exact exponential coloring cost of families with polynomial and nearly equal received lists. [Simultaneous observations](phase1_moves/OBSERVATIONS.md) places the unresolved matrix cost after the entropy threshold for first-separation order. [G181](G181.md#adjudication) corrects the 367 control. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Adaptive lists and the global count](phase1_moves/HIDDEN_LISTS.md) · [G182](G182.md#adjudication). Even the proposed labels can look correct under many adaptive probes while no comparable coloring exists. [Sphere lists](phase1_moves/SPHERE_LISTS.md) still give an exact suffix criterion. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** For almost uniform polynomial lists, can the same suffix distinguish each message in every box at length ratio $\log(7/2)/\log T-1$? An explicit construction settles equality. For strictness seek an unavoidable excess in consistent colors beyond $((7/2)/T)^n$, or force linear cheap trace after the prefix threshold in [Seven phases](phase1_moves/SEVEN_PHASES.md). Challenge any inference from average decoding with the exponentially expensive common labels. The translate construction uses unknown optimal codes. Apply the standing review before scaling.
+**Next question.** Can a global argument bound the normalized count of separated families at rate three below $\log7(1-\log3/\log T)$? A proof forces strictness. Test against independent tails first. A construction exceeding that value kills the counting test at three, without implying equality. Compare the entropy of candidate positions after the [observation threshold](phase1_moves/OBSERVATIONS.md) with the positions that actually carry a separating witness. Keep the direct construction challenge at suffix ratio $\log(7/2)/\log T-1$. Apply the standing review before scaling.
 
 ## Evidence
 
@@ -464,6 +464,7 @@
 - **M100.384.** [G180 review](G180.md#adjudication) · [seven phases](phase1_moves/SEVEN_PHASES.md) · [integer certificate](checks/six_phase.py). A relaxed pair law passes both rotations. Omitting one residue costs strictly at theta, even with arbitrary redesign on a positive fraction of pairs. A telescoping PSD test charges local omissions. The 367 example defeats one-pair induction while its products permit coordinated replacements.
 - **M100.385.** [G181](G181.md#adjudication) verifies the matrix chain and corrects the 367 control to eleven colors. [Observation theorem](phase1_moves/OBSERVATIONS.md) gives simultaneous entropy saturation on all linear projections, hiding the initial trace loss in every first-separation order.
 - **M100.386.** [Sphere lists](phase1_moves/SPHERE_LISTS.md) · [checks](checks/sphere_lists.py). The degree-seven orbit recovers all lower Fourier data. Polynomial lists with distinct inputs can be nearly flat on every output. The exponential cost of globally consistent colors equals $(7/2)/\Theta(C_7)$ in root units.
+- **M100.387.** [G182](G182.md#adjudication) · [adaptive inspection and count](phase1_moves/HIDDEN_LISTS.md) · [rational checks](checks/hidden_lists.py). Corrected an invalid dual tensor. Planted and independent families can agree statistically on adaptive colored lists with exponentially different costs. Arbitrary tails force an entropy lower bound at a fixed lower rate.
 
 
 
