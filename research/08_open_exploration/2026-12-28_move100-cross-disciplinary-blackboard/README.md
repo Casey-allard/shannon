@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Vacancies](phase1_moves/VACANCIES.md) compares seven layers with five plus one ordinary packing. It applies to arbitrary nonlinear codes. [Council reconciliation and Wick disposition](G162.md). All five searches stopped. [G161](G161.md) returned.
+**Live mechanism.** [Contact odds](phase1_moves/CONTACT_ODDS.md) gives simultaneous neighborhood expansion under theta equality and a weighted version that also enforces global replacement. [G163](G163.md#adjudication) returned. The split in [Vacancies](phase1_moves/VACANCIES.md) can be fully blocked even when rearrangement recovers everything. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can mutually blocked splits in every heptagon coordinate survive optimal replacement on the five layers? Bound the net gain in (1) below the threshold uniformly in a thin range of mixed powers to prove strictness, or construct persistent gains and evaluate the product expectation. The first target alone would not settle the exact value. Test the cost of repair on maximizing families before any further finite search. [Earlier transfer](phase1_moves/CONTRACT.md) and [reverse path](phase1_moves/REVERSE_PATH.md) remain available.
+**Next question.** Use the same optimizing family across many ordinary coordinates. Can the rank of positions available to both anchors in some rotation beat the [weighted threshold](G163.md#adjudication), or can complementary diagonal patterns keep that rank low with only sublinear auxiliary cost? The former with uniform margin rules out equality. The latter needs a real rate witness. Do not infer a net loss from contact paths or assume vanishing penalties.
 
 ## Evidence
 
@@ -421,6 +421,9 @@
 - **M100.341.** [Phase price](phase1_moves/PHASE_PRICE.md) and [rational checker](checks/phase_price.py) rule out eleven additive choices per two letters even with sublinear additive observations and terminal dimension. [G161](G161.md#adjudication) checked a nonlinear pentagon control.
 - **M100.342.** [G162](G162.md#deletion-test) refutes extracting bounded additive factors from every near-rate family even after taking powers. [Wick disposition](G162.md#wick-disposition) records five incomplete searches.
 - **M100.343.** [Seven layers](phase1_moves/VACANCIES.md) give an exact net gain, a conflict path requirement and a conditional strict upper transfer. [Direct walk check](checks/vacancies.py) separates raw blockage from net gain. No capacity bound changed.
+- **M100.344.** [G163](G163.md#adjudication) separates the common vacancy gain from four penalties and gives a complementary residual falsification. Rotation averages do not imply pointwise control.
+- **M100.345.** [Contact odds](phase1_moves/CONTACT_ODDS.md) gives uniform subset constraints after sublinear coordinate changes, and separately on globally optimized weighted products. Under equality the shortest paths alone can force cuts above 2.647% of the mass.
+- **M100.346.** [Translation checker](checks/contact_odds.py) verifies maximal obstruction in every orientation of a pure heptagon code with a profitable complete rearrangement. The example does not claim maximality.
 
 
 
