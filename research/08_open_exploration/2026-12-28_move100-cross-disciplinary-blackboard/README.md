@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Degree seven on the sphere](phase1_moves/HARMONIC_RECOVERY.md) recovers the entire separated four-use packing, even with equal radii. [G218](G218.md#review) gives an exact capacity criterion via the minimum softened output field. Adaptive parity alone still admits the ambient exponent as an upper estimate on translated trees. No capacity change.
+**Live mechanism.** [Sparse tables](phase1_moves/SPARSE_TABLES.md) count exceptions to one pair per time. Untouched prefixes give a construction matching the unrestricted counting exponent through second order at the unknown physical transition. [Field squares](phase1_moves/FIELD_SQUARES.md) and [G219](G219.md#review) explain why per-target moment constraints lose the common packing. No capacity change.
 
-**Next question.** Can confusable-shift sign constraints force a deficit in the minimum field at the theta transition, or construct packings attaining zero exponential deficit there? Require an estimate independent of assumed capacity. Recovery of the codebook alone supplies neither. Keep the [radius route](phase1_moves/DEEPEST_HOLE.md) as a construction control.
+**Next question.** At a miss fraction z above the theta radius, can separation save a fixed positive multiple of z squared in the exception exponent for arbitrarily small z? This would force strictness. Test the first depth at which many prefixes have confusable continuations against independent translated bodies and pentagon controls. If the saving fails, identify a separated construction matching the unrestricted exponent and what rate it needs. Preserve direct [covering](phase1_moves/DEEPEST_HOLE.md) as the equality route.
 
 ## Evidence
 
@@ -534,6 +534,8 @@
 - **M100.454.** [Shared parents](phase1_moves/SHARED_PARENTS.md) controls joint adaptive products on translated trees. Codes of root three already pass the parity tests. The optimal score at general local bounds locates the threshold but still depends on the unknown rate.
 - **M100.455.** [G218 review](G218.md#review) bounds adaptive parity by threshold products and proves the exact softened covering transition using shell counts and branching multiplicity.
 - **M100.456.** [Harmonic recovery](phase1_moves/HARMONIC_RECOVERY.md) combines aliasing with forbidden shifts. Joint degree 2n minus one identifies separated packings for n at least four. Separate block marginals fail.
+- **M100.457.** [G219](G219.md#review) and [field squares](phase1_moves/FIELD_SQUARES.md) check the opposite shift, correct the pentagon realization and transfer arbitrary target inequalities to fixed moment levels. Even distributions on genuine codes pass square tests for impossible adaptive demands.
+- **M100.458.** [Sparse tables](phase1_moves/SPARSE_TABLES.md) bound the cost of forcing misses by a tilted count. The bound is sharp without separation. Independent bodies protect suffixes by avoiding the prefixes of exceptions, giving a second-order match at the physical transition. [Checks](checks/field_squares.py) certify conditional thresholds.
 
 
 
@@ -545,7 +547,7 @@
 
 ## Reproduction
 
-Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456.
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
