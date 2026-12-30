@@ -219,3 +219,93 @@ assert F(3317,1000)**4*m4 > 1
 assert m4*(F(8)*F(4,3)**3)/7**4 > F(106,1000)**4
 assert F(106,1000)*F(3317,1000)**2 > F(116,100)
 print("Quarter-coordinate obstruction certified")
+
+# DISPLACEMENT.md. Off-face entries in units 1e-5 at x1=0, x3=2,3.
+face_rows = [
+    [-6537, -15384, -25937, 10132, 2429, -10602, 21008],
+    [-2436, 8733, -15384, 11847, -6263, -8466, 18577],
+    [-7241, -2436, -6537, 6283, -4291, 433, 5048],
+    [5048, 18577, 21008, -6907, -4512, 5507, -6829],
+    [433, -8466, -10602, 2885, 1691, -8126, 5507],
+    [-4291, -6263, 2429, -3160, -5046, 1691, -4512],
+    [6283, 11847, 10132, -1917, -3160, 2885, -6907],
+    [-4876, 1464, 2599, 4898, -3098, -945, 2817],
+    [-6079, -2153, -6481, 2599, -2623, 3735, 1895],
+    [-673, 4682, -2153, 1464, -2286, 2412, -2688],
+    [2174, -673, -6079, -4876, 1426, 3079, -2286],
+    [-2286, -2688, 1895, 2817, 440, -1250, 2826],
+    [3079, 2412, 3735, -945, 1639, -2501, -1250],
+    [1426, -2286, -2623, -3098, 4402, 1639, 440],
+]
+
+
+def face_entry(a,b,c,d):
+    r = (c-a) % 7
+    if r in (0,1,6):
+        return round(10**6 * sum(g[a-z]*g[b-z]*g[c-z]*g[d-z]
+                                  for z in range(7))/7)
+    sign = 1 if r <= 3 else -1
+    return 10 * face_rows[7*(min(r,7-r)-2)+(sign*(b-a))%7][(sign*(d-a))%7]
+
+
+star2 = [[face_entry(a,b,c,d) for c,d in P] for a,b in P]
+positive_definite([[1263000**2*(i == j)-sum(a*b for a,b in zip(x,y))
+                    for j,y in enumerate(star2)] for i,x in enumerate(star2)])
+cost = F(1264,1000)/49
+upper = F(3318,1000)
+assert (7*cost*upper)**50 * 7**13 < 1
+assert cost*upper**3 < 1 and F(223*105,10**6) < cost
+
+# Symmetric envelope indexed by circular distances.
+B = [[340,28,20,33], [28,87,25,51], [20,25,62,15], [33,51,15,41]]
+positive_definite([row[:] for row in B])
+def weight(a,b):
+    return F(B[min(a,7-a)][min(b,7-b)],1000)
+
+
+for a,b in P:
+    assert weight(a,b) > abs(auto[a]*auto[b]) + pad
+    for t in range(7):
+        corr = sum(g[i]*g[i-a]*g[i-t]*g[(i-t-b)%7] for i in range(7))/7
+        assert 5*weight(a,b) > abs(corr)+pad
+positive_definite([[381*(i == j)-int(1000*weight(i,j))
+                    for j in range(7)] for i in range(7)])
+a0 = F(153,100)
+assert a0**50 > 5**13
+assert max(sum(weight(a,b) for b in range(7))/7 for a in range(7)) < F(73,1000)
+cap = F(84,1000)
+assert a0*F(381,7000) < cap and cap/F(3317,1000) < cost
+assert F(73,1000)*a0*upper < 1
+env = [max(row)**4/threshold**3 for row in rows]
+a1 = F(101,100)
+assert sum(x*x for x in env)*a1/7 < cap
+assert sum(env)/7 * max(env)*a1*upper < 1 and a1 > growth
+print("High-rank envelope and 13/50 coordinate test certified")
+
+# Weighted observations of shifted starts.
+weights = [12,20,0,3,3,0,20]
+shift = [0,0,0,1,4,0,1]
+assert sum(weights) == 58
+profile = [sum(weights[j]*g[(i-shift[j])%7]*g[(i-shift[j]-j)%7]
+               for j in range(7))/58 for i in range(7)]
+d0 = F(284,1000)
+assert sum(x*x for x in profile)/7 - pad > d0
+loss = F(7*sum(x*x for x in weights),58**2)
+signal13 = d0**8 * eta0**10
+ratio13 = signal13 / (loss**8 * 7**5)
+lower = F(3317,1000)
+assert signal13 * lower**13 > 1
+assert ratio13 * lower**26 > F(103,100)**13
+assert ratio13 * lower**39 > 7**8
+print("Translation frequency count certified")
+
+# Aggregate Schur test on both sets of triples.
+assert 7**8 < lower**26*signal13
+assert sum(weights[j]*fifth[j] for j in range(7))/58 < F(30,100)
+assert F(30,100)**16 * F(781,1000)**10 < signal13
+assert sum(weights[j]*abs(auto[j]) for j in range(7))/58 + pad < F(16,100)
+assert F(16,100)**16 * F(583,1000)**10 < signal13
+assert F(781,1000)*F(222,1000) < F(30,100)
+assert F(583,1000)*F(781,1000) < F(54,100)
+assert F(54,100)**26 < signal13
+print("Aggregate Schur signal separation certified")

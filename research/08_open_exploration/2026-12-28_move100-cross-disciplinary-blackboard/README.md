@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Star covariance](phase1_moves/STAR_ROWS.md) achieves exact swaps with the earlier cycle triples, allowing signed entries depending on the pairing. A second correction passes every projected sign test on at most n/250 linear observations of relative starts. At n/4 a class of repairs needs exponential rank. [G206](G206.md) on the different clipped triples is pending via agy PID 44544. Capacity unchanged.
+**Live mechanism.** [G206](G206.md#review) returned. [Shifted starts](phase1_moves/DISPLACEMENT.md) require exponentially many translation frequencies of additional pair covariance in every nonnegative PSD completion of either candidate triple law at the specified mass. The same measurements separate every genuine code from two simultaneous harmonic targets in relative norm. No capacity change.
 
-**Next question.** Can one add enough positive covariance to make all entries nonnegative and equal across the three pairings for the cycle triples at theta rate? Test the required trace against the three cut constraints together, allowing unrestricted rank. Success rules out degree-four strictness by [moment lift](phase1_moves/MOMENT_LIFT.md). A contradiction specific to cycle triples needs a test against the [clipped alternative](phase1_moves/CLIPPED_TRIANGLES.md) and ultimately arbitrary marginals.
+**Next question.** Can the required positive Schur residual on each site set be compatible with all three pairings and the exact triple marginals? Use the [row budget and mixed signal](phase1_moves/DISPLACEMENT.md#the-full-schur-residual-for-both-triple-laws) in the crossed pairings, retaining the price of any triple multipliers. A feasible family would displace degree-four strictness. Any contradiction must reach unrestricted profiles before implying a rate bound. Test whether the shifted measurements can be forced after rate-preserving transformations, since a prescribed reserved coordinate can always be frozen by padding.
 
 ## Evidence
 
@@ -500,6 +500,9 @@
 - **M100.420.** [Orthogonal rows](phase1_moves/ROW_DILATION.md). Manuscript. All tests with pair blocks restricted to confusable first words pass simultaneously for ordered pairs, including arbitrary mixed terms with singles. The tensor lift has a sharp swap deficit even when the handle and residual filling vary. Exact swaps require a different construction.
 - **M100.421.** [Exact exchanges](phase1_moves/STAR_ROWS.md) · [checks](checks/cycle_extension.py). For the earlier cycle triples a signed correction restores support and all marginal equations, with full Gram positivity and exact swaps. A negative average excludes this correction from Boolean moments.
 - **M100.422.** [Projected positivity](phase1_moves/STAR_ROWS.md#making-all-small-linear-projections-positive). A rank-one addition handles all displacements and all linear observations of relative starts through dimension n/250. [Quarter-coordinate tests](phase1_moves/STAR_ROWS.md#a-quarter-of-the-coordinates-defeats-small-rank-supplements) force rank at least 1.16^n up to subexponential loss within the stated operator budget. This includes the failure of that rank-one addition.
+- **M100.423.** [High-rank displacement envelope](phase1_moves/DISPLACEMENT.md) · [checks](checks/cycle_extension.py). M100.422 rank argument independently rechecked. A larger correction passes every coordinate projection through 13n/50 and every linear projection through n/250 simultaneously. Shifts depending on displacement defeat it.
+- **M100.424.** [Frequency count](phase1_moves/DISPLACEMENT.md#a-test-that-counts-frequencies-without-restricting-rank). Even arbitrary rank at a single frequency fails in the stated norm budget. [G206](G206.md#review) supplied the row comparison used in deriving the budget.
+- **M100.425.** [Full residual](phase1_moves/DISPLACEMENT.md#the-full-schur-residual-for-both-triple-laws) · [genuine codes](phase1_moves/DISPLACEMENT.md#direct-separation-on-genuine-codes). Any completion of either triple law needs at least 1.03^n nonconstant blocks up to subexponential loss on each tested site set. Every code misses one normalized target by at least 1/√2 in relative norm. No necessity of matching the targets for arbitrary high-rate codes is known.
 
 
 
@@ -511,7 +514,7 @@
 
 ## Reproduction
 
-Run `python3 -B checks/cycle_extension.py` here for the finite certificates in M100.417, M100.419 and M100.421–422. The asymptotic arguments are manuscript proofs.
+Run `python3 -B checks/cycle_extension.py` here for the finite certificates in M100.417, M100.419 and M100.421–425. The asymptotic arguments are manuscript proofs.
 
 Run `python3 -B checks/branch_order.py` here for the G203 projections and small C5 and C7 collision checks. M100.413–415 are mathematical proofs, outside the Lean development.
 
