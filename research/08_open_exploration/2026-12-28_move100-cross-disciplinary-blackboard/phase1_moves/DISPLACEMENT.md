@@ -356,7 +356,16 @@ character can contribute by translation. Here are the details.
 
 ### Positivity forces the residual
 
-By the linear Gram estimate and Cauchy–Schwarz the cross sum of
+Explicitly let $kL$ be the linear Gram on mean-zero tests and
+$b_f$ represent the functional $k^{-3}\langle S_t,P_f\rangle$
+there. For nonconstant frequencies the constant projection vanishes
+by translation. Thus
+$$
+ k^{-5}\langle\Pi P_f,\Pi P_{f'}\rangle
+ = k^{-5}\langle k^3 b_f,(kL)^{-1} k^3 b_{f'}\rangle
+ = \langle b_f,L^{-1}b_{f'}\rangle.
+$$
+Since $\|L^{-1}-I\|=o(1)$, Cauchy–Schwarz shows that the cross sum of
 the projections onto singles, divided by $k^5$, is therefore
 negative of order $a_*^n$ over nonzero frequencies. At zero the
 projection onto constants costs $O(1/k)=o(A^n)$ by the pair
