@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** S1. [Paid collective shifts](phase1_moves/FLOCK_COST.md) work at a stationary saddle. For stationary separated codes no change taking mass from a single line can work. Low mismatch forces weighted contributions from both offsets ±2, possibly supplied by other lines. [G223](G223.md) checks the averaging obstruction.
+**Current assignment.** S1. [Weighted contacts and removal](phase1_moves/SUPPLY.md) defeats counting even at capacity and even for simultaneous changes on growing sets of main letters. Exact globality detects the example by removing the rare words and moving mass on one common axis. [G224](G224.md) · [independent packing route](phase1_moves/DEEPEST_HOLE.md).
 
-**Next decision.** Codex tests how many axes can reuse these contributions. Gemini challenges the count with indexed constructions. A contradiction for low mismatch at global minima on a penalty set of uniformly positive length along unbounded lengths would lower the upper bound. A checksum defeats occupancy alone. [Packing](phase1_moves/DEEPEST_HOLE.md) stays independent.
+**Next decision.** Codex tests for a forced large deficit after removal under low mismatch. Gemini seeks distributed supply that survives removal, checking the earlier color-pressure and shared-helper analyses. A strict bound needs a uniform estimate on penalty sets of positive length along unbounded lengths. Avoid enlarging the family of test moves without evidence for such an estimate.
 
 ### Independent question
 
-On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins cyclic neighbors. For a probability vector p write $E=p^T W_s p$ and $r=\sum_{x,y}p_xp_yW_s(x,y)d_H(x,y)/(nE)$ with Hamming distance $d_H$. Can one exclude global minimizers with $r<\epsilon$ for a constant $\epsilon>0$, on subsets of $[0.56,0.57]$ of uniformly positive length along an unbounded sequence of n? Can weighted contributions from words differing by two in exactly one coordinate and by at most one elsewhere simultaneously meet the stationarity requirements across axes? Account for all multiplicities and the normalization. Distinguish exact global optimality from stationarity. Check the pentagon at its own spectral threshold.
+On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins cyclic neighbors. For a probability vector p write $E=p^T W_s p$ and $r=\sum_{x,y}p_xp_yW_s(x,y)d_H(x,y)/(nE)$ with Hamming distance $d_H$. Can one exclude global minimizers with $r<\epsilon$ for a constant $\epsilon>0$, on subsets of $[0.56,0.57]$ of uniformly positive length along an unbounded sequence of n? Does low mismatch force some translation g and some deleted submeasure v ≤ p for which the p-mean square of the positive part of 1−[W_s(p−v)](g(x))/E exceeds vᵀW_s v/E? Seek an independent estimate or a counterexample to a proposed estimate. Distinguish exact global optimality from stationarity. Check the pentagon at its own spectral threshold.
 
 ## Evidence
 
@@ -551,6 +551,7 @@ On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins c
 - **M100.461.** [Discovery review](G222.md#decision) and [retrospective tests](../../../docs/DISCOVERY_REVIEW.md) led to a separate independent prompt and explicit opposing control. No capacity change.
 - **M100.462.** [Temperature](phase1_moves/TEMPERATURE.md) corrects the historical pressure normalization, bounds finite-temperature errors and excludes any two-donor comparison in the stated interval. [Interactive cycle](checks/pressure.html) · [exchange controls](checks/exchange.py). The exterior cost remains open.
 - **M100.463.** [Paid collective shifts and conditional mismatch](phase1_moves/FLOCK_COST.md) · [replay](checks/flock_cost.py) · [G223](G223.md). The paid shift succeeds at a saddle. A stationary separated code has no three donors on one line. The checksum example rules out occupancy alone.
+- **M100.464.** [Weighted supply](phase1_moves/SUPPLY.md) · [G224](G224.md) · [integer checks](checks/supply.py). All signed means can diverge at any attainable rate. A second construction blocks coordinated primary exchanges on sublinear sets of main sites at capacity. A global quadratic deletion estimate rejects it on a single main axis even with all tag probes omitted.
 
 
 
@@ -562,7 +563,7 @@ On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins c
 
 ## Reproduction
 
-Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463.
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463. Run `python3 -I -B checks/supply.py` for M100.464.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
