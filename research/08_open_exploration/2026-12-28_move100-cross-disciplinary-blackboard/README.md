@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Hidden octave](phase1_moves/HIDDEN_OCTAVE.md) gives a balanced binary label within every near-capacity packing invisible to a linear range of harmonic tests. [Feedback order](phase1_moves/FEEDBACK_ORDER.md) prices later positions used to distinguish earlier choices. [G214](G214.md#review) confirms the limitation of small causal families. Neither argument moves the bounds.
+**Live mechanism.** [Common messages](phase1_moves/COMMON_MESSAGES.md) determines the exact cost of the two orientation requests relative to the actual rate. Both hidden halves can carry all messages. [Bulk sign](phase1_moves/BULK_SIGN.md) shows that even the typical signed spectral energy and exponentially small signed orientation sums coexist. [G215](G215.md#review) prompted the spectral test. No capacity change.
 
-**Next question.** Can the two disjoint halves simultaneously support the [opposite completion laws](phase1_moves/ORIENTED_TRIPLES.md) on shared edges with the signed mass forced into high octaves? Check whether the transfer to oriented triples preserves the signed constraints before imposing them on either half. The independent [radius route](phase1_moves/DEEPEST_HOLE.md) still needs a sharp rate estimate independent of capacity.
+**Next question.** Can the physical decoder force a particular signing with both low-frequency zeros and a large signed orientation sum? The tilted bound forbids these together at theta rate. A freely chosen split cannot force the latter. Check a proposed rule on the permuted tree construction and control the cost of correcting its low moments before inferring anything about capacity. Keep the [radius construction](phase1_moves/DEEPEST_HOLE.md) independent.
 
 ## Evidence
 
@@ -528,6 +528,8 @@
 - **M100.448.** [Deepest hole](phase1_moves/DEEPEST_HOLE.md) and [radius checks](checks/deepest_hole.py). Exact capacity from packing radius, with a finite branching criterion, the failure of arbitrary prefix adaptation and the arbitrary-set transfer via M100.192.
 - **M100.449.** [Feedback order](phase1_moves/FEEDBACK_ORDER.md) gives the suffix inequalities and matching construction for fixed schedules. [G214](G214.md#review) challenges causal compression.
 - **M100.450.** [Hidden octave](phase1_moves/HIDDEN_OCTAVE.md) proves a simultaneous split with matching moments inside any sufficiently large packing. [Checks](checks/octave.py) include the ten-square example and stage order.
+- **M100.451.** [Common messages](phase1_moves/COMMON_MESSAGES.md) solves the full ambient extension test, including signed halves, and addresses the dependence of discards on the rotation. [G215](G215.md#review) reviewed the endpoint.
+- **M100.452.** [Bulk sign](phase1_moves/BULK_SIGN.md) couples exact partial colorings to random signs and bounds the signed triple sum by a tilted norm. [Checks](checks/common_messages.py) cover the tilt, positive message exponent, orbit count and ten-square spectral controls.
 
 
 
@@ -538,6 +540,8 @@
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
 Run `python3 -I -B checks/octave.py` for M100.449–450.
 
