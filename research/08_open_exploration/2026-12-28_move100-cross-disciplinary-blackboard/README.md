@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Opposite demands](phase1_moves/OPPOSITE.md) · [G192](G192.md#adjudication). Capacity can be approached without any forced steps. At every fixed target between 3.167185 and capacity there are codes where every sparse family of demands passes the phase test and every global choice fails exponentially on average. The corridor is unchanged.
+**Live mechanism.** [Common labels across rotations](phase1_moves/ROTATION_MENU.md) · [G193](G193.md#adjudication). Compound graph capacity gives an exact tradeoff for one shared label, slowly changing chords and a prescribed fraction of freely rotating sites. Positive label entropy coexists with capacity. The corridor is unchanged.
 
-**Next question.** Can the opposing requirements at shared words force an entropy loss for the actual code? Seek a global inequality that survives the high-distance construction and separates the degree-22 quotient from the pentagon. Keep [strict records](phase1_moves/RECORD.md) distinct from arbitrary near-optimal sequences and retain [regular transitions](phase1_moves/REGULAR_ARCS.md) for construction.
+**Next question.** Can one construct the common label code at target rate log T without invoking a capacity-achieving heptagon code inside the compound theorem? Alternatively, upper-bound the necessary side rate independently of c. A lower bound on label entropy alone has the wrong direction. Compare [regular transitions](phase1_moves/REGULAR_ARCS.md) and [strict records](phase1_moves/RECORD.md).
 
 ## Evidence
 
@@ -475,6 +475,7 @@
 - **M100.395.** [G190](G190.md#adjudication) · [paths](phase1_moves/SEVEN_PATHS.md) · [regular arcs](phase1_moves/REGULAR_ARCS.md) · [exact certificates](checks/seven_paths.py). Counting disjoint paths across all seven slices detects bottlenecks even when every individual letter-pair graph is balanced, connected and dense.
 - **M100.396.** [Phase walks](phase1_moves/PHASE_WALKS.md) · [G191](G191.md#adjudication) · [checks](checks/phase_walks.py). One harmonic recovers proper nonempty binary subsets. Exact walk criterion for projection, fixed-height obstruction on all powers of L, common chord price corrected to three. No capacity change.
 - **M100.397.** [Opposite demands](phase1_moves/OPPOSITE.md) · [G192](G192.md#adjudication) · [checks](checks/opposite.py). Distance amplification defeats forced-cycle necessity and subexponential local tests. The degree-22 quotient defeats a theta-only penalty for dense cycles. No bound change.
+- **M100.398.** [Shared rotation labels](phase1_moves/ROTATION_MENU.md) · [G193](G193.md#adjudication) · [checks](checks/rotation_menu.py). Simultaneous optimal nested labels for reached/unreached cuts and fixed chords. Independent switching replaces the ternary entropy by complement capacity on those sites. No bound change.
 
 
 
