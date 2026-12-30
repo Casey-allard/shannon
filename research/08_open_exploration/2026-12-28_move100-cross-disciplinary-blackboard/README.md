@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [All targets and private distance](phase1_moves/PRIVATE_RADIUS.md) links S1 and S4. The inverse moment of order 1/8 recovers capacity. The weakest field exponent depends only on the mean and worst sole contributor after optimizing translated trees. Switching from 367 to 343 bounds the accumulated private distance by one but retains only the guaranteed root 366^(1/5). [Review](G228.md).
+**Current assignment.** [Safe centers and unit changes](phase1_moves/SAFE_CENTERS.md) settles the private distance question at full rate. The weakest field exponent is min(1,(1+2s)Θ/7) for s ≥ 1/2 through 1. The least covering radius with only unit changes determines capacity. [G229](G229.md) · [G230](G230.md). Finite stationarity remains stronger.
 
-**Next decision.** Codex tests whether sublinear private distance can always be imposed at full asymptotic rate. Gemini challenges the implication for arbitrary maximum codes and tests whether an independent estimate can force loss in the finite inverse moment at u. Worst-field loss alone might reflect only private distance. Exact S1 stationarity at positive mismatch remains separate.
+**Next decision.** Seek an independent bound on the required fraction of unit changes. Codex tests the simultaneous entropy requirements of exact binary decoding and near-uniform ternary output against the actual covering map. Gemini challenges these inferences with rates and earlier smoothing counterexamples. An obstruction must beat the volume estimate at the Lovász rate. A constructive route must cover every target by separated words. Do not count a re-evaluation from the known rate as a new bound.
 
 ### Independent question
 
-In a maximal separated code C in the strong power of the seven-cycle, call a target private when it is within cyclic distance one in every coordinate of just one codeword. Let h(C) be the maximum Hamming distance of such a target from that word. Can one approach Shannon capacity with h(C)=o(n)? Prove a construction from arbitrary high-rate codes or exhibit a rate obstruction. Distinguish maximum size and maximality by inclusion. Check the pentagon.
+Let C be separated in the strong power of the seven-cycle. Every target must reach a codeword by changing at most a fraction a of the coordinates, each by one step around the cycle. With f(a) the binary entropy in nats plus a log 2, can this happen asymptotically at the smaller solution of f(a)=log(7/ϑ(C₇))? Find an independent obstruction or construction. Preserve the distinction between exact zero error and small conditional entropy. Check the pentagon.
 
 ## Evidence
 
@@ -555,6 +555,7 @@ In a maximal separated code C in the strong power of the seven-cycle, call a tar
 - **M100.465.** [Grid construction](phase1_moves/GRID_SUPPLY.md) · [G225](G225.md) · [integer controls](checks/grid_supply.py). At any attainable rate, balanced transitions pass arbitrary fractional removal on every nonempty main translation of weight up to floor(n^(1/7)), even with that many auxiliary unit changes. A tail-only shift still fails.
 - **M100.466.** [All-axis Keller closure](phase1_moves/KELLER_CLOSURE.md) · [finite certificates](checks/keller_closure.py) · [G226](G226.md) · [G227](G227.md). Eight interacting groups pay every single-site shift after arbitrary fractional removal without rate loss. Two unit steps expose a deficient field. A different two-site displacement separates an entire second copy.
 - **M100.467.** [All-target exponents](phase1_moves/PRIVATE_RADIUS.md) · [checks](checks/private_radius.py) · [G228](G228.md). Exact inverse-mean identity and sharp translated-tree minimum. The 367/343 adaptive suffix yields worst-field root one above 0.57491, without exact stationarity or a change in the capacity bounds.
+- **M100.468.** [Full-rate private distance and covering](phase1_moves/SAFE_CENTERS.md) · [checks](checks/safe_centers.py) · [G229](G229.md) · [G230](G230.md). Greedy thinning and two shifts per site give safe centers without tag costs. This yields exact weakest field exponents, binary box counts and a unit-change covering radius formula. The numerical bounds are unchanged.
 
 
 
@@ -566,7 +567,7 @@ In a maximal separated code C in the strong power of the seven-cycle, call a tar
 
 ## Reproduction
 
-Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463. Run `python3 -I -B checks/supply.py` for M100.464. Run `python3 -I -B checks/grid_supply.py` for M100.465. Run `python3 -I -B checks/keller_closure.py` for M100.466. Run `python3 -I -B checks/private_radius.py` for M100.467.
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463. Run `python3 -I -B checks/supply.py` for M100.464. Run `python3 -I -B checks/grid_supply.py` for M100.465. Run `python3 -I -B checks/keller_closure.py` for M100.466. Run `python3 -I -B checks/private_radius.py` for M100.467. Run `python3 -I -B checks/safe_centers.py` for M100.468.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
