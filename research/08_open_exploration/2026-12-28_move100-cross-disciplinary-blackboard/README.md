@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Origin tables](phase1_moves/ORIGIN_TABLE.md) · [G200](G200.md#adjudication). One origin per relative pair suffices at optimal rate. Uniform ambiguity counts at every reading still permit exponentially different global labeling costs. The numerical corridor is unchanged.
+**Live mechanism.** [Phase support](phase1_moves/PHASE_SUPPORT.md) · [G201](G201.md#adjudication). Full cube theta requires at least 52 triples. Even adaptive 49-entry rules lose exponentially if confusable prefixes still use at most 51 triples per component on a positive density of steps. The numerical corridor is unchanged. Gemini G201 pending via agy PID 96776 on the coordinator, session 96137.
 
-**Next question.** Can one construct compatible origin and label assignments directly across blocks at root 49/T³? The covering proof imports optimal codes. A useful gluing rule must beat independent label concatenation while protecting pairs that share a reading. Test it on the pentagon first.
+**Next question.** At a cut, join words when their prefixes are confusable and their next triples distinguishable. Clique overlaps glue. Can a nonclique overlap force full theta price even on a chain of prefix contexts? Test direct cross-orthogonality and gluing across overlaps. Saturation would locate a needed switch, while a uniform loss would extend the adaptive bound. Universal strictness still requires positive density for arbitrary codes.
 
 ## Evidence
 
@@ -483,6 +483,7 @@
 - **M100.403.** [Block affinity](phase1_moves/BLOCK_AFFINITY.md) · [Output rank](phase1_moves/OUTPUT_RANK.md) · [G198](G198.md#adjudication) · [checks](checks/block_affinity.py). Cylinder clipping, hidden-state likelihood, posterior distance and adaptive repacking. Time-varying output extension requires nonnegative input factors and Switch.
 - **M100.404.** [Rare readings](phase1_moves/RARE_READINGS.md) · [G199](G199.md#adjudication) · [checks](checks/rare_readings.py). Uniform signed suffix counts, actual posterior tails, repeated mask moments and unique reconstruction from two differences. The seed rate remains an input.
 - **M100.405.** [Origin tables](phase1_moves/ORIGIN_TABLE.md) · [G200](G200.md#adjudication) · [checks](checks/origin_table.py). Mixed seventh harmonics restore common phase. The minimum label root is 49/Θ³ even under uniform list constraints. Random origins fail exponentially and local address probes can miss the difference. No improved bound.
+- **M100.406.** [Phase support](phase1_moves/PHASE_SUPPORT.md) · [G201](G201.md#adjudication) · [checks](checks/phase_support.py). Fractional Gram support and cubic arithmetic force at least 52 physical triples. Adaptive first separation rules out local prediction with vanishing exceptions even under sublinear information. Fully coupled origins remain open.
 
 
 
