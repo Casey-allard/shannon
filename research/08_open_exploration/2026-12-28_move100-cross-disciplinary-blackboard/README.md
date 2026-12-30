@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Safe centers and unit changes](phase1_moves/SAFE_CENTERS.md) settles the private distance question at full rate. The weakest field exponent is min(1,(1+2s)Θ/7) for s ≥ 1/2 through 1. The least covering radius with only unit changes determines capacity. [G229](G229.md) · [G230](G230.md). Finite stationarity remains stronger.
+**Current assignment.** [Product observations](phase1_moves/PRODUCT_OBSERVATIONS.md) proves simultaneous static channel saturation for all high entropy readers on one optimal covering sequence. A false positive above theta passes the normalized tests with at most 39 candidates per binary output but exponential rivals per word. [G231](G231.md) · [G232](G232.md).
 
-**Next decision.** Seek an independent bound on the required fraction of unit changes. Codex tests the simultaneous entropy requirements of exact binary decoding and near-uniform ternary output against the actual covering map. Gemini challenges these inferences with rates and earlier smoothing counterexamples. An obstruction must beat the volume estimate at the Lovász rate. A constructive route must cover every target by separated words. Do not count a re-evaluation from the known rate as a new bound.
+**Next decision.** Test whether unit-change covering near the Lovász threshold forces intersections across different corners of a single binary box. Seek an independent lower bound on the number of distinct rivals or construct a separated covering there. Codex checks the exact incidence relation. Gemini should attack the proposed implication on pentagon and on the bounded-list counterexample. Recomputing channel entropies alone cannot decide it.
 
 ### Independent question
 
-Let C be separated in the strong power of the seven-cycle. Every target must reach a codeword by changing at most a fraction a of the coordinates, each by one step around the cycle. With f(a) the binary entropy in nats plus a log 2, can this happen asymptotically at the smaller solution of f(a)=log(7/ϑ(C₇))? Find an independent obstruction or construction. Preserve the distinction between exact zero error and small conditional entropy. Check the pentagon.
+A set of words in the seven-cycle power covers every target by changing at most a fraction a of its letters by one cyclic step. Can all translates of the binary cube by these words be disjoint as a tends to the smaller solution of h₂(a)+a log 2=log(7/ϑ(C₇))? Count distinct intersecting translates across corners, preserving the distinction between list size at one output and degree over a whole box.
 
 ## Evidence
 
@@ -556,16 +556,11 @@ Let C be separated in the strong power of the seven-cycle. Every target must rea
 - **M100.466.** [All-axis Keller closure](phase1_moves/KELLER_CLOSURE.md) · [finite certificates](checks/keller_closure.py) · [G226](G226.md) · [G227](G227.md). Eight interacting groups pay every single-site shift after arbitrary fractional removal without rate loss. Two unit steps expose a deficient field. A different two-site displacement separates an entire second copy.
 - **M100.467.** [All-target exponents](phase1_moves/PRIVATE_RADIUS.md) · [checks](checks/private_radius.py) · [G228](G228.md). Exact inverse-mean identity and sharp translated-tree minimum. The 367/343 adaptive suffix yields worst-field root one above 0.57491, without exact stationarity or a change in the capacity bounds.
 - **M100.468.** [Full-rate private distance and covering](phase1_moves/SAFE_CENTERS.md) · [checks](checks/safe_centers.py) · [G229](G229.md) · [G230](G230.md). Greedy thinning and two shifts per site give safe centers without tag costs. This yields exact weakest field exponents, binary box counts and a unit-change covering radius formula. The numerical bounds are unchanged.
-
-
-
-
-
-
-
-
+- **M100.469.** [Static product channels and exact rivals](phase1_moves/PRODUCT_OBSERVATIONS.md) · [checks](checks/product_observations.py) · [G231](G231.md) · [G232](G232.md). Branch choices and independent subtrees give simultaneous saturation even under sublinear entropy loss. At root 10/3 bounded lists and vanishing average binary error coexist with exponential rival degree. Retain exact corner incidences.
 
 ## Reproduction
+
+Run `python3 -I -B checks/product_observations.py` for M100.469.
 
 Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463. Run `python3 -I -B checks/supply.py` for M100.464. Run `python3 -I -B checks/grid_supply.py` for M100.465. Run `python3 -I -B checks/keller_closure.py` for M100.466. Run `python3 -I -B checks/private_radius.py` for M100.467. Run `python3 -I -B checks/safe_centers.py` for M100.468.
 
