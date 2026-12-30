@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Deepest hole](phase1_moves/DEEPEST_HOLE.md) gives the exact capacity from the asymptotic minimum worst Hamming distance to disjoint output cubes. The same threshold holds for arbitrary two-letter lists and small families of causal tests. [G213](G213.md#review) and the old translated-pair argument isolate the middle pair type. [Opposite orientations](phase1_moves/ORIENTED_TRIPLES.md) impose two simultaneous extension laws on the same edges. These are written reductions with finite checks. No capacity change.
+**Live mechanism.** [Hidden octave](phase1_moves/HIDDEN_OCTAVE.md) gives a balanced binary label within every near-capacity packing invisible to a linear range of harmonic tests. [Feedback order](phase1_moves/FEEDBACK_ORDER.md) prices later positions used to distinguish earlier choices. [G214](G214.md#review) confirms the limitation of small causal families. Neither argument moves the bounds.
 
-**Next question.** Can a packing keep every two-letter target within the theta radius, or is some target always farther by a positive fraction? Try to turn the unrestricted-prefix adversary into one using a prescribed family with sublinear log log size, or defeat that compression by a covering construction. The unrestricted-prefix game alone is invalid. Test third-word consistency with both orientations on shared sites. A sharp radius determines the exact rate even below theta. A strict lower bound on radius alone requires a matching construction.
+**Next question.** Can the two disjoint halves simultaneously support the [opposite completion laws](phase1_moves/ORIENTED_TRIPLES.md) on shared edges with the signed mass forced into high octaves? Check whether the transfer to oriented triples preserves the signed constraints before imposing them on either half. The independent [radius route](phase1_moves/DEEPEST_HOLE.md) still needs a sharp rate estimate independent of capacity.
 
 ## Evidence
 
@@ -526,6 +526,8 @@
 - **M100.446.** [G213](G213.md#review). Independent audit of the physical kernel, bridge caveats and reduction to a single prescribed displacement type using M100.292.
 - **M100.447.** [Opposite orientations](phase1_moves/ORIENTED_TRIPLES.md) and [integer checks](checks/chiral_triangle.py). Pure third harmonic changes allowed completions on a common edge. Simultaneous prescribed neighbor and completion counts are equivalent to theta attainment.
 - **M100.448.** [Deepest hole](phase1_moves/DEEPEST_HOLE.md) and [radius checks](checks/deepest_hole.py). Exact capacity from packing radius, with a finite branching criterion, the failure of arbitrary prefix adaptation and the arbitrary-set transfer via M100.192.
+- **M100.449.** [Feedback order](phase1_moves/FEEDBACK_ORDER.md) gives the suffix inequalities and matching construction for fixed schedules. [G214](G214.md#review) challenges causal compression.
+- **M100.450.** [Hidden octave](phase1_moves/HIDDEN_OCTAVE.md) proves a simultaneous split with matching moments inside any sufficiently large packing. [Checks](checks/octave.py) include the ten-square example and stage order.
 
 
 
@@ -536,6 +538,8 @@
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/octave.py` for M100.449–450.
 
 Run `python3 -I -B checks/chiral_triangle.py` and `python3 -I -B checks/deepest_hole.py` for M100.447–448.
 
