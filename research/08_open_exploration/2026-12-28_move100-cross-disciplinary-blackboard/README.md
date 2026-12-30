@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Phase chains](phase1_moves/PHASE_CHAIN.md). Finite paths with 49 triples per bag and one potentially confusable pair per overlap have strict loss. Uniform loss is equivalent to a three-coordinate convex separation test. The numerical corridor is unchanged. Gemini G201 pending via agy PID 96776 on the coordinator, session 96137.
+**Live mechanism.** [Phase balance](phase1_moves/PHASE_BALANCE.md) · [G201 returned](G201.md#gemini-return-and-delayed-construction). The three signed sums cannot balance. A uniform penalty holds at all path lengths even with 50 labels. Polynomially many extra words defeat unconditional worst-cut density in every order. The numerical corridor is unchanged.
 
-**Next question.** Can three signed sums by physical distance cancel across at most four saturated bags? Seek a separating functional or explicit balanced mixture. The former gives a uniform penalty needing a density argument on arbitrary codes. The latter realizes asymptotic saturation at one cut and demands a joint analysis of cuts.
+**Next question.** Can one force the uniform penalty on a positive average fraction of steps after conditioning at sublinear information cost? Test substantial prefix components against the delayed construction in G201. If a high-mass obstruction survives, track the information needed to carry its ambiguity to later cuts. A density theorem on arbitrary near-endpoint codes would give strictness.
 
 ## Evidence
 
@@ -485,6 +485,7 @@
 - **M100.405.** [Origin tables](phase1_moves/ORIGIN_TABLE.md) · [G200](G200.md#adjudication) · [checks](checks/origin_table.py). Mixed seventh harmonics restore common phase. The minimum label root is 49/Θ³ even under uniform list constraints. Random origins fail exponentially and local address probes can miss the difference. No improved bound.
 - **M100.406.** [Phase support](phase1_moves/PHASE_SUPPORT.md) · [G201](G201.md#adjudication) · [checks](checks/phase_support.py). Fractional Gram support and cubic arithmetic force at least 52 physical triples. Adaptive first separation rules out local prediction with vanishing exceptions even under sublinear information. Fully coupled origins remain open.
 - **M100.407.** [Phase chains](phase1_moves/PHASE_CHAIN.md) · [integer checker](checks/phase_chain.py). Signed cancellation excludes finite saturation with one confusable pair per separator. Repeated physical labels merge and the remaining three sums exactly test uniform loss. Two agents audited the positive bag argument and the matching construction respectively. Codex reduced the latter from four coordinates to three. Membership remains open.
+- **M100.408.** [Phase balance](phase1_moves/PHASE_BALANCE.md) · [checks](checks/phase_balance.py) · [G201](G201.md#gemini-return-and-delayed-construction). The kernel weights strictly separate the signed sums by incompatible layer and degree counts. Independent review checked the mixed case. Worst-cut density fails. Delayed origins recover the true supremum as memory grows, using optimal seeds.
 
 
 
@@ -495,6 +496,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/phase_balance.py` here for M100.408. The proof of uniform separation is written.
 
 Run `python3 -B checks/phase_support.py` and `python3 -B checks/phase_chain.py` here for M100.406–407. These check arithmetic and local counts. The SDP and limiting arguments are written proofs.
 
