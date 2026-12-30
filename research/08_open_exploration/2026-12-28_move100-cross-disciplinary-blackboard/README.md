@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Scalar counterexample](phase1_moves/CUT_TRANSPORT.md) closes the scalar tag-rate test. [Average phase](phase1_moves/AVERAGE_PHASE.md) gives a different matrix test with additive extraction. [Spectral exceptions](phase1_moves/SPECTRAL_EXCEPTIONS.md) allow arbitrary bounded weights and subexponentially many eigenvalues above one. [G171](G171.md) and [G172](G172.md) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Two phases](phase1_moves/FIXED_MARGINAL.md) express the exact cost of restoring full conflicts while preserving both word marginals. [G173](G173.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can correlated weights of theta-rate mass suppress all but subexponentially many large eigenvalues of the diagonally scaled hard confusability matrix? Seek a construction from soft optimizers or prove exponential multiplicity uniformly below theta. Uniform weights and repeated fixed products with a second positive mode fail. The original fixed matrix subset question remains open. Greedy extraction already shows why nearly symmetric noisy sets cannot meet the additive target.
+**Next question.** For fixed overlaps just above the positive semidefinite endpoint, can global soft minimizers be selected whose mean squared phase displacement stays sublinear at every fixed intermediate overlap? This suffices for equality. Exploit the exterior inequalities missing in the rare spectrum example. Uniform input at the endpoint fails. Keep the arbitrary weighted spectral construction open.
 
 ## Evidence
 
@@ -443,6 +443,9 @@
 - **M100.363.** [Telescoping transfers](phase1_moves/CUT_TRANSPORT.md) pass every scalar atom at polynomial cost despite exponential genuine cost. [Matrix clique control](G171.md) · [rational checks](checks/cut_transport.py).
 - **M100.364.** [Weak product](phase1_moves/WEAK_MATRIX.md) controls cliques and induced matchings. [Average phase](phase1_moves/AVERAGE_PHASE.md) loses at most $4n2^n$ ordinary words. [G172 audit](G172.md) including the balanced frame obstruction.
 - **M100.365.** [Exceptional eigenvalues](phase1_moves/SPECTRAL_EXCEPTIONS.md) give fractional extraction by separated letter slices and mass merging. The threshold exponent is unevaluated.
+- **M100.366.** [Split edges](phase1_moves/EDGE_SPLIT.md) and [clip odds](phase1_moves/ODDS_CLIP.md) to remove soft exceptions with sharp additive loss of base two under subexponential hard exception count. [Finite checks](checks/edge_split.py).
+- **M100.367.** [Rare hard conflicts](phase1_moves/RARE_SPECTRUM.md) defeat starting entropy even at a strict face minimum. Exterior inequalities fail.
+- **M100.368.** [Fixed marginals](phase1_moves/FIXED_MARGINAL.md) give an integrated four-dimensional displacement criterion equivalent to removing hard exceptions by discarding vanishing mass fraction and scaling subexponentially. No bound change.
 
 
 
