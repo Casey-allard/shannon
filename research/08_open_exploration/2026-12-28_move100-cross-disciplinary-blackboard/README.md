@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Origin splicing](phase1_moves/ORIGIN_SPLICE.md) · [G202 returned with truncated input](G202.md#review). With only the displayed rotation as state, exact frame growth is max(A_m, sqrt(A_(m−1) A_(m+1))). For triples this falls below the known lower rate even under vanishing average conditional dependence. The unrestricted interval is unchanged.
+**Live mechanism.** [Decoded components](phase1_moves/DECODED.md) remove dependence on already readable messages. At the current lower rate at least 0.37215 nats per letter still depend on unresolved choices. [Tree translations](phase1_moves/TREE_LIKELIHOOD.md) rule out using raw prediction loss as a universal packing penalty. [G203](G203.md) pending via agy PID 20479, session 27948. No capacity change.
 
-**Next question.** How much of the forced dependence across successive origins is reused? Sublinear shared advice is already removable. Seek a bound on fresh information per cut from the actual before-and-after representations, testing a resliced product of the 367 code against delayed tags. A bound tying that information to theta loss could imply strictness. A family recycling it without such loss would force a different construction test.
+**Next question.** For the adaptive clique transcript in [Decoded components](phase1_moves/DECODED.md), can separation force information between successive outputs beyond the loss already implied by theta? For uniform conditional letters the target to beat is log(7/2) minus log T per site. Test the full transcript conditional on the decoded component, with the pentagon diagonal and the 367 product as controls. Recover G203 before repeating the bridge question.
 
 ## Evidence
 
@@ -488,6 +488,8 @@
 - **M100.408.** [Phase balance](phase1_moves/PHASE_BALANCE.md) · [checks](checks/phase_balance.py) · [G201](G201.md#gemini-return-and-delayed-construction). The kernel weights strictly separate the signed sums by incompatible layer and degree counts. Independent review checked the mixed case. Worst-cut density fails. Delayed origins recover the true supremum as memory grows, using optimal seeds.
 - **M100.409.** [Hidden guards](phase1_moves/HIDDEN_GUARDS.md) · [checks](checks/hidden_guards.py) · [G202](G202.md). Quadratic incidence masks hide even the distributional loss for prescribed budgets and menus. On the same root-one examples the mean one-letter prefix certificate tends to one. A compact signed-matrix test tolerates small trace error. No rate change.
 - **M100.410.** [Origin splicing](phase1_moves/ORIGIN_SPLICE.md) · [checks](checks/origin_splice.py) · [G202](G202.md#review). Reading exposed rotations first resolves the guard and three-tag controls. Two norms determine exact growth for changing tables. Approximate closure under suffix swaps still caps triples below 3.233 per site. Arbitrary good codes require residual information beyond the displayed rotation.
+- **M100.411.** [Fresh dependence](phase1_moves/FRESH_MEMORY.md) · [367 product](phase1_moves/FRESH_PRODUCT.md) · [checker](checks/fresh_memory.py). Charging only the next update still gives the exact displayed-origin threshold at vanishing mean charge. The exact minimum on the product is 1.3400772178 nats per triple, stable to sublinear advice.
+- **M100.412.** [Tree likelihood](phase1_moves/TREE_LIKELIHOOD.md) · [decoded information](phase1_moves/DECODED.md). The same message count admits zero and maximal normalized prediction cost against suitable subexponential width budgets. Component-dependent rotations leave the revised cost invariant. Every proper projection of the 367 witness is connected. The necessary inequality counts dependence, without turning it into a capacity loss.
 
 
 
@@ -498,6 +500,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/fresh_memory.py` here for M100.411–412. It checks the witness, exact entropy comparisons, attaining order and connectivity. The general proofs are on paper.
 
 Run `python3 -B checks/origin_splice.py` here for M100.410. The norm and entropy arguments are written.
 
