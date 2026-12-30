@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G206](G206.md#review) returned. [Shifted starts](phase1_moves/DISPLACEMENT.md) require exponentially many translation frequencies of additional pair covariance in every nonnegative PSD completion of either candidate triple law at the specified mass. The same measurements separate every genuine code from two simultaneous harmonic targets in relative norm. No capacity change.
+**Live mechanism.** [G207](G207.md#review) returned. [Sequential rounding](phase1_moves/SEQUENTIAL_ROUNDING.md) converts rank minus two explicit interaction costs into actual separated words. The optimum equals the finite independence number. Either diffuse triple law supplies only order-one weight for this procedure. Arbitrary attainable rates can evade their residual premise. No change to the capacity interval.
 
-**Next question.** Can the required positive Schur residual on each site set be compatible with all three pairings and the exact triple marginals? Use the [row budget and mixed signal](phase1_moves/DISPLACEMENT.md#the-full-schur-residual-for-both-triple-laws) in the crossed pairings, retaining the price of any triple multipliers. A feasible family would displace degree-four strictness. Any contradiction must reach unrestricted profiles before implying a rate bound. Test whether the shifted measurements can be forced after rate-preserving transformations, since a prescribed reserved coordinate can always be frozen by padding.
+**Next question.** Can growing harmonic projections independent of a known code reach theta root rank with total commutator and forbidden overlap costs at most rank times a subexponential factor? This would give equality. Fixed imperfect tensor powers fail. For the converse seek a universal exponential deficit in the optimized objective, including commuting projections. Reopen the diffuse completion question as a rate argument only with a transfer to arbitrary profiles.
 
 ## Evidence
 
@@ -503,6 +503,10 @@
 - **M100.423.** [High-rank displacement envelope](phase1_moves/DISPLACEMENT.md) · [checks](checks/cycle_extension.py). M100.422 rank argument independently rechecked. A larger correction passes every coordinate projection through 13n/50 and every linear projection through n/250 simultaneously. Shifts depending on displacement defeat it.
 - **M100.424.** [Frequency count](phase1_moves/DISPLACEMENT.md#a-test-that-counts-frequencies-without-restricting-rank). Even arbitrary rank at a single frequency fails in the stated norm budget. [G206](G206.md#review) supplied the row comparison used in deriving the budget.
 - **M100.425.** [Full residual](phase1_moves/DISPLACEMENT.md#the-full-schur-residual-for-both-triple-laws) · [genuine codes](phase1_moves/DISPLACEMENT.md#direct-separation-on-genuine-codes). Any completion of either triple law needs at least 1.03^n nonconstant blocks up to subexponential loss on each tested site set. Every code misses one normalized target by at least 1/√2 in relative norm. No necessity of matching the targets for arbitrary high-rate codes is known.
+- **M100.426.** [Gemini challenge and deletion argument](G207.md#review). Every attainable rate permits zero translation Schur residual after deleting at most one word per block.
+- **M100.427.** [Clique cancellations](phase1_moves/CLIQUE_SIGN.md). Both specified laws force large opposite signs and localized rank under completion. This does not exclude completion.
+- **M100.428.** [Sequential rounding](phase1_moves/SEQUENTIAL_ROUNDING.md). A dimension-independent code guarantee from effects. Both diffuse laws have weight tending to one.
+- **M100.429.** [Harmonic projection objective](phase1_moves/SEQUENTIAL_ROUNDING.md#a-single-harmonic-projection-and-an-exact-finite-objective). Exact finite variational formula, tensor penalty and equatorial recovery. Recovering lower moments alone supplies no extra messages.
 
 
 
@@ -513,6 +517,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/clique_sign.py` for rational bounds and `python3 -B checks/sequential_rounding.py` for numerical controls (NumPy) from this campaign.
 
 Run `python3 -B checks/cycle_extension.py` here for the finite certificates in M100.417, M100.419 and M100.421–425. The asymptotic arguments are manuscript proofs.
 
