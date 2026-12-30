@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Shared lines](phase1_moves/SHARED_LINES.md) proves a rate loss for variable product mixtures with extensive residual randomness, and for arbitrary laws with two distinguishable heavy options on every line of a positive fraction of sites. For adjacent options the general problem remains. [G239](G239.md) · [G240](G240.md) · [G241](G241.md) · [G242](G242.md).
+**Current assignment.** Direct attack on the unrestricted rate. [Every guard](phase1_moves/EVERY_GUARD.md) and [G243](G243.md) show that sparse uncertainty and exponential sensitivity at every site can coexist at the true rate. Every separated code can be made rigid on all lines at a factor of at most seven. The extra thickness question in [Shared lines](phase1_moves/SHARED_LINES.md) remains open and is no longer the primary assignment.
 
-**Next decision.** Codex tests whether the required exponential increase after erasing sublinear sites can be sustained by rare adjacent lines. Gemini should attack that inference using hidden guards, modular supports and powers of actual packings. A result restricted to thick lines needs a transfer to unrestricted singleton lines before it can change capacity. Keep construction and strictness open.
+**Next decision.** Work on the same exact hard-conflict minimum from both sides. Codex tests whether the Fourier constraints on genuine nonnegative laws in a single sum class force a linear deficit, including the signed modes lost in the Lovász comparison. Gemini independently seeks a sequence of laws with sublinear deficit, with the S4 packing route available. A sum restriction alone costs only a constant and cannot supply the gain. Require a rate calculation on unrestricted codes or a demonstrated transfer before returning to conditional-line models.
 
 ### Independent question
 
-For a probability law on words modulo seven suppose the probability of two independent confusable draws is ϑ(C₇) to the power −n times a subexponential factor. On a positive fraction of sites every conditional distribution given all other letters has largest atom bounded away from one. Can rare lines with adjacent alternatives sustain an exponential rise in conflicts after deleting a vanishing fraction of sites within every positive-density subset of those positions? Seek a construction or rule this out. Distinguish ordinary and pair-weighted probabilities.
+For arbitrary word length n take any probability law supported on words summing to zero modulo seven. Let E be the probability two independent draws differ by at most one cyclic step at every position. Can E reach ϑ(C₇) to the power −n times a subexponential factor along unbounded lengths? Give an explicit construction or a uniform exponential obstruction. The sum class costs at most a factor seven in code size. Do not assume local freedom or robustness to erasing coordinates.
 
 ## Evidence
 
@@ -562,6 +562,8 @@ For a probability law on words modulo seven suppose the probability of two indep
 - **M100.472.** [Entropy simulation](phase1_moves/ENTROPY_MC.md) · [replay](checks/entropy_mc.py). Two transfer recursions and explicit enumeration check the rare-event estimator. At 64 letters increasing wave strength to one lowers ambiguity but also lowers the effective inverse root. Judge proposals by actual conflicts with diversity accounted for.
 - **M100.473.** [Radar and drift](phase1_moves/RADAR.md) · [interactive scope](checks/iq_scope.html) · [FFT check](checks/radar_iq.py) · [integer bound](checks/phase_drift.py) · [G238](G238.md). Two correlation tests, sparse synchronization and an all-schedules 3.2 ceiling for each tested strength. Transfer to arbitrary conditional lines remains open.
 - **M100.474.** [Common conditional distributions](phase1_moves/SHARED_LINES.md) · [controls](checks/shared_lines.py) · [G239](G239.md) · [G240](G240.md) · [G241](G241.md) · [G242](G242.md). Grouping exterior words before spectral interpolation removes cancellation at the wrong scale. A theta-rate law with thick lines would require an erasure jump despite vanishing ordinary conditional ambiguity.
+- **M100.475.** [Every guard](phase1_moves/EVERY_GUARD.md) · [checks](checks/every_guard.py) · [G243](G243.md). A singleton erasure at any site can raise conflict probability exponentially at full rate. The example lacks uniform thickness. Shift the primary question to the minimum over all word laws with no local flexibility assumption.
+
 
 
 
@@ -569,6 +571,8 @@ For a probability law on words modulo seven suppose the probability of two indep
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/every_guard.py` for M100.475.
 
 Run `python3 -I -B checks/shared_lines.py` for M100.474.
 
