@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Contact odds](phase1_moves/CONTACT_ODDS.md) gives simultaneous neighborhood expansion under theta equality and a weighted version that also enforces global replacement. [G163](G163.md#adjudication) returned. The split in [Vacancies](phase1_moves/VACANCIES.md) can be fully blocked even when rearrangement recovers everything. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Vacancy span](phase1_moves/VACANCY_SPAN.md) tests joint Fourier information in the labels touched from outside a block. [G164](G164.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Use the same optimizing family across many ordinary coordinates. Can the rank of positions available to both anchors in some rotation beat the [weighted threshold](G163.md#adjudication), or can complementary diagonal patterns keep that rank low with only sublinear auxiliary cost? The former with uniform margin rules out equality. The latter needs a real rate witness. Do not infer a net loss from contact paths or assume vanishing penalties.
+**Next question.** Can the same code pass the span tests across overlapping blocks while retaining theta rate? Look for a uniform obstruction among the untouched sites, or construct lower-rate families passing every fixed block size to identify what must grow. Cross-check against the weighted exterior version, which also tests unoccupied positions. Counting vacancies or meeting all products of triples misses the verified two-site failure.
 
 ## Evidence
 
@@ -424,6 +424,9 @@
 - **M100.344.** [G163](G163.md#adjudication) separates the common vacancy gain from four penalties and gives a complementary residual falsification. Rotation averages do not imply pointwise control.
 - **M100.345.** [Contact odds](phase1_moves/CONTACT_ODDS.md) gives uniform subset constraints after sublinear coordinate changes, and separately on globally optimized weighted products. Under equality the shortest paths alone can force cuts above 2.647% of the mass.
 - **M100.346.** [Translation checker](checks/contact_odds.py) verifies maximal obstruction in every orientation of a pure heptagon code with a profitable complete rearrangement. The example does not claim maximality.
+- **M100.347.** [Auxiliary extension](phase1_moves/VACANCY_SPAN.md#a-stricter-ceiling-on-two-anchor-vacancies) bounds weighted common availability at distance three by 0.090853 of total weight plus vanishing error. For three anchors it vanishes.
+- **M100.348.** [Exterior lists](phase1_moves/VACANCY_SPAN.md#the-list-seen-from-outside) must span the product handle except on negligible independent weight, simultaneously for fixed block sizes. Ordinary codes have a separate message-preserving normalization.
+- **M100.349.** [G164 control](G164.md#adjudication) has no common distance-three vacancies on any site but fails the [two-site frequency test](phase1_moves/VACANCY_SPAN.md#a-frequency-test-that-distinguishes-the-linear-control). [Exact checker](checks/vacancy_span.py).
 
 
 
