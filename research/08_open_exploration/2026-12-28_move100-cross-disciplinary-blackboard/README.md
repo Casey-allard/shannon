@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Tilted expansion](phase1_moves/TILTED_EXPANSION.md) · [Posterior returns](phase1_moves/LABEL_RETURN.md) · [Contracting priors](phase1_moves/CONTRACTING_PRIOR.md) · [G252](G252.md). Flatness alone cannot supply the label surplus. At equality, separated priors of entropy n log T − o(n) must satisfy (1)–(3) simultaneously, even with contraction coefficient tending to 11/12 from above.
+**Current assignment.** [Sliding a cut](phase1_moves/SLIDING_BOUNDARY.md) · [G253](G253.md). Uniform counting expansion now holds for every maximum code. Its graph of intersecting ternary boxes has diameter O(log(n+1)+δ), δ = n log T − log M. At theta equality this gives sublinear diameter. The power law of [Tilted expansion](phase1_moves/TILTED_EXPANSION.md) still uses changed weights.
 
-**Next decision.** Test simultaneous Rényi entropy and neighborhood expansion on the tilted support. A linear deficit for all separated priors with this expansion forces strictness by (2) of Tilted expansion. Check concentrated subsets before inferring any counting expansion. In the original channel test stationarity against correlated reweightings. A uniform positive per-letter entropy deficit on all these priors at fixed 14/15 forces strictness by the factor 56 comparison. If the conditions remain feasible near theta, seek realizable supports. In parallel [Tree padding](phase1_moves/TREE_PADDING.md) leaves open a smaller first-order loss via placements beyond full blocking cylinders. The earlier midpoint has already been exceeded.
+**Next decision.** Seek a cut A and ternary shift z whose uncovered region U_z admits a separated insertion larger than the removed boundary R. For a sequence of maximum codes with δ=o(n), proving such a violation uniformly would contradict equality. Compare section-dependent omissions with the actual boundary cost in (2). For an explicit construction the net gain is the insertion size minus |R|, so count its effect on the root before scaling. Test whether full projections defeat these insertions. [Tree padding](phase1_moves/TREE_PADDING.md) remains the competing near-zero transfer.
 
 ### Independent question
 
-For every subset A let D(A) consist of support words within two cyclic steps in every position of some word of A. Can separated laws P have order-12/11 Rényi entropy n log T − o(n) while P(D(A)) ≥ P(A)^(21/22) simultaneously for all A?
+Can the deficit in the uniform power law be removed for every maximum code? For a subset A of relative size a, must the fraction of codewords sharing a ternary output with A be at least a^(21/22)? The remaining regime has 0 < −log a < 121δ/5. A positive answer alone would still require a rate obstruction.
 
 ## Evidence
 
@@ -583,7 +583,11 @@ For every subset A let D(A) consist of support words within two cyclic steps in 
 
 - **M100.489.** [Tilted expansion](phase1_moves/TILTED_EXPANSION.md). Independently checked variational cost, Euler equation and posterior norm. Interpolation also bounds the order-12/11 input moment. Look for a mass obstruction to simultaneous expansion. The tilted channel may differ from the ordinary one.
 
+- **M100.490.** [Sliding a cut](phase1_moves/SLIDING_BOUNDARY.md) · [G253](G253.md). Lost volume after moving a cut forces a uniform boundary and nearly doubles small sets. Includes a finite deficit diameter bound, correction to the logarithmic claim, and a section-dependent construction inside the uncovered region.
+
 ## Reproduction
+
+Run `python3 -I -B -W error checks/sliding_boundary.py` for M100.490.
 
 Run `python3 -B -W error checks/label_return.py` with NumPy for M100.487. M100.488–489 are analytic.
 
