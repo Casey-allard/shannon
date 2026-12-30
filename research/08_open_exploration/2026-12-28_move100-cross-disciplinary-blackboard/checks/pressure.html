@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pressure and packing on a cycle</title>
+<style>
+*{box-sizing:border-box}body{background:#102228;color:#f7f4e9;margin:auto;max-width:960px;padding:clamp(16px,4vw,48px);font:16px/1.5 system-ui}h1{line-height:1.12;font-size:clamp(29px,5vw,46px);letter-spacing:-.04em;margin:.3em 0}p{max-width:76ch;color:#c4d5d8}small,output{color:#82dfca}button,select{background:#203d43;color:white;border:1px solid #52747b;padding:8px 12px;border-radius:7px;font:inherit;margin:3px 3px 3px 0;cursor:pointer}button:hover{border-color:#82dfca}section{background:#183038;border-radius:14px;padding:18px}main{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin:18px 0}label{display:block;margin:14px 0 2px}input[type=range]{width:100%;accent-color:#82dfca}output{float:right;font-variant-numeric:tabular-nums}svg{width:100%;max-height:258px}b{color:#ffe29c}article{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}article div{padding:12px;border-top:1px solid #52747b}strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}.bar{display:flex;height:16px;background:#294148;border-radius:5px;overflow:hidden}.row{display:grid;grid-template-columns:22px auto 70px;align-items:center;gap:8px;font-size:14px;padding:2px}.row span{text-align:right}#state{min-height:3em} @media(max-width:640px){main{grid-template-columns:1fr}article{grid-template-columns:1fr 1fr}}
+</style>
+<small>ZERO-ERROR COMMUNICATION &nbsp; / &nbsp; ONE CHANNEL USE</small>
+<h1>When does another message cost a collision?</h1>
+<p>Each lit vertex is a proposed message. Adjacent messages can be confused. Each conflicting pair costs one unit of energy. Each selected vertex earns μ units.</p>
+<select id="q" aria-label="Cycle size"><option value="7">Seven-cycle</option><option value="5">Pentagon control</option></select>
+<button id="cold">Cold packing</button><button id="hot">Heat it up</button><button id="dense">Raise μ</button><button id="hard">Forbid overlaps</button>
+<main><section>
+<label for="temp">Temperature T <output id="tv"></output></label>
+<input id="temp" type="range" min="0" max="2" value=".25" step=".01">
+<label for="chem">Chemical potential μ <output id="cv"></output></label>
+<input id="chem" type="range" min="-.5" max="2.5" value=".5" step=".01">
+<label><input type="checkbox" id="strict"> Hard exclusion</label>
+<svg viewBox="-145 -145 290 290" id="ring" role="img" aria-label="One ground state"></svg>
+<div id="state"></div>
+</section><section>
+<b>Probability by message count</b>
+<p><span style="color:#82dfca">■ Zero-error</span> &nbsp; <span style="color:#ff997d">■ Conflicting</span></p>
+<div id="bars"></div><p id="explain"></p>
+</section></main>
+<article id="metrics" aria-live="polite"></article>
+<p>Reduced units with Boltzmann constant 1. Each subset has weight exp[(μ × count − conflicts)/T] before normalization. Hard exclusion removes every conflicting subset. At zero temperature all ground states are equally likely. Pressure is T log Z per vertex, using its limit at zero. Values are rounded.</p>
+<p>The diagram shows a single ground state. The bars sum probabilities over all configurations. This finite equilibrium model does not estimate the capacity of arbitrarily long words.</p>
+<script>
+function gas(q,T,mu,hard){
+ const a=[];
+ for(let x=0;x<(1<<q);x++){
+   let k=0,e=0;
+   for(let i=0;i<q;i++)if(x>>i&1){k++;e+=(x>>((i+1)%q))&1}
+   if(!hard||!e)a.push({x,k,e,v:Math.round(mu*100)*k-100*e});
+ }
+ const top=Math.max(...a.map(r=>r.v)), best=a.filter(r=>r.v===top);
+ const hist=Array.from({length:q+1},()=>[0,0]);
+ let Z=0,M=0,E=0,V=0;
+ for(const r of a){
+   const w=T?Math.exp((r.v-top)/(100*T)):Number(r.v===top);
+   Z+=w;M+=w*r.k;E+=w*r.e;if(!r.e)V+=w;hist[r.k][+!!r.e]+=w;
+ }
+ return {best,hist:hist.map(row=>row.map(x=>x/Z)),m:M/Z,e:E/Z,p:(top/100+T*Math.log(Z))/q,ok:V/Z};
+}
+const el=id=>document.getElementById(id);
+function render(){
+ const q=+el('q').value,T=+el('temp').value,mu=+el('chem').value,h=el('strict').checked;
+ const {best,hist,m,e,p,ok}=gas(q,T,mu,h),r=best[0];
+ el('tv').value=T.toFixed(2);el('cv').value=mu.toFixed(2);
+ const pos=i=>[110*Math.sin(2*Math.PI*i/q),-110*Math.cos(2*Math.PI*i/q)],on=i=>r.x>>(i%q)&1;
+ let edges='',nodes='';
+ for(let i=0;i<q;i++){
+   let [x,y]=pos(i),[a,b]=pos(i+1);
+   edges+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(on(i)&&on(i+1)?'#ff997d':'#57747b')+'" stroke-width="6"/>';
+   nodes+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+(on(i)?'#82dfca':'#294148')+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="'+(on(i)?'#102228':'#fff')+'">'+i+'</text>';
+ }
+ el('ring').innerHTML=edges+nodes;
+ el('state').textContent='One of '+best.length+' ground state(s) · '+r.k+' selected · '+r.e+' conflicts';
+ el('bars').innerHTML=hist.map(([a,b],i)=>'<div class="row">'+i+'<div class="bar"><i style="background:#82dfca;width:'+a*100+'%"></i><i style="background:#ff997d;width:'+b*100+'%"></i></div><span>'+((a+b)*100).toFixed(2)+'%</span></div>').join('');
+ el('metrics').innerHTML=[['Mean count',m.toFixed(3)],['Mean conflicts',e.toFixed(3)],['Zero-error chance',(100*ok).toFixed(2)+'%'],['Pressure per vertex',p.toFixed(3)]].map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('');
+ el('explain').textContent='The largest legal count is '+Math.floor(q/2)+'. '+(h?'Every state in the ensemble is valid.':mu>1?'Rewarding another message can outweigh the cost of a conflict.':mu===1?'A new message with one conflict breaks even.':mu>0?'Every ground state is a maximum legal packing. Thermal fluctuations can still introduce conflicts at positive T.':'With no positive reward, the empty set is a ground state.');
+}
+for(let id of ['temp','chem','q','strict'])el(id).oninput=render;
+for(let [id,t,c,h] of [['cold',.03,.5,false],['hot',1,.5,false],['dense',.03,1.5,false],['hard',.03,1.5,true]])el(id).onclick=()=>{el('temp').value=t;el('chem').value=c;el('strict').checked=h;render()};
+render();
+</script></html>

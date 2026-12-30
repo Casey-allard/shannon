@@ -20,6 +20,33 @@ Check local changes and compare the upstream head with `git ls-remote origin ref
 4. For a failed claim, retain the smallest witness or exact failure step, its scope and what would justify reopening. A new agent, dimension, solver, scalar parameter or notation alone changes no premise. If the premise failed, update the decision and start the distinct successor in the same session. If a whole technique fails, return to an independent open route on the board.
 5. Verify the evidence personally. Label numerical results, exact checks, written arguments, independently checked proofs and Lean results separately. Check the direction of every asymptotic implication. A queue entry, a successful run or a solver status is never a proof.
 
+### Independent discovery and challenge
+
+Use the current decision as the shared problem. Keep the root claim,
+its first missing implication and the strongest competing construction
+there. Distinguish a necessary premise from one possible sufficient
+route. A reformulation needs an independent estimate or a named use
+for its lemma before it becomes the next assignment.
+
+For an independent derivation, after normal upstream verification,
+run `python3 -B scripts/shannon_turn.py --blind`. It prints just the
+optional **Independent question** subsection. Give that to a fresh
+solver without the preferred answer. This is a prompt excerpt, not
+an access restriction. The coordinator and strategic Gemini review
+still check the indexed history. The solver can decline the premise
+or supply a different construction. Use separate agents only for
+independent questions. Reuse the current brief for replies on the
+same question. Do not run a fresh review just to change notation.
+
+Before expanding a proposal, the referee applies its claimed inference
+to the strongest opposing witness, with a proof link, and one known
+positive control. Ask which step breaks, what rate survives all costs
+and whether the surviving lemma helps the other direction. Return the
+first disputed inequality or exact witness. Resolve it before starting
+dependent work. If an idea fails, retain the smallest failure and any
+actual downstream use. Keep one active decision and the existing
+journal. [Source review and historical replays](DISCOVERY_REVIEW.md).
+
 ## Direct Gemini via agy
 
 At each strategic decision, have Gemini synthesize across the full indexed history on GitHub main. Include every campaign summary, the obstruction matrix with failed assumptions, and the live decision. Trace relevant hits to their proofs with the atlas and archive tools. Ask for a connection between strictness and equality, a premise that changes, and a test that distinguishes a real code or rate implication from another relaxation. Check that test independently. When an idea fails, record the counterexample and change the premise before assigning more work.
@@ -46,7 +73,7 @@ Record the active brief and its own process or conversation identifier while pen
 Keep these in the active campaign README. Use `python3 -B scripts/shannon_turn.py` for the live decision and `python3 -B scripts/shannon_turn.py --journal` for that decision with its evidence and Git history command. Both follow the board's active campaign. When switching campaigns, update the active link and journal link on the board together.
 
 - **Capacity status** compares both endpoints with the start of the campaign and separates formal results from numerical checkpoints. Lead progress reports with any change in the interval or resolution of equality. If neither changed, say so and identify the missing implication. Count a restatement of an existing bound in new variables only once.
-- **Current decision** names the owner and live assignments, the last verified result, the mechanism in use, one open question and the different actions its answers would justify. Replace outdated decisions here.
+- **Current decision** names the owner and live assignments, the last verified result, the mechanism in use, one open question and the different actions its answers would justify. Replace outdated decisions here. An optional `### Independent question` at the end contains only a self-contained problem with its quantifiers and requested evidence.
 - **Evidence** is the campaign journal. Keep the numbered results in order. For each advance or failure link the proof, witness or check, label its status, name the failed premise if applicable and record the consequence. Correct a superseded entry with a pointer to the result that resolves it.
 - **Reproduction** holds the commands for the checks. Put longer proofs in linked campaign files. Keep the board, atlas and live state as pointers and summaries. Search the historical chronicle through the archive index. GitHub main preserves earlier decisions.
 

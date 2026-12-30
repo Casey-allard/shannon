@@ -12,7 +12,7 @@ ROOT = next(p for p in Path(__file__).resolve().parents if (p / "lakefile.toml")
 BOARD = ROOT / "docs/RESEARCH_BOARD.md"
 
 
-def current(board, *, journal=False):
+def current(board, *, journal=False, blind=False):
     link = re.search(r'^\[Active campaign\]\(([^)]+)\)', board, re.M)
     if not link:
         raise ValueError("Missing Active campaign link in docs/RESEARCH_BOARD.md")
@@ -28,6 +28,14 @@ def current(board, *, journal=False):
     decision = re.search(r'^## Current decision\n(.*?)(?=^## |\Z)', campaign, re.M | re.S)
     if not decision or not decision[1].strip():
         raise ValueError(f"Missing Current decision in {path}")
+    if blind:
+        # Extract only the explicitly authored prompt. Never fall back to the solution.
+        question = re.findall(r'^### Independent question[ \t]*\n(.*?)(?=^### |\Z)',
+                              decision[1], re.M | re.S)
+        if len(question) != 1 or not question[0].strip():
+            raise ValueError("Expected one Independent question in the current decision")
+        print(question[0].strip())
+        return
     print(path.relative_to(ROOT), decision[1].strip(), sep="\n\n")
     if journal:
         evidence = re.search(r'^## Evidence\n(.*?)(?=^## |\Z)', campaign, re.M | re.S)
@@ -42,11 +50,22 @@ def current(board, *, journal=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--blind", action="store_true",
+                        help="Print just the independent question from the local decision. "
+                             "Coordinator verifies upstream with the normal command first.")
     parser.add_argument("--journal", action="store_true",
                         help="Also print the active campaign's evidence and history lookup.")
     parser.add_argument("--prior", nargs="+", metavar="TERM",
                         help="Quoted candidate and primitives. Search both indexes for each term.")
     args = parser.parse_args()
+    if args.blind:
+        if args.journal or args.prior:
+            parser.error("--blind cannot include the journal or prior search")
+        try:
+            current(BOARD.read_text(), blind=True)
+        except (OSError, ValueError, KeyError) as exc:
+            parser.error(str(exc))
+        return 0
     env = os.environ.copy()
     env.update(CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", MKL_NUM_THREADS="1",
