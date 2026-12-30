@@ -13,7 +13,7 @@ $$
  B(1-r/2)\ \ge\ L^n\left(\mathbb E_R[(r/(7L))^d]\right)^2. \tag{1}
 $$
 
-Fix a subset $S$ of $k$ sites. For each list of cycle edges on $S$, keep pairs that lie in the indicated edges at both ends and agree off $S$. Let their mass be $m$. Project their common outside word. Two independent retained samples have outside confusability probability at least $1/A_{n-k}$. Indeed for a probability law on vertices one can merge any two adjacent atoms onto the cheaper endpoint without increasing closed collision, then apply Cauchy on an independent set. Thus the cross mass under independent $p,q$ in the same edge list with confusable outside words is at least $m^2/A_{n-k}$, by domination of each retained marginal.
+Fix a subset $S$ of $k$ sites. For each list of cycle edges on $S$, keep pairs that lie in the indicated edges at both ends and agree off $S$. Let their mass be $m$. Project their common outside word. Two independent retained samples have outside confusability probability at least $1/A_{n-k}$. Indeed for a probability law on vertices one can merge any two adjacent atoms onto the cheaper endpoint without increasing closed collision, then apply Cauchy on an independent set. Moving mass $t$ from $b$ to $a$ changes collision by $2t((Cf)_a-(Cf)_b)$ for the current law $f$ and closed adjacency matrix $C$, since the entire two-by-two submatrix consists of ones. Thus the cross mass under independent $p,q$ in the same edge list with confusable outside words is at least $m^2/A_{n-k}$, by domination of each retained marginal.
 
 Sum over the $7^k$ lists and divide by $2^k$. A matched letter admits two edges and a neighboring pair one. With $D$ the set of differing sites, Cauchy gives
 $$
