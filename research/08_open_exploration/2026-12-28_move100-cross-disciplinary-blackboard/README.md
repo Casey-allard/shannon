@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Product observations](phase1_moves/PRODUCT_OBSERVATIONS.md) proves simultaneous static channel saturation for all high entropy readers on one optimal covering sequence. A false positive above theta passes the normalized tests with at most 39 candidates per binary output but exponential rivals per word. [G231](G231.md) · [G232](G232.md).
+**Current assignment.** [Distinct rivals and a seventh-root wave](phase1_moves/RIVAL_WAVES.md) gives an exact optimization for list size versus rival degree. Odd third-frequency waves beat the uniform interpolation but leave an extensive loss. Staying in the third band everywhere gives effective root below 2.8. [G233](G233.md) · [G234](G234.md) · [G235](G235.md).
 
-**Next decision.** Test whether unit-change covering near the Lovász threshold forces intersections across different corners of a single binary box. Seek an independent lower bound on the number of distinct rivals or construct a separated covering there. Codex checks the exact incidence relation. Gemini should attack the proposed implication on pentagon and on the bounded-list counterexample. Recomputing channel entropies alone cannot decide it.
+**Next decision.** Test overlapping waves. Account for frequency mixing on shared sites and the peak box cost. Seek a bound on the rate for arbitrary laws, or a construction with high hard energy exponent B. Codex tests conditional frequency constraints and Gemini should challenge with phase cancellations and exact separated examples. A better gain ratio near uniform alone cannot move the rate.
 
 ### Independent question
 
-A set of words in the seven-cycle power covers every target by changing at most a fraction a of its letters by one cyclic step. Can all translates of the binary cube by these words be disjoint as a tends to the smaller solution of h₂(a)+a log 2=log(7/ϑ(C₇))? Count distinct intersecting translates across corners, preserving the distinction between list size at one output and degree over a whole box.
+For a probability law p on words modulo seven, let B be minus the log probability per letter that two independent words are confusable. Can a superposition of interacting third-frequency factors reach log Lovász in B? Seek an obstruction that applies to arbitrary laws or an asymptotic construction. Track the first and second harmonics created on overlaps. Check the pentagon.
 
 ## Evidence
 
@@ -557,8 +557,12 @@ A set of words in the seven-cycle power covers every target by changing at most 
 - **M100.467.** [All-target exponents](phase1_moves/PRIVATE_RADIUS.md) · [checks](checks/private_radius.py) · [G228](G228.md). Exact inverse-mean identity and sharp translated-tree minimum. The 367/343 adaptive suffix yields worst-field root one above 0.57491, without exact stationarity or a change in the capacity bounds.
 - **M100.468.** [Full-rate private distance and covering](phase1_moves/SAFE_CENTERS.md) · [checks](checks/safe_centers.py) · [G229](G229.md) · [G230](G230.md). Greedy thinning and two shifts per site give safe centers without tag costs. This yields exact weakest field exponents, binary box counts and a unit-change covering radius formula. The numerical bounds are unchanged.
 - **M100.469.** [Static product channels and exact rivals](phase1_moves/PRODUCT_OBSERVATIONS.md) · [checks](checks/product_observations.py) · [G231](G231.md) · [G232](G232.md). Branch choices and independent subtrees give simultaneous saturation even under sublinear entropy loss. At root 10/3 bounded lists and vanishing average binary error coexist with exponential rival degree. Retain exact corner incidences.
+- **M100.470.** [Rival tradeoff and heptagon harmonics](phase1_moves/RIVAL_WAVES.md) · [rational replay](checks/rival_waves.py) · [G233](G233.md) · [G234](G234.md) · [G235](G235.md). Finite subset bound, sampling converse, divergent wave gain ratio and conditional-line obstruction. Paired probes require hyperbolic dimension at least the length for an exact common threshold.
+
 
 ## Reproduction
+
+Run `python3 -I -B checks/rival_waves.py` for M100.470.
 
 Run `python3 -I -B checks/product_observations.py` for M100.469.
 
