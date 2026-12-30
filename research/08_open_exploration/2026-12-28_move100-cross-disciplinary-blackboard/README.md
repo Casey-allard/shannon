@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Ordered fields](phase1_moves/ORDERED_FIELDS.md) · [G256](G256.md). One code handles every mixed schedule with exact cut prices to polynomial factors. One hard position per ten gives a rational score J with scaled supremum R. The coupled 343 pair improves J exponentially on repetition even though the original law is stationary to first order on every power. Energy stays fixed.
+**Current assignment.** [Paired inputs](phase1_moves/PAIRED_INPUTS.md) · [G257](G257.md). Exact uniformity on every choice of one site per pair costs no limiting rate. Hard collision energy on uniform marginals now reaches the unrestricted optimum in exponent. A fixed seed gives a simultaneous systematic encoder with bounded total log loss. Its rate comes from the seed.
 
-**Next decision.** Construct a coupling that lowers hard energy. For two block laws retain their marginals and vary the joint law on the full alphabets, including confusable alternatives. On separated marginal supports the Cartesian product already attains the size ceiling. For total length n and t = 3.2588588840205 seek E < t^(-n), which directly rounds, or prove a repeatable gain with every cost included. For the converse a uniform J ≤ (r/D)^n over all laws at all sufficiently large multiples of ten gives Θ ≤ r. First-order stationarity alone cannot certify this. [Power insertion](phase1_moves/POWER_INSERTION.md) remains available for larger unblocked regions.
+**Next decision.** Build compatible permutations directly. For n physical pairs, each permutation must remain a permutation after swapping any subset of input and output positions and its graph must be separated. Join permutations with disjoint separated union. A family of pairwise joined permutations of size greater than (t²/7)^n beats t = 3.2588588840205. Alternatively map the s-fold strong heptagon power into this graph preserving adjacency, with s/n > (2 log₇ t − 1)/(1 − log₇ t). Distant settings can reuse permutations. Seek a growth operation that improves the input seed after all costs. For the converse use the simultaneous permutation identities to bound the same growth rate for arbitrary n. [Ordered fields](phase1_moves/ORDERED_FIELDS.md) remains exact with the paired marginal constraints under the weighted construction.
 
 ### Independent question
 
@@ -593,7 +593,11 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.495.** [Ordered fields](phase1_moves/ORDERED_FIELDS.md) · [G256](G256.md) · [integer checks](checks/ordered_fields.py). Joint cut bounds, a rational variational formula, a criterion for ascent on any power and a coupled construction raising the floor from 187/512 to 189/512. No numerical capacity change.
 
+- **M100.496.** [Paired inputs](phase1_moves/PAIRED_INPUTS.md) · [encoder and checks](checks/paired_inputs.py) · [G257](G257.md). Exact uniform couplings and simultaneous systematic inputs at capacity, including a bounded-loss conversion for repeated seeds. Replayed 6100 input letters on 10070 sites. Numerical bounds unchanged.
+
 ## Reproduction
+
+Run python3 -B checks/paired_inputs.py here to replay the bootstrap, degree arithmetic and long encoder.
 
 Run `python3 -B checks/ordered_fields.py` here to replay the two field counts and all syndrome inequalities.
 
