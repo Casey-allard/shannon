@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [One hidden note](phase1_moves/MISSING_NOTE.md) · [G194](G194.md#adjudication). Capacity is the threshold for predicting a uniformly hidden letter from random edge observations of the others. One capacity-rate sequence simultaneously attains the information limit of every prescribed finite menu of memoryless readings. The numerical corridor is unchanged.
+**Live mechanism.** [Peak lists](phase1_moves/PEAK_MASKS.md) · [G195](G195.md#adjudication). One sequence minimizes every positive moment exponent for the worst pair query under Bernoulli masks. Typical masked lists hide all sufficiently small linear subsets of a suffix. A flat sample mimics these statistics without a large separated subset. The numerical corridor is unchanged.
 
-**Next question.** Is there a uniform positive posterior bias on every packing at a retention probability strictly below log(T)/log(3.5)? Try certificates using the actual list denominator and compare the [random mask](phase1_moves/MASK.md) second moment. To prove equality construct vanishing bias up to that threshold. Generic sublinear repair of auxiliary-only words fails, with optimal label budgets still open.
+**Next question.** Can disjoint output boxes force exponentially large peak density on balanced masks below log(T)/log(3.5)? To beat the flat-sample control use simultaneous constraints across readings, for example the required separations between lists when their fixed cells touch. Keep [strict records](phase1_moves/RECORD.md) separate from arbitrary rate sequences.
 
 ## Evidence
 
@@ -477,6 +477,7 @@
 - **M100.397.** [Opposite demands](phase1_moves/OPPOSITE.md) · [G192](G192.md#adjudication) · [checks](checks/opposite.py). Distance amplification defeats forced-cycle necessity and subexponential local tests. The degree-22 quotient defeats a theta-only penalty for dense cycles. No bound change.
 - **M100.398.** [Shared rotation labels](phase1_moves/ROTATION_MENU.md) · [G193](G193.md#adjudication) · [checks](checks/rotation_menu.py). Simultaneous optimal nested labels for reached/unreached cuts and fixed chords. Independent switching replaces the ternary entropy by complement capacity on those sites. No bound change.
 - **M100.399.** [One hidden note](phase1_moves/MISSING_NOTE.md) · [G194](G194.md#adjudication) · [checks](checks/missing_note.py). Simultaneous noisy decoding via reliable sets and exact type padding. Erasure derivative gives the normalized posterior criterion. Strip obstruction caps generic sublinear repair below 3.241.
+- **M100.400.** [Peak lists](phase1_moves/PEAK_MASKS.md) · [G195](G195.md#adjudication) · [checks](checks/peak_masks.py). Sharp moments and uniform posterior estimates on hidden subsets. Verified a genuine code with vanishing prediction bias and exponential typical collision. No bound change.
 
 
 
