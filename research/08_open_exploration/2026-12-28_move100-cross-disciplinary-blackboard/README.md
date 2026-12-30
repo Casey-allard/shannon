@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Coverage and alignment](phase1_moves/TRIMMING.md#rate-obstruction-even-after-arbitrary-reassignment) · [G197](G197.md#adjudication). Repacking arbitrary outputs from uniform samples of root at most T cannot exceed 2.854. Even adaptive product mixtures with small libraries incur a strict loss from T below source root 3.5. The numerical corridor is unchanged.
+**Live mechanism.** [Output rank](phase1_moves/OUTPUT_RANK.md) · [Block affinity](phase1_moves/BLOCK_AFFINITY.md) · [G198](G198.md#adjudication). Conditional on Switch, a theta-rate code and its noisy output union both have exponentially small affinity with the respective input and noisy laws of any model of bounded nonnegative rank across a positive density of cuts. The numerical corridor is unchanged.
 
-**Next question.** What dependence inside each sampled word can defeat alignment? Test two-site profiles against [joint perturbations](../2026-12-27_move99-configuration-entropy/JOINTTYPE.md). Determine which joint harmonics can survive near T, how much remains after binary footprint averaging, and whether it can pay the exponential coverage deficit. Keep structured deterministic constructions open.
+**Next question.** Can the posterior distance identity force a rate loss without bounded cut ranks? Test the conditional entropy of competing histories under partial observation. Full observation on an actual code leaves only the transmitted word. Any proposed lower bound must explain how to charge lost coordinates and survive the pentagon. Keep a construction with growing memory open.
 
 ## Evidence
 
@@ -480,6 +480,7 @@
 - **M100.400.** [Peak lists](phase1_moves/PEAK_MASKS.md) · [G195](G195.md#adjudication) · [checks](checks/peak_masks.py). Sharp moments and uniform posterior estimates on hidden subsets. Verified a genuine code with vanishing prediction bias and exponential typical collision. No bound change.
 - **M100.401.** [Local flips and harmonic recovery](phase1_moves/LOCAL_FLIPS.md) · [G196](G196.md#adjudication) · [checks](checks/local_flips.py). Face extraction, difference shear, rare activations and a parity switch invisible to every proper projection.
 - **M100.402.** [Adaptive trimming](phase1_moves/TRIMMING.md) · [G197](G197.md#adjudication) · [checks](checks/trimming.py). Common intersections, uniform alignment under arbitrary reassignment and a strict obstruction for adaptively sampled product mixtures. The constant intersection loss alone does not settle a rate.
+- **M100.403.** [Block affinity](phase1_moves/BLOCK_AFFINITY.md) · [Output rank](phase1_moves/OUTPUT_RANK.md) · [G198](G198.md#adjudication) · [checks](checks/block_affinity.py). Cylinder clipping, hidden-state likelihood, posterior distance and adaptive repacking. Time-varying output extension requires nonnegative input factors and Switch.
 
 
 
