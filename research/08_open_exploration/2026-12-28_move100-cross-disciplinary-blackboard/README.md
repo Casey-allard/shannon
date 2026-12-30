@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Class labels](phase1_moves/CLASS_LABELS.md) · [G258](G258.md). Build eleven separated permutations on five pairs. Six must be compatible with each other and all five others. The five need compatibility only at cyclic distance two. Each permutation must survive every transversal. The pentagon diagonal then gives at least 3.26678 at arbitrary product depths in the limit. The physical permutations remain open.
+**Current assignment.** [GLn review and proof map](G259.md) · [Pair descent](phase1_moves/PAIR_DESCENT.md) · [Phase trace](phase1_moves/PHASE_TRACE.md). Decide which line histograms with given pair counts can extend across many coordinates. The centered cubic test now forces a global choice for one inventory. Projected autocorrelation determines exact divisibility at primes congruent to 3, 5 or 6 modulo seven. A product spectrum with one such factor splits, but the 16-word example admits a physical switch that changes neighborhood size.
 
-**Next decision.** Construct the six and the five jointly by tracking which partial assignments block each remaining transversal and which conflicts the five free comparisons can absorb. A successful construction must pass all projections and required cross comparisons. If a particular six cannot extend, identify what must change in their common available region. The alternative one-label construction needs 18 occurrences in one of four profiles unless nine compatible classes already exist. On the converse side determine the loss in converting strong complement labels into labels of the complemented power. Its exponential ratio is exactly the mixed gain factor derived in Class labels. Equality of the two label rates alone would leave the capacity open.
+**Next decision.** Use the exact trace constraints to bound or construct simultaneous choices beyond two known sources. For an unrestricted upper bound one must exclude every feasible assignment at sizes above a fixed exponential rate for all sufficiently large lengths. Deleting one word permits centering. For a construction, exploit the spectrum-preserving change in available space inside a dense code. Compare actual neighborhood cost against [Seed volume](phase1_moves/SEED_VOLUME.md) before powering it. Keep the [eleven permutations](phase1_moves/CLASS_LABELS.md) and [weighted square](phase1_moves/WEIGHTED_SQUARE.md) as physical targets. The latter now needs only 17 occurrences in a successful profile. The eight-class union alone falls short. Uniform marginals alone cannot supply the required classes.
 
 ### Independent question
 
@@ -597,7 +597,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.497.** [Class labels](phase1_moves/CLASS_LABELS.md) · [integer checks](checks/class_labels.py) · [G258](G258.md). Constructed 367 compatible classes on 15 pairs from the existing seed, up from 343 by repeating the five-pair initialization. Proved two label growth laws with explicit rounding losses. Derived conditional eleven-class and eighteen-occurrence targets on five pairs. Neither witness is established. Unrestricted bounds unchanged.
 
+- **M100.498.** [GLn source map, agents and Gemini](G259.md) · [Phase trace](phase1_moves/PHASE_TRACE.md) · [Pair descent](phase1_moves/PAIR_DESCENT.md) · [Gluing tests](phase1_moves/GLUING_TESTS.md). Traced all local solution modules at GLn 9924a353b without a Lean build. Proved linear trace tests for common phase realization, a product criterion on pair tables, global cubic consistency for a binary family and a double-cover obstruction to extraction. Verified the homometric switch shrinking volume 1024 to 1008. The transfer threshold remains unmet.
+- **M100.499.** [Weighted square](phase1_moves/WEIGHTED_SQUARE.md) · [checker](checks/overlap_square.py). Classified the supports giving 65 in two copies at 17 occurrences and derived a construction using five overlapping codes. No physical witness for an improved bound. Unrestricted interval unchanged.
+
 ## Reproduction
+
+Run `python3 -B checks/gln_transfer.py` and `python3 -B checks/overlap_square.py` here. [G259](G259.md) includes the separate external source inventory replay.
 
 Run `python3 -B checks/class_labels.py` here to check both modules, the 367 seed, the label profiles, the history control and the abstract pentagon product.
 
