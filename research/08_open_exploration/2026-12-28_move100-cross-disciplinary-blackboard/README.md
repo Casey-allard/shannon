@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Flat bases](phase1_moves/FLAT_BASES.md) · [G249](G249.md). Bases separating a fixed midpoint set have fraction at most exp(−.03393 n²) eventually. A single exceptional basis still suffices. In every successful basis the Fourier algebra norm of each proper partial neighborhood omitting at most .048n sites is exponentially large.
+**Current assignment.** [Variable padding](phase1_moves/VARIABLE_PADDING.md) · [G250](G250.md). The Fourier midpoint is attained with strict slack. The entire upper half of the [Priority](phase1_moves/PRIORITY.md) transfer line below the endpoint is exceeded. This eliminates that range as a strictness test. [Flat holes](phase1_moves/FLAT_HOLES.md) defeats the earlier size-only witness.
 
-**Next decision.** Test whether for every midpoint candidate there is a proper coordinate subset whose neighborhood supports a real function with absolute mean divided by Fourier algebra norm at least exp(−(log(7/3)/4−ε)n) for fixed ε>0. This contradicts the unused translate identity and would force strictness by [Priority](phase1_moves/PRIORITY.md). If the candidate test incurs exponential cancellation, seek aligned constructions using [headers](phase1_moves/PRIORITY_LAWS.md) with bias exponent 0.43016111… or varying padding. A successful header would defeat the midpoint converse alone. The [aggregate error](phase1_moves/GLOBAL_ERROR.md) equality target remains open.
+**Next decision.** Write b = log(7/3), t = log T. Attack the remaining end near zero. Under equality, can one transfer every near-optimal body sequence to bias exponent s at log rate at least t − o(s) as s decreases to zero? This requires controlling the permuted Fourier second moment of growing bodies, where the fixed five-letter estimate loses its force. An affirmative answer makes any uniform positive linear deficit from t near zero sufficient for strictness. If structured peaks obstruct that transfer, test them as constraints on actual near-optimal codes and keep the [global error](phase1_moves/GLOBAL_ERROR.md) construction open. No fixed body below T alone proves the proposed transfer.
 
 ### Independent question
 
-For separated subsets of the nth strong power of the seven-cycle whose maximum nonconstant Fourier bias is at most (3/7)^(n/4) times a subexponential factor, can the root size reach sqrt(7ϑ(C₇)/3)? Prove a strict gap or exhibit a construction. The endpoint at bias (3/7)^(n/2) permits root size 7/3.
+For separated subsets in powers of the seven-cycle let A(s) be the supremum of limsup log sizes per coordinate along sequences with maximum normalized nonconstant Fourier coefficient at most exp(−sn+o(n)). Is log Θ(C₇) − A(s) = o(s) as s decreases to zero? Prove a transfer from arbitrary optimal codes or a converse accounting for all lengths.
 
 ## Evidence
 
@@ -572,7 +572,12 @@ For separated subsets of the nth strong power of the seven-cycle whose maximum n
 
 - **M100.482.** [Flat bases](phase1_moves/FLAT_BASES.md) · [checks](checks/flat_bases.py) · [G249](G249.md). Independently reviewed arbitrary-basis counting bound and specialist quadratic derivative obstruction. The written fiber estimate makes the Fourier norm cost exponential for every near-full proper coordinate subset at the midpoint. Neither rarity nor the quadratic rank restriction excludes exceptional constructions.
 
+- **M100.483.** [Flat holes](phase1_moves/FLAT_HOLES.md) · [G250](G250.md). One positive law on the full complement defeats all partial neighborhood tests using size alone. Its own local mass is too high.
+- **M100.484.** [Variable padding](phase1_moves/VARIABLE_PADDING.md) · [integer check](checks/variable_padding.py) · [G250](G250.md). Written and independently reviewed. Changing padding positions, controlling both masked spectra and thinning after low-mode correction gives log rate ≥1.02331384 and bias exponent ≥.21211766. The midpoint converse fails and so does the upper half of the line below the endpoint. Capacity unchanged.
+
 ## Reproduction
+
+Run `python3 -I -B -W error checks/variable_padding.py` for M100.483–484.
 
 Run `python3 -I -B checks/flat_bases.py` for M100.482.
 
