@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Unrestricted phase formula](phase1_moves/CLIFFORD_PHASE.md) · [signed flow](phase1_moves/RESIDUAL_FLOW.md) · [pattern construction](G269.md). The simultaneous response to all positive arrays recovers the log gap up to log 16 per word. The per-site error vanishes. The limiting response is unknown.
+**Current assignment.** [Flat frame](phase1_moves/FLAT_FRAME.md) · [stability](G270.md). The complex representation removes the factor 16 at every length. Its vector price multiplies on product demands. On arbitrary inputs it charges full mass exactly for separated support. Exponential loss for long dual transitions leaves the near-diagonal case open.
 
-**Next decision.** For arbitrary correlated q, can the phase response improve exponentially on the constant response when the local-minimum clock mass is large? Any strict converse must include arrays approaching codes. Test the vector-valued SDP dual for a product rule or a construction of arrays with subexponential optimum. Such arrays imply theta attainment via clock extraction. On the construction side suppress the actual competing label pair types in G269, including the full cost of the patterns. The independent sampling threshold concerns near-total retention only.
+**Next decision.** Control the mass carried by nearly diagonal assignments, including actual code indicators. The bare frame-purity relaxation reaches the Lovász exponent by random sampling, so retain the physical neighborhood constraint. To improve the upper bound requires an exponential saving uniform in correlated clock inputs. For construction, look for correlated inputs whose price survives at the target root after accounting for the number of components and competing label pair types in [G269](G269.md). Clock extraction applies without a support restriction.
 
 ### Independent question
 
@@ -623,6 +623,9 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.516.** [G269](G269.md). Simultaneous deletions have an exact near-total retention threshold for iid constant-composition samples. Clock duality caps the guaranteed rate. The designed-family criterion uses conditional type counts.
 - **M100.517.** [Residual flow](phase1_moves/RESIDUAL_FLOW.md) yields individual signed capacities and a common output type carrying two entropy estimates. [Clifford phases](phase1_moves/CLIFFORD_PHASE.md) · [controls](checks/clifford_phase.py) give two unrestricted variational formulas. Both directions require evaluation at unbounded lengths. No numerical endpoint changes.
+
+- **M100.518.** [Two flat phases](phase1_moves/FLAT_FRAME.md) · [interval checks](checks/flat_frame.py). Exact finite recovery and a vector product rule by mixing two orbits with a common mean.
+- **M100.519.** [Simultaneous phase perturbation](G270.md). Full price characterizes separated support. Extensive dual transition distance costs exponentially. The independent frame-purity proposal admits near-theta samples. No endpoint change.
 
 ## Reproduction
 
