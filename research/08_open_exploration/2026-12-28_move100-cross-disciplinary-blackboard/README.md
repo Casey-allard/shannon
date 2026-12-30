@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** S1. [Weighted contacts and removal](phase1_moves/SUPPLY.md) defeats counting even at capacity and even for simultaneous changes on growing sets of main letters. Exact globality detects the example by removing the rare words and moving mass on one common axis. [G224](G224.md) · [independent packing route](phase1_moves/DEEPEST_HOLE.md).
+**Current assignment.** S1. [Grid construction](phase1_moves/GRID_SUPPLY.md) passes arbitrary fractional removal simultaneously on every tested main translation at capacity. Even growing sparse mixed unit probes can miss the obstruction. A shift of a single tail position fails with no removal. [G225](G225.md) · [independent packing route](phase1_moves/DEEPEST_HOLE.md).
 
-**Next decision.** Codex tests for a forced large deficit after removal under low mismatch. Gemini seeks distributed supply that survives removal, checking the earlier color-pressure and shared-helper analyses. A strict bound needs a uniform estimate on penalty sets of positive length along unbounded lengths. Avoid enlarging the family of test moves without evidence for such an estimate.
+**Next decision.** Test whether the exceptional positions can be eliminated altogether. Codex seeks a rate-preserving construction passing removal for every single-coordinate unit shift. Gemini challenges closure of the auxiliary positions and tests implications for global minimizers. A counterexample would redirect S1 toward joint or macroscopic moves. A positive result for separated supports would still need a uniform low-mismatch extension to improve the upper bound.
 
 ### Independent question
 
-On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins cyclic neighbors. For a probability vector p write $E=p^T W_s p$ and $r=\sum_{x,y}p_xp_yW_s(x,y)d_H(x,y)/(nE)$ with Hamming distance $d_H$. Can one exclude global minimizers with $r<\epsilon$ for a constant $\epsilon>0$, on subsets of $[0.56,0.57]$ of uniformly positive length along an unbounded sequence of n? Does low mismatch force some translation g and some deleted submeasure v ≤ p for which the p-mean square of the positive part of 1−[W_s(p−v)](g(x))/E exceeds vᵀW_s v/E? Seek an independent estimate or a counterexample to a proposed estimate. Distinguish exact global optimality from stationarity. Check the pentagon at its own spectral threshold.
+On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins cyclic neighbors. For a probability vector p write $E=p^T W_s p$ and $r=\sum_{x,y}p_xp_yW_s(x,y)d_H(x,y)/(nE)$ with Hamming distance $d_H$. Can one exclude global minimizers with $r<\epsilon$ for a constant $\epsilon>0$, on subsets of $[0.56,0.57]$ of uniformly positive length along an unbounded sequence of n? Can a separated code at asymptotically optimal rate pass, for every unit shift g on every coordinate and every deleted submeasure v ≤ p of the uniform law, the inequality that the p-mean square of the positive part of 1−[W_s(p−v)](g(x))/E is at most vᵀW_s v/E? Distinguish exact global optimality from stationarity. Check the pentagon at its own spectral threshold.
 
 ## Evidence
 
@@ -552,6 +552,7 @@ On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins c
 - **M100.462.** [Temperature](phase1_moves/TEMPERATURE.md) corrects the historical pressure normalization, bounds finite-temperature errors and excludes any two-donor comparison in the stated interval. [Interactive cycle](checks/pressure.html) · [exchange controls](checks/exchange.py). The exterior cost remains open.
 - **M100.463.** [Paid collective shifts and conditional mismatch](phase1_moves/FLOCK_COST.md) · [replay](checks/flock_cost.py) · [G223](G223.md). The paid shift succeeds at a saddle. A stationary separated code has no three donors on one line. The checksum example rules out occupancy alone.
 - **M100.464.** [Weighted supply](phase1_moves/SUPPLY.md) · [G224](G224.md) · [integer checks](checks/supply.py). All signed means can diverge at any attainable rate. A second construction blocks coordinated primary exchanges on sublinear sets of main sites at capacity. A global quadratic deletion estimate rejects it on a single main axis even with all tag probes omitted.
+- **M100.465.** [Grid construction](phase1_moves/GRID_SUPPLY.md) · [G225](G225.md) · [integer controls](checks/grid_supply.py). At any attainable rate, balanced transitions pass arbitrary fractional removal on every nonempty main translation of weight up to floor(n^(1/7)), even with that many auxiliary unit changes. A tail-only shift still fails.
 
 
 
@@ -563,7 +564,7 @@ On words in $(\mathbb Z/7)^n$ let $W_s=(I+sA(C_7))^{\otimes n}$, where A joins c
 
 ## Reproduction
 
-Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463. Run `python3 -I -B checks/supply.py` for M100.464.
+Run `python3 -I -B checks/decoder_parity.py` for M100.453–454. Run `python3 -I -B checks/harmonic_recovery.py` for M100.455–456. Run `python3 -I -B checks/field_squares.py` for M100.457–458. Run `python3 -I -B checks/query_exceptions.py` for M100.460. Run `python3 -I -B checks/exchange.py` for M100.462. Run `python3 -I -B checks/flock_cost.py` for M100.463. Run `python3 -I -B checks/supply.py` for M100.464. Run `python3 -I -B checks/grid_supply.py` for M100.465.
 
 Run `python3 -I -B checks/common_messages.py` for M100.451–452.
 
