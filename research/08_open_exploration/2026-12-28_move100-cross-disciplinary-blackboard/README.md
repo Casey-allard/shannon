@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Local flips](phase1_moves/LOCAL_FLIPS.md) · [G196](G196.md#adjudication). A local score extracts isolated output boxes at the capacity exponent. Uniformly sublinear extension cost suffices even with missing directions. Separate row and column packings and all proper marginal harmonics can miss global collisions. The numerical corridor is unchanged.
+**Live mechanism.** [Coverage and alignment](phase1_moves/TRIMMING.md#rate-obstruction-even-after-arbitrary-reassignment) · [G197](G197.md#adjudication). Repacking arbitrary outputs from uniform samples of root at most T cannot exceed 2.854. Even adaptive product mixtures with small libraries incur a strict loss from T below source root 3.5. The numerical corridor is unchanged.
 
-**Next question.** Can one construct occupied sets of normalized root approaching T with sublinear worst extension cost, or force large activation costs in every such candidate? The random deletion control rules out relying on typical vertices. Keep [strict records](phase1_moves/RECORD.md) separate from arbitrary rate sequences.
+**Next question.** What dependence inside each sampled word can defeat alignment? Test two-site profiles against [joint perturbations](../2026-12-27_move99-configuration-entropy/JOINTTYPE.md). Determine which joint harmonics can survive near T, how much remains after binary footprint averaging, and whether it can pay the exponential coverage deficit. Keep structured deterministic constructions open.
 
 ## Evidence
 
@@ -479,6 +479,7 @@
 - **M100.399.** [One hidden note](phase1_moves/MISSING_NOTE.md) · [G194](G194.md#adjudication) · [checks](checks/missing_note.py). Simultaneous noisy decoding via reliable sets and exact type padding. Erasure derivative gives the normalized posterior criterion. Strip obstruction caps generic sublinear repair below 3.241.
 - **M100.400.** [Peak lists](phase1_moves/PEAK_MASKS.md) · [G195](G195.md#adjudication) · [checks](checks/peak_masks.py). Sharp moments and uniform posterior estimates on hidden subsets. Verified a genuine code with vanishing prediction bias and exponential typical collision. No bound change.
 - **M100.401.** [Local flips and harmonic recovery](phase1_moves/LOCAL_FLIPS.md) · [G196](G196.md#adjudication) · [checks](checks/local_flips.py). Face extraction, difference shear, rare activations and a parity switch invisible to every proper projection.
+- **M100.402.** [Adaptive trimming](phase1_moves/TRIMMING.md) · [G197](G197.md#adjudication) · [checks](checks/trimming.py). Common intersections, uniform alignment under arbitrary reassignment and a strict obstruction for adaptively sampled product mixtures. The constant intersection loss alone does not settle a rate.
 
 
 
