@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Full binary schedules](phase1_moves/FULL_SCHEDULES.md) turn the gap into the number of tags needed for every input. [Three-code recovery](phase1_moves/SCHEDULE_COUNT.md) removes ordering from the configuration count. [G168](G168.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) price the capacity gap. [Phase matchings](phase1_moves/PHASE_MATCH.md) require different partners even under changing gap tests. [G169](G169.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** For one tag of theta rate the two bit slides and the original code recover almost all input bits per word. Every slot-dependent rotation also has to preserve separation. Can this family of simultaneous shifts encode that much address information without losing rate? Test conditional freedom across many shifts on the same labeled code or construct compatible shifts at subexponential tag cost. Marginals, small conditional biases and bounded clique sizes miss the verified random injection obstruction. Fixed query depth is insufficient and unbounded depth alone is inconclusive.
+**Next question.** Can the same label table serve all intersecting small linear blocks cheaply? The full-length matching theorem already applies at the known lower rate. Test compatibility across blocks on one assignment, with the [block construction](phase1_moves/FULL_SCHEDULES.md) as a required control. Independent rotations alone recover the definition.
 
 ## Evidence
 
@@ -437,6 +437,7 @@
 - **M100.357.** [G168](G168.md#adjudication) filling identity and the empirical sampling obstruction to a new entropy cost at positive slack.
 - **M100.358.** [Full schedules](phase1_moves/FULL_SCHEDULES.md) give the exact asymptotic tag cost, slot-conditional inequalities and a parity-query restriction. [Replay](checks/full_schedules.py).
 - **M100.359.** [Three ordinary codes](phase1_moves/SCHEDULE_COUNT.md) recover unordered schedule assignments. Injective labels can require exponential tags despite bounded cliques and conditional wave cancellation.
+- **M100.360.** [Adaptive phase matchings](phase1_moves/PHASE_MATCH.md) survive previously used pairs. [Exact margins](checks/phase_match.py) · [rotation audit](G169.md#adjudication).
 
 
 
