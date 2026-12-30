@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Phase support](phase1_moves/PHASE_SUPPORT.md) · [G201](G201.md#adjudication). Full cube theta requires at least 52 triples. Even adaptive 49-entry rules lose exponentially if confusable prefixes still use at most 51 triples per component on a positive density of steps. The numerical corridor is unchanged. Gemini G201 pending via agy PID 96776 on the coordinator, session 96137.
+**Live mechanism.** [Phase chains](phase1_moves/PHASE_CHAIN.md). Finite paths with 49 triples per bag and one potentially confusable pair per overlap have strict loss. Uniform loss is equivalent to a three-coordinate convex separation test. The numerical corridor is unchanged. Gemini G201 pending via agy PID 96776 on the coordinator, session 96137.
 
-**Next question.** At a cut, join words when their prefixes are confusable and their next triples distinguishable. Clique overlaps glue. Can a nonclique overlap force full theta price even on a chain of prefix contexts? Test direct cross-orthogonality and gluing across overlaps. Saturation would locate a needed switch, while a uniform loss would extend the adaptive bound. Universal strictness still requires positive density for arbitrary codes.
+**Next question.** Can three signed sums by physical distance cancel across at most four saturated bags? Seek a separating functional or explicit balanced mixture. The former gives a uniform penalty needing a density argument on arbitrary codes. The latter realizes asymptotic saturation at one cut and demands a joint analysis of cuts.
 
 ## Evidence
 
@@ -484,6 +484,7 @@
 - **M100.404.** [Rare readings](phase1_moves/RARE_READINGS.md) · [G199](G199.md#adjudication) · [checks](checks/rare_readings.py). Uniform signed suffix counts, actual posterior tails, repeated mask moments and unique reconstruction from two differences. The seed rate remains an input.
 - **M100.405.** [Origin tables](phase1_moves/ORIGIN_TABLE.md) · [G200](G200.md#adjudication) · [checks](checks/origin_table.py). Mixed seventh harmonics restore common phase. The minimum label root is 49/Θ³ even under uniform list constraints. Random origins fail exponentially and local address probes can miss the difference. No improved bound.
 - **M100.406.** [Phase support](phase1_moves/PHASE_SUPPORT.md) · [G201](G201.md#adjudication) · [checks](checks/phase_support.py). Fractional Gram support and cubic arithmetic force at least 52 physical triples. Adaptive first separation rules out local prediction with vanishing exceptions even under sublinear information. Fully coupled origins remain open.
+- **M100.407.** [Phase chains](phase1_moves/PHASE_CHAIN.md) · [integer checker](checks/phase_chain.py). Signed cancellation excludes finite saturation with one confusable pair per separator. Repeated physical labels merge and the remaining three sums exactly test uniform loss. Two agents audited the positive bag argument and the matching construction respectively. Codex reduced the latter from four coordinates to three. Membership remains open.
 
 
 
@@ -494,6 +495,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/phase_support.py` and `python3 -B checks/phase_chain.py` here for M100.406–407. These check arithmetic and local counts. The SDP and limiting arguments are written proofs.
 
 Run `python3 -B -W error checks/five_square.py` from this directory for M100.224. The dimension-free arguments in M100.225–226 are written proofs.
 
