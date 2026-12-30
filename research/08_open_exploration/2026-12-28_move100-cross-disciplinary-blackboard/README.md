@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Four waves and the failure at five](phase1_moves/LINE_CONES.md) gives a strict loss through degree four. At five every finite block cross comparison of the stated kind fails, while separated supports still lose rate under projection. [G236](G236.md) · [G237](G237.md). [Monte Carlo control](phase1_moves/ENTROPY_MC.md) detects entropy loss and increased rival probability on an overlapping chain. [Radar](phase1_moves/RADAR.md) preserves rate under discrete delay and ramp tags. Prescribed rotation alone fails on both sampled chain strengths.
+**Current assignment.** [Shared lines](phase1_moves/SHARED_LINES.md) proves a rate loss for variable product mixtures with extensive residual randomness, and for arbitrary laws with two distinguishable heavy options on every line of a positive fraction of sites. For adjacent options the general problem remains. [G239](G239.md) · [G240](G240.md) · [G241](G241.md) · [G242](G242.md).
 
-**Next decision.** Determine whether the projection argument has a quantitative version for arbitrary laws. Codex tests how the conditional lines from a common law interact when hard conflicts are rare. Gemini should attack with pentagon, line mixtures and sparse conflicts. A general inequality must survive singleton lines or identify a way to create thickness at controlled cost. No further tuning of the four-wave constants.
+**Next decision.** Codex tests whether the required exponential increase after erasing sublinear sites can be sustained by rare adjacent lines. Gemini should attack that inference using hidden guards, modular supports and powers of actual packings. A result restricted to thick lines needs a transfer to unrestricted singleton lines before it can change capacity. Keep construction and strictness open.
 
 ### Independent question
 
-Let two independent words have the same law p on the seven-cycle power. Suppose at each of a positive fraction of sites every conditional distribution given all other letters has largest atom at most a fixed a below one. Can the probability of confusability be as low as ϑ(C₇) to the power −n times a subexponential factor? Seek a proof using the common law or a counterexample. Separate the exact support case from the probability question.
+For a probability law on words modulo seven suppose the probability of two independent confusable draws is ϑ(C₇) to the power −n times a subexponential factor. On a positive fraction of sites every conditional distribution given all other letters has largest atom bounded away from one. Can rare lines with adjacent alternatives sustain an exponential rise in conflicts after deleting a vanishing fraction of sites within every positive-density subset of those positions? Seek a construction or rule this out. Distinguish ordinary and pair-weighted probabilities.
 
 ## Evidence
 
@@ -561,12 +561,16 @@ Let two independent words have the same law p on the seven-cycle power. Suppose 
 - **M100.471.** [Conditional line comparison](phase1_moves/LINE_CONES.md) · [196 ordered tests](checks/line_cones.py) · [G236](G236.md) · [G237](G237.md). The effective root is below 3.15 with second harmonic at most 1/2000 on all lines. Four continuous factors still force loss. Five exposes the difference between a universal cross test and projection of separated supports.
 - **M100.472.** [Entropy simulation](phase1_moves/ENTROPY_MC.md) · [replay](checks/entropy_mc.py). Two transfer recursions and explicit enumeration check the rare-event estimator. At 64 letters increasing wave strength to one lowers ambiguity but also lowers the effective inverse root. Judge proposals by actual conflicts with diversity accounted for.
 - **M100.473.** [Radar and drift](phase1_moves/RADAR.md) · [interactive scope](checks/iq_scope.html) · [FFT check](checks/radar_iq.py) · [integer bound](checks/phase_drift.py) · [G238](G238.md). Two correlation tests, sparse synchronization and an all-schedules 3.2 ceiling for each tested strength. Transfer to arbitrary conditional lines remains open.
+- **M100.474.** [Common conditional distributions](phase1_moves/SHARED_LINES.md) · [controls](checks/shared_lines.py) · [G239](G239.md) · [G240](G240.md) · [G241](G241.md) · [G242](G242.md). Grouping exterior words before spectral interpolation removes cancellation at the wrong scale. A theta-rate law with thick lines would require an erasure jump despite vanishing ordinary conditional ambiguity.
+
 
 
 
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/shared_lines.py` for M100.474.
 
 Run `python3 -B checks/radar_iq.py` with NumPy and `python3 -I -B checks/phase_drift.py` for M100.473.
 
