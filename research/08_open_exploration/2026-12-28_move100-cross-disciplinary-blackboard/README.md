@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Flat frame](phase1_moves/FLAT_FRAME.md) · [stability](G270.md). The complex representation removes the factor 16 at every length. Its vector price multiplies on product demands. On arbitrary inputs it charges full mass exactly for separated support. Exponential loss for long dual transitions leaves the near-diagonal case open.
+**Current assignment.** [Output slope](phase1_moves/OUTPUT_SLOPE.md) · [G271](G271.md). Arbitrary word laws with positive output entropy excess and gain-to-excess ratio approaching 0.652929971… suffice for Lovász equality. The extraction can shorten codes even when total gain is small relative to length. Any uniform improvement of this coefficient for positive excess proves strictness.
 
-**Next decision.** Control the mass carried by nearly diagonal assignments, including actual code indicators. The bare frame-purity relaxation reaches the Lovász exponent by random sampling, so retain the physical neighborhood constraint. To improve the upper bound requires an exponential saving uniform in correlated clock inputs. For construction, look for correlated inputs whose price survives at the target root after accounting for the number of components and competing label pair types in [G269](G269.md). Clock extraction applies without a support restriction.
+**Next decision.** Attack the slope on correlated laws. For construction measure physical clock gain after all overlaps and entropy excess under fair binary outputs. An unbounded family approaching the critical ratio suffices. For a converse force a uniform loss proportional to the excess, including when almost all retained output marginals approach uniform. The one-site theta inequality has a uniform extremizer, so it needs a joint constraint. Keep the physical support tests in [G270](G270.md) and the structured type counts of [G269](G269.md) available.
 
 ### Independent question
 
@@ -626,6 +626,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.518.** [Two flat phases](phase1_moves/FLAT_FRAME.md) · [interval checks](checks/flat_frame.py). Exact finite recovery and a vector product rule by mixing two orbits with a common mean.
 - **M100.519.** [Simultaneous phase perturbation](G270.md). Full price characterizes separated support. Extensive dual transition distance costs exponentially. The independent frame-purity proposal admits near-theta samples. No endpoint change.
+
+- **M100.520.** [G271](G271.md) · [entropy amplification](phase1_moves/OUTPUT_SLOPE.md) · [rational checks](checks/output_slope.py). Centered reflections give the sharp one-letter output moment. Stability pays the cost of extracting a shorter code from any near-critical law. The achievable ratio remains open.
 
 ## Reproduction
 
