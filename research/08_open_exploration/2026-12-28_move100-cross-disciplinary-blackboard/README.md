@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Free sites](phase1_moves/FREE_NOTE.md) force every finite moment strictly above capacity if capacity is below theta. [G176](G176.md#adjudication) supplies a scalar comparison. [Mask tilts](phase1_moves/MASK_TILTS.md) separates measurements on fixed sets. [Pinning](phase1_moves/PIN_TILT.md) separates the permutation average from the square-root scalar rate whenever the latter is below theta. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Common tilt](phase1_moves/COMMON_TILT.md) supplies a shared scalar setting for all asymptotically optimal second-moment inputs. [Phase tests](phase1_moves/POLAR_CONTACT.md) give an implication to strictness and a counterexample to pairwise recovery. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Does the optimized second moment lose an exponential factor relative to its permutation average? A positive answer forces strictness via the guard comparison. A removable exceptional component cannot decide this. Test the common-marginal coupling formula against changes of support and the symmetric-difference identity on scalar optimizers. Keep ordinary-set extraction through all fixed moments open.
+**Next question.** Can a joint phase construction give a law P on n notes along unbounded lengths with $E_u(P)=T^{-n+o(n)}$ and $\mathbb E[u^{-|D|}]=e^{o(n)}$ under confusable pairs weighted by $P(x)P(y)u^{|D|}$? The product is exactly the full collision probability, so success gives codes at theta by the weighted independence formula. Challenge the exponential tail first. A sublinear typical change count alone allows rare linear changes to dominate. If a proposed family fails, identify whether removing those pairs costs exponential mass before discarding it. A uniform exponential lower bound on collisions gives strictness. Challenge any proposed transfer to this full event before scaling it. In particular an interior common tilt would force strictness, but contact at u alone is compatible with equality. Without a way to exclude u or construct codes, decline further refinements of the scalar comparison. Test joint phase proposals against the two four-note sets before investing in searches.
 
 ## Evidence
 
@@ -453,6 +453,8 @@
 - **M100.373.** [Guard-selected free positions](phase1_moves/FREE_NOTE.md) and ordinary-set sampling at every fixed order. If capacity is strictly smaller than theta no fixed order attains it.
 - **M100.374.** [G176 comparison](G176.md#adjudication) and [mask tilts](phase1_moves/MASK_TILTS.md). Same scalar curve and exponentially different moments at the target cardinality. [Finite checks](checks/mask_tilts.py). Optimized separation remains open.
 - **M100.375.** [Endpoint pinning and the common-law formula](phase1_moves/PIN_TILT.md). Averaged and physical tests have different quantifiers. No change to the capacity corridor.
+- **M100.376.** [Adaptive guard cost and common scalar contact](phase1_moves/COMMON_TILT.md). A reviewer questioned the derivative bound. Grouping by the actual change set makes both signs explicit. [G177](G177.md).
+- **M100.377.** [Two through eight phases](phase1_moves/POLAR_CONTACT.md). An interior contact would separate higher moments. [Checked examples](checks/polar_contact.py) agree on all two-site observations but differ fivefold in full collisions. No new capacity bound. Apply the standing implication review before substantial work.
 
 
 

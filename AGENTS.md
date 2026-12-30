@@ -18,6 +18,10 @@
    - Prior hits are **diagnostic** — state explicitly in one sentence *which closed bucket and hidden assumption* a new attempt breaks.
    - Calibrate every new upper bound or structural claim against `scripts/calibration_suite.py` (`W32.3`, $C_5$, nonlinear keyed-flat $C_5^4$, Haemers $G_{27}$).
 
+   **Challenge the implication before committing substantial effort.** Before a substantial proof campaign or compute run, state in the active decision how the proposed result would change a bound on $\Theta(C_7)$, produce an asymptotic code family, or settle a named missing step toward matching bounds. Give the quantifiers, the rate after all costs, and what each plausible outcome changes. If the next action is the same either way, go directly to that action.
+   - Ask Gemini or an independent specialist to try to break that implication first, especially the passage from a fixed example to optimal codes and from finite lengths to unbounded products. If unavailable, challenge it yourself and continue. Quick exploratory checks need no separate approval or paperwork.
+   - Reassess ongoing runs when their premise changes. Preserve failed premises and report separately what changed in the capacity bounds, what became provable, and what only ruled out a route.
+
 3. **Zero Arbitrary Limits, Zero Blocking Gates, Zero Quit Talk, Zero Defensiveness:**
    - **NEVER** introduce or suggest arbitrary time/size/line/compute limits, premature kill gates, or blocking hooks that silently fail or obstruct research.
    - **NEVER** suggest stopping, pausing, giving up, or "banking wins and stepping back" from $\Theta(C_7)$.
