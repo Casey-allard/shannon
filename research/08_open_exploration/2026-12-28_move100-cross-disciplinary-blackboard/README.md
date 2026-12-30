@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G212](G212.md#review) verified the prior edge completion. [Path partners](phase1_moves/PATH_PARTNERS.md) defeat the common-center count and the weighted marginal inference. The [physical energy criterion](phase1_moves/LOCAL_ENERGY.md) keeps the increment ratios. [Fixed kernel and cosine segment](phase1_moves/EDGE_TAIL.md) reduce theta equality on unrestricted physical codes to root one of a positive matrix restricted to separated supports and a single segment of displacement types. The written arguments have finite checks, no capacity change.
+**Live mechanism.** [Deepest hole](phase1_moves/DEEPEST_HOLE.md) gives the exact capacity from the asymptotic minimum worst Hamming distance to disjoint output cubes. The same threshold holds for arbitrary two-letter lists and small families of causal tests. [G213](G213.md#review) and the old translated-pair argument isolate the middle pair type. [Opposite orientations](phase1_moves/ORIENTED_TRIPLES.md) impose two simultaneous extension laws on the same edges. These are written reductions with finite checks. No capacity change.
 
-**Next question.** At fixed small positive s, test whether many rows can simultaneously realize the surviving types, especially the normalized kernel law P₀. A fixed-block expected log comparison fails there by Jensen. Use overlapping conditional rows of the same code or construct a separated support with retained eigenvalue of root one. Uniform exponential contraction in one fixed neighborhood proves strictness, while root one gives equality. A strict gap would still require matching upper and lower rates.
+**Next question.** Can a packing keep every two-letter target within the theta radius, or is some target always farther by a positive fraction? Try to turn the unrestricted-prefix adversary into one using a prescribed family with sublinear log log size, or defeat that compression by a covering construction. The unrestricted-prefix game alone is invalid. Test third-word consistency with both orientations on shared sites. A sharp radius determines the exact rate even below theta. A strict lower bound on radius alone requires a matching construction.
 
 ## Evidence
 
@@ -523,6 +523,9 @@
 - **M100.443.** [G212](G212.md#review) and [path partners](phase1_moves/PATH_PARTNERS.md). Every center can share masks. Sine weights realized by ordinary tags also pass the common weighted edge marginals at low rate. The suggested entropy increment is equivalent to mean activity for fixed-size random prefixes at a minimizer.
 - **M100.444.** [Local energy](phase1_moves/LOCAL_ENERGY.md). Exact finite gap formula and equivalence using a subexponential number of colors. Small color count does not imply few unweighted collisions. Full translation averaging defeats activation alone.
 - **M100.445.** [Physical kernel](phase1_moves/EDGE_TAIL.md). Written copositive comparison and spectral reduction to one cosine segment, sharpened by a deformed row Gram. A fixed-block log-price barrier remains at P₀. [Checks](checks/local_energy.py).
+- **M100.446.** [G213](G213.md#review). Independent audit of the physical kernel, bridge caveats and reduction to a single prescribed displacement type using M100.292.
+- **M100.447.** [Opposite orientations](phase1_moves/ORIENTED_TRIPLES.md) and [integer checks](checks/chiral_triangle.py). Pure third harmonic changes allowed completions on a common edge. Simultaneous prescribed neighbor and completion counts are equivalent to theta attainment.
+- **M100.448.** [Deepest hole](phase1_moves/DEEPEST_HOLE.md) and [radius checks](checks/deepest_hole.py). Exact capacity from packing radius, with a finite branching criterion, the failure of arbitrary prefix adaptation and the arbitrary-set transfer via M100.192.
 
 
 
@@ -533,6 +536,8 @@
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/chiral_triangle.py` and `python3 -I -B checks/deepest_hole.py` for M100.447–448.
 
 Run `python3 -I -B checks/local_energy.py` here for the numerical gap controls, path and reflected codes, and rational margins.
 
