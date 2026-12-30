@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** Codex integrates. [G209](G209.md#review) returned. [Block extraction](phase1_moves/BLOCK_EXTRACTION.md) reduces the separate survival test under flatness and mixing to an exact classical quotient rate criterion. Large blocks require a classical period of almost the same dimension. No change to either capacity endpoint. The period can be trivial, so restricted quotient obstructions cannot give universal strictness.
+**Live mechanism.** Codex integrates. [G210](G210.md#review) returned. [Reverse simulation](phase1_moves/REVERSE_QUOTIENT.md) loses exponentially with one image per label for every positive density of the two tight quotients, even with ordinary coordinates. [Sharp entropy contraction](phase1_moves/EDGE_ENTROPY.md) gives the strict comparison. This excludes a universal transfer method, not direct joint codes. No change to either capacity endpoint.
 
-**Next question.** For the degree-22 and degree-26 quotients of S4, can joint encoding with each other or with free seven-cycle coordinates attain ordinary theta at a positive density of quotient coordinates? Test a genuine construction against whole-coset lifting and the degree-22 exceptional contacts from [Melody](phase1_moves/MELODY.md). Equality would solve C7. A strict product deficit excludes that period pattern even inside larger periods. Challenge the restriction independently by testing which constraints on quotient supports survive when all periods are removed.
+**Next question.** Can repeated labels support a full-rate reverse simulation? A near-full profile needs exponential image cliques per occupied label and nearly uniform noisy reports despite linear label entropy deficit. Test the joint constraints on these cliques. A construction would make mixed quotient equality equivalent to physical equality. An exponential deficit would rule out this comparison and leave direct constructions open. Independently challenge whether the regularized Schrijver gap for degree 22 can survive growing powers, since [the spectator identity](G210.md#review) removes the other letters exactly for that test.
 
 ## Evidence
 
@@ -513,6 +513,9 @@
 - **M100.433.** [Block extraction](phase1_moves/BLOCK_EXTRACTION.md). Written proof for gap at least an inverse rank power of exponent below one half. Average away the noncentral phases and charge each approximation error at the source. The argument covers pentagons.
 - **M100.434.** [G209 and tagged wave](G209.md#review). A mixing projection can stay far from every rephased classical projection while its separate test transfers exactly the input rate. Small numerical controls in [block_extraction.py](checks/block_extraction.py).
 - **M100.435.** [Prescribed blocks](phase1_moves/BLOCK_EXTRACTION.md#exact-rate-test-for-a-prescribed-block-family). Exact criterion and descent to subgroups recover S4 for repeated line patterns. [Partial periods](phase1_moves/BLOCK_EXTRACTION.md#partial-periods-that-need-not-contain-any-local-line) bound the density of checked pair directions but pay fractional clique cover on the remaining letters.
+- **M100.436.** [G210](G210.md#review) and [positive primal check](checks/edge_entropy.py). Schrijver theta factors exactly over degree 26 and free heptagons. Unrestricted codes incur a cross-coset term.
+- **M100.437.** [Sharp contraction](phase1_moves/EDGE_ENTROPY.md). Written derivation from Frank–Ivanisvili's cubic cycle inequality with integer margin checks. Both quotient edge channels contract strictly more than ordinary letters.
+- **M100.438.** [Reverse simulation](phase1_moves/REVERSE_QUOTIENT.md). Written exponential loss for single-valued pullbacks and subexponential menus. Repeated labels can evade the prior entropy premise only with exponential multiplicity.
 
 
 
@@ -523,6 +526,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/edge_entropy.py` here for the rational margins, projected channels and Move 98 nonedge signs.
 
 Run `python3 -B checks/block_extraction.py` here for the numerical phase controls and integer lift counts. Run `python3 -B checks/melody.py` for the line certificates.
 
