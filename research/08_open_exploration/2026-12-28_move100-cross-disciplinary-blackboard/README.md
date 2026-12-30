@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Row dilation](phase1_moves/ROW_DILATION.md) realizes the clipped triples by ordered pairs at theta rate. The relative squared swap error can be arbitrarily small, but is of exact order k/q throughout the optimal tensor construction. [G206](G206.md) pending via agy PID 44544. Capacity unchanged.
+**Live mechanism.** [Star covariance](phase1_moves/STAR_ROWS.md) achieves exact swaps with the earlier cycle triples, allowing signed entries depending on the pairing. A second correction passes every projected sign test on at most n/250 linear observations of relative starts. At n/4 a class of repairs needs exponential rank. [G206](G206.md) on the different clipped triples is pending via agy PID 44544. Capacity unchanged.
 
-**Next question.** Can the [clipped triples](phase1_moves/CLIPPED_TRIANGLES.md) attain exact swaps in the unrestricted row Gram problem at theta rate? A negative result would exclude every fourth completion for these triples and require a test on arbitrary marginals. With exact swaps, impose all three disjoint pairings and their nonnegativity. Success there would exclude degree-four strictness by [moment lift](phase1_moves/MOMENT_LIFT.md).
+**Next question.** Can one add enough positive covariance to make all entries nonnegative and equal across the three pairings for the cycle triples at theta rate? Test the required trace against the three cut constraints together, allowing unrestricted rank. Success rules out degree-four strictness by [moment lift](phase1_moves/MOMENT_LIFT.md). A contradiction specific to cycle triples needs a test against the [clipped alternative](phase1_moves/CLIPPED_TRIANGLES.md) and ultimately arbitrary marginals.
 
 ## Evidence
 
@@ -498,6 +498,8 @@
 - **M100.418.** [Mixed squares](phase1_moves/PINNED_SQUARE.md). A uniformly close pair law forces a centered variance factor above 1.30 to the n up to subexponential loss. The original triple also forces a density peak. Full spherical degree six or seven on the ring recovers lower modes but preserves the mixed test.
 - **M100.419.** [Clipped triangles](phase1_moves/CLIPPED_TRIANGLES.md). A different fourth law passes signed affine tests through two pins and removes the individual large Fourier coefficients behind the peak argument. Simultaneous mixed positivity remains open.
 - **M100.420.** [Orthogonal rows](phase1_moves/ROW_DILATION.md). Manuscript. All tests with pair blocks restricted to confusable first words pass simultaneously for ordered pairs, including arbitrary mixed terms with singles. The tensor lift has a sharp swap deficit even when the handle and residual filling vary. Exact swaps require a different construction.
+- **M100.421.** [Exact exchanges](phase1_moves/STAR_ROWS.md) · [checks](checks/cycle_extension.py). For the earlier cycle triples a signed correction restores support and all marginal equations, with full Gram positivity and exact swaps. A negative average excludes this correction from Boolean moments.
+- **M100.422.** [Projected positivity](phase1_moves/STAR_ROWS.md#making-all-small-linear-projections-positive). A rank-one addition handles all displacements and all linear observations of relative starts through dimension n/250. [Quarter-coordinate tests](phase1_moves/STAR_ROWS.md#a-quarter-of-the-coordinates-defeats-small-rank-supplements) force rank at least 1.16^n up to subexponential loss within the stated operator budget. This includes the failure of that rank-one addition.
 
 
 
@@ -509,7 +511,7 @@
 
 ## Reproduction
 
-Run `python3 -B checks/cycle_extension.py` here for the finite certificates in M100.417 and M100.419. The asymptotic arguments are manuscript proofs.
+Run `python3 -B checks/cycle_extension.py` here for the finite certificates in M100.417, M100.419 and M100.421–422. The asymptotic arguments are manuscript proofs.
 
 Run `python3 -B checks/branch_order.py` here for the G203 projections and small C5 and C7 collision checks. M100.413–415 are mathematical proofs, outside the Lean development.
 

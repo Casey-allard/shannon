@@ -158,3 +158,64 @@ assert sum(fifth)/7 < F(222,1000)
 assert sum(x**10 for row in rows for x in row)/(7*b**8) < F(297,1000)**2
 assert F(3318,1000)*b**2 < 1
 print("Pinned correlations and Fourier truncation constants certified")
+
+# STAR_ROWS.md. Unnormalized 49-by-49 face extension.
+mask = [1, 1, -F(76,100), F(3,10), F(3,10), -F(76,100), 1]
+star = [[round(10**6 * mask[a-c] *
+               sum(g[a-z]*g[b-z]*g[c-z]*g[d-z] for z in range(7))/7)
+         for c,d in P] for a,b in P]
+positive_definite([[1330000**2*(i == j)-sum(a*b for a,b in zip(x,y))
+                    for j,y in enumerate(star)] for i,x in enumerate(star)])
+assert F(1330049,10**6) < 49/F(3318,1000)**3
+auto = [sum(g[j]*g[j-i] for j in range(7))/7 for i in range(7)]
+assert sum(x*x for x in auto)/7 + pad < F(223,1000)**2
+assert sum(abs(g[j]*auto[j]) for j in range(7))/7 + pad < F(105,1000)
+assert F(223,1000)*F(105,1000)*F(3318,1000)**3 < 1
+print("Star cross-face extension and marginal bounds certified")
+
+# Vertex order 0,1 (pair), 2 (single), 3 (integrated).
+edges = [(0,2),(0,1),(2,3),(0,3),(1,2),(1,3)]
+cycles = [{0,3,4,5},{1,2,0,5},{1,2,3,4}]
+assert F(2960050,10**6)**2 < 343/F(3318,1000)**3
+for bits in range(64):
+    J = {i for i in range(6) if bits & (1 << i)}
+    if any(c <= J for c in cycles) or not J & {2,3,5} or not J & {0,2,4}:
+        continue
+    if J <= {1,2}:  # averaging 3 leaves a constant in 2
+        continue
+    def entry(t):
+        val = F(1)
+        for e in J:
+            a,b = edges[e]
+            val *= g[t[a]-t[b]]
+        return val
+    cols = [[round(10**6 * sum(entry((a,b,c,z)) for z in range(7))/7)
+             for a,b in P] for c in range(7)]
+    positive_definite([[2960000**2*(i == j)-sum(a*b for a,b in zip(x,y))
+                        for j,y in enumerate(cols)] for i,x in enumerate(cols)])
+print("Retained mixed graph norms certified")
+
+# Uniform positivity after projecting relative starts.
+threshold = F(546,1000)
+amp = F(102,100)
+envelope = [max(row)**5/threshold**4 for row in rows]
+assert max(envelope) < F(77,100)
+assert sum(envelope)/7 < F(165,1000)
+assert sum(x*x for x in envelope)/7 < F(87,1000)
+assert amp*F(87,1000)*F(3318,1000)**2 < 1
+assert amp*F(165,1000)*F(77,100)*F(3318,1000) < 1
+growth = F(1008,1000)
+assert growth**250 > 7 and growth < amp
+assert growth*threshold**2*F(3318,1000) < 1
+assert growth*7 < F(3317,1000)**2
+print("Projected positivity envelope certified")
+
+# One quarter of the relative coordinates fixed.
+eta0 = F(582,1000)
+m4 = F(431,1000)*eta0**6
+assert sum(g[i]**2*g[i-1]**2 for i in range(7))/7 - pad > F(431,1000)
+assert (7/F(3317,1000)**3)**4*7 < m4
+assert F(3317,1000)**4*m4 > 1
+assert m4*(F(8)*F(4,3)**3)/7**4 > F(106,1000)**4
+assert F(106,1000)*F(3317,1000)**2 > F(116,100)
+print("Quarter-coordinate obstruction certified")
