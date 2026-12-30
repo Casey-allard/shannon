@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Paired inputs](phase1_moves/PAIRED_INPUTS.md) · [G257](G257.md). Exact uniformity on every choice of one site per pair costs no limiting rate. Hard collision energy on uniform marginals now reaches the unrestricted optimum in exponent. A fixed seed gives a simultaneous systematic encoder with bounded total log loss. Its rate comes from the seed.
+**Current assignment.** [Class labels](phase1_moves/CLASS_LABELS.md) · [G258](G258.md). Build eleven separated permutations on five pairs. Six must be compatible with each other and all five others. The five need compatibility only at cyclic distance two. Each permutation must survive every transversal. The pentagon diagonal then gives at least 3.26678 at arbitrary product depths in the limit. The physical permutations remain open.
 
-**Next decision.** Build compatible permutations directly. For n physical pairs, each permutation must remain a permutation after swapping any subset of input and output positions and its graph must be separated. Join permutations with disjoint separated union. A family of pairwise joined permutations of size greater than (t²/7)^n beats t = 3.2588588840205. Alternatively map the s-fold strong heptagon power into this graph preserving adjacency, with s/n > (2 log₇ t − 1)/(1 − log₇ t). Distant settings can reuse permutations. Seek a growth operation that improves the input seed after all costs. For the converse use the simultaneous permutation identities to bound the same growth rate for arbitrary n. [Ordered fields](phase1_moves/ORDERED_FIELDS.md) remains exact with the paired marginal constraints under the weighted construction.
+**Next decision.** Construct the six and the five jointly by tracking which partial assignments block each remaining transversal and which conflicts the five free comparisons can absorb. A successful construction must pass all projections and required cross comparisons. If a particular six cannot extend, identify what must change in their common available region. The alternative one-label construction needs 18 occurrences in one of four profiles unless nine compatible classes already exist. On the converse side determine the loss in converting strong complement labels into labels of the complemented power. Its exponential ratio is exactly the mixed gain factor derived in Class labels. Equality of the two label rates alone would leave the capacity open.
 
 ### Independent question
 
@@ -595,7 +595,11 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.496.** [Paired inputs](phase1_moves/PAIRED_INPUTS.md) · [encoder and checks](checks/paired_inputs.py) · [G257](G257.md). Exact uniform couplings and simultaneous systematic inputs at capacity, including a bounded-loss conversion for repeated seeds. Replayed 6100 input letters on 10070 sites. Numerical bounds unchanged.
 
+- **M100.497.** [Class labels](phase1_moves/CLASS_LABELS.md) · [integer checks](checks/class_labels.py) · [G258](G258.md). Constructed 367 compatible classes on 15 pairs from the existing seed, up from 343 by repeating the five-pair initialization. Proved two label growth laws with explicit rounding losses. Derived conditional eleven-class and eighteen-occurrence targets on five pairs. Neither witness is established. Unrestricted bounds unchanged.
+
 ## Reproduction
+
+Run `python3 -B checks/class_labels.py` here to check both modules, the 367 seed, the label profiles, the history control and the abstract pentagon product.
 
 Run python3 -B checks/paired_inputs.py here to replay the bootstrap, degree arithmetic and long encoder.
 
