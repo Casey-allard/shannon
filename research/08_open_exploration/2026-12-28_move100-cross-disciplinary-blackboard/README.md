@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Entropy at a merge](phase1_moves/MERGE_ENTROPY.md) · [G187](G187.md#adjudication). The gap splits exactly over every hierarchy. At every attainable log rate at least log 3, actual codes can put the entire extensive loss into the top squared mass for all bounded-size top children. For balanced large children the clipped version suffices. Prefix dispersion is controlled. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Last active block](phase1_moves/LAST_BLOCK.md) · [G188](G188.md#adjudication). At any attainable rate above log 3 and at log 3, a separated tree and one with exponentially many confusable pairs match the exponents of every preassigned subexponential menu of positive Fourier tests. Even the shift variance can decay exponentially on the second family. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can separation force exponential loss of the top squared mass for these translated trees? For singleton children compare to [CLUES](phase1_moves/CLUES.md). Any new estimate must constrain the underlying base code even when the ordinary output and normalized forecasts look uniform. Using M inside the comparison is circular unless it produces a strict new inequality. Keep the [independent suffix route](phase1_moves/SPHERE_LISTS.md). Apply the standing review before scaling.
+**Next question.** Can one control the signed hard energy at zero shift from constraints on the actual amplitudes, beyond positive exponents and shift variance? Subexponential hard energy on a family at theta gives equality by extraction. A uniform exponential floor there gives strictness. Test on the root-only change in Last block before any scaling. Keep the [independent suffix route](phase1_moves/SPHERE_LISTS.md).
 
 ## Evidence
 
@@ -470,6 +470,7 @@
 - **M100.390.** [G184 review](G184.md#review) · [G185](G185.md) · [branch overlap](phase1_moves/BRANCH_OVERLAP.md) · [checks](checks/branch_overlap.py). Unequal exterior weights give a better count bound. Cross energies telescope for any histories. Shared positions suffice conditionally and a bipartite example defeats per-depth control.
 - **M100.391.** [G185 correction](G185.md#review) · [G186](G186.md#adjudication) · [pair memory](phase1_moves/PAIR_MEMORY.md) · [checks](checks/pair_memory.py). Reslicing gives means 515.64 and 261.21 with geometric mean 367. Pair transfer gives an exact stationary test, a conditional memory gap and a price alternative.
 - **M100.392.** [G187](G187.md#adjudication) · [merge identity and hiding construction](phase1_moves/MERGE_ENTROPY.md) · [numerical checks](checks/merge_entropy.py). Noisy dependence and posterior mismatch together can miss the full rate deficit even across balanced trees chosen after the code.
+- **M100.393.** [G188](G188.md#adjudication) · [exact spectral costs and false positive](phase1_moves/LAST_BLOCK.md) · [finite checks](checks/last_block.py). The signed difference keeps exponential information lost by its two parts. A single measured zero can determine the last four frequencies on a 343-word code.
 
 
 
