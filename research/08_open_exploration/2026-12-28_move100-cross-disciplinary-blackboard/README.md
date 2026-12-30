@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Recurrent costs and memory](phase1_moves/PAIR_MEMORY.md) · [G186](G186.md#adjudication). The exact state-pair transfer handles both actual capacity and the weighted question. A quantitative memory bound needs a nearly full PSD part of the left pair law. Without that assumption, modest memory near theta forces low future prices on adjacent branches. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Entropy at a merge](phase1_moves/MERGE_ENTROPY.md) · [G187](G187.md#adjudication). The gap splits exactly over every hierarchy. At every attainable log rate at least log 3, actual codes can put the entire extensive loss into the top squared mass for all bounded-size top children. For balanced large children the clipped version suffices. Prefix dispersion is controlled. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** For a separated reset code the only recurrent confusable paths are diagonal. Can the loss from cheap adjacent branches be charged to the entropy of those returning paths? Test a simultaneous constraint across many phases of one reset cycle. A positive uniform off-diagonal return probability is impossible, as is a single-step overlap floor. Preserve the pentagon equality and the [independent suffix route](phase1_moves/SPHERE_LISTS.md). Apply the standing review before scaling.
+**Next question.** Can separation force exponential loss of the top squared mass for these translated trees? For singleton children compare to [CLUES](phase1_moves/CLUES.md). Any new estimate must constrain the underlying base code even when the ordinary output and normalized forecasts look uniform. Using M inside the comparison is circular unless it produces a strict new inequality. Keep the [independent suffix route](phase1_moves/SPHERE_LISTS.md). Apply the standing review before scaling.
 
 ## Evidence
 
@@ -469,6 +469,7 @@
 - **M100.389.** [G184](G184.md) · [dual interval and product obstruction](phase1_moves/PRODUCT_TRAP.md) · [integer certificate](checks/product_trap.py). One-letter maximum between 3.25 and 3.251, strict local stability in every power and a verified five-use violation of multiplicativity.
 - **M100.390.** [G184 review](G184.md#review) · [G185](G185.md) · [branch overlap](phase1_moves/BRANCH_OVERLAP.md) · [checks](checks/branch_overlap.py). Unequal exterior weights give a better count bound. Cross energies telescope for any histories. Shared positions suffice conditionally and a bipartite example defeats per-depth control.
 - **M100.391.** [G185 correction](G185.md#review) · [G186](G186.md#adjudication) · [pair memory](phase1_moves/PAIR_MEMORY.md) · [checks](checks/pair_memory.py). Reslicing gives means 515.64 and 261.21 with geometric mean 367. Pair transfer gives an exact stationary test, a conditional memory gap and a price alternative.
+- **M100.392.** [G187](G187.md#adjudication) · [merge identity and hiding construction](phase1_moves/MERGE_ENTROPY.md) · [numerical checks](checks/merge_entropy.py). Noisy dependence and posterior mismatch together can miss the full rate deficit even across balanced trees chosen after the code.
 
 
 
