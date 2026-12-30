@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven notes · Harmonic fractals</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw 24px;background:#08151e;color:#e0eff2;font:16px/1.48 system-ui}h1{font:normal clamp(34px,5vw,60px) Georgia;margin:6px 0}small,label{color:#95bac3;font-size:14px}header small{letter-spacing:.17em;text-transform:uppercase;color:#7ee4ce}main{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}canvas{width:100%;display:block}section{background:#102531;border:1px solid #244350;border-radius:18px;padding:22px}button,select{border:1px solid #386071;border-radius:9px;background:#142f3d;color:inherit;font:inherit;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#88e8d1;color:#102531}button:hover,select:hover{border-color:#88e8d1}input{width:100%;accent-color:#88e8d1}p{margin:10px 0 18px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}strong{display:block;font:normal 29px Georgia;color:#88e8d1}#verdict{color:#ffd18a;font-weight:600}#stats{border-top:1px solid #386071;padding-top:15px;margin-top:18px}select{display:block;width:100%;margin-top:5px}#digits button{padding:7px 10px;font:18px monospace}footer{border-top:1px solid #244350;margin-top:24px;padding-top:15px;color:#a9c4cc}@media(max-width:740px){main{grid-template-columns:1fr;gap:15px}body{padding:20px 15px}canvas{max-width:460px;margin:auto}}
+</style>
+<header><small>C₇ &nbsp; / &nbsp; temporal geometry</small><h1>Harmonic fractals</h1><p>Each note chooses a branch. The next seven branches rotate and shrink to one seventh of the previous radius.</p></header>
+<main><div><canvas id="plot" width="1080" height="1080" aria-label="Seven recursively rotated clusters and two selected tails"></canvas>
+<label for="angle">Turn per frame &nbsp; <output id="deg"></output></label><input id="angle" type="range" min="-180" max="180" value="37">
+<small>Dots show all four-note addresses. The colored points show the selected tails, enlarged from the current frame.</small></div>
+<section><div class="row"><button id="A">A · separated</button><button id="B">B · overlapping</button></div>
+<p id="summary"></p><div class="pair"><label style="color:#88e8d1">First word<select id="first"></select></label><label style="color:#ffd18a">Second word<select id="second"></select></label></div>
+<p><small>Choose a frame to undo the preceding rotations. Each button shows the two digits at that frame.</small></p>
+<div id="digits" class="row"></div><p id="verdict"></p><p id="rx"></p><div class="row"><button id="listen">♫ Hear both</button><button id="example">Reset pair</button></div>
+<div id="stats" class="pair"><div><small>Message dimension</small><strong id="dim"></strong></div><div><small>Confusable pair dimension</small><strong id="both"></strong></div></div>
+<p id="explain"></p><small>Dimensions use infinite repeats of freely chosen four-note blocks. Sound uses seven equal steps per octave as a listening aid. Only the circular digit gaps decide confusion.</small></section></main>
+<footer>Try B, then A. Both have 49 possible words and exactly the same data on every pair of frames. Look for a frame with a circular gap of two or three. A single such gap separates the entire pair. Rotating the drawing changes distances but preserves the verdict.</footer>
+<script>
+const $=id=>document.getElementById(id),tau=Math.PI*2,ctx=$('plot').getContext('2d')
+let mode='B',t=0,words=[],ac
+function gap(x,y){let d=Math.abs(x-y);return Math.min(d,7-d)}
+function choose(m){
+ mode=m;words=[]
+ for(let x=0;x<7;x++)for(let y=0;y<7;y++)words.push([x,y,...(m==='A'?[(2*x+2*y)%7,(2*x-2*y+14)%7]:[(x+y)%7,(x+2*y)%7])])
+ for(let k of ['A','B'])$(k).setAttribute('aria-pressed',k===mode)
+ for(let k of ['first','second'])$(k).replaceChildren(...words.map((w,i)=>new Option(w.join(' · '),i)))
+ $('second').value=7;t=0
+ let pairs=words.reduce((s,a)=>s+words.filter(b=>a.every((x,i)=>gap(x,b[i])<=1)).length,0)
+ $('summary').textContent=pairs+' confusable ordered pairs among 49 words, including 49 self-pairs.'
+ $('dim').textContent='0.5000';$('both').textContent=(Math.log(pairs)/Math.log(7)/4).toFixed(4)
+ $('explain').textContent=m==='A'?'Every distinct pair separates. Only the diagonal remains.':'Each word has four other confusable partners. After k blocks the ratio to the diagonal is 5ᵏ.'
+ render()
+}
+function pair(){return ['first','second'].map(k=>words[+$(k).value])}
+function render(){
+ let [a,b]=pair(),theta=+$('angle').value*tau/360
+ $('deg').textContent=$('angle').value+'°'
+ function point(w){let x=0,y=0;w.forEach((v,i)=>{let f=v*tau/7+i*theta;x+=Math.sin(f)/7**i;y-=Math.cos(f)/7**i});return [x,y]}
+ let p=point(a.slice(t)),q=point(b.slice(t)),d=Math.hypot(p[0]-q[0],p[1]-q[1])
+ let received=a.map((x,i)=>[x,(x+1)%7].find(y=>y===b[i]||y===(b[i]+1)%7))
+ let j=a.findIndex((x,i)=>gap(x,b[i])>1)
+ $('digits').replaceChildren(...a.map((x,i)=>{let el=document.createElement('button');el.textContent=x+' / '+b[i];el.setAttribute('aria-pressed',i===t);el.onclick=()=>{t=i;render()};return el}))
+ $('verdict').textContent='Frame '+(t+1)+' · '+d.toFixed(3)+(d>1.215?' > 1.215, separates. ':' < 1.215, confusable. ')+(j>=0?'First separation at frame '+(j+1)+'.':a.join()==b.join()?'Same word.':'All four frames overlap.')
+ if(j<0){
+ let candidates=words.filter(w=>w.every((x,i)=>received[i]===x||received[i]===(x+1)%7))
+ $('rx').textContent='Receiver hears '+received.join(' · ')+'. Possible senders in '+mode+' — '+candidates.map(w=>w.join('')).join(', ')+'.'
+ }else $('rx').textContent='At frame '+(j+1)+' the receiver gets either {'+[a[j],(a[j]+1)%7].join(', ')+'} or {'+[b[j],(b[j]+1)%7].join(', ')+'}. These sets are disjoint.'
+ ctx.setTransform(430,0,0,430,540,540);ctx.clearRect(-2,-2,4,4)
+ function circle(p,r,c,fill=true){ctx.beginPath();ctx.arc(...p,r,0,tau);if(fill){ctx.fillStyle=c;ctx.fill()}else{ctx.strokeStyle=c;ctx.lineWidth=.003;ctx.stroke()}}
+ circle([0,0],1,'#294856',false)
+ for(let x=0;x<7;x++){let c=point([x]);circle(c,1/6,'#274350',false);ctx.fillStyle='#b7d2da';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='.063px system-ui';ctx.fillText(x,c[0]*.755,c[1]*.755)
+ for(let y=0;y<7;y++)for(let z=0;z<7;z++)for(let h=0;h<7;h++)circle(point([x,y,z,h]),.0042,'#73adbe')}
+ ctx.strokeStyle='#e4eff2';ctx.lineWidth=.005;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()
+ circle(p,.03,'#88e8d1');circle(q,.019,'#ffd18a')
+}
+for(let k of ['first','second'])$(k).onchange=render
+$('angle').oninput=render
+$('A').onclick=()=>choose('A');$('B').onclick=()=>choose('B');$('example').onclick=()=>choose(mode)
+$('listen').onclick=async()=>{ac??=new AudioContext();await ac.resume();let start=ac.currentTime+.05;pair().forEach((w,j)=>w.forEach((x,i)=>{let o=ac.createOscillator(),g=ac.createGain(),s=start+j*1.65+i*.34;o.frequency.value=220*2**(x/7);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.09,s+.025);g.gain.exponentialRampToValueAtTime(.0001,s+.3);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.32)}))}
+choose('B')
+</script></html>
