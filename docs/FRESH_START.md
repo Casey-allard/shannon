@@ -1,8 +1,8 @@
 # Shannon C₇ · Fresh-window handoff
 
-## Paste into a fresh window
+## Start a fresh window
 
-> /goal Pursue the standing goal in docs/RESEARCH_GOAL.md. Take over as sole Codex coordinator. Fetch GitHub main, follow AGENTS.md and docs/FRESH_START.md, then resume the live decision from python3 -B scripts/shannon_turn.py. Lead Gemini via agy and focused independent reviewers. Challenge the strongest route against the indexed history and outside mathematics. Continue autonomously toward a rigorous, independently verified exact value of Θ(C₇). Preserve failures and verify every claimed transfer to unrestricted codes.
+Open this repository and paste the entire [reusable /goal prompt](GOAL_PROMPT.txt). On macOS, `pbcopy < docs/GOAL_PROMPT.txt` copies it from the checkout. Read the [operating guide](RESEARCH_OPERATIONS.md) for startup recovery, platform discovery, subagent roles, Gemini brief generation, Wick resource inspection and verification. The prompt follows the current board at every launch.
 
 ## Where to resume
 
@@ -21,15 +21,17 @@ git fetch origin main
 git status -sb
 git rev-list --left-right --count HEAD...origin/main
 # Only on clean main with no local divergence
-git merge --ff-only origin/main
+if [ "$(git branch --show-current)" = main ] && [ -z "$(git status --porcelain)" ] && git merge-base --is-ancestor HEAD origin/main; then
+  git merge --ff-only origin/main
+fi
 export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=""
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 python3 -B scripts/shannon_turn.py
 python3 -B scripts/atlas_query.py --open-seams
-python3 -B scripts/shannon_turn.py --journal | grep -E 'M100\.47[6-9]'
+python3 -B scripts/shannon_turn.py --journal | grep -E '^[-*] \*\*M[0-9]+\.[0-9]+' | tail -5
 ```
 
-Read the current decision before opening the journal. Filter the journal to the relevant entries, initially M100.476–479. Use [campaign summaries](CAMPAIGN_EVIDENCE.md), [atlas](MATHEMATICAL_ATLAS.md), [obstructions](OBSTRUCTION_MATRIX.json), [playbook](SYNTHESIS_PLAYBOOK.md) and the archive index. Run both searches via `python3 -B scripts/shannon_turn.py --prior "candidate" "underlying primitive"` before each proposal. Identify the failed assumption that changes. Avoid importing the entire previous conversation.
+Read the current decision before opening the journal. Filter the journal to the relevant entries, M100.476–479 at this snapshot. Use [campaign summaries](CAMPAIGN_EVIDENCE.md), [atlas](MATHEMATICAL_ATLAS.md), [obstructions](OBSTRUCTION_MATRIX.json), [playbook](SYNTHESIS_PLAYBOOK.md) and the archive index. Run both searches via `python3 -B scripts/shannon_turn.py --prior "candidate" "underlying primitive"` before each proposal. Identify the failed assumption that changes. Avoid importing the entire previous conversation.
 
 ## What would count as solving it
 

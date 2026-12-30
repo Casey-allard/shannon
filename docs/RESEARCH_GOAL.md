@@ -27,4 +27,6 @@ Keep the active decision and numbered evidence together. Record the checked resu
 
 ## Reusable launch instruction
 
+Use the [full paste-ready goal](GOAL_PROMPT.txt) with the [fresh handoff](FRESH_START.md) and [operating guide](RESEARCH_OPERATIONS.md). The short form below also points to the standing goal.
+
 > Pursue the standing goal in docs/RESEARCH_GOAL.md. Recover the live decision from GitHub main, challenge it against the full indexed history with Gemini, and carry out the most informative mathematical work. Reassess after each finding and continue toward an independently verified exact value of Θ(C₇).
