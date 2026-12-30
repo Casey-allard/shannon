@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Variable padding](phase1_moves/VARIABLE_PADDING.md) · [G250](G250.md). The Fourier midpoint is attained with strict slack. The entire upper half of the [Priority](phase1_moves/PRIORITY.md) transfer line below the endpoint is exceeded. This eliminates that range as a strictness test. [Flat holes](phase1_moves/FLAT_HOLES.md) defeats the earlier size-only witness.
+**Current assignment.** [Tree padding](phase1_moves/TREE_PADDING.md) · [Noisy labels](phase1_moves/NOISY_LABELS.md) · [G251](G251.md). Write R = log Θ, b = log(7/3), t = log T. The limsup of (R−A(s))/s as s decreases to zero is at most (R−b)/b. This halves the earlier loss coefficient and is sharp for variable singleton padding at the reciprocal-volume placement count. The unrestricted slope is open.
 
-**Next decision.** Write b = log(7/3), t = log T. Attack the remaining end near zero. Under equality, can one transfer every near-optimal body sequence to bias exponent s at log rate at least t − o(s) as s decreases to zero? This requires controlling the permuted Fourier second moment of growing bodies, where the fixed five-letter estimate loses its force. An affirmative answer makes any uniform positive linear deficit from t near zero sufficient for strictness. If structured peaks obstruct that transfer, test them as constraints on actual near-optimal codes and keep the [global error](phase1_moves/GLOBAL_ERROR.md) construction open. No fixed body below T alone proves the proposed transfer.
+**Next decision.** Seek an arbitrary-code bound A(s) ≤ t − cs along some sequence s decreasing to zero, with c > (t−b)/b = .41539586… . This would force strictness. Test how much information can survive the ternary observation in [Noisy labels](phase1_moves/NOISY_LABELS.md) for exponentially flat codes. A label with conditional entropy under one fifteenth of its entropy by more than (14/15)csn would suffice by (1). Check the actual information margin before attempting a uniform label construction. Seek competing placements retaining separated pieces beyond the reciprocal neighborhood count or bypassing fixed atoms. Larger iid lists with full cylinders and the earlier midpoint test cannot resolve this.
 
 ### Independent question
 
@@ -575,7 +575,12 @@ For separated subsets in powers of the seven-cycle let A(s) be the supremum of l
 - **M100.483.** [Flat holes](phase1_moves/FLAT_HOLES.md) · [G250](G250.md). One positive law on the full complement defeats all partial neighborhood tests using size alone. Its own local mass is too high.
 - **M100.484.** [Variable padding](phase1_moves/VARIABLE_PADDING.md) · [integer check](checks/variable_padding.py) · [G250](G250.md). Written and independently reviewed. Changing padding positions, controlling both masked spectra and thinning after low-mode correction gives log rate ≥1.02331384 and bias exponent ≥.21211766. The midpoint converse fails and so does the upper half of the line below the endpoint. Capacity unchanged.
 
+- **M100.485.** [Tree padding](phase1_moves/TREE_PADDING.md) · [controls](checks/tree_padding.py) · [G251](G251.md). Written, independently reviewed singleton transfer and atom bound. Last active block averaging and weighted mask estimates halve the near-zero loss coefficient. General seed inequality (1) allows infimizing after the limit.
+- **M100.486.** [Noisy labels](phase1_moves/NOISY_LABELS.md). Written consequence of Clues. Under equality the general seed estimate cannot certify a coefficient below 1/14. Changing padding inside a placement using a theta-rate prefix costs extra blocking volume when pattern entropy is linear. This leaves smaller actual blockers open.
+
 ## Reproduction
+
+Run `python3 -I -B -W error checks/tree_padding.py` for M100.485–486.
 
 Run `python3 -I -B -W error checks/variable_padding.py` for M100.483–484.
 
