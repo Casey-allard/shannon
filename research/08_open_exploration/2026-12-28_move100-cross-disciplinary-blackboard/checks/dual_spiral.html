@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two paths through C₇</title>
+<style>
+body{margin:auto;max-width:950px;padding:4vw;background:#101d29;color:#eaf4f8;font:17px/1.45 system-ui}h1{letter-spacing:-.04em;margin:0}p{max-width:720px}button{cursor:pointer;color:inherit;border:1px solid #708393;background:#203445;border-radius:7px;padding:9px;font:inherit;margin:3px}button:hover{border-color:white}main{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#grid button{aspect-ratio:1;margin:0;padding:0;font-weight:bold;font-size:clamp(12px,2.7vw,19px);border:0;color:#101d29}#grid .a{outline:3px solid white;outline-offset:-4px}#grid .b{outline:3px dashed #101d29;outline-offset:-5px}small{color:#bed0dc}svg{width:100%}#readout{background:#1c3042;padding:16px;border-radius:10px}label{display:block;margin:1em 0}input{vertical-align:middle} @media(max-width:660px){main{grid-template-columns:1fr}svg{max-height:315px}}
+</style>
+<h1>Two paths through C₇</h1>
+<p>Pick two cells. Each sends a row and a column, numbered 0 to 6. The <b style="color:#73d7cb">teal path</b> follows the first and third harmonics. <b style="color:#ffc37a">Gold</b> uses every cell they skip. Numbers inside cells are positions on the folded cycle.</p>
+<button onclick="demo(35)">Same position, recoverable</button><button onclick="demo(6)">Different positions, ambiguous</button>
+<label>Rotate the phase origin <input id="shift" type="range" min="0" max="6" value="0" oninput="draw()"> <span id="val"></span></label>
+<main><div id="grid"></div><svg id="ring" viewBox="-170 -170 340 340" aria-label="Folded cycle with both positions"></svg></main>
+<p id="readout" aria-live="polite"></p>
+<small>Each letter can arrive unchanged or one step ahead modulo seven. Only the transmitted pair reaches the receiver. Moving the origin changes how we group the cells. It leaves the physical outputs unchanged.</small>
+<script>
+const el=id=>document.getElementById(id),mod=x=>(x%7+7)%7;
+let picks=[0,35],turn=0;
+function demo(b){picks=[0,b];turn=0;el('shift').value=0;draw()}
+function draw(){
+ const s=+el('shift').value;el('val').textContent=s;
+ let cells=Array.from({length:49},(_,i)=>{
+ let a=Math.floor(i/7),b=i%7,j=mod(b-3*a-s),k=3*a+j;
+ return {a,b,k,col:j<3?'#73d7cb':'#ffc37a',out:[0,1].flatMap(x=>[0,1].map(y=>'('+mod(a+x)+','+mod(b+y)+')'))}});
+ el('grid').innerHTML=cells.map(({a,b,k,col},i)=>'<button aria-label="row '+a+' column '+b+'" class="'+(picks[0]==i?'a':picks[1]==i?'b':'')+'" style="background:'+col+'" onclick="picks[turn]='+i+';turn=1-turn;draw()">'+k+'</button>').join('');
+ let [x,y]=picks.map(i=>cells[i]),shared=x.out.filter(t=>y.out.includes(t));
+ let svg='<circle r="134" stroke="#64798a" fill="none"/>';
+ for(let i=0;i<21;i++){
+ let t=i*2*Math.PI/21,c=x.k==i?x.col:y.k==i?y.col:'#294154';
+ svg+='<g transform="translate('+134*Math.sin(t)+' '+(-134*Math.cos(t))+')"><circle r="17" fill="'+c+'" stroke="'+(x.k==i&&y.k==i?y.col:'#101d29')+'" stroke-width="4"/><text y="5" text-anchor="middle" fill="'+(c=='#294154'?'white':'#101d29')+'" font-size="14">'+i+'</text></g>'}
+ el('ring').innerHTML=svg+'<text text-anchor="middle" fill="white" font-size="19">'+(x.k==y.k?'Same position':Math.min(Math.abs(x.k-y.k),21-Math.abs(x.k-y.k))+' steps apart')+'</text>';
+ el('readout').innerHTML=[x,y].map(p=>'<b style="color:'+p.col+'">('+p.a+','+p.b+')</b> → '+p.out.join(' ')).join('<br>')+'<br><b>'+(shared.length?'Shared output '+shared.join(' '):'Recoverable. The two output sets are disjoint.')+'</b>';
+}
+draw()
+</script></html>

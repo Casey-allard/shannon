@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Harmonic fractals](phase1_moves/HARMONIC_TIME.md) represent exact recovery with a sublinear deadline. [G178](G178.md#adjudication) identifies what sparse waves need to retain after pruning. [Stationary transitions](phase1_moves/FLOW_PRICE.md) give an alternative exact criterion. [Reset costs](phase1_moves/RESET_COST.md) show why approximate balance alone fails. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Dual spiral](phase1_moves/ROTATING_PHASE.md) · [interactive decoder](checks/dual_spiral.html). The first and third harmonics alone have a cycle ceiling below the known rate. Use both the selected and unused cells. There are exactly three types of recoverable folded contacts. [G179](G179.md#adjudication) and [wave uncertainty](phase1_moves/WAVE_GAP.md) exclude cancellation-free spectra, leaving the physical subspace question open. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can a family of time-dependent phase choices sustain $T^{n-o(n)}$ prefixes with separation by $n+o(n)$ frames? For sparse spectra of size at most $(7/T)^n e^{o(n)}$, attack the equivalent dense physical code in a subspace of size $T^n e^{o(n)}$ from G178. A construction settles equality. An exponential obstruction there eliminates only this sparse route, redirecting construction toward genuinely larger spectra with cancellation. On the unrestricted side challenge the stationary entropy formula with the conditional letter entropy and lost mutual information measured together. A uniform upper bound below $\log T$ would force strictness. The pentagon control defeats a bound on information loss alone. Apply the standing review before scaling.
+**Next question.** Can the complementary path restore exponentially many folded collisions while avoiding new overlaps at the [prefix deadline](phase1_moves/HARMONIC_TIME.md)? Test the full coupled code against the shift-averaged pair count, including rotations of both signs. Require a construction at the target rate or a uniform cost on unrestricted codes. Compare with the [stationary entropy criterion](phase1_moves/FLOW_PRICE.md). Apply the standing review before scaling.
 
 ## Evidence
 
@@ -459,6 +459,8 @@
 - **M100.379.** [One-letter price and entropy identities](phase1_moves/FLOW_PRICE.md). Count all allowed letters in a table together. The equal-histogram example defeats approximate balance and a pentagon state process on seven letters defeats a loss-only bound.
 - **M100.380.** [Repair by type](phase1_moves/RESET_COST.md). Synchronizing positions within each confusable class preserves already transmitted distinctions. [Finite checks](checks/flow_price.py). The overlapping phase family has exact k-block extraction size $7^k A_k$.
 - **M100.381.** [Harmonic time](phase1_moves/HARMONIC_TIME.md) and [interactive reconstruction](checks/harmonic_time.html). Exact fractal dimension at sublinear delay. Sparse late checks fake dimension one under mere eventual recovery. No capacity interval change.
+- **M100.382.** [G179](G179.md#adjudication) · [wave uncertainty](phase1_moves/WAVE_GAP.md) · [checks](checks/wave_gap.py). Subspace rank excludes the interference-free route and yields an exponential hard collision penalty on paired Fourier laws. No physical-only gap.
+- **M100.383.** [Rotating phase and dual spiral](phase1_moves/ROTATING_PHASE.md) · [checks](checks/rotating_phase.py) · [decoder](checks/dual_spiral.html). Five-residue windows fold to the 21-cycle. The complement creates three recovery types. Quantified necessary path entropy and folded contacts for unrestricted codes.
 
 
 
