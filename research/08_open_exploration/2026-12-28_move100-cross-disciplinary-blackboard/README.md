@@ -6,13 +6,13 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Sliding a cut](phase1_moves/SLIDING_BOUNDARY.md) · [G253](G253.md). Uniform counting expansion now holds for every maximum code. Its graph of intersecting ternary boxes has diameter O(log(n+1)+δ), δ = n log T − log M. At theta equality this gives sublinear diameter. The power law of [Tilted expansion](phase1_moves/TILTED_EXPANSION.md) still uses changed weights.
+**Current assignment.** [Additive cuts](phase1_moves/ADDITIVE_CUT.md) · [Shift guards](phase1_moves/SHIFT_GUARDS.md) · [G254](G254.md). A positive power of inverse neighborhood density is available for affine cuts and more generally with explicit losses for low additive energy or large sumsets. A negligible set of guards can defeat every greedy shift order at rates approaching capacity. The example may fail to embed in exact optimizers.
 
-**Next decision.** Seek a cut A and ternary shift z whose uncovered region U_z admits a separated insertion larger than the removed boundary R. For a sequence of maximum codes with δ=o(n), proving such a violation uniformly would contradict equality. Compare section-dependent omissions with the actual boundary cost in (2). For an explicit construction the net gain is the insertion size minus |R|, so count its effect on the root before scaling. Test whether full projections defeat these insertions. [Tree padding](phase1_moves/TREE_PADDING.md) remains the competing near-zero transfer.
+**Next decision.** Test preselection in the original cut before shifts. For V=N(A) of density v, the last section of Shift guards gives a sufficient subcode criterion with both costs included. Test whether a sequence can defeat it even when the sparsity is concentrated in few coordinates or conditional fibers. For a maximum code, an insertion exceeding |D(A)| inside V forces a contradiction. Under theta equality that violation must hold for all candidate optimal sequences to establish strictness. For constructions count the full net gain and root rate. Retain [Tree padding](phase1_moves/TREE_PADDING.md) as the competing transfer.
 
 ### Independent question
 
-Can the deficit in the uniform power law be removed for every maximum code? For a subset A of relative size a, must the fraction of codewords sharing a ternary output with A be at least a^(21/22)? The remaining regime has 0 < −log a < 121δ/5. A positive answer alone would still require a rate obstruction.
+Does every separated A have a subcode A′ with |A′| ≥ v^ε |A| and h(A′) ≥ v^ε for some fixed ε below half the exponent c in Additive cuts? If this fails, can one still pack |A| v^(−γ) words into V for a fixed γ > 0? A power gain alone is structural and still requires a rate obstruction.
 
 ## Evidence
 
@@ -585,7 +585,12 @@ Can the deficit in the uniform power law be removed for every maximum code? For 
 
 - **M100.490.** [Sliding a cut](phase1_moves/SLIDING_BOUNDARY.md) · [G253](G253.md). Lost volume after moving a cut forces a uniform boundary and nearly doubles small sets. Includes a finite deficit diameter bound, correction to the logarithmic claim, and a section-dependent construction inside the uncovered region.
 
+- **M100.491.** [Additive cuts](phase1_moves/ADDITIVE_CUT.md) · [G254](G254.md). Bounded-torsion polynomial Freiman–Ruzsa and a multiplicative affine intersection score control the energy of every ternary neighborhood. Two packing arguments give power expansion with losses and no theta deficit. The exponent is existential.
+- **M100.492.** [Shift guards](phase1_moves/SHIFT_GUARDS.md). A vanishing guard fraction spoils all greedy ternary shift orders even with only retained blockers. Removing the guards first restores growth. This changes the preselection question without changing the corridor.
+
 ## Reproduction
+
+Run `python3 -I -B -W error checks/additive_cut.py` for finite controls on M100.491–492.
 
 Run `python3 -I -B -W error checks/sliding_boundary.py` for M100.490.
 
