@@ -6,7 +6,7 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Four waves and the failure at five](phase1_moves/LINE_CONES.md) gives a strict loss through degree four. At five every finite block cross comparison of the stated kind fails, while separated supports still lose rate under projection. [G236](G236.md) · [G237](G237.md). [Monte Carlo control](phase1_moves/ENTROPY_MC.md) detects entropy loss and increased rival probability on an overlapping chain.
+**Current assignment.** [Four waves and the failure at five](phase1_moves/LINE_CONES.md) gives a strict loss through degree four. At five every finite block cross comparison of the stated kind fails, while separated supports still lose rate under projection. [G236](G236.md) · [G237](G237.md). [Monte Carlo control](phase1_moves/ENTROPY_MC.md) detects entropy loss and increased rival probability on an overlapping chain. [Radar](phase1_moves/RADAR.md) preserves rate under discrete delay and ramp tags. Prescribed rotation alone fails on both sampled chain strengths.
 
 **Next decision.** Determine whether the projection argument has a quantitative version for arbitrary laws. Codex tests how the conditional lines from a common law interact when hard conflicts are rare. Gemini should attack with pentagon, line mixtures and sparse conflicts. A general inequality must survive singleton lines or identify a way to create thickness at controlled cost. No further tuning of the four-wave constants.
 
@@ -560,11 +560,15 @@ Let two independent words have the same law p on the seven-cycle power. Suppose 
 - **M100.470.** [Rival tradeoff and heptagon harmonics](phase1_moves/RIVAL_WAVES.md) · [rational replay](checks/rival_waves.py) · [G233](G233.md) · [G234](G234.md) · [G235](G235.md). Finite subset bound, sampling converse, divergent wave gain ratio and conditional-line obstruction. Paired probes require hyperbolic dimension at least the length for an exact common threshold.
 - **M100.471.** [Conditional line comparison](phase1_moves/LINE_CONES.md) · [196 ordered tests](checks/line_cones.py) · [G236](G236.md) · [G237](G237.md). The effective root is below 3.15 with second harmonic at most 1/2000 on all lines. Four continuous factors still force loss. Five exposes the difference between a universal cross test and projection of separated supports.
 - **M100.472.** [Entropy simulation](phase1_moves/ENTROPY_MC.md) · [replay](checks/entropy_mc.py). Two transfer recursions and explicit enumeration check the rare-event estimator. At 64 letters increasing wave strength to one lowers ambiguity but also lowers the effective inverse root. Judge proposals by actual conflicts with diversity accounted for.
+- **M100.473.** [Radar and drift](phase1_moves/RADAR.md) · [interactive scope](checks/iq_scope.html) · [FFT check](checks/radar_iq.py) · [integer bound](checks/phase_drift.py) · [G238](G238.md). Two correlation tests, sparse synchronization and an all-schedules 3.2 ceiling for each tested strength. Transfer to arbitrary conditional lines remains open.
+
 
 
 
 
 ## Reproduction
+
+Run `python3 -B checks/radar_iq.py` with NumPy and `python3 -I -B checks/phase_drift.py` for M100.473.
 
 Run `python3 -I -B checks/entropy_mc.py` for M100.472.
 

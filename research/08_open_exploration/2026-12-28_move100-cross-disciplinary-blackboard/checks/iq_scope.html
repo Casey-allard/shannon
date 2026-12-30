@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven phases · I/Q scope</title>
+<style>
+body{background:#0b1826;color:#e5effa;font:16px/1.5 system-ui;max-width:930px;margin:3vw auto;padding:18px}
+h1{font:normal clamp(28px,5vw,50px) Georgia;margin:10px 0}small{color:#7fe5cf;letter-spacing:.14em}
+section{background:#13283a;border-radius:16px;padding:18px;margin:18px 0}canvas{width:100%;display:block}
+button{cursor:pointer;background:#203e53;border:1px solid #487287;border-radius:7px;color:inherit;padding:8px 14px;font:inherit}
+button[aria-pressed=true]{color:#092133;background:#7fe5cf}nav{display:flex;gap:6px;flex-wrap:wrap}
+output{font:16px/1.8 monospace;white-space:pre-wrap;color:#ffc783}input{accent-color:#7fe5cf;width:40%}
+label{display:block}p{color:#bfd2de}b{color:#fff}
+</style>
+<small>ZERO-ERROR CHANNEL &nbsp; / &nbsp; 07</small>
+<h1>Two rotations, four real coordinates</h1>
+<p>Choose a phase difference in sevenths of a turn. The first dial tracks the difference. The second turns twice as far. Each arrow has a horizontal I component and a vertical Q component.</p>
+<section>
+<nav id="notes"></nav><canvas id="scope" width="860" height="380"></canvas>
+<output id="read" aria-live="polite"></output>
+<p>The upper test compares two inputs. The lower test asks whether the channel can produce this output from a proposed input. Compare 1 and 6 to see why direction matters.</p>
+</section>
+<section>
+<b>Recover a delayed, rotating signal</b>
+<p>Each column tries one delay on a 63-note loop. Each row tries a phase increment per note. Gold marks the unique match after independent binary shifts. Darker cells have a larger mismatch.</p>
+<label>Delay &nbsp; <input id="delay" type="range" min="0" max="62" value="17"> <span id="dv"></span></label>
+<label>Phase increment &nbsp; <input id="rate" type="range" min="0" max="6" value="3"> <span id="rv"></span></label>
+<canvas id="map" width="860" height="170"></canvas>
+<button id="noise">Change binary shifts</button> &nbsp; <output id="found" aria-live="polite"></output>
+<p>The receiver knows the base sequence. The 42 fixed pilot notes guarantee alignment for every binary shift pattern. This is a discrete model with seven phase increments.</p>
+</section>
+<script>
+const el=id=>document.getElementById(id), tau=Math.PI*2/7,C=Math.cos,S=Math.sin;
+const buttons=[];
+function dial(d){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===d)));
+ const g=el('scope').getContext('2d');g.clearRect(0,0,860,380);
+ g.textAlign='center';g.font='21px system-ui';
+ for(let k=1;k<=2;k++){
+ const x=430*k-215,y=184,r=131,t=k*d*tau;
+ function line(a,b,c,f,color,w){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c,f);g.stroke()}
+ const A=x+r*C(t),B=y-r*S(t);
+ g.strokeStyle='#628096';g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7*tau);g.stroke();
+ line(x-150,y,x+150,y,'#628096',1);line(x,y-150,x,y+150,'#628096',1);
+ g.fillStyle='#cadfea';g.fillText('Q',x,23);g.fillText('I',x+165,y+7);
+ for(let j=0;j<7;j++){g.fillStyle='#799aae';g.beginPath();g.arc(x+r*C(tau*j),y-r*S(tau*j),5,0,7*tau);g.fill()}
+ line(x,y,A,y,'#ffc783',4);line(A,y,A,B,'#ffc783',4);line(x,y,A,B,'#7fe5cf',4);
+ g.fillStyle='#7fe5cf';g.beginPath();g.arc(A,B,9,0,7*tau);g.fill();
+ g.fillText('×'+k+'    ('+C(t).toFixed(3)+', '+S(t).toFixed(3)+')',x,364);
+ }
+ let h=C(tau*d),a=(1-h)*(C(tau)-h),b=C(tau/2)-C(tau*d-tau/2);
+ el('read').textContent='Input pair      '+Math.abs(a).toFixed(4)+'   '+(a<.5?'confusable':'distinguishable')+'\nOutput − input  '+Math.abs(b).toFixed(4)+'   '+(b<.3?'possible':'impossible');
+}
+for(let j=0;j<7;j++){let b=document.createElement('button');b.textContent=j;b.onclick=()=>dial(j);buttons.push(b);el('notes').append(b)}
+const range=n=>Array.from({length:n},(_,i)=>i),j=range(63);
+const x=j.map(t=>{let h=t%9;return h<3?0:h%3===0?3:h===4?(t<9?3:0):(t*t+1)%7});
+let bits;
+function plot(){
+ const d=+el('delay').value,r=+el('rate').value;el('dv').textContent=d;el('rv').textContent=r;
+ const y=j.map(i=>(x[(i+63-d)%63]+r*i+bits[i])%7),g=el('map').getContext('2d');
+ let sol=[];
+ for(let a=0;a<7;a++){
+ g.fillStyle='#cde2ee';g.font='18px system-ui';g.fillText(a,5,22*a+20);
+ for(let b of j){
+ const score=j.reduce((s,i)=>s+C(tau/2)-C(tau*(y[i]-x[(i+63-b)%63]-a*i-.5)),0);
+ g.fillStyle=score<.3?'#ffc783':'hsl(180,50%,'+Math.max(10,66-score*.68)+'%)';
+ g.fillRect(27+13*b,4+22*a,12,20);
+ if(score<.3)sol.push([b,a]);
+ }}
+ el('found').textContent='Recovered '+JSON.stringify(sol);
+}
+function refresh(){bits=j.map(()=>Math.floor(Math.random()*2));plot()}
+el('noise').onclick=refresh;el('delay').oninput=el('rate').oninput=plot;dial(6);refresh()
+</script></html>
