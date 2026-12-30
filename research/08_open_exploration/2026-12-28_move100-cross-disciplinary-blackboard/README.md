@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Rare readings](phase1_moves/RARE_READINGS.md) · [G199](G199.md#adjudication). At every attainable root from the square root of seven upward, one sequence realizes the sharp joint moment spectrum on balanced masks. Nearly certain decoding coexists with exponentially rare linear disagreements. Two relative displacements typically identify the origin exactly. The numerical corridor is unchanged.
+**Live mechanism.** [Origin tables](phase1_moves/ORIGIN_TABLE.md) · [G200](G200.md#adjudication). One origin per relative pair suffices at optimal rate. Uniform ambiguity counts at every reading still permit exponentially different global labeling costs. The numerical corridor is unchanged.
 
-**Next question.** Can a construction use the small support of joint differences without requiring an inner code at the target rate? Look for a recursion or gluing rule on triples that preserves a separation witness when resetting the origin. For an upper challenge, typical uniqueness and marginal entropy alone cannot discriminate. Require consistency between overlapping triples, including rare differences, and test the pentagon.
+**Next question.** Can one construct compatible origin and label assignments directly across blocks at root 49/T³? The covering proof imports optimal codes. A useful gluing rule must beat independent label concatenation while protecting pairs that share a reading. Test it on the pentagon first.
 
 ## Evidence
 
@@ -482,6 +482,7 @@
 - **M100.402.** [Adaptive trimming](phase1_moves/TRIMMING.md) · [G197](G197.md#adjudication) · [checks](checks/trimming.py). Common intersections, uniform alignment under arbitrary reassignment and a strict obstruction for adaptively sampled product mixtures. The constant intersection loss alone does not settle a rate.
 - **M100.403.** [Block affinity](phase1_moves/BLOCK_AFFINITY.md) · [Output rank](phase1_moves/OUTPUT_RANK.md) · [G198](G198.md#adjudication) · [checks](checks/block_affinity.py). Cylinder clipping, hidden-state likelihood, posterior distance and adaptive repacking. Time-varying output extension requires nonnegative input factors and Switch.
 - **M100.404.** [Rare readings](phase1_moves/RARE_READINGS.md) · [G199](G199.md#adjudication) · [checks](checks/rare_readings.py). Uniform signed suffix counts, actual posterior tails, repeated mask moments and unique reconstruction from two differences. The seed rate remains an input.
+- **M100.405.** [Origin tables](phase1_moves/ORIGIN_TABLE.md) · [G200](G200.md#adjudication) · [checks](checks/origin_table.py). Mixed seventh harmonics restore common phase. The minimum label root is 49/Θ³ even under uniform list constraints. Random origins fail exponentially and local address probes can miss the difference. No improved bound.
 
 
 
