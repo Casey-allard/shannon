@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G211 and edge completion](G211.md#repeated-images-cannot-repair-reverse-simulation) close universal reverse simulation even for repeated labels. The [single-valued gap](phase1_moves/REVERSE_QUOTIENT.md) persists at every positive density of the two quotient types. [Small masks](phase1_moves/SMALL_MASK.md) instead constrain direct degree-22 codes. Neither endpoint changes.
+**Live mechanism.** [G212](G212.md#review) verified the prior edge completion. [Path partners](phase1_moves/PATH_PARTNERS.md) defeat the common-center count and the weighted marginal inference. The [physical energy criterion](phase1_moves/LOCAL_ENERGY.md) keeps the increment ratios. [Fixed kernel and cosine segment](phase1_moves/EDGE_TAIL.md) reduce theta equality on unrestricted physical codes to root one of a positive matrix restricted to separated supports and a single segment of displacement types. The written arguments have finite checks, no capacity change.
 
-**Next question.** For direct codes, test simultaneous positivity across partner sets at a common center. A regularized Schrijver gap would exclude degree-22 full periods at positive density. [Projection surplus](G210.md#what-survives-on-unrestricted-codes) is still required for unrestricted strictness. Constructions tailored to individual physical codes remain open. Do not retry the universal occurrence conversion.
+**Next question.** At fixed small positive s, test whether many rows can simultaneously realize the surviving types, especially the normalized kernel law P₀. A fixed-block expected log comparison fails there by Jensen. Use overlapping conditional rows of the same code or construct a separated support with retained eigenvalue of root one. Uniform exponential contraction in one fixed neighborhood proves strictness, while root one gives equality. A strict gap would still require matching upper and lower rates.
 
 ## Evidence
 
@@ -520,6 +520,9 @@
 - **M100.440.** [Small masks](phase1_moves/SMALL_MASK.md). One signed factor forces extensive strict edges with all separators inside a common mask of size at most 1040 times the natural log deficit. Subcode argument yields multiple disjoint masks per typical word.
 - **M100.441.** [Profile composition](phase1_moves/PROFILE_SUM.md). The projected clique of a maximal multiplicity family must fill the entropy deficit of an independent label law under every fixed additive graph automorphism.
 - **M100.442.** [G211](G211.md#review) identified fixed edges across reports. [Edge completion](G211.md#repeated-images-cannot-repair-reverse-simulation) charges every varying fiber position by Bessel, excluding all full-rate occurrence laws in M100.441. [Exact local checks](checks/edge_completion.py) include the binary harmonic test.
+- **M100.443.** [G212](G212.md#review) and [path partners](phase1_moves/PATH_PARTNERS.md). Every center can share masks. Sine weights realized by ordinary tags also pass the common weighted edge marginals at low rate. The suggested entropy increment is equivalent to mean activity for fixed-size random prefixes at a minimizer.
+- **M100.444.** [Local energy](phase1_moves/LOCAL_ENERGY.md). Exact finite gap formula and equivalence using a subexponential number of colors. Small color count does not imply few unweighted collisions. Full translation averaging defeats activation alone.
+- **M100.445.** [Physical kernel](phase1_moves/EDGE_TAIL.md). Written copositive comparison and spectral reduction to one cosine segment, sharpened by a deformed row Gram. A fixed-block log-price barrier remains at P₀. [Checks](checks/local_energy.py).
 
 
 
@@ -530,6 +533,8 @@
 
 
 ## Reproduction
+
+Run `python3 -I -B checks/local_energy.py` here for the numerical gap controls, path and reflected codes, and rational margins.
 
 Run `python3 -B checks/edge_entropy.py` here for the rational margins, projected channels and Move 98 nonedge signs.
 
