@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [G207](G207.md#review) returned. [Sequential rounding](phase1_moves/SEQUENTIAL_ROUNDING.md) converts rank minus two explicit interaction costs into actual separated words. The optimum equals the finite independence number. Either diffuse triple law supplies only order-one weight for this procedure. Arbitrary attainable rates can evade their residual premise. No change to the capacity interval.
+**Live mechanism.** Codex integrates. [G208](G208.md#review) returned. [Last occurrence](phase1_moves/SURVIVAL.md) separates measurements P from survival tests F, avoiding an exponential overcharge. Under flatness and mixing, a near-theta quotient forces [a large commuting subgroup](G208.md#separate-tests-still-force-a-large-commuting-subgroup). Mixing can be imposed on classical codes by thinning. No change to the capacity interval.
 
-**Next question.** Can growing harmonic projections independent of a known code reach theta root rank with total commutator and forbidden overlap costs at most rank times a subexponential factor? This would give equality. Fixed imperfect tensor powers fail. For the converse seek a universal exponential deficit in the optimized objective, including commuting projections. Reopen the diffuse completion question as a rate argument only with a transfer to arbitrary profiles.
+**Next question.** Can a separate test reach theta rate using a proper subgroup with exponentially large point-basis blocks, without a known code as input? Construct such blocks with small closed-neighborhood cost or show how to split them into classical subsets at the same rate. If splitting is forced, seek the obstruction directly on the classical supports. Any strict upper argument must include the full-group case.
 
 ## Evidence
 
@@ -507,6 +507,9 @@
 - **M100.427.** [Clique cancellations](phase1_moves/CLIQUE_SIGN.md). Both specified laws force large opposite signs and localized rank under completion. This does not exclude completion.
 - **M100.428.** [Sequential rounding](phase1_moves/SEQUENTIAL_ROUNDING.md). A dimension-independent code guarantee from effects. Both diffuse laws have weight tending to one.
 - **M100.429.** [Harmonic projection objective](phase1_moves/SEQUENTIAL_ROUNDING.md#a-single-harmonic-projection-and-an-exact-finite-objective). Exact finite variational formula, tensor penalty and equatorial recovery. Recovering lower moments alone supplies no extra messages.
+- **M100.430.** [Last occurrence bound](phase1_moves/SURVIVAL.md). Written proof and small numerical controls. Separate tests recover full root rate on flat orbits with quadratic commutator cost. The example needs a code as input.
+- **M100.431.** [G208 review](G208.md#review). Disconnected blocks refute global phase rigidity. A Poincaré gap restores a quantitative form for small C. Random thinning enforces a constant gap for classical codes without rate loss.
+- **M100.432.** [Commuting subgroup](G208.md#separate-tests-still-force-a-large-commuting-subgroup). Written extension with separate tests. A summed estimate removes incompatible phases from generator selection. Proper subgroups retain a multiplicity problem.
 
 
 
@@ -517,6 +520,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/survival.py` here for the numerical history expansion and orbit controls (NumPy).
 
 Run `python3 -B checks/clique_sign.py` for rational bounds and `python3 -B checks/sequential_rounding.py` for numerical controls (NumPy) from this campaign.
 
