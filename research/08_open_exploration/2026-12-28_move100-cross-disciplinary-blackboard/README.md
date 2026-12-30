@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Decoded components](phase1_moves/DECODED.md) remove dependence on already readable messages. At the current lower rate at least 0.37215 nats per letter still depend on unresolved choices. [Tree translations](phase1_moves/TREE_LIKELIHOOD.md) rule out using raw prediction loss as a universal packing penalty. [G203](G203.md) pending via agy PID 20479, session 27948. No capacity change.
+**Live mechanism.** [Order mixtures](phase1_moves/ORDER_MIXTURE.md) give the exact log gap to theta as the exponent of entrywise domination by a completely positive pair law. A single code can realize all signed difference types of the target within subexponential factors if theta is attainable. [G203](G203.md#review) and [G204](G204.md#review) returned. The unrestricted interval is unchanged.
 
-**Next question.** For the adaptive clique transcript in [Decoded components](phase1_moves/DECODED.md), can separation force information between successive outputs beyond the loss already implied by theta? For uniform conditional letters the target to beat is log(7/2) minus log T per site. Test the full transcript conditional on the decoded component, with the pentagon diagonal and the 367 product as controls. Recover G203 before repeating the bridge question.
+**Next question.** Can a symmetric fourth moment completion of the order mixture obey all positive squares on pairs, including repeated indices, at mass T^(n−o(n))? Use [Pair square](phase1_moves/PAIR_SQUARE.md) with the **full family** of completions and subexponential pair distortion allowed by (3). Excluding all such completions proves strictness. A feasible family would displace this relaxation in favor of a constructive factorization. The distinct-index sample test already fails.
 
 ## Evidence
 
@@ -490,6 +490,9 @@
 - **M100.410.** [Origin splicing](phase1_moves/ORIGIN_SPLICE.md) · [checks](checks/origin_splice.py) · [G202](G202.md#review). Reading exposed rotations first resolves the guard and three-tag controls. Two norms determine exact growth for changing tables. Approximate closure under suffix swaps still caps triples below 3.233 per site. Arbitrary good codes require residual information beyond the displayed rotation.
 - **M100.411.** [Fresh dependence](phase1_moves/FRESH_MEMORY.md) · [367 product](phase1_moves/FRESH_PRODUCT.md) · [checker](checks/fresh_memory.py). Charging only the next update still gives the exact displayed-origin threshold at vanishing mean charge. The exact minimum on the product is 1.3400772178 nats per triple, stable to sublinear advice.
 - **M100.412.** [Tree likelihood](phase1_moves/TREE_LIKELIHOOD.md) · [decoded information](phase1_moves/DECODED.md). The same message count admits zero and maximal normalized prediction cost against suitable subexponential width budgets. Component-dependent rotations leave the revised cost invariant. Every proper projection of the 367 witness is connected. The necessary inequality counts dependence, without turning it into a capacity loss.
+- **M100.413.** [Reading order](phase1_moves/READING_ORDER.md) · [G203](G203.md#review) · [G204](G204.md#review). Every feasible single-order information trajectory is realized including its derivative. A tagged code protects any prescribed sublinear mask entropy budget but exposes its order to another sublinear budget.
+- **M100.414.** [Branch order](phase1_moves/BRANCH_ORDER.md) · [checks](checks/branch_order.py). One sequence works for every reader whose mask reveals sublinear information. The worst projection moment has a matching formula on the tree class. A reader following the tree pays linear information in the mask. The fixed-size collision threshold gives the exact rate, with no numerical evaluation.
+- **M100.415.** [Order mixtures](phase1_moves/ORDER_MIXTURE.md). Combining orders before nonnegative factorization changes the exponent from log(T/3) to log(T/c). All seven signed difference counts can be matched simultaneously on the exponential scale at any attainable root rate from 3 up. Distinct-index sampling alone loses the diagonal constraint. Move to joint constraints with repetitions.
 
 
 
@@ -500,6 +503,8 @@
 
 
 ## Reproduction
+
+Run `python3 -B checks/branch_order.py` here for the G203 projections and small C5 and C7 collision checks. M100.413–415 are mathematical proofs, outside the Lean development.
 
 Run `python3 -B checks/fresh_memory.py` here for M100.411–412. It checks the witness, exact entropy comparisons, attaining order and connectivity. The general proofs are on paper.
 
