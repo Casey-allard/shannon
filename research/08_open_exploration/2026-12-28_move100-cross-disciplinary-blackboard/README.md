@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Output slope](phase1_moves/OUTPUT_SLOPE.md) · [G271](G271.md). Arbitrary word laws with positive output entropy excess and gain-to-excess ratio approaching 0.652929971… suffice for Lovász equality. The extraction can shorten codes even when total gain is small relative to length. Any uniform improvement of this coefficient for positive excess proves strictness.
+**Current assignment.** [Shortest witnesses](phase1_moves/SHORTEST.md) · [weighted tables](phase1_moves/SLOPE_TABLES.md) · [G272](G272.md). For 0.64 ≤ b < β all shortest slope violations have every output mass above 1% and every input mass above 1/2500. A common invariant convex set between independent indicators and clique constraints on each state graph would prove strictness for one such b.
 
-**Next decision.** Attack the slope on correlated laws. For construction measure physical clock gain after all overlaps and entropy excess under fair binary outputs. An unbounded family approaching the critical ratio suffices. For a converse force a uniform loss proportional to the excess, including when almost all retained output marginals approach uniform. The one-site theta inequality has a uniform extremizer, so it needs a joint constraint. Keep the physical support tests in [G270](G270.md) and the structured type counts of [G269](G269.md) available.
+**Next decision.** Characterize columns reachable from independent indicators under the weighted tables. Find an invariant smaller than theta that survives every table for one b below β, or build products with clique sum above one for b approaching β. The latter gives codes by G271. A violation on an arbitrary theta column has no construction implication. Keep the simultaneous reweighting inequalities available to constrain reachable columns.
 
 ### Independent question
 
@@ -628,6 +628,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.519.** [Simultaneous phase perturbation](G270.md). Full price characterizes separated support. Extensive dual transition distance costs exponentially. The independent frame-purity proposal admits near-theta samples. No endpoint change.
 
 - **M100.520.** [G271](G271.md) · [entropy amplification](phase1_moves/OUTPUT_SLOPE.md) · [rational checks](checks/output_slope.py). Centered reflections give the sharp one-letter output moment. Stability pays the cost of extracting a shorter code from any near-critical law. The achievable ratio remains open.
+
+- **M100.521.** [G272](G272.md) · [shortest witnesses](phase1_moves/SHORTEST.md) · [checks](checks/shortest.py) · [one-letter tables](phase1_moves/SLOPE_TABLES.md). Exact deletion retains surplus. The same weighted transition test admits both constructions and invariant upper bounds. Reachability remains open.
 
 ## Reproduction
 
