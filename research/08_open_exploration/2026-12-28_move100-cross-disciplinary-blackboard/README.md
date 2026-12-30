@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Vacancy span](phase1_moves/VACANCY_SPAN.md) tests joint Fourier information in the labels touched from outside a block. [G164](G164.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Color pressure](phase1_moves/COLOR_PRESSURE.md) measures the exact log gap by the colors needed on optimizing supports. The same mass pays for shared contacts and unused positions on every cut. [G165](G165.md#adjudication) returned. [Wick disposition](G162.md#wick-disposition) unchanged.
 
-**Next question.** Can the same code pass the span tests across overlapping blocks while retaining theta rate? Look for a uniform obstruction among the untouched sites, or construct lower-rate families passing every fixed block size to identify what must grow. Cross-check against the weighted exterior version, which also tests unoccupied positions. Counting vacancies or meeting all products of triples misses the verified two-site failure.
+**Next question.** Can the joint deletion and exterior inequalities force positive graph entropy per letter at one fixed interior penalty? Test whether the common mass and the disjoint separating sets constrain multiple cuts beyond separate theta bounds. Conversely, subexponential colors at penalties tending to zero would extract codes attaining theta rate. Occupied span alone cannot decide this.
 
 ## Evidence
 
@@ -427,6 +427,9 @@
 - **M100.347.** [Auxiliary extension](phase1_moves/VACANCY_SPAN.md#a-stricter-ceiling-on-two-anchor-vacancies) bounds weighted common availability at distance three by 0.090853 of total weight plus vanishing error. For three anchors it vanishes.
 - **M100.348.** [Exterior lists](phase1_moves/VACANCY_SPAN.md#the-list-seen-from-outside) must span the product handle except on negligible independent weight, simultaneously for fixed block sizes. Ordinary codes have a separate message-preserving normalization.
 - **M100.349.** [G164 control](G164.md#adjudication) has no common distance-three vacancies on any site but fails the [two-site frequency test](phase1_moves/VACANCY_SPAN.md#a-frequency-test-that-distinguishes-the-linear-control). [Exact checker](checks/vacancy_span.py).
+- **M100.350.** [Shared helpers](phase1_moves/SHARED_HELPERS.md) supply all growing occupied block tests at any attainable rate. [Replay](checks/shared_helpers.py).
+- **M100.351.** [Color pressure](phase1_moves/COLOR_PRESSURE.md) gives an exact integral for the gap and a simultaneous deletion and exterior comparison. The color exponent remains unknown.
+- **M100.352.** [G165](G165.md#adjudication) validates the translate bound and records why exponential partner thinning misses a compulsory unique label.
 
 
 
