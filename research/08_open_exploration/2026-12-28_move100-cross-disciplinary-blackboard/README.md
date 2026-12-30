@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [One hole](phase1_moves/ONE_HOLE.md) · [Physical interface certificate](G267.md). The 707-word capacity per five sites lies above 367.522878 and at most 367.969334. The unrestricted Ocean lower benchmark corresponds to about 367.559604, still inside that interval. With one missing message from the two adjacent seeds even the unrestricted additions form a clique. With two missing messages a gain would require a pair using just one absent cross edge in a mixed slice.
+**Current assignment.** [Signed prices](G268.md) bound simultaneous insertions for every deficit, with an exponential cost per outside letter. On 707 letters a rate above Ocean needs deficit greater than 358 to the m for all sufficiently large witnessing lengths. Deficit comparable with 367 to the m remains possible.
 
-**Next decision.** Exploit genuine mixed slices between the two adjacent seeds together with neutral letters. Compare full message counts after all competing insertions. The 3,100 independent substitutions in G267 preserve size and cannot be counted as extra messages. For m blocks the rate condition is more than the Ocean benchmark to power 5m, including the common positions and every header. For the converse seek a bound on the volume or entropy of jointly insertable families as a function of deficit when completion fails. A statement at fixed deficit does not address the required exponential regime. Test any proposed structural bridge against the actual 707 alphabet and the larger Ocean construction.
+**Next decision.** Address this large-deficit regime. On the construction side use the actual conflicts between surviving fibers of mixed blocks, counting both survivors after deletions. On the converse side seek a joint price for the other rotations and J. A cover of mass 367 with zero J price cannot do this. Compare any construction after all costs with the Ocean rate per block. A bound on a restricted alphabet alone leaves the exact goal open.
 
 ### Independent question
 
@@ -618,6 +618,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 
 - **M100.513.** [G267](G267.md) · [certificate](data/interface_bound.txt) · [integer verifier](checks/interface_bound.py). Retaining 442 physical edges on 201 letters lowers the restricted upper price to 367.969334. The five-label construction has at least 3,100 independent binary substitutions at fixed size.
 - **M100.514.** [Mixed comparisons and unique filling](phase1_moves/ONE_HOLE.md). A minimal witness using d missing comparisons costs at least 3d−1 messages on both tested layer pairs. Under completed separation the uncovered tests determine the filling uniquely for deficits below 335. Unrestricted insertion is priced at deficit one and conditionally at two. Neither unrestricted bound changes.
+
+- **M100.515.** [G268](G268.md) · [integer checks](checks/signed_prices.py). Ten disjoint cycles give positive signed prices even for varying masks. Every physical outsider costs at least 1/32 and the ten alternatives cost 4/15 in the 712-letter restriction. The exponential deficit threshold uses G267 on 707 letters.
 
 ## Reproduction
 
