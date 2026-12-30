@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Live mechanism.** [Seven-letter path cuts](phase1_moves/SEVEN_PATHS.md) · [regular state transitions](phase1_moves/REGULAR_ARCS.md) · [G190](G190.md#adjudication). At theta rate every allocation of separating pairs forces paths covering at least 59.9 percent of the words on almost every axis, even with subexponential average exception degree. Uniform allowed transitions suffice for an exact one-letter coloring formula. One transitive state graph is still an open restriction. [Wick disposition](G162.md#wick-disposition) unchanged.
+**Live mechanism.** [Phase walks](phase1_moves/PHASE_WALKS.md) · [G191](G191.md#adjudication). Acyclic assignments recover the left limit of circular capacities. Every fixed phase resolution costs exponentially on a genuine product code at rate √7. The capacity corridor is unchanged.
 
-**Next question.** Can a coordinated assignment break paths on a positive fraction of axes? Choose cuts before assigning pairs. A pair is an exception only when every separating coordinate crosses its own forbidden reached-to-unreached boundary. A universal construction with subexponential average exception degree and small cuts would give strictness. Test on true codes and the prefix reset, where choosing the first difference can spend the entire loss at one phase. For equality a regular relation and fractional coloring with ratios tending to T would suffice. Keep the [independent suffix route](phase1_moves/SPHERE_LISTS.md).
+**Next question.** Can forced cycles occur densely at near-T rates? Test whether the coset argument survives replacement of exact fibers by overlapping walks with controlled multiplicities. A strict upper needs uniform loss. For equality, constructions approaching T from the left suffice. Keep [regular transitions](phase1_moves/REGULAR_ARCS.md) and the [suffix route](phase1_moves/SPHERE_LISTS.md).
 
 ## Evidence
 
@@ -473,6 +473,7 @@
 - **M100.393.** [G188](G188.md#adjudication) · [exact spectral costs and false positive](phase1_moves/LAST_BLOCK.md) · [finite checks](checks/last_block.py). The signed difference keeps exponential information lost by its two parts. A single measured zero can determine the last four frequencies on a 343-word code.
 - **M100.394.** [G189](G189.md#adjudication) · [matching harmonic exponents after testing optimal extraction](phase1_moves/HEAVY_SLICES.md) · [checks](checks/heavy_slices.py). Independent samples at different cuts defeat extraction despite all preassigned positive growth tests. Prefix multiplicities expose the construction after deletion.
 - **M100.395.** [G190](G190.md#adjudication) · [paths](phase1_moves/SEVEN_PATHS.md) · [regular arcs](phase1_moves/REGULAR_ARCS.md) · [exact certificates](checks/seven_paths.py). Counting disjoint paths across all seven slices detects bottlenecks even when every individual letter-pair graph is balanced, connected and dense.
+- **M100.396.** [Phase walks](phase1_moves/PHASE_WALKS.md) · [G191](G191.md#adjudication) · [checks](checks/phase_walks.py). One harmonic recovers proper nonempty binary subsets. Exact walk criterion for projection, fixed-height obstruction on all powers of L, common chord price corrected to three. No capacity change.
 
 
 

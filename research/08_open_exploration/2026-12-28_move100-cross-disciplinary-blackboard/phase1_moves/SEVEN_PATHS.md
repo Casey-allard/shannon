@@ -50,9 +50,9 @@ At any set J of sites give each word one of the legal statuses above, with no re
 
 In particular fix **any** one step-two chord on each site of J. Choose a layer order containing it, mark R up to that edge and U thereafter, and use no D. For a code let H be one plus the average number of partners whose separations are all in J and exclusively on their prescribed chords. Then
 $$
- Hge (M/T^n)(T/3.167185)^{|J|}.
+ H\ge (M/T^n)(T/3)^{|J|}.
 $$
-This is a deterministic average bound, without the extra prediction and distance requirements in [Chord](CHORD.md). Thus a fixed common boundary per site already fails as a way to prove strictness when the budget is subexponential and J has positive density. The test allowing D and word-dependent boundaries asks how cheaply that obstruction can be dismantled.
+Indeed the chord and its middle letter form a triangle in the enlarged confusability graph, and the other four letters split into two edges. Use one orthogonal direction per clique in (2). This is a deterministic average bound, without the extra prediction and distance requirements in [Chord](CHORD.md). Thus a fixed common boundary per site already fails as a way to prove strictness when the budget is subexponential and J has positive density. The test allowing D and word-dependent boundaries asks how cheaply that obstruction can be dismantled.
 
 ## Why this detects geometry
 
