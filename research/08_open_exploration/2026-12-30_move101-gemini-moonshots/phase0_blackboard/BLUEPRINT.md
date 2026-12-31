@@ -417,3 +417,7 @@ G337 proves simultaneously that balanced-sign path colorings achieve class size 
 G339 verifies the G337 proof with only two minor exposition patches needed and proves that no fixed-depth clique-only LP induction can beat rate $q/2$ for any positive $w(k)$.
 The barrier leaves open integral code structure, branch-dependent projections, and the full Lovász theta SDP on induced subgraphs $C_q^n[S]$.
 Campaign focus now shifts from fixed-kernel and clique-LP certificates to testing the full theta SDP and integral coupling constraints.
+
+## G345–348 · Two letters and a linear form
+
+The fixed ambient kernel misses a strict loss even with a positive conditional law. Full induced theta detects it on all masks at slope two. The [shared-input proof](../phase1_moves/SLOPE.md) only charges rules on the entire set or inside paid fibers. B83 already warns against transferring fixed tests to global structure. Test the joint entropy of descriptions and errors on near-optimal trees, allowing full prefixes. A uniform saving below the proved cost per target implies strictness. If the errors have too much entropy, a fixed local gain alone cannot close the argument.
