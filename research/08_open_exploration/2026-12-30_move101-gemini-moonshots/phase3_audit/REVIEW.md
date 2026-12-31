@@ -919,3 +919,22 @@ three-root group. The middle odd letter 3 is separated from
 both endpoints of 60. Neither odd letter on the pentagon has
 the analogous property. This identifies a distinction without
 assigning it a rate penalty.
+
+## G376–379 · Terminal comparisons
+
+G376 supplied the split-maximizer control. Its final estimate
+claimed growth below one from a bound that does not imply it.
+The [integrated argument](../phase1_moves/TERMINAL.md) uses
+the sufficient factor 5/3. G377 gave the last-symbol decomposition.
+A terminal wrap need only have confusable middle strings. Equality
+of those strings is special to the control.
+
+G378 checked the common forward weights. G379 audited the discrete
+recursion and supplied the two weighted substitution inequalities.
+Keeping both endpoint rules gives the four-set optimization.
+The corner lower bound follows by duplicating whole endpoint
+sections in a restricted code. An individual middle cell cannot
+freely replace another while keeping its row and column rules.
+Real-valued product counts alone do not rule out theta equality.
+The [checker](../checks/terminal.py) enumerates all admissible
+one-letter middle quadruples and tests every reconstructed code.
