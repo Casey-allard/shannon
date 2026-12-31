@@ -370,3 +370,37 @@ is diagonal. The theorem uses the binary boxes of the cycle
 and makes no general graph claim for the Haemers control.
 
     python3 -I -B -W error checks/short_redraw.py
+
+## G284 · Closing a translated walk
+
+[Assignments](../phase0_blackboard/BLUEPRINT.md#g284--closed-walks-on-translated-codes)
+and [triangle estimate](../phase1_moves/SHIFT_TRIANGLES.md).
+
+* A's product between all-ones vectors permits unequal endpoint
+  words. A repeated shift alone does not close a word walk. B's
+  density assumption in the ambient group loses an exponential
+  factor here. C's independent sampling of translated blocks with
+  pair energy p gives at most the usual reciprocal-energy test.
+  Merging adjacent masses shows that a finite block cannot certify
+  theta that way unless it already realizes the bound.
+* D observed that mere ternary-box triangle existence follows by
+  averaging the list sizes. E tested local restrictions, which
+  do not control the unrestricted sum. G supplied the weighted
+  calculation with arbitrary shift laws. The probability estimate
+  separates the shifts and original words, with no required Hamming
+  separation of the shifted outputs. We dropped an unsupported
+  alternative bound on the sum of squared neighborhood operators.
+* F checked the triangle constants. The proposed rational 0.555
+  lies above the PSD endpoint, so the worked PSD example uses
+  0.554. For bounding nonnegative walk sums from above, 0.555 is
+  valid. Indeed u is the unique root in (0,1) of
+  $u^3-2u^2-u+1=0$ by the triple and quadruple angle formulas
+  at $\pi/7$ and monotonicity. I's initial recurrence counted
+  walks on the line. Codex corrected it to wrap modulo seven
+  before testing all inequalities.
+* J incorrectly divided the trace by the theta power. The trace
+  is M. K confused theta with the number of shifts. L was given
+  the exact one-site Gram matrix and the corrected path argument.
+  The binary product control matters even for the aggregate weight.
+
+    python3 -I -B -W error checks/shift_cycles.py

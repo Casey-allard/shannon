@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Conditional redraw](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHORT_REDRAW.md) · [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Shifted cycles](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHIFT_CYCLES.md) · [Conditional redraw](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHORT_REDRAW.md) · [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Fix a positive distance fraction. Charge short conflicts by their attainable conditional entropy and long conflicts by a fixed power of the corner cost. Test whether one can bound the adjusted pool size by U^n with U below T using ambient geometry, or build pools where its nth root tends to T. The adjusted size has exact maximum alpha_n at every length. Binary balls rule out dropping the short term in the induced inequality.
+**Next decision.** Test the average projection onto translates by independent uniform digits 0, 1, 2. A norm bound at most q^n for some fixed q below one on every separated code gives capacity at most qT. If the norm stays large, measure overlap with the constant Fourier vector before drawing a rate conclusion. For equality seek codes with subexponential loss in that overlap. The binary average already has norm one on the rate-three product control, even with the induced-cycle test.
 
 ### Independent question
 
@@ -664,6 +664,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.534.** [G283](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHORT_REDRAW.md) charges only attainable short entropy
   plus a fixed power of corner cost. Use ambient geometry on the
   resulting exact optimization. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g283--conditional-redraw).
+  Bounds unchanged.
+
+- **M100.535.** [G284](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHIFT_CYCLES.md) forces separated nonedges throughout
+  long weighted cycles. The rate-three product passes the binary
+  test. Three shifts remove its common one-site direction.
+  [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g284--closing-a-translated-walk).
   Bounds unchanged.
 
 ## Reproduction

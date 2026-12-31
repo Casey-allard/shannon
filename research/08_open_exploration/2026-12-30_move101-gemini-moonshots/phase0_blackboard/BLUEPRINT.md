@@ -64,3 +64,24 @@ an exponential factor at every fixed power.
 A short-edge correction would shift the problem to comparing local
 ambiguity with the rate paid by the pool. Check every claim on
 diameter-two cliques and separated sets.
+
+## G284 · Closed walks on translated codes
+
+Use main 6d8008a1a and [Shift](../../2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SHIFT.md).
+G283 charges nothing on a separated code. Apply the Lovász Gram
+matrix to its translates. A bound on the top eigenvalue of the
+average translated projection by a fixed exponential below one
+for all codes would give strictness. Test lower-rate controls for
+the same spectral behavior before investing in cycle counts.
+
+Gemini through agy received the following inline assignments.
+Codex chooses the implication and integrates the checked parts.
+
+* A with indexed history and B examine compatibility around closed
+  catalogues of shifts. C seeks constructions with correlated shifts.
+* D and E test the triangle trace against repeated words and
+  local counting. F writes the exact checks. G derives the general
+  shift-law proof with simultaneous word and shift exclusions.
+* H audits the long-cycle bound, including diagonal interpolation.
+  I certifies the constants. J tests cycle existence and weight on
+  products. K tests the path on six letters with two and three shifts.

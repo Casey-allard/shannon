@@ -14,14 +14,14 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Conditional redraw](phase1_moves/SHORT_REDRAW.md) removes the finite-length error.
-Fix a positive distance fraction. Charge short conflicts by their
-attainable conditional entropy and long conflicts by a fixed power
-of the corner cost. Test whether one can bound the adjusted pool size
-by U^n with U below T using ambient geometry, or build pools where
-its nth root tends to T. The adjusted size has exact maximum alpha_n
-at every length. Binary balls rule out dropping the short term in
-the induced inequality.
+[Shifted cycles](phase1_moves/SHIFT_CYCLES.md) test the ambient geometry.
+Test the average projection onto translates by independent uniform
+digits 0, 1, 2. A norm bound at most q^n for some fixed q below one
+on every separated code gives capacity at most qT. If the norm stays
+large, measure overlap with the constant Fourier vector before drawing
+a rate conclusion. For equality seek codes with subexponential loss
+in that overlap. The binary average already has norm one on the
+rate-three product control, even with the induced-cycle test.
 
 ## Evidence
 
@@ -76,3 +76,9 @@ The cost need not be concave. [Check](phase3_audit/REVIEW.md#g282-c-and-d--remov
 [G283](phase1_moves/SHORT_REDRAW.md) controls the difference of hard
 and short entropy by a fixed multiple of log corner cost. This holds
 on arbitrary pools, including those with very uneven degrees.
+
+[G284](phase1_moves/SHIFT_CYCLES.md) forces weighted induced cycles
+at every fixed length at least 200 in the binary expansion of a
+near-theta code. The six-vertex path explains the product obstruction.
+[Triangle bounds](phase1_moves/SHIFT_TRIANGLES.md) also allow
+dependent shifts.
