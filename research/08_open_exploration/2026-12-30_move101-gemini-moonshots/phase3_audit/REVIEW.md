@@ -404,3 +404,54 @@ and [triangle estimate](../phase1_moves/SHIFT_TRIANGLES.md).
   The binary product control matters even for the aggregate weight.
 
     python3 -I -B -W error checks/shift_cycles.py
+
+## G285 · Three shifts
+
+[Assignments](../phase0_blackboard/BLUEPRINT.md#g285--three-shifts-and-cardinality)
+and [combined proof](../phase1_moves/TERNARY_FILTERS.md).
+
+The starting point is the orthogonal representation in
+[Lovász, On the Shannon Capacity of a Graph](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf).
+The new comparison needs to control every eigendirection of the
+average. The Fourier handle by itself gives only the lower bound.
+
+* A isolated decay at high Fourier weight. B and K checked the
+  complementary umbrella obstruction. C and D explored positive
+  eigenvectors and common intersections. Their separate pointwise
+  estimates did not yield an exponential ceiling. E's uniform
+  component requires a full-support law, absent for three shifts.
+* Codex proposed factoring the shift average through modified
+  orthogonal representations. F found a pair of tilted filters
+  and G checked the split for a mixture of the original spectrum
+  and a shift by one. The alternative representations must use
+  all seven frequencies before restriction to five.
+* H returned the rational enclosure. We corrected the coefficient
+  test to use the squared Euclidean norm. The bound 0.99 fails
+  for weight one on frequency 1. The bound 199/200 works at both
+  nonzero distances.
+* Codex proposed random restriction to two frequencies at each
+  site, followed by a fourth moment. I's bilinear induction
+  sharpened the loss from 24 to less than 29/4 per active site.
+  J separately checked the homogeneous argument. Codex combined
+  the diagonal inequalities on the top eigenvector. A separate
+  specialist confirmed the signs, shifted indices, weighted product
+  inequality and final exponent. We added the missing definition
+  of the norm parameter.
+* M supplied the checker for actual averages on all 28 nonempty separated one-site
+  codes, the seven-word slope-two square and the product control.
+  These eigenvalue checks use floating point. The filter constants
+  and interpolation exponent use rational arithmetic. The product
+  control violates the proposed comparison for **binary** shifts
+  as expected. The cycle-specific estimates have no implication
+  for the Haemers graph. On the pentagon a theta-attaining code
+  saturates the common handle under every shift.
+
+    python3 -I -B -W error checks/ternary_filters.py
+    python3 -B -W error checks/ternary_matrix.py
+
+L reviewed the combined proof and confirmed the 1/800 exponent.
+The suggested joint clique inequalities do hold. Codex checked
+that uniform diagonal slices defeat their proposed use as a
+standalone upper bound, including if all clique sums are tested
+together. The [counterexample](../phase1_moves/TERNARY_FILTERS.md#what-is-lost-on-replacing-slices-by-arbitrary-positive-matrices)
+explains the next decision.

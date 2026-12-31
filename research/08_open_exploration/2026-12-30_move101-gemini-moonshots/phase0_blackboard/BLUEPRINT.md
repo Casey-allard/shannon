@@ -85,3 +85,26 @@ Codex chooses the implication and integrates the checked parts.
 * H audits the long-cycle bound, including diagonal interpolation.
   I certifies the constants. J tests cycle existence and weight on
   products. K tests the path on six letters with two and three shifts.
+
+## G285 · Three shifts and cardinality
+
+At 66e641f1e the [path control](../phase1_moves/SHIFT_CYCLES.md)
+retained norm one for two shifts. Ask whether three shifts
+force exponential decay whenever the cardinality deficit is linear.
+If so the norm criterion detects equality in both directions.
+A counterexample would require tracking handle alignment separately.
+
+Gemini assignments through agy are mathematical and inline only.
+Codex reviews and integrates.
+
+* A uses the indexed history. B tests ancillary projections. C
+  studies positive eigenvectors. D seeks a large-norm construction.
+  E handles a full-support reset as a control.
+* F tests tilted Fourier weights. G verifies the two filters and
+  derives the comparison for non-product codes. H certifies the
+  constants with rational arithmetic.
+* I and J independently check the fourth moment improvement and
+  removal of finite prefactors. K audits the rate and slice claims.
+* L receives the combined proof back in A's indexed session.
+  M independently constructs the translated matrices. A separate
+  specialist reviews the combined argument without changing files.

@@ -14,14 +14,13 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Shifted cycles](phase1_moves/SHIFT_CYCLES.md) test the ambient geometry.
-Test the average projection onto translates by independent uniform
-digits 0, 1, 2. A norm bound at most q^n for some fixed q below one
-on every separated code gives capacity at most qT. If the norm stays
-large, measure overlap with the constant Fourier vector before drawing
-a rate conclusion. For equality seek codes with subexponential loss
-in that overlap. The binary average already has norm one on the
-rate-three product control, even with the induced-cycle test.
+[Ternary filters](phase1_moves/TERNARY_FILTERS.md) compare norm and cardinality.
+Keep the inverse of the ternary shift average on each slice.
+It recovers mutually orthogonal projections on adjacent prefixes.
+Joint clique ceilings alone allow a diagonal solution of norm one.
+Seek one fixed moment k bounded by exp(−n) on every code for
+strictness, or codes with moment at least exp(−bn) for fixed b
+and unbounded k for equality. The transfer includes every rate cost.
 
 ## Evidence
 
@@ -82,3 +81,7 @@ at every fixed length at least 200 in the binary expansion of a
 near-theta code. The six-vertex path explains the product obstruction.
 [Triangle bounds](phase1_moves/SHIFT_TRIANGLES.md) also allow
 dependent shifts.
+
+[G285](phase1_moves/TERNARY_FILTERS.md) proves the norm of the ternary
+average lies between the ratio to theta and its 1/800 power at all
+lengths. It gives a fixed moment criterion in both directions.
