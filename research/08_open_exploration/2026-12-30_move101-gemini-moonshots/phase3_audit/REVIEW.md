@@ -108,3 +108,31 @@ with a single CPU thread and NumPy available for the first.
 The supplementary grid and curvature margins use rational arithmetic.
 
     python3 -I -B -W error checks/smaller_envelope.py
+
+## G276 · Common phases
+
+The two-part indexed brief at 1b56933f7 reached B134 then B179
+and the end of the index. Gemini's translation-average objection
+identified the cost of early versus terminal interactions.
+A mean over translations does not rule out correlated placement.
+An independent specialist caught the same issue between early
+layers. Codex used common suffix blocks, then a guard digit and
+Fejér–Riesz factorization to suppress the terminal interaction.
+The specialist checked the construction and improved the
+cutoff to half the original fraction. Gemini reviewed the
+quarter-length guard separately. Its observation on strict
+positivity of the tracial terminal away from hard shifts is used.
+The blanket claim for prefix-only shifts needed orthogonal
+signs. Another specialist checked the signs, counting and rate
+bounds and caught that the terminal term alone fails the hard
+equations on the prefix. The final repair keeps the prefix
+correlations exactly.
+
+The alternative long constant-prefix proposal compared absolute
+spectral probabilities with a bound on relative bias squared.
+The DC probability divisor is essential. No conclusion about a
+square-root bias cap follows from that proposal. Neither a
+translation average nor a bad individual choice is a universal
+lower bound on the cross term.
+
+    python3 -B -W error checks/hard_phases.py
