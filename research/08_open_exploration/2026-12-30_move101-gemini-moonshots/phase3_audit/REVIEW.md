@@ -487,3 +487,45 @@ the probability bound at most. No assertion across different splits.
     python3 -I -B -W error checks/slice_frame.py
 
 Gemini L reviewed the revised proof including the frozen rows and confirmed both estimates.
+
+## G287 · Walk gain
+
+Gemini via agy handled indexed strategy (A), closed frequency walks
+(B), the construction route (C), walk returns and audits (D–F),
+arbitrary law arguments and mathematical writing (G,H), the gain
+comparison (I) and integrated review (J). The indexed conversation
+was reused for A,E,I. Focused sessions had scoped briefs.
+
+A and B could sum over origins, but subtracting one annihilator
+on a whole word and then tensoring a one-site subtraction gives
+different cross terms. No search on the resulting one-site model.
+C's variational cost alone did not construct codes. D and E
+observed that revealing all but one increment per site in an
+exchangeable walk gives the same law in adaptive order. F's
+inference from an average error to each site was unsupported.
+These proposals led to keeping the full conditional channel cost.
+
+G,H derived type and scaling arguments. We use H's norm identity
+and entropy dual, correcting a ratio outside the support. The
+separate Codex reviewer checked rounding and proposed nonuniform
+sampling. Codex extended the estimate to arbitrary Fourier energies
+and all walk steps. I checked the six-step binary proof. The
+reviewer then proposed pooling the two frequencies of magnitude one.
+The proposed comparison fails for large walk order because
+the ratio of the squared first eigenvalue to the second exceeds
+one. Codex split the argument after step three. Both the reviewer
+and J confirmed the corrected five-step proof. J also checked the
+channel estimate with all sites observed. The checker certifies
+the rational margins, leaving the operator arguments to proof.
+
+    python3 -I -B -W error checks/slice_frame.py
+
+The contraction requires the heptagon spectrum. No claim is made
+for arbitrary graphs. On a theta-attaining code the hard gain
+vanishes and relative contraction gives no contradiction. This
+is consistent with pentagon controls. No rank comparison on the
+Haemers graph or intermediate complement bound is used.
+
+Gemini K checked the unread-site extension in Section 5 and
+the adaptive cost. A transcript divergence lower bound has
+to exceed the accumulated cost at the stated coefficients.

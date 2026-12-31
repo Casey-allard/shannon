@@ -14,14 +14,16 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Slice frames](phase1_moves/SLICE_FRAME.md) pass the projection and clique tests at one split.
-Use the same Fourier coefficient at every occurrence of a difference
-in the closed walks for the [ternary moments](phase1_moves/TERNARY_FILTERS.md).
-The rectangular Parseval sum detects the frame example but is automatic
-even for arbitrary word sets. Keep separation and phase consistency together.
-For strictness seek a fixed moment bounded by exp(−n) on every code.
-For equality construct codes with moments at least exp(−bn) for fixed b
-along unbounded moment orders. Charge all losses from shift inversion.
+[Walk gain](phase1_moves/WALK_GAIN.md) contracts for every word law.
+Compare hard observations retaining separated suffixes with
+the conditional walk bound. For every separated code, a tree
+whose transcript divergence times 22/21 exceeds twice its
+transition cost by cn would give an upper bound T exp(−c).
+Charge any flags that reveal which coordinates underwent a hard
+observation. Test the comparison against the missing Fourier modes
+and the translated tree examples. On the construction side seek
+trial laws with two-step score within o(n) of hard conditional
+entropy. A gap b buys expected size at least T^n exp(−10b).
 
 ## Evidence
 
@@ -91,3 +93,8 @@ lengths. It gives a fixed moment criterion in both directions.
 asymptotically full theta mass and separates them from word codes.
 A balanced difference cover recovers every word from a smaller rectangle.
 No capacity change. [Audit](phase3_audit/REVIEW.md#g286--slice-frames).
+
+[G287](phase1_moves/WALK_GAIN.md) proves uniform 9/10 contraction of
+the walk gain, a two-step construction estimate and an adaptive
+observation inequality. The loss remains relative to the starting
+gain. [Audit](phase3_audit/REVIEW.md#g287--walk-gain).

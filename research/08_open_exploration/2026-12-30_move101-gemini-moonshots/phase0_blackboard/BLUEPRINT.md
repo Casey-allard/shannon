@@ -120,3 +120,13 @@ difference. Read these coefficients on a rectangle, then require the
 same values everywhere they recur in a closed walk contributing to
 a ternary moment. [Slice frames](../phase1_moves/SLICE_FRAME.md)
 gives the precise separation and the size of the rectangle.
+
+## G287 · A common law at every step
+
+[Walk gain](../phase1_moves/WALK_GAIN.md) uses the same word law
+on both sides of a walk. At two steps its entropy score is
+equivalent to a freely chosen intermediate channel with a relative
+entropy cost. The walk gain contracts uniformly even if the law has
+conflicts. A hard observation can instead keep the remaining support
+separated. The next comparison has to charge for any additional
+information needed to distinguish the hard observations.

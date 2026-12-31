@@ -83,6 +83,16 @@ for j in (-2, -1, 1, 2):
     r_j = w[j] / w[0]
     assert r_j.hi <= F("0.803")
 
+# WALK_GAIN.md. Each normalizer decreases within its own regime.
+assert 7 * (F("1.1") * F("0.802"))**21 < 1
+x, y = F("0.802"), F("0.357")
+r1, r2 = w[1] / w[0], w[2] / w[0]
+assert F("0.801") < r1.lo < r1.hi < x
+assert F("0.356") < r2.lo < r2.hi < y
+assert (x**2 / F("0.356"))**3 < 4 + 4 * F("0.801")**3
+assert (2 + x)*x**5 + 2*(1 + y)*y**5 < F("0.96")
+assert sum(2 * (1 + r**4) * r**5 for r in (x, y)) < F("0.96")
+
 # Filter diagonal D_j = d_j with c_filt = 1/40
 c_filt = F(1, 40)
 for j in (-2, -1, 1, 2):
