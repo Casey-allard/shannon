@@ -938,3 +938,22 @@ freely replace another while keeping its row and column rules.
 Real-valued product counts alone do not rule out theta equality.
 The [checker](../checks/terminal.py) enumerates all admissible
 one-letter middle quadruples and tests every reconstructed code.
+
+## G380–385 · Reattaching both endpoints
+
+G380's fixed markers and G381's product test motivated a physical
+control with a maximum code on one side. G382 checked the product
+and conflict counts. Rather than assume ratio convergence, the
+integrated argument selects a length controlling all past and
+future comparisons. A lower estimate below a target would not
+prove the reverse weighted sum falls short. The total size gap
+already distinguishes the control from a maximizer.
+
+G383 checked the same-side comparison. G384 verified the stronger
+physical matching argument. G385 audited the [combined proof](../phase1_moves/REATTACH.md)
+through the intersection table and separated control. The final
+marker calculation separates relative counts from absolute size.
+In the finite three-rule example two bare tags failed prediction
+because neither revealed the other. An intervening even key now
+determines both before the opposite tag is read. It incurs two
+actual coordinates and makes no rate claim.
