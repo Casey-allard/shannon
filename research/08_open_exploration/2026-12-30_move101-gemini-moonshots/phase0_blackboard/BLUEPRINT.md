@@ -407,3 +407,13 @@ given code. An upper bound restricted to a chosen small base
 cannot constrain larger inputs.
 
 G330 checks the path interpolation, triangular coloring, tree recursion and energy proofs together and drafts the audit and next decision.
+
+## G317D and G331–G340 · Shared continuations
+
+G317D received all changes to the confirmed full index and the checked proofs. Replace the single-tree scalar test by simultaneous tests on projections and ask which preserve continuation compatibility. Test full theta on two levels separately.
+
+G331 through G339 at b5e7c3c88 establish that clique-only and ambient-kernel relaxations cannot separate parity-tree codes from the $q/2$ and $T^n$ benchmarks.
+G337 proves simultaneously that balanced-sign path colorings achieve class size at least $c_1(q/2)^n$, clique LP rate $q/2$, and projected Lovász energy with pinned isolated vertices at rate T.
+G339 verifies the G337 proof with only two minor exposition patches needed and proves that no fixed-depth clique-only LP induction can beat rate $q/2$ for any positive $w(k)$.
+The barrier leaves open integral code structure, branch-dependent projections, and the full Lovász theta SDP on induced subgraphs $C_q^n[S]$.
+Campaign focus now shifts from fixed-kernel and clique-LP certificates to testing the full theta SDP and integral coupling constraints.

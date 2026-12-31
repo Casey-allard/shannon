@@ -10,13 +10,13 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **`d = 700` `C23` lower checkpoint:** `3.2588407547461085`.
 - **Interpolated Ocean:** [3.258858884021](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) (two integer checks).
 - **Lovász theta upper:** `3.3176672073940954`.
-- **Status:** Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
+- Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
-- [Trees](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/TRIANGULAR_COLORS.md) · 1→2.
+- [Trees](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/TRIANGULAR_COLORS.md) · Dense single-input parity rules lose rate.
 
-## Key Verified Benchmarks (Snapshot)
+## Key Verified Benchmarks
 
-- **[M96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md) (written).** Tilted endpoint infimum zero. M86 reduces to weighted rows at prescribed size. B52 excludes bounded-factor guarantees at fixed interior weights. [Mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md) forced in each prescribed block near theta.
+- **[M96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md).** Tilted endpoint infimum zero. M86 reduces to weighted rows at prescribed size. B52 excludes bounded-factor guarantees at fixed interior weights. [Mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md) forced in each prescribed block near theta.
 
 - **Classical `alpha(C_7^d)`:** `d=1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 9:>=39,684 · 10:>=134,753` (integrated Lean d6 is 1,109).
 - **Quantum (`B49`, `S5` CLOSED):** finite-$d$ `alpha_q(C_7^2)=10`, `alpha_q(C_7^3)<=35`; **unrestricted `alpha*(C_7^2)=10`, `alpha*(C_7^3)<=35` CERTIFIED** ([`C7^2`](../research/08_open_exploration/2026-12-27_alpha-star-c7-sq-exact-rational/README.md), [`C7^3`](../research/08_open_exploration/2026-12-27_alpha-star-c7-cube-exact-rational/README.md)); **coupled two-sided `vt_3^{S_3}(C_7^d) >= 0.591009 * vt^d` PROVED all $d\ge 1$** ([`S5(a)`](../research/08_open_exploration/2026-12-27_s5a-coupled-theta3-m0bar-all-d-proof/README.md), closes B44).
