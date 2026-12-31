@@ -770,3 +770,15 @@ excess. A bad coordinate projection for one order of a tree
 does not disprove a rate for unrestricted codes. Neither the
 moment argument nor its matching cover settles arbitrary
 nonproduct tests.
+
+## G306C and G316 · Which suffix constraints survive?
+
+The indexed worker matched one clique. G316 supplied the weighted
+color proof. We verified the two integer slack comparisons,
+balanced all colors using surplus classes, and checked necessity
+for a shared separated pool. At L one or two the exact integer
+color count matters. The full suffix graph recovers the original
+minimum. G306C's proposed ban on all independent shifts was too
+broad. The [marking argument](../phase1_moves/SUFFIX_COLORS.md)
+covers heterogeneous proposals with fixed conflict orientation,
+and controls only the expectation after the indicated deletion.

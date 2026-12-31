@@ -346,3 +346,13 @@ Replace G313's simultaneous concentration by a fixed test moment
 with repeated paths. Sum the expectations before selecting the
 code. Check subexponential budget factors and a direct coloring
 at saturation. Return a proof for review.
+
+## G306C and G316 · Suffix assignments
+
+At 09afd9adc return both list results to the indexed session.
+B60 warns against inferring collective compatibility from pairs.
+Try to match the threshold simultaneously on a maximum suffix
+clique and attack equality via proposals on conflicting prefixes.
+G316 generalizes the clique test to arbitrary spanning subgraphs
+via random partition of a translated prefix pool. Check both
+cycles and the fractional chromatic threshold.
