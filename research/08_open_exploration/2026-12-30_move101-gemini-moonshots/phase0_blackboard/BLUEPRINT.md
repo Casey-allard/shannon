@@ -216,3 +216,66 @@ approaching zero. A gain depending on a fixed base is insufficient.
 Use the failure of the same-law comparison for all orders and
 test any proposed extra gain on a theta-tight control. Return a
 proof draft or a counterexample with the first missing implication.
+
+## G297 to G299 · Sharing predictions, 0f678f7bb
+
+Use WIDTH at D = 3 and state exponent log(T/3), where T is
+Lovász theta. Inline mathematics only. G297 takes the full
+indexed history in two parts meeting at B38. Seek a way for
+many prefixes to share useful predictions or a construction
+making every such predictor ineffective. G298 independently
+tests the converse on single finite codes. G299 attacks the
+construction side using the failure of injective tracking.
+Demand an exponent uniform over block lengths or an explicit
+obstruction to the implication. Separate finite inputs from
+consistent trees and check any new mechanism on the pentagon.
+Return a proof or a counterexample and the first unresolved step.
+
+## G299B and G300 to G301 · Changing the wager
+
+The suffix tree only needs its leaf count in states after
+branching. G299B recomputes the binary threshold and suggests
+ternary wagers of exactly 7/3. This changes the premise that
+a high wager must use only two letters. At state exponent
+log(3T/7), G300 tests the implication for every finite code,
+including repeated suffixes, and G301 writes exact small controls.
+Inline only. Require the output exponent after all losses, a
+pentagon calibration and the consequence for unrestricted capacity.
+
+## G302 · Independent check of G298
+
+At 0f678f7bb test the reversed translated tree against the
+claimed extension of the regular-source exponent to finite codes.
+Use fixed fractions 3/5 and 2/5, D = 3.3 and state exponent
+0.41. Check the signs with slack. An upper exponent below the
+regular prediction would exclude the general transfer, leaving
+the zero-threshold question separate. Inline proof only.
+
+## G303 and G304 · Matching the fixed split at 0f678f7bb
+
+G303 audits and drafts the exact arbitrary-length reduction.
+G304 attacks the upper construction independently. Unlike B73
+we count hits of actual words in a prefix triple box followed
+by a suffix tree. Fix suffix fraction lambda, triple wagers 7/3,
+and give independent suffix translations to separated prefixes.
+A systematic suffix makes each translated copy contribute at most
+one path to a specified long suffix prefix. Does this attain the
+integer-weight pruning bound simultaneously for every test?
+Check the union, padding, rate costs and pentagon analog. Inline
+only. If valid, seek strictness or equality directly on these hits.
+
+## G305 · Fixed list size at the critical split
+
+At 0f678f7bb with G304's suffix equality test, fix lambda
+at log base three of 3T/7. The upper construction has exponentially
+small expected occupancy when R is below T, permitting a constant
+list size for every R below capacity. Does a fixed list size L
+force a strict loss below T for all codes? Test list recovery on
+each suffix fiber. Return a proof or the exact missing step, inline
+only. This distinguishes reaching the supremum at a single L
+from merely approaching it.
+
+G305B checks the correction for L equal to three. First restrict
+to four symbols at each site, then apply the four-symbol perfect
+hash argument. Compare to the known heptagon lower bound and test
+how any loss must scale with L for arbitrary sets.

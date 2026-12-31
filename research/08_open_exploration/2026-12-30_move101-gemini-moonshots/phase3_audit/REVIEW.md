@@ -681,3 +681,54 @@ G294 supplied the small controls. Run from the campaign directory
 The decomposition and wagers use rational arithmetic. Kernel,
 entropy and fractional-power checks are numerical. The examples
 do not certify the asymptotic assertions or change either bound.
+
+## G297 to G304 · Arbitrary lengths and a fixed split
+
+G297 received the indexed history through S6 with B38 and B39
+overlap. Its terminal clique count applies to credited words in
+a state. A partition of the whole cube into that few cliques
+would itself be impossible. We do not infer an obstruction for
+general programs from the clique count. G297C confirmed that
+integer multiplicities preserve the pruning lower bound.
+
+G299 used edge filters. Counting the full leaf budget at the
+split wasted the later growth in width. G299B checked the
+correction using the smaller of the branching and leaf counts.
+Its random occupancy heuristic for permuted codes is unnecessary.
+G300 supplied the weighted proof allowing arbitrary triples,
+even on inputs with repeated suffixes. In the numerical controls
+nine separated words can leave only three distinct suffixes.
+
+G298 proposed reversing the redundancy blocks. G302 checked the
+argument and caught a positive concentration exponent at the
+initial 0.19 truncation. At 0.18 the exponent is negative.
+We use a fixed systematic fraction and padding. This disproves
+general transfer of the exact exponent, without deciding transfer
+at the earlier D equal to three.
+
+G303 derived the fixed-split proof from the systematic construction.
+G304 independently checked the random suffix shifts and derived
+the single-suffix version. Keep the prefix constant for a fixed
+attainable rate and take the limit in length first. The two tests
+have different normalizations. Counting a single word provides
+the elementary lower bound for the equality test. Any numerical
+advance needs an additional argument.
+
+Run G301's controls from the campaign directory
+
+    python3 -I -B -W error checks/finite_width.py
+
+Subtree optimization, prefix averaging and reverse log intervals
+use integer or rational arithmetic. Fractional powers are numerical.
+The optimized suffix value counts credited words. Completing a
+partial trie can only add hits. No computation asserts global
+optimality for the sequential program.
+
+## G305 · Three hits per box
+
+The first report missed the reduction to four letters and called
+the three-word case open. We rejected that conclusion. G305B
+rechecked the restriction and bipartite covering proof. The
+finite width replay verifies the comparison to 3.257 by integer
+powers. Random alteration treats duplicates separately. The
+resulting sets need not be separated.

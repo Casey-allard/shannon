@@ -15,11 +15,19 @@ loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
 [Prefix noise](phase1_moves/PREFIX_NOISE.md) solves the transcript test and gives a conditional prediction test.
-Use the [sequential prediction test](phase1_moves/WIDTH.md) at D = 3 and state exponent log(T/3). A positive lower bound on the gain exponent uniform over all separated block sizes would give strictness. Test whether many prefixes can share predictions profitably. At hypothetical near-theta size, crediting only one prefix per state through all but sublinear final letters gives subexponential gain. For equality seek regular sources with gain exponents tending to zero. [Many cuts](phase1_moves/MANY_MASK_CUTS.md) rules out recovering full energy on the same law from confusable prefix charges alone. Keep the [finite minimum](phase1_moves/FOURIER_THRESHOLD.md#a-finite-target-with-no-consistency-requirement) as a second converse target. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
+Use the [fixed split](phase1_moves/FIXED_SPLIT.md#fixed-list-sizes) at suffix fraction log base three of 3T/7. Write M_n(L) for the largest separated code meeting every product of prefix triples and a single suffix in at most L words. The supremum over fixed L of the limiting lower rates equals capacity. Strictness would force stabilization at a finite L. Sizes through three are excluded. Test whether adjoining more words per box necessarily raises the achievable rate for every fixed L, using separation across suffix fibers. For equality seek a rate improvement over every fixed L, accounting for all costs. For strictness seek a uniform loss below T independent of L. [Finite sequential tests](phase1_moves/FINITE_WIDTH.md) give a second target. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
 plus the order-infinity channel supremum for the Lovász walk.
 A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ## Evidence
+
+[Three hits per box](phase1_moves/LIST_THREE.md) forces rate below 3.257 at the critical split. The loss for arbitrary sets cannot be uniform in L. [Review](phase3_audit/REVIEW.md#g305--three-hits-per-box).
+
+[Reversed checks](phase1_moves/REVERSED_CHECKS.md) give a counterexample to transferring the full regular-source exponent to arbitrary lengths at D = 3.3.
+
+[Finite-width predictions](phase1_moves/FINITE_WIDTH.md) recover the vanishing threshold on arbitrary finite codes by allowing triples and retaining suffix multiplicities.
+
+[Fixed split](phase1_moves/FIXED_SPLIT.md) gives exact limiting excess for two tests, including log(T/Θ) at the critical split with one specified suffix. No capacity change. [Review](phase3_audit/REVIEW.md#g297-to-g304--arbitrary-lengths-and-a-fixed-split).
 
 [Erasure profile](phase1_moves/ERASURE_PROFILE.md) separates the entropy window from the earlier mean collision transition on the same trees.
 
