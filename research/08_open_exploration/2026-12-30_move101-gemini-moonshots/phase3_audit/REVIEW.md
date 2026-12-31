@@ -196,3 +196,32 @@ differences, periodic continuations and a width-two color rule.
 The proof for unbounded width is analytic.
 
     python3 -I -B -W error checks/full_shift.py
+
+## G279 · Adaptive gain
+
+Gemini continued from the indexed history with Full shift,
+Fixed marginal and Product observations. Two conditionally independent
+views of one word under static product channels still form a static
+product channel. Gemini's posterior identity follows by restricting
+each soft kernel to a separated support, where it is the identity.
+That does not give a uniform lower bound for the posterior modes.
+
+One specialist independently obtained the noisy prediction special
+case with W proportional to the soft kernel and checked the far-pair
+criterion, sharpening the deviation term by symmetry. A second
+checked the scaling dual, adaptive rule and clique transcript,
+including the extra conditional information term. The latter
+reviewer caught a possible overreach in using total variation to
+extract a uniform mixture. The proof instead retains pairwise
+minimum mass and fills the diagonal. The frame proof uses the low
+entropy of the entire mark set to control conditional inputs.
+A claim of equality for individual rules in (3) was removed during
+derivation because the boundary comparison only gives one direction.
+The strictness criterion needs only that direction.
+
+[Checks](../checks/adaptive_gain.py) enumerate planes in three
+dimensions for the first and second moment identities and test the
+coupling on a nonuniform law with a zero. They do not simulate
+asymptotic local rules.
+
+    python3 -I -B -W error checks/adaptive_gain.py

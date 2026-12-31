@@ -14,15 +14,15 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Full shift](phase1_moves/FULL_SHIFT.md) fixes the source and removes the external clock.
-For every finite sliding rule seek local random permutations
-preserving the quaternary iid law with conditional entropy rate
-uniformly above log(4/T). This would improve the converse.
-For equality construct rules with worst confusable fiber growth
-approaching 4/T without taking optimal codes as input. A gap at
-each fixed window can vanish as width grows. Require a matching
-rate argument before substantial computation.
-Keep bounded dimension as an independent route.
+[Adaptive gain](phase1_moves/ADAPTIVE_GAIN.md) refines the fixed source test.
+Seek a positive uniform partial coupling mass on distant
+confusable pairs with exponentially small entry caps for rules near
+output entropy log T. The far-pair theorem makes this equivalent
+to strictness. Conversely, construct near-log-T laws with vanishing
+mass for every fixed positive cap exponent and sublinear surprisal
+deviation to prove equality. The soft optimizer and adaptive
+observations alone miss even the linear example. Require an
+asymptotic implication before substantial compute.
 
 ## Evidence
 
@@ -53,3 +53,7 @@ repair has exactly the perfect-array exponent. Both remain unevaluated.
 [G278](phase1_moves/FULL_SHIFT.md) recovers capacity from worst
 fibers, pair growth and local invertible resampling on one fixed
 source. The fixed-window spectral gap is nonuniform.
+
+[G279](phase1_moves/ADAPTIVE_GAIN.md) proves the adaptive
+inequality, gives a sliding rule separation, and reduces strictness
+to the mass of distant pairs with capped entries.

@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** For every finite sliding rule seek local random permutations preserving the quaternary iid law with conditional entropy rate uniformly above log(4/T). This would improve the converse. For equality construct rules with worst confusable fiber growth approaching 4/T without taking optimal codes as input. A gap at each fixed window can vanish as width grows. Require a matching rate argument before substantial computation.
+**Next decision.** Seek a positive uniform partial coupling mass on distant confusable pairs with exponentially small entry caps for rules near output entropy log T. The far-pair theorem makes this equivalent to strictness. Conversely, construct near-log-T laws with vanishing mass for every fixed positive cap exponent and sublinear surprisal deviation to prove equality. The soft optimizer and adaptive observations alone miss even the linear example. Require an asymptotic implication before substantial compute.
 
 ### Independent question
 
@@ -644,6 +644,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.527.** [G277](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) identifies the scalar repair exponent and recovers the capacity exponent with bounded dimension at fixed accuracy. Neither evaluates capacity.
 
 - **M100.528.** [G278](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) removes the external clock and identifies the worst fiber and local resampling rates. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g278--fixed-source) corrects the asynchronous calibration. No bound change.
+
+- **M100.529.** [G279](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) gives a distant-pair criterion and an adaptive soft test that misses an extensive hard gain. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g279--adaptive-gain). No bound change.
 
 ## Reproduction
 

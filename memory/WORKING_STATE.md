@@ -12,7 +12,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Lovász theta upper:** `3.3176672073940954`.
 - **Status:** Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
-- [Full shift](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · local entropy.
+- [Far pairs](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · coupling.
 
 ## Key Verified Benchmarks (Snapshot)
 
