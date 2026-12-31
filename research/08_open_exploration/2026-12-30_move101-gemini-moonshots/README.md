@@ -14,12 +14,14 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Corner decoder](phase1_moves/CORNER_DECODER.md) gives a uniform root comparison.
-Use the square root cost C(A) on uniform pools. For equality
-build sets of size T^(n−o(n)) with log C(A) sublinear. For strictness
-prove |A| ≤ U^n C(A)^z for all sets and lengths at one fixed z > 0
-and U below T. Test how concentrating many conflicting pairs at the
-same observation affects this cost. Pair totals alone lose the grouping.
+[Conditional redraw](phase1_moves/SHORT_REDRAW.md) removes the finite-length error.
+Fix a positive distance fraction. Charge short conflicts by their
+attainable conditional entropy and long conflicts by a fixed power
+of the corner cost. Test whether one can bound the adjusted pool size
+by U^n with U below T using ambient geometry, or build pools where
+its nth root tends to T. The adjusted size has exact maximum alpha_n
+at every length. Binary balls rule out dropping the short term in
+the induced inequality.
 
 ## Evidence
 
@@ -70,3 +72,7 @@ nth root is uniform in length. Optimizing over lengths remains open.
 [G282 C and D](phase1_moves/CORNER_DECODER.md#uniform-pools-suffice-even-at-fixed-exponent)
 remove the decoder and weights from the asymptotic optimization.
 The cost need not be concave. [Check](phase3_audit/REVIEW.md#g282-c-and-d--removing-the-guess).
+
+[G283](phase1_moves/SHORT_REDRAW.md) controls the difference of hard
+and short entropy by a fixed multiple of log corner cost. This holds
+on arbitrary pools, including those with very uneven degrees.

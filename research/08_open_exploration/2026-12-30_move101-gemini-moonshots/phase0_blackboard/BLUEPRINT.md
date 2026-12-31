@@ -42,3 +42,25 @@ All three Gemini assignments are inline only. Codex reviews and integrates.
 * D checks C's proposed quadratic formula against the coupling proof
   at 1816e0683. Verify the entropy direction under posterior redraw
   and determine whether a construction needs explicit guesses.
+
+## G283 · What grouping can save
+
+Use b7c7d9f89 and the G282 proof. Inline Gemini assignments only.
+Codex integrates. A fixed power of the normalized corner cost that
+pays for discarding conflicts at every length gives a direct route
+from pools to codes. The earlier single-symbol estimate still has
+an exponential factor at every fixed power.
+
+* A uses the indexed history to construct regular pools of exponential
+  degree with negligible cost or derive a quantitative obstruction.
+* B tests the proposed power against induced and ambient independence.
+* C seeks an independent list bound from box intersections and a
+  family measuring the sharpness of the degree dependence.
+* D uses pairwise channel affinities to isolate short hard edges.
+* E audits the alternative conditional resampling argument and derives
+  a finite inequality, including the cost of rare tail events.
+* F writes an independent exact test for the resampling identities.
+
+A short-edge correction would shift the problem to comparing local
+ambiguity with the rate paid by the pool. Check every claim on
+diameter-two cliques and separated sets.

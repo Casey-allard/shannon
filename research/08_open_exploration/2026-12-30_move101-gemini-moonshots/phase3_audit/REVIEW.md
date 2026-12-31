@@ -328,3 +328,45 @@ is $6+\sqrt{8194}>96$ from six singleton lists and the central
 corner. Four times the cost of their midpoint is
 $67+2\sqrt{130}<90$ from four outer corners, four edge lists and
 the center. Direct summation over all 49 corners confirms the counts.
+
+## G283 · Conditional redraw
+
+[Assignments](../phase0_blackboard/BLUEPRINT.md#g283--what-grouping-can-save)
+and [proof](../phase1_moves/SHORT_REDRAW.md).
+
+Gemini A obtained the regular case from G282. For uniform input
+the proof before the scaling step gives $J\le z\log C+
+n\log(1+2^{1-z/2})$ for every z. Thus exponential regular
+degree already forces exponential cost. B and C independently
+tested small binary balls. Their diameter obstruction applies
+to the induced bound. It leaves the ambient bound open.
+A fixed exponent attaining the correct limiting root need
+not give the exact ambient independence number at finite n.
+
+D investigated the mixture entropy bound of
+[Kolchinsky and Tracey](https://arxiv.org/abs/1706.02419).
+Given X, two possible rivals induce uniform distributions on
+subcubes. Their affinity vanishes for incompatible rivals and
+equals $2^{-d/2}$ otherwise by the triple intersection formula.
+A list-size penalty can overestimate the entropy attainable by
+a stationary coupling. We used the coupling itself instead.
+
+Codex proposed drawing a second rival conditional on the first
+word and observation. E checked the argument and returned the
+proof. Codex replaced the tail split with binary Gibbs weights,
+checked both marginal identities and the factor one half in the
+distance bound. Small information bounds the distance between
+the two rivals. The distance from the original word to either
+rival can still be large.
+
+F independently implemented the [checker](../checks/short_redraw.py).
+It uses exact rational probabilities for symmetry, marginals,
+intersection sizes and forced sites, with floating point only
+for the extra entropy comparison. The sampling laws need not
+maximize entropy. The optimality step is analytic. Controls
+include all 127 nonempty one-site pools and five square pools.
+On separated codes including the pentagon controls the redraw
+is diagonal. The theorem uses the binary boxes of the cycle
+and makes no general graph claim for the Haemers control.
+
+    python3 -I -B -W error checks/short_redraw.py
