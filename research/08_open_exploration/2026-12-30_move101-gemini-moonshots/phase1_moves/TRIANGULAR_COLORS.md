@@ -219,3 +219,62 @@ The same examples show $F_2(2)/F_2(1)=5/4>\sqrt5-1$.
 A small-length ratio can therefore exceed its putative
 asymptotic target. No inference about eventual alternation
 between the two branches follows from these examples.
+
+## A necessary mixed-root test with many trees
+
+Let $D_n(k)$ denote either $F_n(k)$ or the maximum induced theta
+of a union of $k$ parity trees. Put $D_n(0)=0$. For theta, a
+clique of prefix letters reduces to the suffix union because
+repeated suffixes are adjacent true twins. Keep one copy to
+obtain the lower bound, and copy its orthonormal representation
+to all twins for the upper bound. This is the mechanism of
+[W14.0](../../../01_spectral_and_upper_atlas/upper_attack_v6/gen6/wild/gen6_proposal.md)
+with the clique on the prefix side. It gives the same one-tree
+recursion by additivity over disconnected components.
+
+The one-tree rate $R$ exists by concatenation and satisfies
+$\Theta(C_7)\le R\le T=\vartheta(C_7)$, with equality on the
+left for $F$. A strict upper bound for the induced one-tree rate
+would therefore suffice without any additional covering lemma.
+
+Fix $g=1/4$ and put
+$$
+ A_n=\max_{k\ge1}D_n(k)/k^g.
+$$
+The maximum exists since $D_n(k)\le T^n$.
+Subadditivity gives $D_n(k)\le kD_n(1)$, hence
+$D_n(1)\le A_n\le T^{n(1-g)}D_n(1)^g$.
+In particular $R=T$ iff $A_n^{1/n}\to T$.
+
+Assume $R=T$. Along an unbounded sequence of lengths,
+$A_{n+1}/A_n\ge T-o(1)$, since an eventual fixed deficit would
+compound. Choose a maximizing tuple at each such $n+1$.
+Its tree count $k$ has $\log k=o(n)$ by $A_{n+1}k^g\le T^{n+1}$.
+Write $p$ for the fraction of even roots, assigning empty trees
+arbitrarily. Let $U$ be the union and $V$ its independence
+number or theta, respectively. Then
+$$
+\frac{V}{k^g A_n}\le
+\min\left\{3+\tfrac12(2p)^g,\ 2+(2p)^g+(1-p)^g\right\}.
+$$
+Indeed six mixed-parity edges of the cycle each use at most
+$k$ suffix trees and the wrap edge uses at most $2pk$.
+Sum their bounds and divide by two. For theta the fractional
+cover is valid by restricting a maximizing theta-body point
+to each edge fiber. Explicitly, with unit vectors orthogonal
+on edges and a common unit handle, the sum of squared overlaps
+on each restriction is at most its theta. Each word occurs twice.
+For the second bound use edges 60, 12 and 45 and singleton 3.
+It follows that
+$$
+p\ge \tfrac12[2(T-3)]^4-o(1),\qquad
+1-p\ge (T-2-2^{1/4})^4-o(1).
+$$
+
+Thus it suffices to prove a uniform contraction below $T$ for
+the displayed normalized value along all sequences with
+$\log k=o(n)$ and both fractions above half these positive
+thresholds. This is a sufficient condition. The rate alone does not bound
+each successive ratio. At $p=1/2$ the fractional edge test allows $7/2$.
+On five it allows $5/2$ and the known theta rate is attained.
+The missing step must use compatibility across edges.

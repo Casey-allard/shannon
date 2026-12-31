@@ -12,7 +12,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 - **Lovász theta upper:** `3.3176672073940954`.
 - Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
 
-- [Parity](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/SLOPE.md) · Dense two-letter linear predictions lose rate.
+- [Trees](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/TRIANGULAR_COLORS.md) · Mixed roots. One deletion preserves theta.
 
 ## Key Verified Benchmarks
 
