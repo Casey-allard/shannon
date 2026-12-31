@@ -14,14 +14,13 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Opposite bits](phase1_moves/OPPOSITE_BITS.md) measures the hard coupling.
-Control the entropy of the common corner given the
-first word under the calibrated match. A uniform positive excess
-over the contribution of the unchanged positions near entropy log T
-would imply strictness. A near-log-T construction with sublinear
-excess and concentrated surprisal gives equality. Two-word lists
-and accurate decoding after a match can coexist with many distant
-partners. No rare-event simulation or isolated rate search.
+[Corner decoder](phase1_moves/CORNER_DECODER.md) gives a uniform root comparison.
+Use simultaneous bit guesses on growing blocks. Seek pools of
+size T^(n−o(n)) with mean log cost o(n) for equality, or a uniform
+score bound U^n for some fixed positive exponent and U below T
+for strictness. Allow cyclic dependence. Bounded adaptive blocks
+give exactly the best product score and deleting o(n) observations
+does not change that rate. Charge rare errors at their full cost.
 
 ## Evidence
 
@@ -64,3 +63,7 @@ weighted three-word count, for every separated code.
 [G281](phase1_moves/OPPOSITE_BITS.md) identifies hard
 resampling entropy through opposite sign biases. The matched
 linear example localizes the entropy in the choice of corner.
+
+[G282](phase1_moves/CORNER_DECODER.md) bounds the ratio of decoder
+score to independence number by (1+2^(1−z))^n. The error in the
+nth root is uniform in length. Optimizing over lengths remains open.

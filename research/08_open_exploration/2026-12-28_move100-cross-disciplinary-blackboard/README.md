@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Control the entropy of the common corner given the first word under the calibrated match. A uniform positive excess over the contribution of the unchanged positions near entropy log T would imply strictness. A near-log-T construction with sublinear excess and concentrated surprisal gives equality. Two-word lists and accurate decoding after a match can coexist with many distant partners. No rare-event simulation or isolated rate search.
+**Next decision.** Use simultaneous bit guesses on growing blocks. Seek pools of size T^(n−o(n)) with mean log cost o(n) for equality, or a uniform score bound U^n for some fixed positive exponent and U below T for strictness. Allow cyclic dependence. Bounded adaptive blocks give exactly the best product score and deleting o(n) observations does not change that rate. Charge rare errors at their full cost.
 
 ### Independent question
 
@@ -650,6 +650,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.530.** [G280](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) bounds dependence across arbitrary block partitions and weighted disjoint separating sets. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g280--complementary-projections). Bounds unchanged.
 
 - **M100.531.** [G281](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) isolates the choice of common corner under opposite sign biases. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g281--opposite-bits). Bounds unchanged.
+
+- **M100.532.** [G282](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) compares optimized binary decoder scores
+  with independence numbers to a uniform root factor 1+2^(1−z).
+  Adaptive blocks obey an exact product formula. Test simultaneous
+  guesses on growing blocks. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g282--corner-decoder).
+  Bounds unchanged.
 
 ## Reproduction
 

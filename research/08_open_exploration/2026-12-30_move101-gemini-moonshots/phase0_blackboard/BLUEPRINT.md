@@ -23,3 +23,18 @@ of a witness and a certified impossibility. Any positive candidate
 must pass independent legality and recurrence tests. If the fixed
 price fails, use the actual feedback profile or a larger coupled
 return. No fixed-size search is a proof for arbitrary hosts.
+
+## G282 · Binary corner decoder
+
+Use main 73970099a and the [decoder draft](../phase1_moves/CORNER_DECODER.md).
+All three Gemini assignments are inline only. Codex reviews and integrates.
+
+* A computes the exact score at every length for adaptive blocks of
+  bounded size. Test input advice and show where joint guesses help.
+* B independently constructs an exact rational checker for the one-site
+  formula and square witnesses on both cycles.
+* C uses the indexed history to attack unrestricted simultaneous guesses
+  across growing blocks. Ordinary small error can hide exponential cost.
+  Give a rate implication after this cost or isolate the first missing step.
+  A construction approaching theta would prove equality. A uniform score
+  ceiling below theta would prove strictness.

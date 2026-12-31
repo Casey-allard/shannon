@@ -284,3 +284,29 @@ rate statements use the analytic arguments. The experiment
 does not require generating rare events by rejection sampling.
 
     python3 -I -B -W error checks/opposite_bits.py
+
+## G282 · Corner decoder
+
+[Assignments](../phase0_blackboard/BLUEPRINT.md#g282--binary-corner-decoder)
+and [proof](../phase1_moves/CORNER_DECODER.md).
+
+Gemini corrected its earlier negative optimum for independent
+posterior redraw. Fair noise always incurs zero steering divergence
+and leaves two nonnegative terms, conditional entropy and expected
+distance times log two. A negative score for one steering law cannot
+bound the maximum. The new decoder uses a common corner from the
+optimizing pair. The independent reviewer checked symmetrization
+and extended the scalar inequality to all positive real exponents.
+The proof needs only sufficiency of base four.
+
+Gemini A derived the adaptive block formula. The normalized weights
+in Jensen depend only on the first input block. This remains true
+when past true symbols are revealed after guessing. Advice about
+the entire input is charged separately and must be chosen before
+the noise. Gemini B supplied an independent rational checker with
+a different ten-word square. Codex checked both square witnesses,
+the entropy argument and the maximization over weights. For the
+last step the normalized probabilities are proportional to
+the inverse z powers of the costs.
+
+    python3 -I -B -W error checks/corner_decoder.py
