@@ -8,7 +8,7 @@
 
 **Current assignment.** [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Use simultaneous bit guesses on growing blocks. Seek pools of size T^(n−o(n)) with mean log cost o(n) for equality, or a uniform score bound U^n for some fixed positive exponent and U below T for strictness. Allow cyclic dependence. Bounded adaptive blocks give exactly the best product score and deleting o(n) observations does not change that rate. Charge rare errors at their full cost.
+**Next decision.** Use the square root cost C(A) on uniform pools. For equality build sets of size T^(n−o(n)) with log C(A) sublinear. For strictness prove |A| ≤ U^n C(A)^z for all sets and lengths at one fixed z > 0 and U below T. Test how concentrating many conflicting pairs at the same observation affects this cost. Pair totals alone lose the grouping.
 
 ### Independent question
 
@@ -656,6 +656,10 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
   Adaptive blocks obey an exact product formula. Test simultaneous
   guesses on growing blocks. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g282--corner-decoder).
   Bounds unchanged.
+
+- **M100.533.** [Uniform pools](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md#uniform-pools-suffice-even-at-fixed-exponent)
+  give the same limiting quadratic score as arbitrary weights.
+  Group conflicts by observation before summing. Bounds unchanged.
 
 ## Reproduction
 

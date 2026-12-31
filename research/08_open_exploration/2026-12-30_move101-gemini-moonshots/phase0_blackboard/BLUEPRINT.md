@@ -38,3 +38,7 @@ All three Gemini assignments are inline only. Codex reviews and integrates.
   Give a rate implication after this cost or isolate the first missing step.
   A construction approaching theta would prove equality. A uniform score
   ceiling below theta would prove strictness.
+
+* D checks C's proposed quadratic formula against the coupling proof
+  at 1816e0683. Verify the entropy direction under posterior redraw
+  and determine whether a construction needs explicit guesses.

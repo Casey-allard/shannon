@@ -15,12 +15,11 @@ loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
 [Corner decoder](phase1_moves/CORNER_DECODER.md) gives a uniform root comparison.
-Use simultaneous bit guesses on growing blocks. Seek pools of
-size T^(n−o(n)) with mean log cost o(n) for equality, or a uniform
-score bound U^n for some fixed positive exponent and U below T
-for strictness. Allow cyclic dependence. Bounded adaptive blocks
-give exactly the best product score and deleting o(n) observations
-does not change that rate. Charge rare errors at their full cost.
+Use the square root cost C(A) on uniform pools. For equality
+build sets of size T^(n−o(n)) with log C(A) sublinear. For strictness
+prove |A| ≤ U^n C(A)^z for all sets and lengths at one fixed z > 0
+and U below T. Test how concentrating many conflicting pairs at the
+same observation affects this cost. Pair totals alone lose the grouping.
 
 ## Evidence
 
@@ -67,3 +66,7 @@ linear example localizes the entropy in the choice of corner.
 [G282](phase1_moves/CORNER_DECODER.md) bounds the ratio of decoder
 score to independence number by (1+2^(1−z))^n. The error in the
 nth root is uniform in length. Optimizing over lengths remains open.
+
+[G282 C and D](phase1_moves/CORNER_DECODER.md#uniform-pools-suffice-even-at-fixed-exponent)
+remove the decoder and weights from the asymptotic optimization.
+The cost need not be concave. [Check](phase3_audit/REVIEW.md#g282-c-and-d--removing-the-guess).

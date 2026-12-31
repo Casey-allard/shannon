@@ -310,3 +310,21 @@ last step the normalized probabilities are proportional to
 the inverse z powers of the costs.
 
     python3 -I -B -W error checks/corner_decoder.py
+
+### G282 C and D · Removing the guess
+
+Gemini C supplied the square root formula including the independent
+redraw step. I initially reported this step missing after viewing
+truncated output. The complete argument included it. Gemini D separately verified the inequality. Codex checked
+the entropy signs and reduced the scalar step to the earlier estimate
+with effective base a squared over four.
+
+Two secondary claims in C require correction. The upper estimate
+on the optimized score itself certifies lower bounds by substitution,
+so no decoder extraction is necessary. Also the cost need not be
+concave. At a equal to 64 take v and w to be indicators of the two
+diagonals of a binary square in the torus. Four times either cost
+is $6+\sqrt{8194}>96$ from six singleton lists and the central
+corner. Four times the cost of their midpoint is
+$67+2\sqrt{130}<90$ from four outer corners, four edge lists and
+the center. Direct summation over all 49 corners confirms the counts.

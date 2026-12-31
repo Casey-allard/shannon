@@ -209,3 +209,123 @@ $10^{n/2}$ must leave a directed cycle after deletion of any
 fraction strictly below $\log(\sqrt{10}/3)/\log(7/3)$ for
 large n. Take k equal to one and then let z grow. A dense
 dependency graph alone gives no sufficient condition for high score.
+
+## A quadratic relaxation of the weighted decoder bound
+
+For $a \ge 4$, $z > 0$, and $p_* = z/(z+1)$, define for every nonzero $v \ge 0$ on $\mathbb Z_7^n$
+$$
+ S_e(v) = \sum_{u, w \in \{0,1\}^n} v_{e-u} v_{e-w} a^{d_H(u, w)},
+ \qquad
+ N_a(v) = 2^{-n} \sum_{e \in \mathbb Z_7^n} \sqrt{S_e(v)}.
+$$
+Write $\Phi_{n,a}(z) = \max_f \sum_{x \in \mathbb Z_7^n} B_{x,a}(f)^{-z}$ for the base-$a$ decoder score with $B_{x,a}(f) = 2^{-n} \sum_{u \in \{0,1\}^n} a^{d_H(f(x+u), u)}$, and set
+$$
+ \Psi_{n,a}(z) = \max_{v \ge 0,\, v \ne 0} \left(\frac{\|v\|_{p_*}}{N_a(v)}\right)^z.
+$$
+For every $a \ge 4$, every real $z > 0$, and every $n \ge 1$,
+$$
+ \Phi_{n,a}(z) \le \Psi_{n,a}(z) \le \alpha_n \bigl(1 + 2(2/a)^{z/2}\bigr)^n.
+$$
+
+### Lower bound from the weighted decoder form
+
+Let $M_a(v) = 2^{-n} \sum_e \min_{b \in \{0,1\}^n} \sum_{u \in \{0,1\}^n} v_{e-u} a^{d_H(b, u)}$. As in the base-$4$ case, Hölder's inequality with exponents $1/p_*$ and $1/(1 - p_*) = z + 1$ gives $\Phi_{n,a}(z)^{1/z} = \max_{v \ge 0,\, v \ne 0} \|v\|_{p_*} / M_a(v)$. For every $e \in \mathbb Z_7^n$ and every $b \in \{0,1\}^n$, the triangle inequality $d_H(u, w) \le d_H(b, u) + d_H(b, w)$ and $a \ge 1$ yield
+$$
+ S_e(v)
+ \le \sum_{u, w \in \{0,1\}^n} v_{e-u} v_{e-w} a^{d_H(b, u)} a^{d_H(b, w)}
+ = \left(\sum_{u \in \{0,1\}^n} v_{e-u} a^{d_H(b, u)}\right)^2.
+$$
+Taking square roots, minimizing over $b$, and averaging over $e$ gives $N_a(v) \le M_a(v)$ for all $v \ge 0$. Because $N_a(v) > 0$ whenever $v$ is nonzero, it follows that $\Phi_{n,a}(z) \le \Psi_{n,a}(z)$.
+
+### Upper bound by nested entropy variational inequalities
+
+Fix a nonzero $v \ge 0$. By homogeneity, scale $v$ so that $\sum_x v_x^{p_*} = 1$, which makes $\|v\|_{p_*} = 1$. Define the probability distribution $p_x = v_x^{p_*}$ on $\mathbb Z_7^n$, so that $v_x = p_x^{1 + 1/z}$. Let $(X, Y) \sim Q$ be a coupling of $p$ with itself supported on closed confusable pairs $x - y \in \{-1, 0, 1\}^n$ that maximizes $H(Y \mid X) = J(p)$. Conditional on $(X, Y)$, draw $E$ uniformly from the nonempty box intersection $(X + \{0,1\}^n) \cap (Y + \{0,1\}^n)$, and put $U = E - X$, $W = E - Y$, and $d = d_H(X, Y)$. On the $n - d$ coordinates where $X_i = Y_i$ we have $U_i = W_i$, while on the $d$ coordinates where $X_i \ne Y_i$ the bit $U_i$ is forced opposite to $W_i$. Thus $d_H(U, W) = d$ and $H(E \mid X, Y) = (n - \mathbb E d)\log 2$.
+
+Let $r(e) = \mathbb P(E = e)$ and $q_e(u, w) = \mathbb P(U = u, W = w \mid E = e)$. Whenever $r(e) > 0$, some pair $(u, w)$ has $q_e(u, w) > 0$, hence $p_{e-u} p_{e-w} > 0$ and $S_e(v) > 0$. Applying the entropy variational bound first to $N_a(v)$ with law $r$ and then to each $S_e(v)$ with law $q_e$ gives
+$$
+ \log N_a(v)
+ \ge \sum_e r(e) \log \frac{2^{-n}\sqrt{S_e(v)}}{r(e)}
+ = H(E) - n\log 2 + \frac{1}{2}\mathbb E[\log S_E(v)]
+$$
+and
+$$
+ \log S_e(v)
+ \ge H(U, W \mid E = e)
+ + \mathbb E[\log v_X + \log v_Y \mid E = e]
+ + (\log a)\mathbb E[d \mid E = e].
+$$
+Since $X$ and $Y$ both have law $p$, we have $\mathbb E[\log v_X + \log v_Y] = -2(1 + 1/z)H(X)$. Moreover $(U, W, E)$ is in bijection with $(X, Y, E)$, so averaging over $E$ and combining the two displays gives
+$$
+ \log N_a(v)
+ \ge \frac{1}{2} H(E) + \frac{1}{2} H(X, Y, E) - n\log 2
+ - \left(1 + \frac{1}{z}\right) H(X) + \frac{\log a}{2}\mathbb E d.
+$$
+
+We now bound $H(X \mid E) \le J(p)$ by an independent redraw. Conditional on $E$, draw $Y'$ independently from the conditional law of $X$ given $E$. Then $Y'$ has marginal law $p$, and $X - Y' = (E - Y') - (E - X) \in \{-1, 0, 1\}^n$ almost surely, so $(X, Y')$ is a coupling of $p$ with itself on closed confusable pairs. Conditional independence of $X$ and $Y'$ given $E$ yields
+$$
+ H(X \mid E) = H(Y' \mid E) = H(Y' \mid X, E) \le H(Y' \mid X) \le J(p).
+$$
+Using $H(U \mid X) = H(U \mid X, Y) + I(Y; U \mid X) = (n - \mathbb E d)\log 2 + I(Y; U \mid X)$, we obtain
+$$
+ H(E) = H(X) + H(U \mid X) - H(X \mid E)
+ \ge H(X) + (n - \mathbb E d)\log 2 + I(Y; U \mid X) - J(p).
+$$
+Meanwhile $H(X, Y, E) = H(X) + J(p) + (n - \mathbb E d)\log 2$. Averaging these two expressions cancels $J(p)$ and $n\log 2$, leaving
+$$
+ \log N_a(v)
+ \ge -\frac{1}{z} H(X) + \frac{1}{2} I(Y; U \mid X) + \log\left(\frac{\sqrt a}{2}\right)\mathbb E d.
+$$
+Multiplying by $-z$ and invoking $H(X) - J(p) \le \log \alpha_n$ gives
+$$
+ -z \log N_a(v)
+ \le \log \alpha_n + J(p) - \frac{z}{2} I(Y; U \mid X) - \frac{z}{2}\log\left(\frac{a}{4}\right)\mathbb E d.
+$$
+
+Apply the scalar estimate above with exponent $z/2$ and effective
+base $a^2/4\ge4$. Its distance penalty is exactly $\log(a/4)$
+and its error factor is $1+2(2/a)^{z/2}$. This proves both inequalities.
+
+### Exact positive rate criterion
+
+On product weights $v^{(1)} \otimes v^{(2)}$, both $\|v\|_{p_*}$ and $N_a(v)$ factor multiplicatively, so $\Psi_{n,a}(z)$ is supermultiplicative in $n$. Hence the limit $Q_a(z) = \lim_{n \to \infty} \Psi_{n,a}(z)^{1/n} = \sup_{n \ge 1} \Psi_{n,a}(z)^{1/n}$ exists and satisfies
+$$
+ \frac{Q_a(z)}{1 + 2(2/a)^{z/2}} \le L \le Q_a(z),
+ \qquad
+ L = \inf_{z > 0} Q_a(z).
+$$
+Consequently, for any target rate $U > 0$ and any $a \ge 4$, the uniform positive-weight inequality
+$$
+ N_a(v) \ge U^{-n/z}\|v\|_{p_*}
+ \qquad
+ \text{for all } n \ge 1 \text{ and all nonzero } v \ge 0
+$$
+holds for a given $z > 0$ if and only if $Q_a(z) \le U$. Establishing this inequality for a single pair $(a, z)$ with $a \ge 4$ and $z > 0$ proves $L \le U$, and conversely $L < U$ implies that for every $a \ge 4$ the inequality holds for all $z > 0$ large enough that $L(1 + 2(2/a)^{z/2}) \le U$.
+
+## Uniform pools suffice even at fixed exponent
+
+Set $a=4$ and $C(A)=N_4(1_A)/|A|$ for any nonempty pool A.
+The square root dominates the unweighted list size so $C(A)\ge1$.
+For fixed z the supremum over n of the nth roots of the weighted
+score equals
+$$
+ \sup_{n,A}\left(|A|/C(A)^z\right)^{1/n}.
+$$
+In fact sort the entries of v decreasingly. For some j,
+$jv_j^{p_*}\ge \sum_i v_i^{p_*}/(1+n\log 7)$ by the harmonic
+sum bound. For A the first j words, monotonicity gives
+$N_4(v)\ge v_j N_4(1_A)$. Thus restricting to indicators loses
+at most $(1+n\log7)^{z+1}$ in score. Apply this to arbitrarily
+high tensor powers of any fixed v. Its score multiplies because
+the local quadratic sums factor, so the loss disappears in the root.
+
+In particular $L<T$ **if and only if** there exist $z>0$ and
+$U<T$ such that every pool at every length satisfies
+$$
+ |A|\le U^n C(A)^z.
+$$
+For necessity choose z large enough that $L(1+2^{1-z/2})<T$.
+For sufficiency use independent sets, where $C(A)=1$.
+Conversely pools with $|A|^{1/n}\to T$ and $\log C(A)=o(n)$
+force equality by first taking n to infinity at each fixed z
+and then increasing z. This permits arbitrary overlaps and
+requires neither guessed bits nor optimized weights.
