@@ -1,0 +1,19 @@
+# Independent checks
+
+Standalone verifiers for Move 106 claims. Each verifier runs single-threaded on local macOS with `python3 -B -W error` (`CUDA_VISIBLE_DEVICES=""`), imports `scripts/calibration_suite.py`, uses **zero** `ortools` or `sympy` imports, keeps dense `float64` dimensions `N <= 500`, and uses exact arithmetic (`fractions.Fraction`, $\mathbb{Q}(\phi)$, $\mathbb{Q}(\rho)$, $\mathbb{F}_7$, $\mathbb{F}_{49}$) or dual/independent certificates (`CLARABEL`, `HiGHS` MILP/LP, sparse orthant duals).
+
+| Verifier | Track / Seam | What it checks |
+| :--- | :--- | :--- |
+| [`check_track1_3pt_primal.py`](check_track1_3pt_primal.py) | Track 1 (`M1`, `S1` $\leftrightarrow$ `S6`) | Extended Calibration Quartet (`W32.3`, `C_5^4` KF `-16/625`, `C_5^6` `RADIUS` at $z_5$, `G_27` rank 7 & 45 triangles, `H_8`, `P_6`), exact $\mathbb{Q}(\rho)$/$\mathbb{Q}(\phi)$ identities, Theorems 1b-1 & 1b-2 (`3pt S3-DNN` & `4pt Fz>>0` all-$d$ Schur-complement collapse, $R_d \succeq 0$, $T_2/q < 1$, $\Sigma_d/\mathrm{Tr}(M_d) \to \beta_q\vartheta_q^d$), live `CLARABEL` cross-checks vs. `data/track1_3pt_primal.json`, and Part (1a) non-realizability/shell weights |
+| [`check_track2_b56_interior.py`](check_track2_b56_interior.py) | Track 2 (`M2`, `S4` `B56`) | Calibration Quartet, thinned $C_5^{\boxtimes m}[S]$ ($m=4,5,6$), Joint Hadamard–Subcube Rigidity $P \circ (BB^\top) = \mathrm{diag}(2^{b-w(x)})$, non-edge $\omega_7 \neq 0$ fraction (`95.1%`/`94.8%`), Forster $\|S\|_2$ & face-rank barriers, closed-form $L(b,w)$ identities, and sparse verification + dual certificates for all curated `N > 500` witnesses in `data/track2_b56_interior.json` (`F7_6_b8_s6`, `F7_6_b10_s6`, `F7_8_b10_s8`, `w6_k10_f49`, `p3_8_l234_f49`, `w6_sq_f49`) |
+| [`check_track3_stage37_gln.py`](check_track3_stage37_gln.py) | Track 3 (`M3`, `S3` Stage 37 $\cap$ `gln`) | `27/64` Stage 34 Class #1 masks & symmetries, all `8/8` positive $\mathbb{F}_7$ witnesses in `data/track3_stage37_gln.json` (`rect_price_UB >= 4.0` on $C_7$), exact `21/21` $C_7$ pair removals, `27/27` $D_7$ orbits of `K(2,1,0)` Subcase `(3iii)`, `613` `IsSquare` $< 4$ cases, exact $\mathbb{Q}(2\cos(\pi/7))$ `Fraction` arithmetic vs. `CLARABEL`, single-4-cycle MPS certificate-price floors $P_\square(T) \ge \operatorname{minrk}_{\mathbb{F}}(G) \ge H_f^{\mathbb{F}}(G)$, and Calibration Quartet |
+| [`check_move106_acceptance.py`](check_move106_acceptance.py) | Acceptance Gate (`M4`) | Zero-shared-code black-box verification of the Calibration Quartet, Track 1 `Q(phi)`/`Q(rho)` + live `CLARABEL` `3pt` spot-checks, Track 2 sparse `N > 500` witnesses & dual certificates, Track 3 `8/8` $\mathbb{F}_7$ witnesses + `Q(2*cos(pi/7))` + $H_f^{\mathbb{C}}$ floors, and read-only/clean-tree hygiene |
+
+Run all four checks:
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-31_move106-3pt-b56-stage37-gln/checks/check_track1_3pt_primal.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-31_move106-3pt-b56-stage37-gln/checks/check_track2_b56_interior.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-31_move106-3pt-b56-stage37-gln/checks/check_track3_stage37_gln.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-31_move106-3pt-b56-stage37-gln/checks/check_move106_acceptance.py
+```
