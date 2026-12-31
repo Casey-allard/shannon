@@ -15,11 +15,15 @@ loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
 [Prefix noise](phase1_moves/PREFIX_NOISE.md) solves the transcript test and gives a conditional prediction test.
-Use the [fixed split](phase1_moves/FIXED_SPLIT.md#fixed-list-sizes) at suffix fraction log base three of 3T/7. Write M_n(L) for the largest separated code meeting every product of prefix triples and a single suffix in at most L words. The supremum over fixed L of the limiting lower rates equals capacity. Strictness would force stabilization at a finite L. Sizes through three are excluded. Test whether adjoining more words per box necessarily raises the achievable rate for every fixed L, using separation across suffix fibers. For equality seek a rate improvement over every fixed L, accounting for all costs. For strictness seek a uniform loss below T independent of L. [Finite sequential tests](phase1_moves/FINITE_WIDTH.md) give a second target. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
+At suffix fraction log base three of 3T/7, test [one fixed list size](phase1_moves/TUPLE_LISTS.md). For strictness bound the maximum separated size with at most L hits per prefix triple product and specified suffix below Φ₇(L) in exponential rate along an unbounded subsequence. L = 103 is the first threshold above the reported lower bound. Seek a joint inequality on fibers over adjacent suffixes that survives arbitrary products. Individual fibers meet the threshold in isolation. For equality construct separated codes reaching Φ₇(L) for every fixed L, counting all losses. [Adversarial block tests](phase1_moves/ADVERSARIAL_LISTS.md) price the cost of testing and still leave the unrestricted capacity unknown. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
 plus the order-infinity channel supremum for the Lovász walk.
 A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ## Evidence
+
+[Tuple alteration](phase1_moves/TUPLE_LISTS.md) counts compatible tuples once and proves r_L ≥ min(Θ, Φ₇(L)). Falling strictly below the threshold for one L would identify r_L with capacity. Rational checks place Φ₇(103) between 3.25891156655189 and 3.25891156655190. No improvement to the interval follows.
+
+[Block tests](phase1_moves/ADVERSARIAL_LISTS.md) allow exponentially many incidences. At budget T^n exp(ηn + o(n)) the worst prescribed family gives rate min(Θ, max(7^λ, T exp(−η/L))). This rules out strictness from sparse tests alone and locates the transition at the unknown L log(T/Θ).
 
 [Three hits per box](phase1_moves/LIST_THREE.md) forces rate below 3.257 at the critical split. The loss for arbitrary sets cannot be uniform in L. [Review](phase3_audit/REVIEW.md#g305--three-hits-per-box).
 

@@ -279,3 +279,70 @@ G305B checks the correction for L equal to three. First restrict
 to four symbols at each site, then apply the four-symbol perfect
 hash argument. Compare to the known heptagon lower bound and test
 how any loss must scale with L for arbitrary sets.
+
+## G306 to G308 · Plateau or improvement at e7969a09e
+
+G306 receives the full strategic index in two parts with B38
+overlap. Test whether separation across suffix fibers prevents
+a plateau in the fixed-list rates. G307 attacks the converse,
+seeking a uniform loss or rigorous obstruction. G308 attacks
+construction by increasing the fixed list size and compares
+gain to all repair costs. Unlike S1 this constrains occupancy
+in each suffix fiber, while the random alteration obstruction
+ignores relations between nearby fibers. An improvement over
+every fixed list rate forces equality. A uniform loss below T
+for all fixed lists forces strictness. Inline proofs only.
+Distinguish a single family from maximizers, check the pentagon
+and return a verifiable argument or first false implication.
+
+## G307B and G309 · Altering tuples at e7969a09e
+
+The earlier union bound pays for all boxes and forbids even
+a single bad event. G307B charges discarded words instead.
+G309 checks the stronger tuple count. Use SHARED_PARENTS but
+count a coordinate with at most three symbols once, regardless
+of its many covering boxes. Predict the ordinary random coding
+list exponent can coexist with full separation up to the unknown
+capacity. Verify all fixed L, bounded padding and both cycles.
+Return a proof draft with the range of the resulting plateau.
+
+## G310 · Independent checks of the crossing
+
+At e7969a09e plus G309, use exact integer or rational intervals
+to locate the first L whose critical alteration threshold exceeds
+the reported lower bound. Check p_j at small j and the translation
+count. A crossing is a converse target only. Return Python source
+inline without running tools.
+
+## G311 and G312 · Sparse overlapping tests
+
+At e7969a09e distinguish all triple products from a cover by
+exp(o(t)) (7/3)^t of them. G311 reviews whether one word per
+box and suffix preserves capacity for every such family fixed
+before code design. G312 tests a direct geometric obstruction
+or construction, with consecutive triples as a control. The
+premise changes from one fiber at a time to an adversary
+designing a sparse family coupled across all suffixes. A loss
+uniform over codes for even one such family at the critical
+split gives strictness. Report exact quantifiers, collision
+costs and the first missing implication. Inline only.
+
+## G313 and G314 · Optimal adversarial cost
+
+At e7969a09e with the sparse collision argument, replace each
+single-letter test by a product over growing blocks of size
+o(n). B178 allows low incidence, here incidence can be
+exponential. G313 derives the minimax rate and G314 attacks
+its boundary cases. Test whether an adversary can attain the
+deletion cost by covering all L+1 subsets of enlarged cells.
+Give a rigorous proof or the hidden gap, including the order of
+quantifiers. This would identify the exact change in rate when
+the number of tests increases, including the transition point
+whose value distinguishes strictness and equality. Inline only.
+
+## G315 · Moment proof
+
+Replace G313's simultaneous concentration by a fixed test moment
+with repeated paths. Sum the expectations before selecting the
+code. Check subexponential budget factors and a direct coloring
+at saturation. Return a proof for review.

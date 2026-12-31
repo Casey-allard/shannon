@@ -732,3 +732,41 @@ rechecked the restriction and bipartite covering proof. The
 finite width replay verifies the comparison to 3.257 by integer
 powers. Random alteration treats duplicates separately. The
 resulting sets need not be separated.
+
+## G306–G315 · List constraints and adversaries
+
+The [tuple proof](../phase1_moves/TUPLE_LISTS.md) replaces the
+union over boxes by counting compatible tuples. G307's original
+first moment overcounted witnesses. Local repair cost estimates
+from G308 do not exclude cheaper repairs. The strict gap test
+uses a minimum with capacity. We rejected any inference from
+a lower bound below theta to nonattainment by all codes.
+The geometric series uses R strictly larger than D, including
+on C5. The calibrated strict example G27 checks that a general
+transitivity argument cannot imply equality. We checked the
+involution against all entries of build_g27 and the integer
+power comparison directly. The proof assumes no linearity or
+product structure of an optimizer, including keyed-flat and
+W32.3 controls.
+
+Replay from this campaign with
+`python3 -I -B -W error checks/list_crossing.py`.
+We corrected the upper endpoint for a negative logarithm,
+checked the two-level moment and the threshold comparisons
+through 103, and reran finite_width.py and the calibration
+self-test. A single box cannot obstruct all suffixes since
+each triple contains an independent pair, so the coloring in
+the [block proof](../phase1_moves/ADVERSARIAL_LISTS.md) fits
+even inside that box.
+
+G311–312 identified the sparse case. The code may depend on
+the prescribed family. G313's concentration step is unnecessary.
+G314 also considered a split defined by capacity, which cannot
+be substituted for the known theta split. G315 uses the moment
+for one fixed product and sums expectations. We checked the
+repeated paths, corrected the integer cell widths, handled small
+target rates by coloring and used strict slack only for positive
+excess. A bad coordinate projection for one order of a tree
+does not disprove a rate for unrestricted codes. Neither the
+moment argument nor its matching cover settles arbitrary
+nonproduct tests.
