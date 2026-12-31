@@ -162,3 +162,28 @@ Check all noisy subsets including those chosen after seeing the
 tree, the orientation argument for early forks, and the exponent
 for the reader interpolation. Compare G289's varying affine checks
 as a competing equality mechanism. Inline read-only review.
+
+## G292 · Fluctuations and the reader after the fork
+
+At 528acf3c8, send the indexed history in overlapping parts and
+the actual proof. G290's initial reply tried differentiating the
+deterministic cut minimum before taking the length limit. At gaps
+smaller than the fluctuation scale this may select the wrong cut.
+Test the empirical prefix cost instead, selecting a cut from the
+entire source and noise. For every deterministic noisy set ask
+whether the optimal reader gain is its expected cost before the
+actual fork up to sublinear error. A positive density with forced
+linear agreement independent of the base rate would give the
+strict ceiling in PAIR_CUT. If only the actual deficit controls
+the gain, identify which additional fact about optimal codes is
+needed. Check arbitrary adaptive orders and post-tree choices.
+
+G290 and G292 continued in their own conversations. Test whether
+bounded expected prefix length can replace the logarithmic regime.
+Remove the coupling using retained mass and infinite noisy processes.
+The required distinction is strict exceedance at a prescribed rate
+versus equality there. Check pathwise fluctuations, consistency
+between lengths, and simultaneous source selection. For the spectral
+version test the nonnegative mask expansion and the rare-event
+argument at an interior threshold. The finite target must distinguish
+an unbounded sequence from a large constant.

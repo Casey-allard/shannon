@@ -15,11 +15,13 @@ loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
 [Prefix noise](phase1_moves/PREFIX_NOISE.md) solves the transcript test and gives a conditional prediction test.
-The [first differing block](phase1_moves/PAIR_CUT.md) localizes at a minimum of the prefix noise cost plus the suffix rate deficit. On translated trees a balanced noisy density above the transition gives sublinear gain even below theta. Below it a one-state reader succeeds. The transition itself is proportional to the unknown deficit. Seek a positive density with a forced common prefix of linear length independent of that deficit, or a construction moving the transition to zero. For equality seek trial laws with sublinear hard cost
+Use the [finite two-harmonic energy](phase1_moves/FOURIER_THRESHOLD.md#a-finite-target-with-no-consistency-requirement). For a fixed 0 < z < 1 minimize the masked Lovász energy over probabilities supported on actual separated codes. Unbounded minima along any subsequence imply Θ ≤ 1+z(T−1). Attack the off-diagonal mass when the diagonal stays bounded, accounting for the possibility of arbitrarily large but constant energy. For equality it suffices to keep the minima bounded separately at each z approaching one. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
 plus the order-infinity channel supremum for the Lovász walk.
 A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ## Evidence
+
+[Empirical fork](phase1_moves/EMPIRICAL_FORK.md) resolves the critical window and the optimal prediction scale. [Retained energy](phase1_moves/RETAINED_ENERGY.md) and [singularity](phase1_moves/SINGULAR_OUTPUT.md) give finite and infinite tests. [Fourier threshold](phase1_moves/FOURIER_THRESHOLD.md) identifies the exact two-harmonic convergence boundary. [Review](phase3_audit/REVIEW.md#g290-and-g292--critical-fluctuations-and-singularity) distinguishes the endpoint conditions.
 
 [Shared phase checks](phase1_moves/SHARED_CHECKS.md) gives a necessary condition on the rank of shared checks in G289's proposed affine fibers. [Exact small controls](checks/shared_checks.py) cover the quotient and dimension two.
 

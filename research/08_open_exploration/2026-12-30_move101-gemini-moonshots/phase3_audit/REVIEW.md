@@ -600,3 +600,52 @@ that number by definition. Failure at small lengths cannot rule
 out an asymptotic family. The relevant target remains a growing
 family with sublinear total loss. A strictness argument using exact
 global minimizers must still prove the entropy floor in seam S1.
+
+## G290 and G292 · Critical fluctuations and singularity
+
+The G290 packet ended inside S3. After the overlapping replay from
+B151 Gemini confirmed S6, both end markers and the prior SHA. It
+withdrew the tilted-law objection. Expectations in the reader
+bound are taken under the true posterior, and the interpolated
+weights are unnormalized. The finite derivative at a deterministic
+minimizer can lose a linear term near a tie. See the explicit
+rounded critical schedule in [empirical fork](../phase1_moves/EMPIRICAL_FORK.md).
+
+G292 confirmed 528acf3c8, the B47 overlap, S6 and both markers.
+G290 and a separate Codex reviewer checked the minimizing cut and
+Brownian limit. Selecting the cut can change the noise law. We
+use joint relative entropy, charging each possible cut separately
+before summing. G292 independently derived the suffix estimate
+and improved the two-state reader's loss to c. It obtained the
+positive-drift logarithmic bound, then checked the coordinator's
+bounded mean refinement, cyclic maximum identity and arbitrary
+coordinate-set inequality. No microscopic Brownian tail estimate
+is used.
+
+G292 checked [retained energy](../phase1_moves/RETAINED_ENERGY.md)
+including the need to stop only at block boundaries. G290 audited
+the fixed-block [infinite source](../phase1_moves/SINGULAR_OUTPUT.md)
+criterion. Separation at arbitrary deterministic unbounded lengths
+works by passing to a sufficiently sparse subsequence. The higher
+moment and finite entropy conditions are equivalent as existence
+statements, with no such upgrade claimed for an individual law.
+
+G292 checked the deterministic type normalization, rare output
+argument and [Fourier mask](../phase1_moves/FOURIER_THRESHOLD.md)
+including selection for all frequency weights. A proposed relaxed
+example had the wrong mass at frequency zero and lacked consistency
+across lengths. It supplies no input process. The tree construction
+needs translations preserving separation. Its individual block
+marginals need not be uniform. We use a fixed base and bounded
+padding for finite minima at lengths between separated prefixes.
+A finite minimum greater than one at every length does not imply
+unboundedness.
+
+Run from the campaign directory
+
+    python3 -I -B -W error checks/empirical_fork.py
+    python3 -I -B -W error checks/fourier_threshold.py
+
+The walk, type variance and rational margin controls are exact.
+The small Fourier comparisons are numerical. The general statements
+are written proofs. Neither side of the capacity interval changed.
