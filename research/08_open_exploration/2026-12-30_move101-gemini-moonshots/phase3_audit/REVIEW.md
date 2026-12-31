@@ -887,3 +887,35 @@ an extra tag. The integrated proof removes the tag by averaging
 translations of the inserted code. This last strengthening uses
 the subset inequality on the unchanged old words. It preserves
 near-optimality and makes no claim of exact maximality.
+
+## G371–375 · Predicting from both directions
+
+G371's valid symmetry test for the unrestricted objective is
+$D_e\ge g(C(V)-C(\sigma V))$ for every coordinate permutation
+and letter rotation preserving the code property. A binary pair
+at each site can always be rotated into one parity. The suggested
+five-edge counterexample presupposed an equally split optimum.
+No such optimum was proved. Permutations also need not preserve
+the new reverse constraint.
+
+G372 tested choosing the four highest-weight children afresh
+at each node. This loses the superadditivity used in the edge
+argument. Take seven separated two-letter tags $w_i$ from
+$\{0,2,4\}^2$. Split the words $(i,w_i)$ into $U,V$ of sizes
+four and three according to $i<4$. Their adaptive norms are
+four and three and the union has norm $c=(4^p+3^p)^{1/p}$.
+Prepend $(j,w_j)$ to $U$ for each $j$ from 0 through 3, and
+to $V$ for each $j$ from 1 through 4. The disjoint families
+have norms 16 and 12. The combined norm to power $p$ is
+$(3c+4)^p+3^p<(4c)^p$ by strict convexity, comparing the last
+increment of length three with the increment from zero.
+A two-child split alone would cost nothing under adaptive masks.
+
+G373 audited the [two directions](../phase1_moves/BIDIRECTIONAL.md)
+and monotone subsequence argument. G374 checked the alphabet
+tradeoff and balanced pools. G375 checked heredity and the
+matching argument, improving Jensen by restricting it to the
+three-root group. The middle odd letter 3 is separated from
+both endpoints of 60. Neither odd letter on the pentagon has
+the analogous property. This identifies a distinction without
+assigning it a rate penalty.
