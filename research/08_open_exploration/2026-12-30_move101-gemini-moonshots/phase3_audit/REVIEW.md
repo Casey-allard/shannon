@@ -841,3 +841,28 @@ G345's conditional law for the mask 024 kills every nonconstant low mode. G346 s
 The full-history packet was truncated in one call and split across two readers. The projected energy audit suggested an additional cover-transfer theorem. This is unnecessary because the triangular construction already transfers the one-tree rate to unrestricted capacity. The single-prediction review independently singled out unequal slopes, resolved in G346–348. G349 checked the weighted reduction. The fractional cover uses the theta-body maximum convention. A single good ratio says nothing about the limiting rate.
 
 The uniqueness review supplied the dual interpolation and a square primal perturbation. Matching moments on the entire tensor grid extends strict complementarity to every length. G350 and an independent elimination found the same three full ranks. G351–352 led to the exact [one-point certificate](../phase1_moves/THETA_FACE.md). Local diagonal perturbations alone would not establish a zero diagonal entry. The restricted induced graph witness does.
+
+## G354–364 · Causal parity and common suffixes
+
+G354–355 revisited the indexed history and the entropy identity.
+G356 supplied the clique dual. G357 conflated parity vector recovery
+with sequential information. G358 checked the pentagon failure and
+G359 gave the announcement construction exceeding the one-parity
+rate. See the [two-block audit](../phase1_moves/CAUSAL.md#audit-of-the-two-block-triangular-construction).
+
+G360–362 developed and checked the [edge test](../phase1_moves/CAUSAL.md#three-consecutive-edges-at-the-same-prefix).
+The integrated checker uses integer dual inequalities after SciPy
+discovery. All 4,550 objectives passed locally. Replacing 3.317
+by 3.000 in a temporary copy failed an endpoint inequality.
+G363–364 informed the weighted cover and product control. Direct
+Jensen averaging gives the overlap bound. Ordinary records have
+simultaneous partial injections on every axis, while the causal
+argument uses weighted suffix laws for a specified order.
+
+G365 checked the [prefix extension](../phase1_moves/CAUSAL.md#every-prefix-length-at-the-same-record).
+The limiting lower threshold for the mean least probability is
+about 0.001203 by inversion on [0,1/7]. Keep the epsilon dependence
+at finite records. On the pentagon the corresponding base from
+Hölder is 5^(3/4)/sqrt(3) < 2, so the same calculation gives no
+positive threshold. Uniform unconditional marginals alone cannot
+certify the conditional test.
