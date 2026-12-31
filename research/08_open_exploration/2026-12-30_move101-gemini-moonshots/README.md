@@ -15,11 +15,17 @@ loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
 [Prefix noise](phase1_moves/PREFIX_NOISE.md) solves the transcript test and gives a conditional prediction test.
-Use the [finite two-harmonic energy](phase1_moves/FOURIER_THRESHOLD.md#a-finite-target-with-no-consistency-requirement). For a fixed 0 < z < 1 minimize the masked Lovász energy over probabilities supported on actual separated codes. Unbounded minima along any subsequence imply Θ ≤ 1+z(T−1). Attack the off-diagonal mass when the diagonal stays bounded, accounting for the possibility of arbitrarily large but constant energy. For equality it suffices to keep the minima bounded separately at each z approaching one. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
+Use the [sequential prediction test](phase1_moves/WIDTH.md) at D = 3 and state exponent log(T/3). A positive lower bound on the gain exponent uniform over all separated block sizes would give strictness. Test whether many prefixes can share predictions profitably. At hypothetical near-theta size, crediting only one prefix per state through all but sublinear final letters gives subexponential gain. For equality seek regular sources with gain exponents tending to zero. [Many cuts](phase1_moves/MANY_MASK_CUTS.md) rules out recovering full energy on the same law from confusable prefix charges alone. Keep the [finite minimum](phase1_moves/FOURIER_THRESHOLD.md#a-finite-target-with-no-consistency-requirement) as a second converse target. The [infinite source](phase1_moves/SINGULAR_OUTPUT.md) gives a second test using squared prediction deviations given noisy history. For equality seek trial laws with sublinear hard cost
 plus the order-infinity channel supremum for the Lovász walk.
 A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ## Evidence
+
+[Erasure profile](phase1_moves/ERASURE_PROFILE.md) separates the entropy window from the earlier mean collision transition on the same trees.
+
+[Many cuts](phase1_moves/MANY_MASK_CUTS.md) proves linear growth for critical repeated bases and an exponential gap on the same law for all word-dependent orders under strict rate slack.
+
+[Sequential tests](phase1_moves/WIDTH.md) gives the optimal gain exponent in the stated memory range for regularly separated sources. The unknown rate remains. Bounds unchanged. [Review](phase3_audit/REVIEW.md#g292-to-g295--masks-and-sequential-predictions).
 
 [Empirical fork](phase1_moves/EMPIRICAL_FORK.md) resolves the critical window and the optimal prediction scale. [Retained energy](phase1_moves/RETAINED_ENERGY.md) and [singularity](phase1_moves/SINGULAR_OUTPUT.md) give finite and infinite tests. [Fourier threshold](phase1_moves/FOURIER_THRESHOLD.md) identifies the exact two-harmonic convergence boundary. [Review](phase3_audit/REVIEW.md#g290-and-g292--critical-fluctuations-and-singularity) distinguishes the endpoint conditions.
 

@@ -187,3 +187,32 @@ between lengths, and simultaneous source selection. For the spectral
 version test the nonnegative mask expansion and the rare-event
 argument at an interior threshold. The finite target must distinguish
 an unbounded sequence from a large constant.
+
+## G293 · Contributions from many coordinate cuts
+
+At 5b9835d1a G293 receives the index with overlap at B38 and the
+Fourier and shared-mask arguments. Attack the finite minimum and
+test whether distinct pairs must contribute more than a constant.
+G292 separately checks the erasure entropy profile. Prior tensor
+growth can disappear under translations. The proposed change is
+to identify many disjoint contributions by recovering a cut from
+the mask. Test arbitrary orders depending on the word. If totals
+over cuts diverge for every separated support at one fixed z,
+then the ceiling is 1+z(T−1). If cuts pay only on structured
+families, identify the exact exposure required and test whether
+rearranging the same blocks avoids it.
+
+## Product tests and state budgets at 5b9835d1a
+
+Inline analysis only, with the three current drafts as evidence.
+G293D checks component translations. G293E challenges the product
+test converse at the endpoint. G294 supplies independent small
+Python controls, including the nonlinear pentagon. G295 audits
+all three proofs and drafts corrections and review entries.
+G293F takes the indexed synthesis forward. For every regular
+source at D equal to three and state exponent log(T/3), seek
+a positive exponent uniform in block size or construct sources
+approaching zero. A gain depending on a fixed base is insufficient.
+Use the failure of the same-law comparison for all orders and
+test any proposed extra gain on a theta-tight control. Return a
+proof draft or a counterexample with the first missing implication.

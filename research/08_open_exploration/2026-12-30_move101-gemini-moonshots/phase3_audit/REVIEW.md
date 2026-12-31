@@ -649,3 +649,35 @@ Run from the campaign directory
 The walk, type variance and rational margin controls are exact.
 The small Fourier comparisons are numerical. The general statements
 are written proofs. Neither side of the capacity interval changed.
+
+
+## G292 to G295 · Masks and sequential predictions
+
+- **Sequential memory cost** — Proves $\inf_{X\ \mathrm{regular}}\limsup n^{-1}\log V_n(X) = (\log D + \gamma - \log\Theta)_+$ for $1 < D < T$ and $0 \le \gamma \le a\log\Theta$, matching Bernstein translation upper bounds with binary-subtree lower bounds.
+- **Multi-cut mask recovery** — Proves $\sum_{t=0}^n c_t \le 2LE$ for arbitrary word-dependent orders via a single tilted mask, gives linear divergence $E \ge (m+1)/(2L)$ on fixed-base trees at $R = D$, and constructs a regular tree with uniformly bounded all-order cut sums and exponentially growing full energy for every $D < \Theta$.
+- **Erasure thresholds** — Computes the $O(1/\sqrt{n})$ Brownian-maximum critical window and posterior phase transition at $r_* = \log R / \log(7/2)$ for fair-bit additive noise, and separates $r_*$ from the mean-collision threshold $r_2 = (R-1)/(5/2) < r_*$.
+
+G292 reviewed the erasure calculation. G293 checked the tilted
+mask proof, component translations and the uniform row estimate.
+The fixed-chain referee used likelihood ratios for diagonal
+charges. For word-specific cuts the first word fixes the test
+and the second word is independent. Using the second word to
+choose its own test would invalidate this step. The mean below
+one uses the restricted masked kernel at z below one.
+
+G295 caught the missing unit wager for delayed starts. We added
+it to the finite dictionary, made the leaf pruning explicit and
+carried the good-tree condition through the erasure limit.
+The original prefix proof counts all seven-letter outputs for
+each mask. The smaller count in the review is available after
+identifying outputs equal on revealed sites. Either count gives
+the same logarithmic overhead. G293F's path count applies to
+credited paths even if the sink still earns positive payoff.
+
+G294 supplied the small controls. Run from the campaign directory
+
+    python3 -I -B -W error checks/width_and_cuts.py
+
+The decomposition and wagers use rational arithmetic. Kernel,
+entropy and fractional-power checks are numerical. The examples
+do not certify the asymptotic assertions or change either bound.
