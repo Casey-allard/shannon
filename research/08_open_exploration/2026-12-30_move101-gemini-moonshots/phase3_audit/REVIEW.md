@@ -866,3 +866,24 @@ at finite records. On the pentagon the corresponding base from
 Hölder is 5^(3/4)/sqrt(3) < 2, so the same calculation gives no
 positive threshold. Uniform unconditional marginals alone cannot
 certify the conditional test.
+
+## G366–370 · Realizing shared laws and testing cuts
+
+G366 found the early same-parity leak in a one-coordinate-per-edge
+encoding and repaired it with a preliminary parity bit. G367
+recovered the width-four star constraint from W9.2. Assigning 6
+to a center and 1 to both neighbors gives the shorter simultaneous
+[construction](../phase1_moves/DOUBLE.md). G368 checked the
+ordered-pair count and the distinction between the two graph
+products. An efficient induced complement is impossible, while
+extra separations are allowed in genuine codes.
+
+G369 checked the two-shore argument and suggested extending beyond
+cycles. Summing the smaller marginal endpoint per forbidden pair
+controls expected marks directly. Counting active nonedges handles
+arbitrary fixed alphabets. G370 audited the uniform fixed-round
+limit, the covering conversion and the random construction with
+an extra tag. The integrated proof removes the tag by averaging
+translations of the inserted code. This last strengthening uses
+the subset inequality on the unchanged old words. It preserves
+near-optimality and makes no claim of exact maximality.
