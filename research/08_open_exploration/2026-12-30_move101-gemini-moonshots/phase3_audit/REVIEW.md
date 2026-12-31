@@ -570,3 +570,33 @@ translation symmetry and separation at the first differing
 block. At a theta-attaining rate the endpoint permits zero loss,
 as required by the pentagon controls. No inference uses a
 universal rank bound or a complement estimate.
+
+## G289–291 · Fork location and common checks
+
+The G289 inline packet was truncated inside S4. It supplied the
+varying affine checks idea, without a construction at the target size.
+G291 received the indexed history from 588caaabe in two parts,
+confirmed both end markers, overlap at B49 and S6, and reviewed
+the [proof](../phase1_moves/PAIR_CUT.md) through the two regimes.
+An independent Codex reader checked the posterior lift, early forks
+and Hölder exponent. The reader questioned whether an additional
+state-count factor was needed. It is already paid once because the
+log count is at most a constant times n squared times S for
+$S\le7^n$. The proof now makes this explicit. The final equivalence
+follows by repeating a fixed base on the relevant side of the threshold.
+
+G291 independently confirmed the unique gain description. Codex
+derived the [shared check bound](../phase1_moves/SHARED_CHECKS.md).
+Run from the campaign directory
+
+    python3 -I -B checks/shared_checks.py
+
+This tests the triple quotient and all pairs of check spaces in
+dimension two. The general enlargement argument uses random ordering.
+Neither the fork theorem nor this construction test implies a gap.
+G291 suggested benchmarking soft lists against the true independence
+number at the same length. The extraction guarantee cannot exceed
+that number by definition. Failure at small lengths cannot rule
+out an asymptotic family. The relevant target remains a growing
+family with sublinear total loss. A strictness argument using exact
+global minimizers must still prove the entropy floor in seam S1.

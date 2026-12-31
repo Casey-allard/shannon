@@ -8,7 +8,7 @@
 
 **Current assignment.** [Prefix noise](../2026-12-30_move101-gemini-moonshots/phase1_moves/PREFIX_NOISE.md) · [Walk gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/WALK_GAIN.md) · [Slice frames](../2026-12-30_move101-gemini-moonshots/phase1_moves/SLICE_FRAME.md) · [Ternary filters](../2026-12-30_move101-gemini-moonshots/phase1_moves/TERNARY_FILTERS.md) · [Shifted cycles](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHIFT_CYCLES.md) · [Conditional redraw](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHORT_REDRAW.md) · [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Keep the second word from the optimal unread coupling. Seek a reader with expected log advantage at least εn on all constructed trees of base rate at least R0 above three, with log state count and advice information o(n). This would give an upper bound max(R0,T exp(−ε)). Exploit the requirement that the pair be confusable throughout the unread sites and still belong to the same code. Test against translated trees at lower rates. For equality seek trial laws with sublinear hard cost plus the order-infinity channel supremum for the Lovász walk. A bound b on this sum yields a code of size at least T^n exp(−b).
+**Next decision.** The [first differing block](../2026-12-30_move101-gemini-moonshots/phase1_moves/PAIR_CUT.md) localizes at a minimum of the prefix noise cost plus the suffix rate deficit. On translated trees a balanced noisy density above the transition gives sublinear gain even below theta. Below it a one-state reader succeeds. The transition itself is proportional to the unknown deficit. Seek a positive density with a forced common prefix of linear length independent of that deficit, or a construction moving the transition to zero. For equality seek trial laws with sublinear hard cost plus the order-infinity channel supremum for the Lovász walk. A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ### Independent question
 
@@ -695,6 +695,10 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
   comparison, a sequential memory estimate and a coupled prediction
   test. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g288--prefix-noise).
   Bounds unchanged.
+
+- **M100.540.** [Coupled prefix minimum](../2026-12-30_move101-gemini-moonshots/phase1_moves/PAIR_CUT.md) determines the optimal cost uniformly over noisy sets on random translated trees. The sparse and dense controls recover the base deficit. Bounds unchanged.
+
+- **M100.541.** [Shared phase checks](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHARED_CHECKS.md) bounds simultaneous enlargement in the degree 26 quotient. A varying check must be common to both endpoints to prevent a conflict. Bounds unchanged.
 
 ## Reproduction
 

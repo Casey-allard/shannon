@@ -15,18 +15,15 @@ loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
 [Prefix noise](phase1_moves/PREFIX_NOISE.md) solves the transcript test and gives a conditional prediction test.
-Keep the second word from the optimal unread coupling.
-Seek a reader with expected log advantage at least εn on all
-constructed trees of base rate at least R0 above three, with
-log state count and advice information o(n). This would give
-an upper bound max(R0,T exp(−ε)). Exploit the requirement that
-the pair be confusable throughout the unread sites and still
-belong to the same code. Test against translated trees at lower
-rates. For equality seek trial laws with sublinear hard cost
+The [first differing block](phase1_moves/PAIR_CUT.md) localizes at a minimum of the prefix noise cost plus the suffix rate deficit. On translated trees a balanced noisy density above the transition gives sublinear gain even below theta. Below it a one-state reader succeeds. The transition itself is proportional to the unknown deficit. Seek a positive density with a forced common prefix of linear length independent of that deficit, or a construction moving the transition to zero. For equality seek trial laws with sublinear hard cost
 plus the order-infinity channel supremum for the Lovász walk.
 A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ## Evidence
+
+[Shared phase checks](phase1_moves/SHARED_CHECKS.md) gives a necessary condition on the rank of shared checks in G289's proposed affine fibers. [Exact small controls](checks/shared_checks.py) cover the quotient and dimension two.
+
+[Coupled prefix minimum](phase1_moves/PAIR_CUT.md) gives the cost, first fork and two prediction regimes on actual separated trees. The unknown rate deficit remains in the transition.
 
 [Prior work](phase0_blackboard/HISTORY.md) · [assignments and implications](phase0_blackboard/BLUEPRINT.md).
 Independent checks are required

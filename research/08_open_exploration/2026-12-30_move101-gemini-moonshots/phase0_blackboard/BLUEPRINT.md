@@ -142,3 +142,23 @@ price for the number of states. Apply that result to a second
 word coupled to the first through the optimal unread posterior.
 The reader knows the first word and the noisy answers. Its
 retained information about the second word is charged.
+
+## G289 and G290 · Lower-rate controls
+
+Both inline read-only reviews use the indexed history at 588caaabe
+and the full prefix argument. G289 asks for a same-code reader with
+linear gain on arbitrary high-rate trees, or an obstruction, and a
+competing construction. G290 challenges the proposed prefix minimum
+for every A and the geometric interpolation of reader scores. Check
+whether the first differing block localizes at the minimum.
+A gain bounded below independently of the base deficit would improve
+the upper bound. A threshold proportional to the deficit instead
+requires a separate way to locate it.
+
+## G291 · Audit the simultaneous estimate
+
+At 588caaabe split the indexed history with overlap at B49.
+Check all noisy subsets including those chosen after seeing the
+tree, the orientation argument for early forks, and the exponent
+for the reader interpolation. Compare G289's varying affine checks
+as a competing equality mechanism. Inline read-only review.
