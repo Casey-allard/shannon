@@ -258,3 +258,29 @@ information even with zero deficit. The unrestricted question
 requires another input specific to the heptagon.
 
     python3 -I -B -W error checks/block_resampling.py
+
+## G281 · Opposite bits
+
+Gemini continued with the indexed history and the final G280
+proof. Its decomposition of each local binary list into faces
+for separated inputs is correct. Jensen supplies a lower bound
+on the occupied fraction, not an asymptotic equality. A shift
+between two lists identifies only their overlapping corners.
+Fresh corners can enter. Neither stronger claim is used.
+
+A specialist derived the individual adaptive collision bound.
+Codex paired opposite experiments to recover the hard kernel.
+A second reviewer verified the opposite channel and the
+conditional linear example. The reviewer's initial fixed
+leakage inference had the inequality backwards. Codex corrected
+it and the reviewer confirmed the correction, including the
+additional PSD leakage estimate. The last binary entropy
+comparison uses the chain rule with ternary input and Pinsker.
+
+The [exact checks](../checks/opposite_bits.py) enumerate report
+probabilities including the quadratic irrational bias, and
+test the third-word line argument in three coordinates. All
+rate statements use the analytic arguments. The experiment
+does not require generating rare events by rejection sampling.
+
+    python3 -I -B -W error checks/opposite_bits.py

@@ -14,14 +14,14 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Block resampling](phase1_moves/BLOCK_RESAMPLING.md) gives simultaneous constraints.
-Seek a heptagon-specific bound linking the distant-pair
-criterion to complementary projections. Near theta, the two
-completed words have sublinear mutual information, yet conditioning
-on their center costs at least 0.01313 nats per site. A shared mask
-can pay that cost. A contradiction needs a separate inequality.
-Keep the near-log-T construction with vanishing capped mass alive.
-No large search without a checkable asymptotic implication.
+[Opposite bits](phase1_moves/OPPOSITE_BITS.md) measures the hard coupling.
+Control the entropy of the common corner given the
+first word under the calibrated match. A uniform positive excess
+over the contribution of the unchanged positions near entropy log T
+would imply strictness. A near-log-T construction with sublinear
+excess and concentrated surprisal gives equality. Two-word lists
+and accurate decoding after a match can coexist with many distant
+partners. No rare-event simulation or isolated rate search.
 
 ## Evidence
 
@@ -60,3 +60,7 @@ to the mass of distant pairs with capped entries.
 [G280](phase1_moves/BLOCK_RESAMPLING.md) gives a partition bound
 and exponential suppression of disjoint separating sets in a
 weighted three-word count, for every separated code.
+
+[G281](phase1_moves/OPPOSITE_BITS.md) identifies hard
+resampling entropy through opposite sign biases. The matched
+linear example localizes the entropy in the choice of corner.

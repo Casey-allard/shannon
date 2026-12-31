@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Seek a heptagon-specific bound linking the distant-pair criterion to complementary projections. Near theta, the two completed words have sublinear mutual information, yet conditioning on their center costs at least 0.01313 nats per site. A shared mask can pay that cost. A contradiction needs a separate inequality. Keep the near-log-T construction with vanishing capped mass alive. No large search without a checkable asymptotic implication.
+**Next decision.** Control the entropy of the common corner given the first word under the calibrated match. A uniform positive excess over the contribution of the unchanged positions near entropy log T would imply strictness. A near-log-T construction with sublinear excess and concentrated surprisal gives equality. Two-word lists and accurate decoding after a match can coexist with many distant partners. No rare-event simulation or isolated rate search.
 
 ### Independent question
 
@@ -648,6 +648,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.529.** [G279](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) gives a distant-pair criterion and an adaptive soft test that misses an extensive hard gain. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g279--adaptive-gain). No bound change.
 
 - **M100.530.** [G280](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) bounds dependence across arbitrary block partitions and weighted disjoint separating sets. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g280--complementary-projections). Bounds unchanged.
+
+- **M100.531.** [G281](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) isolates the choice of common corner under opposite sign biases. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g281--opposite-bits). Bounds unchanged.
 
 ## Reproduction
 
