@@ -14,14 +14,15 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Perfect suffixes](phase1_moves/PERFECT_SUFFIX.md) isolate the scalar restriction.
-Use the bounded dimension identity to seek a collision lower bound
-with the same exponential base for every fixed dimension. A prefactor
-depending on dimension is harmless. A strict improvement would still
-require a matching construction. On the construction side require
-a family at theta energy or matching a proved converse. Avoid
-large searches for isolated improvements to the Ocean rate.
-Keep the shorter envelope as a second converse route.
+[Full shift](phase1_moves/FULL_SHIFT.md) fixes the source and removes the external clock.
+For every finite sliding rule seek local random permutations
+preserving the quaternary iid law with conditional entropy rate
+uniformly above log(4/T). This would improve the converse.
+For equality construct rules with worst confusable fiber growth
+approaching 4/T without taking optimal codes as input. A gap at
+each fixed window can vanish as width grows. Require a matching
+rate argument before substantial computation.
+Keep bounded dimension as an independent route.
 
 ## Evidence
 
@@ -48,3 +49,7 @@ the collision cost for the same spectrum is open.
 [G277](phase1_moves/PERFECT_SUFFIX.md) recovers the full capacity
 exponent with bounded dimension at any fixed accuracy. Scalar
 repair has exactly the perfect-array exponent. Both remain unevaluated.
+
+[G278](phase1_moves/FULL_SHIFT.md) recovers capacity from worst
+fibers, pair growth and local invertible resampling on one fixed
+source. The fixed-window spectral gap is nonuniform.

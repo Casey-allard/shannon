@@ -167,3 +167,32 @@ $1/(2m)$ independent of length. An exponentially small constant
 cannot fix this. Neither claim is used.
 
     python3 -I -B -W error checks/perfect_suffix.py
+
+## G278 · Fixed source
+
+Continued G277 with the new theorem and the previous indexed
+history. Gemini identified the obstruction from long clocks to
+fixed trace tests and proposed marginal-preserving resampling.
+Its pentagon calibration missed the opposite phases. In the
+two-phase clock emitting x then 2x modulo five with uniform reset,
+opposite phases survive each transition with probability 3/5
+(one new independent uniform letter). That sector has spectral
+radius 3/5. Same-phase survival over two steps is 1/5. Hence the
+full compression does not attain the same-phase value. We also
+do not use the asserted rigidity of bounded-memory couplings.
+
+Codex imposed the uniform de Bruijn chain to remove the external
+clock and proved the maximum-fiber and local inverse formulas.
+A specialist independently checked the marker argument and fixed
+window spectral estimate, then reviewed the complete proof,
+including changing periods, inactive intervals and conditional
+entropy of local permutations. The dual inequality in the entropy
+step follows from simplex elimination with diagonal scaling.
+Neither marginal preservation nor a finite-window inverse costs
+anything in the infimum. A uniform strict gain is still missing.
+
+The [integer checks](../checks/full_shift.py) cover the guard
+differences, periodic continuations and a width-two color rule.
+The proof for unbounded width is analytic.
+
+    python3 -I -B -W error checks/full_shift.py

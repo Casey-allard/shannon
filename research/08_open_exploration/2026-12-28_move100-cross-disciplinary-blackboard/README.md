@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Use the bounded dimension identity to seek a collision lower bound with the same exponential base for every fixed dimension. A prefactor depending on dimension is harmless. A strict improvement would still require a matching construction. On the construction side require a family at theta energy or matching a proved converse. Avoid large searches for isolated improvements to the Ocean rate.
+**Next decision.** For every finite sliding rule seek local random permutations preserving the quaternary iid law with conditional entropy rate uniformly above log(4/T). This would improve the converse. For equality construct rules with worst confusable fiber growth approaching 4/T without taking optimal codes as input. A gap at each fixed window can vanish as width grows. Require a matching rate argument before substantial computation.
 
 ### Independent question
 
@@ -642,6 +642,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.526.** [G276](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) imposes exact hard autocorrelations and bias beyond the full transfer benchmark at unchanged signed exponential gap. [Checks](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g276--common-phases) include the corrected prefix law. No change to the physical bounds.
 
 - **M100.527.** [G277](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) identifies the scalar repair exponent and recovers the capacity exponent with bounded dimension at fixed accuracy. Neither evaluates capacity.
+
+- **M100.528.** [G278](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) removes the external clock and identifies the worst fiber and local resampling rates. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g278--fixed-source) corrects the asynchronous calibration. No bound change.
 
 ## Reproduction
 
