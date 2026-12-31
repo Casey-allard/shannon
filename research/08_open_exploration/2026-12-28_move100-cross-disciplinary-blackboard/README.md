@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Ternary filters](../2026-12-30_move101-gemini-moonshots/phase1_moves/TERNARY_FILTERS.md) · [Shifted cycles](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHIFT_CYCLES.md) · [Conditional redraw](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHORT_REDRAW.md) · [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Slice frames](../2026-12-30_move101-gemini-moonshots/phase1_moves/SLICE_FRAME.md) · [Ternary filters](../2026-12-30_move101-gemini-moonshots/phase1_moves/TERNARY_FILTERS.md) · [Shifted cycles](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHIFT_CYCLES.md) · [Conditional redraw](../2026-12-30_move101-gemini-moonshots/phase1_moves/SHORT_REDRAW.md) · [Corner decoder](../2026-12-30_move101-gemini-moonshots/phase1_moves/CORNER_DECODER.md) · [Opposite bits](../2026-12-30_move101-gemini-moonshots/phase1_moves/OPPOSITE_BITS.md) · [Block resampling](../2026-12-30_move101-gemini-moonshots/phase1_moves/BLOCK_RESAMPLING.md) · [Adaptive gain](../2026-12-30_move101-gemini-moonshots/phase1_moves/ADAPTIVE_GAIN.md) · [Full shift](../2026-12-30_move101-gemini-moonshots/phase1_moves/FULL_SHIFT.md) · [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Keep the inverse of the ternary shift average on each slice. It recovers mutually orthogonal projections on adjacent prefixes. Joint clique ceilings alone allow a diagonal solution of norm one. Seek one fixed moment k bounded by exp(−n) on every code for strictness, or codes with moment at least exp(−bn) for fixed b and unbounded k for equality. The transfer includes every rate cost.
+**Next decision.** Use the same Fourier coefficient at every occurrence of a difference in the closed walks for the [ternary moments](../2026-12-30_move101-gemini-moonshots/phase1_moves/TERNARY_FILTERS.md). The rectangular Parseval sum detects the frame example but is automatic even for arbitrary word sets. Keep separation and phase consistency together. For strictness seek a fixed moment bounded by exp(−n) on every code. For equality construct codes with moments at least exp(−bn) for fixed b along unbounded moment orders. Charge all losses from shift inversion.
 
 ### Independent question
 
@@ -677,6 +677,12 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
   A uniform diagonal substitute passes all clique sum tests.
   Retain the inverse projection conditions.
   [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g285--three-shifts).
+  Bounds unchanged.
+
+- **M100.537.** [G286](../2026-12-30_move101-gemini-moonshots/phase1_moves/SLICE_FRAME.md) shows exact ranks, projections and
+  clique tests at one linear split allow full theta rate. A difference
+  cover detects the missing word phases and recovers real codes.
+  [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g286--slice-frames).
   Bounds unchanged.
 
 ## Reproduction

@@ -14,13 +14,14 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Ternary filters](phase1_moves/TERNARY_FILTERS.md) compare norm and cardinality.
-Keep the inverse of the ternary shift average on each slice.
-It recovers mutually orthogonal projections on adjacent prefixes.
-Joint clique ceilings alone allow a diagonal solution of norm one.
-Seek one fixed moment k bounded by exp(−n) on every code for
-strictness, or codes with moment at least exp(−bn) for fixed b
-and unbounded k for equality. The transfer includes every rate cost.
+[Slice frames](phase1_moves/SLICE_FRAME.md) pass the projection and clique tests at one split.
+Use the same Fourier coefficient at every occurrence of a difference
+in the closed walks for the [ternary moments](phase1_moves/TERNARY_FILTERS.md).
+The rectangular Parseval sum detects the frame example but is automatic
+even for arbitrary word sets. Keep separation and phase consistency together.
+For strictness seek a fixed moment bounded by exp(−n) on every code.
+For equality construct codes with moments at least exp(−bn) for fixed b
+along unbounded moment orders. Charge all losses from shift inversion.
 
 ## Evidence
 
@@ -85,3 +86,8 @@ dependent shifts.
 [G285](phase1_moves/TERNARY_FILTERS.md) proves the norm of the ternary
 average lies between the ratio to theta and its 1/800 power at all
 lengths. It gives a fixed moment criterion in both directions.
+
+[G286](phase1_moves/SLICE_FRAME.md) constructs exact projections at
+asymptotically full theta mass and separates them from word codes.
+A balanced difference cover recovers every word from a smaller rectangle.
+No capacity change. [Audit](phase3_audit/REVIEW.md#g286--slice-frames).

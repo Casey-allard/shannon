@@ -455,3 +455,35 @@ that uniform diagonal slices defeat their proposed use as a
 standalone upper bound, including if all clique sums are tested
 together. The [counterexample](../phase1_moves/TERNARY_FILTERS.md#what-is-lost-on-replacing-slices-by-arbitrary-positive-matrices)
 explains the next decision.
+
+## G286 · Slice frames
+
+Gemini via agy handled strategy and inverse tests (A,B), moments
+(C), constructions (D), frame design and estimates (E,F), exact
+numerics (G), the rectangular test (H), assembly (I), integrated
+review (J) and the balanced cover audit (K). The strategy session
+had the indexed history. Focused sessions received narrower briefs.
+A,B overlapped [phase loss](../phase1_moves/PHASE_LOSS.md).
+Tuple weights alone lose Cartesian consistency and uniform sampling
+has a degree cost. Neither argument supplied the rate implication.
+
+Codex used the frame proposal with a smaller prefix fraction,
+exponential slack and threshold 1.12. The probability estimate
+takes a union over every possible label, avoiding conditioning
+on a random label. J and a separate Codex reviewer checked the
+one-split proof. We clarified when the last column is untouched.
+The numerical script was adapted to the actual 0.001 fraction.
+It checks scalar margins, not the asymptotic proof.
+
+J stressed that Parseval holds even without separation and shift
+inversion is ill-conditioned. We replaced H's proposed balanced
+sampling argument with complementary Fourier supports and counted
+shared samples in the second moment. K confirmed this cover and
+objected to discarding samples from common types. We retain every
+sample. Only the permutation pool changes, losing at most exp(m)
+out of at least exp(1.12m) positions per common type. This doubles
+the probability bound at most. No assertion across different splits.
+
+    python3 -I -B -W error checks/slice_frame.py
+
+Gemini L reviewed the revised proof including the frozen rows and confirmed both estimates.

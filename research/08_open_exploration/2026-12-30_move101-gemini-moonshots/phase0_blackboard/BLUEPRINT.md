@@ -108,3 +108,15 @@ Codex reviews and integrates.
 * L receives the combined proof back in A's indexed session.
   M independently constructs the translated matrices. A separate
   specialist reviews the combined argument without changing files.
+
+## G286 · Common phases across pairs
+
+The G285 diagonal substitute discarded projection identities.
+Enforce them even on exponentially many prefixes with exact ranks.
+A frame can still separate all rare frequencies into distinct
+copies, which erases their correlations while preserving the spectrum
+of each projection. A word set has only one Fourier coefficient per
+difference. Read these coefficients on a rectangle, then require the
+same values everywhere they recur in a closed walk contributing to
+a ternary moment. [Slice frames](../phase1_moves/SLICE_FRAME.md)
+gives the precise separation and the size of the rectangle.
