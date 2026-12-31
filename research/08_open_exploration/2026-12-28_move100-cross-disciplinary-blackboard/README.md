@@ -6,9 +6,9 @@
 
 **Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [G273](G273.md) · [interior slope](phase1_moves/INTERIOR_SLOPE.md) · [erasure](phase1_moves/SLOPE_ERASURE.md). A positive surplus at .647 implies physical rate above 3.259, at .65 above 3.2724 and at .6529 above 3.31713. No such witness has been produced. On each fixed finite host there is a host-dependent coefficient below the critical one with an invariant body, even for arbitrary simplex weights.
+**Current assignment.** [Move 101 parallel attacks](../2026-12-30_move101-gemini-moonshots/README.md) · [envelope](phase1_moves/SLOPE_ENVELOPE.md) · [host loss](phase1_moves/HOST_LOSS.md). Seek coupled constructions or a uniform loss on growing hosts. The seven-session review is split between independent physical, phase, information and geometry questions and adversarial replay.
 
-**Next decision.** Attack growing hosts. Seek a common coefficient below β by controlling the interaction of multiple cycle states under arbitrary joint transitions, or construct weighted paths on growing hosts with surplus above zero as b approaches β. A new way to exceed the independent hull must also close to a clique sum above one. Test the two-price estimate on joint state transitions before spending compute. The coefficient must survive increasing host size, since separate fixed-host bounds follow already.
+**Next decision.** Compare asymmetric switching against the mixed square and test any improvement on repeatable larger tables. A legal product with spectral growth above the Ocean threshold gives physical progress. A uniform deficit at one slope below β proves strictness. A price on a single small table does neither. Check candidates against [G273](G273.md) before extrapolating.
 
 ### Independent question
 
@@ -632,6 +632,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.521.** [G272](G272.md) · [shortest witnesses](phase1_moves/SHORTEST.md) · [checks](checks/shortest.py) · [one-letter tables](phase1_moves/SLOPE_TABLES.md). Exact deletion retains surplus. The same weighted transition test admits both constructions and invariant upper bounds. Reachability remains open.
 
 - **M100.522.** [G273](G273.md) · [erasure](phase1_moves/SLOPE_ERASURE.md) · [column checks](checks/slope_erasure.py) · [interior slope](phase1_moves/INTERIOR_SLOPE.md) · [rate checks](checks/interior_slope.py). Arbitrary-law witnesses give finite physical rates. A single cycle host admits a sharper invariant while general host dependence remains open.
+
+- **M100.523.** [Envelope](phase1_moves/SLOPE_ENVELOPE.md) · [host loss](phase1_moves/HOST_LOSS.md) · [parallel attacks](../2026-12-30_move101-gemini-moonshots/README.md). One ordinary graph tests a slope interval. State imperfection controls physical witness length. Neither resolves growing complementary powers.
 
 ## Reproduction
 
