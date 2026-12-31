@@ -225,3 +225,36 @@ coupling on a nonuniform law with a zero. They do not simulate
 asymptotic local rules.
 
     python3 -I -B -W error checks/adaptive_gain.py
+
+## G280 · Complementary projections
+
+Gemini first used compressed rank-three updates. The proposed
+trace calculation equated a noncommuting alternating fourth
+trace to a squared Frobenius norm and assumed control of a
+fourth moment of diagonal scalings from a mean log bound.
+Neither step follows. Its rank-one pentagon substitution also
+required a change of kernel. Codex switched to a constant
+factor off each retained set, so a leaf is exactly a block
+update followed by posterior completion. A reviewer corrected
+the coefficient in an early raw divergence calculation. The
+replacement scales before comparing Gram matrices and the
+reviewer checked the resulting bound with no partition-size loss.
+
+Another specialist developed the disjoint-mask information
+argument for the rank-three kernels. Codex adapted it to the
+constant factor and sharpened the entropy estimate by also
+charging the complementary bit class. Gemini checked the
+0.01313 threshold and the shared-mask objection after receiving
+the corrections. The use of single-site additive noise for
+arbitrary projected marginals in an intermediate suggestion
+requires stationarity of those marginals. The proof uses the
+actual marginal scaling. The general inequality applies even
+to non-codes, so entropy alone does not certify separation.
+
+The [checker](../checks/block_resampling.py) encloses the
+heptagon constant with rational bounds. Direct pentagon
+enumeration gives about 0.07542 nats per site of conditional
+information even with zero deficit. The unrestricted question
+requires another input specific to the heptagon.
+
+    python3 -I -B -W error checks/block_resampling.py

@@ -14,15 +14,14 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Adaptive gain](phase1_moves/ADAPTIVE_GAIN.md) refines the fixed source test.
-Seek a positive uniform partial coupling mass on distant
-confusable pairs with exponentially small entry caps for rules near
-output entropy log T. The far-pair theorem makes this equivalent
-to strictness. Conversely, construct near-log-T laws with vanishing
-mass for every fixed positive cap exponent and sublinear surprisal
-deviation to prove equality. The soft optimizer and adaptive
-observations alone miss even the linear example. Require an
-asymptotic implication before substantial compute.
+[Block resampling](phase1_moves/BLOCK_RESAMPLING.md) gives simultaneous constraints.
+Seek a heptagon-specific bound linking the distant-pair
+criterion to complementary projections. Near theta, the two
+completed words have sublinear mutual information, yet conditioning
+on their center costs at least 0.01313 nats per site. A shared mask
+can pay that cost. A contradiction needs a separate inequality.
+Keep the near-log-T construction with vanishing capped mass alive.
+No large search without a checkable asymptotic implication.
 
 ## Evidence
 
@@ -57,3 +56,7 @@ source. The fixed-window spectral gap is nonuniform.
 [G279](phase1_moves/ADAPTIVE_GAIN.md) proves the adaptive
 inequality, gives a sliding rule separation, and reduces strictness
 to the mass of distant pairs with capped entries.
+
+[G280](phase1_moves/BLOCK_RESAMPLING.md) gives a partition bound
+and exponential suppression of disjoint separating sets in a
+weighted three-word count, for every separated code.
