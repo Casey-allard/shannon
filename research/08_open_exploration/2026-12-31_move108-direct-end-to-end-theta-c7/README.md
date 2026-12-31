@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2026-12-31 |
 | Question | Can direct end-to-end all-$n$ proof architectures — a 4th Strassen spectral family in $\Delta(\mathcal{G})$ (Track A), a direct $\{0,1\}$ set contradiction bypassing moment relaxations (Track B), or a growing-dimension $(\mathbb{R}/3.5\mathbb{Z})^n$/$\mathbb{Z}_7^n$ packing beyond `3.258858884021` (Track C) — resolve $\Theta(C_7)$ with explicit all-$n$ quantifiers and full Calibration Suite fidelity? |
 | Builds on | [`move107`](../2026-12-31_move107-constructive-adaptation/README.md) (`halted-partial`), [`move106`](../2026-12-31_move106-3pt-b56-stage37-gln/README.md), [`OCEAN_HULL.md`](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md), [`POSTERIOR.md`](../2026-12-27_move99-configuration-entropy/POSTERIOR.md), [`RADIUS.md`](../2026-12-27_move99-configuration-entropy/RADIUS.md), [`move96`](../2026-12-27_move96-tilted-activity/README.md), [`Stage 26–41`](../../05_exact_theta_stages/README.md), [`ComplementDuality.lean`](../../../ShannonC7/ComplementDuality.lean), [`NonPerronBarrier.lean`](../../../ShannonC7/NonPerronBarrier.lean), [`calibration_suite.py`](../../../scripts/calibration_suite.py) |
