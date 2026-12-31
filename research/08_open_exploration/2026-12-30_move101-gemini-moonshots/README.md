@@ -14,16 +14,17 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-[Walk gain](phase1_moves/WALK_GAIN.md) contracts for every word law.
-Compare hard observations retaining separated suffixes with
-the conditional walk bound. For every separated code, a tree
-whose transcript divergence times 22/21 exceeds twice its
-transition cost by cn would give an upper bound T exp(−c).
-Charge any flags that reveal which coordinates underwent a hard
-observation. Test the comparison against the missing Fourier modes
-and the translated tree examples. On the construction side seek
-trial laws with two-step score within o(n) of hard conditional
-entropy. A gap b buys expected size at least T^n exp(−10b).
+[Prefix noise](phase1_moves/PREFIX_NOISE.md) solves the transcript test and gives a conditional prediction test.
+Keep the second word from the optimal unread coupling.
+Seek a reader with expected log advantage at least εn on all
+constructed trees of base rate at least R0 above three, with
+log state count and advice information o(n). This would give
+an upper bound max(R0,T exp(−ε)). Exploit the requirement that
+the pair be confusable throughout the unread sites and still
+belong to the same code. Test against translated trees at lower
+rates. For equality seek trial laws with sublinear hard cost
+plus the order-infinity channel supremum for the Lovász walk.
+A bound b on this sum yields a code of size at least T^n exp(−b).
 
 ## Evidence
 
@@ -98,3 +99,8 @@ No capacity change. [Audit](phase3_audit/REVIEW.md#g286--slice-frames).
 the walk gain, a two-step construction estimate and an adaptive
 observation inequality. The loss remains relative to the starting
 gain. [Audit](phase3_audit/REVIEW.md#g287--walk-gain).
+
+[G288](phase1_moves/PREFIX_NOISE.md) constructs simultaneous
+translated codes, evaluates the optimized observation cost and
+controls prediction of a coupled word. No capacity change.
+[Audit](phase3_audit/REVIEW.md#g288--prefix-noise).

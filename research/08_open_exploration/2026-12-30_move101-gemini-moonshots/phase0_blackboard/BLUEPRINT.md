@@ -130,3 +130,15 @@ entropy cost. The walk gain contracts uniformly even if the law has
 conflicts. A hard observation can instead keep the remaining support
 separated. The next comparison has to charge for any additional
 information needed to distinguish the hard observations.
+
+## G288 · Keep the posterior
+
+[Prefix noise](../phase1_moves/PREFIX_NOISE.md) solves the
+transcript-only minimization on translated trees. At the walk
+parameters every channel can have sublinear payoff on the same
+code. The endpoint restores the exact unknown capacity loss.
+The construction also controls all sequential scores with a
+price for the number of states. Apply that result to a second
+word coupled to the first through the optimal unread posterior.
+The reader knows the first word and the noisy answers. Its
+retained information about the second word is charged.

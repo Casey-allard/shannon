@@ -529,3 +529,44 @@ Haemers graph or intermediate complement bound is used.
 Gemini K checked the unread-site extension in Section 5 and
 the adaptive cost. A transcript divergence lower bound has
 to exceed the accumulated cost at the stated coefficients.
+
+## G288 · Prefix noise
+
+Gemini via agy supplied indexed strategy and the posterior
+conflict identity (A), clique cost (B), the construction review
+(C), additive channel and moment arguments (D–F), prefix
+estimates and endpoint objections (G,H), the simultaneous proof
+(I) and audits (J–L). The strategy conversation carried the
+indexed history. Focused sessions had separate briefs.
+
+The higher-step clock multiplier from C changes the score at
+the same time as the multiplier. No improvement follows without
+new inputs. D proposed replacing the unread input on stopping.
+That changes the code law. The proof fills answers on the actual
+input instead. H pointed out that the maximum of expected
+prefix sums misses the expected maximum at order one.
+Codex introduced the path-dependent normalization and the tilted
+noise test to treat correlated laws. I drafted that proof and J
+audited the result including the grid. We fixed the first
+marginal in the joint optimization. A separate Codex reviewer
+checked the moment recursion, the normalized prefix argument,
+and extended the state count to adaptive reading order.
+K checked the last two applications. The maximum-code estimate
+requires a clique preimage. The original ternary walk lacks it.
+The general minimization uses no clique restriction.
+
+A's posterior balance, the sequential sum estimate and an
+independent derivation give the final prediction test. Gemini L
+checked normalization and the tower property. The independent
+reviewer gave the binary divergence improvement. On B conditional
+laws can retain excess center mass. Neither review supplies
+independence or a guaranteed extensive prediction advantage.
+
+    python3 -I -B -W error checks/prefix_noise.py
+
+The replay checks rational signs and a two-level correlated
+example. The general argument is analytic. The tree proof uses
+translation symmetry and separation at the first differing
+block. At a theta-attaining rate the endpoint permits zero loss,
+as required by the pentagon controls. No inference uses a
+universal rank bound or a complement estimate.
