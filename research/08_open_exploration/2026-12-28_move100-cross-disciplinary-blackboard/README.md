@@ -4,11 +4,11 @@
 
 **Owner.** Codex integrates. [Research workflow](../../../docs/SHANNON_WORKFLOW.md) · [Review and replays](../../../docs/DISCOVERY_REVIEW.md).
 
-**Capacity status.** [Adaptive private choices](phase1_moves/OCEAN_SLOTS.md) establish **3.2588588840205** as a strict lower bound using the Ocean construction of Pulikkoonattu and Shivaram. This supersedes the [extended Ocean audit](phase1_moves/OCEAN_AUDIT.md#repeated-final-route) at 3.258858884. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
+**Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Move 101 parallel attacks](../2026-12-30_move101-gemini-moonshots/README.md) · [envelope](phase1_moves/SLOPE_ENVELOPE.md) · [host loss](phase1_moves/HOST_LOSS.md). Seek coupled constructions or a uniform loss on growing hosts. The seven-session review is split between independent physical, phase, information and geometry questions and adversarial replay.
+**Current assignment.** [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Use the [retained phase construction](../2026-12-30_move101-gemini-moonshots/phase1_moves/SWITCHED_REGISTER.md) on changed supports or greater depth. Test convex combinations of rotated private Ocean calls on the audited schedule. A legal product with spectral growth above the Ocean threshold gives physical progress. A uniform deficit at one slope below β proves strictness. A price on a single small table does neither. Check candidates against [G273](G273.md) before extrapolating.
+**Next decision.** Seek a simultaneous phase estimate on unbounded lengths. With M equal to theta to the nth power, a signed feasible family with subexponential loss divided by M proves equality. A uniform exponential lower bound proves strictness. Minimizing the single-slice collision form directly recovers the preceding independence problem. Use relations across slices before that reduction. Keep the geometric-weight threshold as a second route.
 
 ### Independent question
 
@@ -636,6 +636,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.523.** [Envelope](phase1_moves/SLOPE_ENVELOPE.md) · [host loss](phase1_moves/HOST_LOSS.md) · [parallel attacks](../2026-12-30_move101-gemini-moonshots/README.md). One ordinary graph tests a slope interval. State imperfection controls physical witness length. Neither resolves growing complementary powers.
 
 - **M100.524.** [Switched register](../2026-12-30_move101-gemini-moonshots/phase1_moves/SWITCHED_REGISTER.md) gives the exact maximal rate on the full 17-cell square under global switching. The arbitrary-depth construction retains terminal phases. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) separates the slope and erasure thresholds.
+
+- **M100.525.** [G275 phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) gives an exact rate transfer for signed flat spectra with prescribed hard correlations. [Grid rounding](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md) reduces the block parameter from 320 to 150. [Ocean interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) gives a positive mass at round 1250. These results have distinct dependencies.
 
 ## Reproduction
 

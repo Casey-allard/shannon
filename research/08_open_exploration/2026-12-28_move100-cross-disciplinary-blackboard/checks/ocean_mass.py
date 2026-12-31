@@ -34,7 +34,8 @@ wild, nodes, leaves, plans = load(
 )
 
 
-adaptive = sys.argv[4:] == ["--adaptive"]
+hull_mode = sys.argv[4:] == ["--hull"]
+adaptive = hull_mode or sys.argv[4:] == ["--adaptive"]
 active = None
 if adaptive or sys.argv[4:] == ["--retuned"]:
     # Only existing active slots may change. Dimension checks occur in tree().
@@ -312,10 +313,39 @@ current = {k: [initial[k]] * len(r) for k, r in enumerate(book["routes"][0], 1)}
 
 
 @cache
+def frontier(k):
+    # Upper concave envelope of (largest rotated negative mass, total).
+    points = {}
+    for row in current[k]:
+        x = max(sum(v for t, v in row.items() if t[i] < 0) for i in range(4))
+        points[x] = max(points.get(x, 0), sum(row.values()))
+    hull = []
+    for x, y in sorted(points.items()):
+        while len(hull) >= 2:
+            (c, d), (a, b) = hull[-2:]
+            if (b - d) * (x - a) > (y - b) * (a - c):
+                break
+            hull.pop()
+        hull.append((x, y))
+    return hull
+
+
+@cache
 def split(k, j):
     h = current[k][j]
     v = sum(n for t, n in h.items() if t[0] < 0)
-    return sum(h.values()) - v, v
+    total = sum(h.values())
+    if hull_mode and active is not None:
+        # Keep the scheduled negative lower estimate. Maximize total
+        # at abscissa >= v, rounding only the final interpolation down.
+        hull = frontier(k)
+        best = max(y for x, y in hull if x >= v)
+        for (a, b), (x, y) in zip(hull, hull[1:]):
+            if a < v < x:
+                best = max(best, (b * (x - v) + y * (v - a)) // (x - a))
+        assert best >= total
+        total = best
+    return total - v, v
 
 
 def add(target, src):
@@ -478,7 +508,7 @@ for (k, j), rows in P.items():
 # Rows read only the previous round. Reset all state-dependent caches.
 start = time.monotonic()
 for i in range(depth):
-    for f in (tree, split, node, slot):
+    for f in (tree, split, frontier, node, slot):
         f.cache_clear()
     if adaptive and i >= 100:
         active = i - 100
@@ -489,6 +519,7 @@ for i in range(depth):
     if i < 3 or (i + 1) % 50 == 0 or i + 1 == depth:
         tree.cache_clear()
         split.cache_clear()
+        frontier.cache_clear()
         margin = terminal() - one
         print(
             i + 1, margin, margin / one, round(time.monotonic() - start, 2), flush=True
@@ -496,8 +527,11 @@ for i in range(depth):
 
 print("PASS" if margin > 0 else "No lower certificate", rate, depth, margin, one)
 
-if adaptive and depth == 1282 and rate == Fraction("3.25885888402"):
+if adaptive and not hull_mode and depth == 1282 and rate == Fraction("3.25885888402"):
     assert margin == 7019538841865057492246229672235492056870263251201833318
 
-if adaptive and depth == 1282 and rate == Fraction("3.2588588840205"):
+if adaptive and not hull_mode and depth == 1282 and rate == Fraction("3.2588588840205"):
     assert margin == 2577773127029483179241532990229864981826396221153486689
+
+if hull_mode and depth == 1250 and rate == Fraction("3.258858884021"):
+    assert margin == 130061176880465106110507416743467654339325342714067597

@@ -8,9 +8,11 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 - **Lean 4 lower bound:** `3.258840066218353` ([`ShannonC7/Main.lean`](../ShannonC7/Main.lean), 74 files, 20,010 thms, `0 sorry`).
 - **`d = 700` `C23` lower checkpoint:** `3.2588407547461085`.
-- **Adaptive Ocean:** [3.2588588840205](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/OCEAN_SLOTS.md) (two integer checks).
+- **Interpolated Ocean:** [3.258858884021](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) (two integer checks).
 - **Lovász theta upper:** `3.3176672073940954`.
 - **Status:** Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **open**.
+
+- [Phase loss](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) gives the gap.
 
 ## Key Verified Benchmarks (Snapshot)
 

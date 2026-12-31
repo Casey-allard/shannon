@@ -35,20 +35,23 @@ Read the current decision before opening the journal. Filter the journal to the 
 
 ## What would count as solving it
 
-Two distinct words over residues mod 7 must differ by ±2 or ±3 somewhere. For maximum code size Aₙ the goal is the exact limit of Aₙ^(1/n). The [adaptive Ocean lower bound](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/OCEAN_SLOTS.md) and Lovász upper bound leave
+Two distinct words over residues mod 7 must differ by ±2 or ±3 somewhere. For maximum code size Aₙ the goal is the exact limit of Aₙ^(1/n). The [interpolated Ocean lower bound](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) and Lovász upper bound leave
 
-**3.2588588840205 < Θ(C₇) ≤ T = 7 cos(π/7)/(1+cos(π/7)) ≈ 3.3176672073940954.**
+**3.258858884021 < Θ(C₇) ≤ T = 7 cos(π/7)/(1+cos(π/7)) ≈ 3.3176672073940954.**
 
 A strict upper improvement still needs a matching lower bound. Keep equality open. The [hard conflict minimum](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/EVERY_GUARD.md#direct-target-after-the-counterexample) over probability laws is 1/Aₙ. A construction at energy T⁻ⁿ exp(o(n)) along unbounded lengths would prove equality.
 
 ## First independent review
+
+Begin with [phase loss](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md). It quantifies the common-product condition in item 4 below. The signed lift preserves the exponential gap. Avoid reoptimizing the equivalent suffix independence problem.
+
 
 1. [Priority](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/PRIORITY.md) gives the transfer. For an actual code of size M let F be its unnormalized Fourier transform and β = max over nonzero k of |F(k)|/M. A strict asymptotic root ceiling below √(7T/3) ≈ 2.782305426 for β ≤ (3/7)^(n/4) exp(o(n)) would force Θ < T. The transfer is proved. That ceiling is open. A construction meeting the midpoint alone would defeat this particular test.
 2. [Seed volume](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/SEED_VOLUME.md) limits the guarantee from seeds omitting a symbol at every site. It does not exclude arbitrary placements. Pairwise data already pass every proposed bias cap.
 3. Read [Common sum](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/COMMON_SUM.md) and [G247](../research/08_open_exploration/2026-12-28_move100-cross-disciplinary-blackboard/G247.md) in full. With N = 7ⁿ and M = floor(Tⁿ/2), the relaxed products B satisfy the exact shifted sums over j of B(j,k−j) χ_d(j) equal to N F(k) for d = 0 and zero for every other ternary displacement. Yet B(j,l) can differ from F(j)F(l) by pair-dependent angles of at most 0.81ⁿ. The proof has independent mathematical review and numerical controls, no Lean verification. It constructs no code.
 4. The first missing implication is exact simultaneous multiplication across sums. For a real code M B(j,l) = B(j,0) B(0,l) for all j,l. Test whether enforcing this across the same frequencies forces a rate loss, or find a globally consistent construction. Merely imposing the equations separately or allowing the preceding phase tolerance cannot resolve it. Challenge the route itself if it loses the rate implication.
 
-Use `python3 -B scripts/shannon_turn.py --blind` for an independent question. At this snapshot the next unused brief is G248 and the next evidence entry M100.480. Check main before numbering. Give Gemini the competing construction and the full indexed strategic context per [workflow](SHANNON_WORKFLOW.md). Delegate distinct checks to economical specialist agents. Codex verifies, synthesizes and updates the decision with evidence. Prefer a test whose outcomes change the next mathematical action. Avoid duplicate or marginal numerical searches.
+Use `python3 -B scripts/shannon_turn.py --blind` for an independent question. The later G275 review and M100.525 update supersede the G247 snapshot above. Check main before numbering. Give Gemini the competing construction and the full indexed strategic context per [workflow](SHANNON_WORKFLOW.md). Delegate distinct checks to economical specialist agents. Codex verifies, synthesizes and updates the decision with evidence. Prefer a test whose outcomes change the next mathematical action. Avoid duplicate or marginal numerical searches.
 
 ## Operating agreement
 

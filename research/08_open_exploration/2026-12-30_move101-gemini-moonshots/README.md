@@ -3,19 +3,25 @@
 ## Current decision
 
 Codex integrates these parallel attacks into the [live board](../2026-12-28_move100-cross-disciplinary-blackboard/README.md).
-Five independent Gemini Neon XHigh sessions develop constructions
-or converses. Another independently checks calculations. Opus
-reviews proof risks. The indexed history is split after B134.
-Assignment and verified results are recorded separately.
+All six Gemini sessions and the Opus reviewer returned reports.
+The indexed history was split after B134. [Review](phase3_audit/REVIEW.md)
+separates the claims from the checks.
 
-Use changed supports or greater depth in the mixed return. Test
-rotations and convex combinations of private Ocean sources using
-the existing public plans. The target is
-a certified transition matrix with growth above 3.2588588840205
-per physical letter, then a family approaching a matching upper
-bound. In parallel attack joint information loss and simultaneous
-Fourier phases on growing state spaces. Fixed-host contraction
-alone does not lower the unrestricted ceiling.
+Use [phase loss](phase1_moves/PHASE_LOSS.md) for the unrestricted
+question. At length n put M equal to the nth power of Lovász theta.
+The nth root of one plus the minimum loss divided by M tends to
+the exact ratio of theta to capacity. A subexponential normalized
+loss along an unbounded sequence proves equality. A uniform exponential
+loss proves strictness. Neither has been established.
+
+The single slice recovers the preceding independence number exactly.
+Avoid optimizing it by merely substituting arbitrary suffix probabilities.
+Instead test constraints across the nonzero shifts of the same phases.
+For constructions, a directly specified signed array can be rounded
+by conflict elimination. Require an explicit rate after that step.
+Keep the [smaller envelope](phase1_moves/SMALLER_ENVELOPE.md) as
+a second converse route. Further tuning of the Ocean decimal does
+not address this gap.
 
 ## Evidence
 
@@ -26,5 +32,9 @@ before using candidate matrices or inequalities.
 [Retaining terminal phases](phase1_moves/SWITCHED_REGISTER.md)
 gives growth 3.164247938… on the original square and an exact
 arbitrary-switching upper bound there. [Review](phase3_audit/REVIEW.md)
-records the searches and scopes. Next compare the terminal weight
-of the rotated private splits with one after all public substitutions.
+records the searches and scopes.
+The [private hull](phase1_moves/OCEAN_HULL.md) extends Ocean by
+convex interpolation. The 1250-round integer calculation at
+3.258858884021 is positive. The [phase theorem](phase1_moves/PHASE_LOSS.md)
+and the [shorter slope test](phase1_moves/SMALLER_ENVELOPE.md)
+are independent of Ocean. They leave the exact rate open.
