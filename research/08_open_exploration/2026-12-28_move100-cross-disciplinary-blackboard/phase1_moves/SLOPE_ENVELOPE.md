@@ -40,6 +40,12 @@ an atypical parameter. The constants are conservative.
 ## The graph and physical codes
 
 Uniform y gives $W\ge s^{-k}$, so $DW/2\le\ell\le DW$.
+The ordinary Lovász bound here is necessarily loose. U contains
+at least $D/(2s^k)$ clones of every word. The uniform subgraph
+with the minimum clone count is the strong product with an
+edgeless graph. Monotonicity and multiplicativity therefore give
+$\vartheta(U)/(2^{156}D)\ge e^{320}/2^{157}>e^{211}$.
+
 If u is the empirical distribution of the word after fair output
 noise, then
 $$
@@ -69,8 +75,12 @@ $\log Z_b(S,y)/n$ over separated codes and $y_i\in Y$. Indeed
 [SHORTEST](SHORTEST.md) bounds this expression above by the
 pressure. For the other direction round conflicts, use actual
 marginals, delete any low site and reoptimize as in G273.
-This preserves the positive numerator and can only decrease
-length. The same proof works with a different exponent in the
+More explicitly, conflict rounding gives a separated law of
+at least the original F. Its actual parameters give $\log Z\ge F$
+by Gibbs. At a low site the deletion lemma gives $Z'\ge Z/A$
+with $A\le1$. Normalizing the remaining weights gives a law with
+$F'\ge\log Z'$. Repeating preserves at least the full original
+numerator while length can only decrease. The same proof works with a different exponent in the
 stated range.
 
 Repeat a physical length-n weighted code k times. Permute the

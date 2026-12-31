@@ -8,7 +8,7 @@
 
 **Current assignment.** [Move 101 parallel attacks](../2026-12-30_move101-gemini-moonshots/README.md) · [envelope](phase1_moves/SLOPE_ENVELOPE.md) · [host loss](phase1_moves/HOST_LOSS.md). Seek coupled constructions or a uniform loss on growing hosts. The seven-session review is split between independent physical, phase, information and geometry questions and adversarial replay.
 
-**Next decision.** Compare asymmetric switching against the mixed square and test any improvement on repeatable larger tables. A legal product with spectral growth above the Ocean threshold gives physical progress. A uniform deficit at one slope below β proves strictness. A price on a single small table does neither. Check candidates against [G273](G273.md) before extrapolating.
+**Next decision.** Use the [retained phase construction](../2026-12-30_move101-gemini-moonshots/phase1_moves/SWITCHED_REGISTER.md) on changed supports or greater depth. Test convex combinations of rotated private Ocean calls on the audited schedule. A legal product with spectral growth above the Ocean threshold gives physical progress. A uniform deficit at one slope below β proves strictness. A price on a single small table does neither. Check candidates against [G273](G273.md) before extrapolating.
 
 ### Independent question
 
@@ -634,6 +634,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.522.** [G273](G273.md) · [erasure](phase1_moves/SLOPE_ERASURE.md) · [column checks](checks/slope_erasure.py) · [interior slope](phase1_moves/INTERIOR_SLOPE.md) · [rate checks](checks/interior_slope.py). Arbitrary-law witnesses give finite physical rates. A single cycle host admits a sharper invariant while general host dependence remains open.
 
 - **M100.523.** [Envelope](phase1_moves/SLOPE_ENVELOPE.md) · [host loss](phase1_moves/HOST_LOSS.md) · [parallel attacks](../2026-12-30_move101-gemini-moonshots/README.md). One ordinary graph tests a slope interval. State imperfection controls physical witness length. Neither resolves growing complementary powers.
+
+- **M100.524.** [Switched register](../2026-12-30_move101-gemini-moonshots/phase1_moves/SWITCHED_REGISTER.md) gives the exact maximal rate on the full 17-cell square under global switching. The arbitrary-depth construction retains terminal phases. [Review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) separates the slope and erasure thresholds.
 
 ## Reproduction
 
