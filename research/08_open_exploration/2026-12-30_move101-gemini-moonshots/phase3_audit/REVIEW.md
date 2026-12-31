@@ -957,3 +957,12 @@ In the finite three-rule example two bare tags failed prediction
 because neither revealed the other. An intervening even key now
 determines both before the opposite tag is read. It incurs two
 actual coordinates and makes no rate claim.
+
+G386–G387 examined core overlap and the consistency of reattached
+headers. A proposed numerical example exceeded the shorter optimum
+on the core, and independent competitors cannot simply be added.
+G388 checked the joint matching arithmetic. G389 reviewed the
+[Hall injections and reflections](../phase1_moves/OVERLAP_EXCHANGE.md)
+and the fixed-letter control. The distinct witnesses can reuse
+edges across tests. The finite check compares injections with
+maximum replacement on every pair of separated one-letter sets.
