@@ -14,20 +14,14 @@ the exact ratio of theta to capacity. A subexponential normalized
 loss along an unbounded sequence proves equality. A uniform exponential
 loss proves strictness. Neither has been established.
 
-The single slice recovers the preceding independence number exactly.
-Avoid optimizing it by merely substituting arbitrary suffix probabilities.
-The signed domain now admits exact hard correlations at bias
-exponent up to 0.458300… (strictly below the endpoint). The
-specific repair to a nonnegative law flattens each early suffix
-spectrum. Seek a square root with collision energy at most
-$T^{-n}e^{o(n)}$, or an exponential lower bound for the entire
-signed domain. Failure for that one repaired law alone has no
-unrestricted consequence.
-For constructions, a directly specified signed array can be rounded
-by conflict elimination. Require an explicit rate after that step.
-Keep the [smaller envelope](phase1_moves/SMALLER_ENVELOPE.md) as
-a second converse route. Further tuning of the Ocean decimal does
-not address this gap.
+[Perfect suffixes](phase1_moves/PERFECT_SUFFIX.md) isolate the scalar restriction.
+Use the bounded dimension identity to seek a collision lower bound
+with the same exponential base for every fixed dimension. A prefactor
+depending on dimension is harmless. A strict improvement would still
+require a matching construction. On the construction side require
+a family at theta energy or matching a proved converse. Avoid
+large searches for isolated improvements to the Ocean rate.
+Keep the shorter envelope as a second converse route.
 
 ## Evidence
 
@@ -50,3 +44,7 @@ domain retains the exact gap with exponentially few negative
 correlations relative to the ambient size. The positive repair
 preserves the hard equations and the bias bound. Preserving
 the collision cost for the same spectrum is open.
+
+[G277](phase1_moves/PERFECT_SUFFIX.md) recovers the full capacity
+exponent with bounded dimension at any fixed accuracy. Scalar
+repair has exactly the perfect-array exponent. Both remain unevaluated.

@@ -6,9 +6,9 @@
 
 **Capacity status.** [Private interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) establishes **3.258858884021** as a strict lower bound extending the Ocean construction of Pulikkoonattu and Shivaram. The [earlier schedule](phase1_moves/OCEAN_SLOTS.md) gave 3.2588588840205. The repository's Lean bound remains 3.258840066218353. The Lovász upper bound $T\approx3.3176672073940954$ is unchanged. Equality and strictness remain open.
 
-**Current assignment.** [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
+**Current assignment.** [Perfect suffixes](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) · [Exact hard shifts](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) · [Phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) and [shorter envelope](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md). The [parallel review](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md) distinguishes verified transfers from candidate mechanisms.
 
-**Next decision.** Attack the square-root choice for the [positive repair](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md#an-exact-positive-correlation-law-nearby). A common real field with squared collision energy at most $T^{-n}e^{o(n)}$ along an unbounded sequence gives equality. An exponential obstruction for only this repaired law would require a change of construction. A strict converse needs an exponential obstruction across the full signed domain. Keep the shorter envelope as a second route.
+**Next decision.** Use the bounded dimension identity to seek a collision lower bound with the same exponential base for every fixed dimension. A prefactor depending on dimension is harmless. A strict improvement would still require a matching construction. On the construction side require a family at theta energy or matching a proved converse. Avoid large searches for isolated improvements to the Ocean rate.
 
 ### Independent question
 
@@ -640,6 +640,8 @@ For a separated A of length n and ternary neighborhood V of fraction v, is α(V)
 - **M100.525.** [G275 phase loss](../2026-12-30_move101-gemini-moonshots/phase1_moves/PHASE_LOSS.md) gives an exact rate transfer for signed flat spectra with prescribed hard correlations. [Grid rounding](../2026-12-30_move101-gemini-moonshots/phase1_moves/SMALLER_ENVELOPE.md) reduces the block parameter from 320 to 150. [Ocean interpolation](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md) gives a positive mass at round 1250. These results have distinct dependencies.
 
 - **M100.526.** [G276](../2026-12-30_move101-gemini-moonshots/phase1_moves/HARD_PHASES.md) imposes exact hard autocorrelations and bias beyond the full transfer benchmark at unchanged signed exponential gap. [Checks](../2026-12-30_move101-gemini-moonshots/phase3_audit/REVIEW.md#g276--common-phases) include the corrected prefix law. No change to the physical bounds.
+
+- **M100.527.** [G277](../2026-12-30_move101-gemini-moonshots/phase1_moves/PERFECT_SUFFIX.md) identifies the scalar repair exponent and recovers the capacity exponent with bounded dimension at fixed accuracy. Neither evaluates capacity.
 
 ## Reproduction
 

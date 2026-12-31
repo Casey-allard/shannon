@@ -136,3 +136,34 @@ translation average nor a bad individual choice is a universal
 lower bound on the cross term.
 
     python3 -B -W error checks/hard_phases.py
+
+## G277 · Scalar and vector suffixes
+
+Gemini acknowledged both indexed history packets, suggested the
+nonlinear coset lift and distinguished complementary sets from
+scalar flatness. For a union of $7^l$ cosets of a linear space
+of dimension $s\ge l$, index representatives by j and write the
+space in coordinates $(u,v)$ of dimensions l and $s-l$. Use
+uniform normalized amplitudes with phases
+$\zeta^{j\cdot u+v\cdot v}$. At each frequency summing over u
+selects one j with factor $7^l$. The remaining sum has modulus
+$7^{(s-l)/2}$ by squaring and summing the nontrivial linear
+characters for each nonzero difference. Normalization gives
+modulus one. Separation of the whole union remains an input.
+
+The scalar reduction received an independent derivation. Codex
+kept all three prefix shifts in Parseval. A separate reviewer
+checked the complementary vector argument with complex Fourier
+matrices. Using real Walsh matrices after thinning avoids doubling
+the dimension. The exact replay checks path coefficients,
+correlations and collisions for two alphabets.
+
+Gemini's asserted diffuse tail cost lacks a hypothesis on its
+distribution. On follow-up its constant bias violates exact hard
+zeros and the claimed matrix norm bound lacks proof. In particular
+a pair of opposite copies in the proposed prefix has negative
+correlation at their difference with zero suffix shift, of size
+$1/(2m)$ independent of length. An exponentially small constant
+cannot fix this. Neither claim is used.
+
+    python3 -I -B -W error checks/perfect_suffix.py
