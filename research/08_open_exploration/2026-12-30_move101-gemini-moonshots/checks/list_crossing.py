@@ -241,6 +241,13 @@ def main():
 
     assert phi_102_iv[1] < target < phi_103_iv[0]
 
+    # Replace one suffix cycle by a path per k total coordinates.
+    # Compare to the reported lower rate, not to the unknown capacity.
+    for k, endpoint, larger in ((4415, 1, True), (4416, 0, False)):
+        lhs = Fraction(7, 2) * target ** (k - 1)
+        rhs = phi_103_iv[endpoint] ** k
+        assert lhs > rhs if larger else lhs < rhs
+    print("Path density comparison at L=103: 1/4415 sufficient, 1/4416 inconclusive")
     print("p_j exhaustive (q=5,7, j=1..5): OK")
     print(f"nonsplitting & m0=2 tree check: OK (E[N_4(A)] = {e4})")
     print(f"cos(pi/7) in {fmt_iv(x_lo, x_hi, 14)}")

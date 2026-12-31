@@ -356,3 +356,54 @@ clique and attack equality via proposals on conflicting prefixes.
 G316 generalizes the clique test to arbitrary spanning subgraphs
 via random partition of a translated prefix pool. Check both
 cycles and the fractional chromatic threshold.
+
+## G317–G320 · How much suffix adjacency is needed?
+
+At 9fd0dbc13, B60 and the suffix coloring obstruction require
+simultaneous assignments on overlapping cliques. G317 received
+the full index in two pieces plus the tuple and coloring proofs.
+Audit the balanced reduction and attack the full homomorphism
+problem. G318 removes one edge in each of r suffix coordinates
+and tests the transition for the minimum fiber and the total.
+G319 sharpens the total via type classes and graph entropy.
+G320 tests whether subcode repair can recover the loss after
+opening cycles. A fixed-list converse that survives the relaxation
+would imply strictness. A coloring achieving threshold would
+exclude that relaxation. Inline only.
+
+## G321–G323 · Repair beyond parity
+
+At the same revision with G320, test arbitrary minimum path
+colorings. Every color class meets every product of path edges
+once. Can its separated subset after restoring wrap edges exceed
+the parity rate? G321 seeks an arbitrary-length proof, G322 tests
+the disjoint-box premise with an exact cover and G323 tries
+nonlinear switches after the first counterexample. A universal
+bound would exclude approaching theta by repairing this entire
+construction with fixed positive path fraction. A counterexample
+would reopen the construction, subject to the full rate cost.
+
+## G324–G326 · Complete colorings
+
+At 9fd0dbc13 plus the switched witness, check the general odd-q
+formula with both removed lines (G324). G325 audits whether
+triangular colors can carry full capacity in every class using
+one terminal block. Compare greedy translate allocation with
+exact disjoint binary translates. G326 writes independent
+replay for the switches and the exact decoder. A successful
+embedding invalidates any smaller uniform rate ceiling on a
+worst color and transfers the converse to this restricted family.
+
+## G317C and G327–G329 · The growth mechanism
+
+With the checked triangular embedding, G317C attacks the new
+linear constraints and reviews the common-pool correction.
+G327 checks the tree recursion and mixed roots independently.
+G328 challenges the scalar Lovász energy test even with exact
+classes and prescribed isolated vertices. G329 checks a
+count of runs when the decoder returns zero outside the binary
+translates. Compare universal maps with maps inherited from a
+given code. An upper bound restricted to a chosen small base
+cannot constrain larger inputs.
+
+G330 checks the path interpolation, triangular coloring, tree recursion and energy proofs together and drafts the audit and next decision.

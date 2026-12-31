@@ -782,3 +782,46 @@ minimum. G306C's proposed ban on all independent shifts was too
 broad. The [marking argument](../phase1_moves/SUFFIX_COLORS.md)
 covers heterogeneous proposals with fixed conflict orientation,
 and controls only the expectation after the indicated deletion.
+
+## G317–G326 · Closing cycles
+
+G317 confirmed B179, S1–S6, END INDEX and the attached proofs
+after the CLI truncated the initial packet in S3. The balanced
+reduction holds. We rejected the claim that a non-common pool
+is necessary for equality. A pool made from a sequence of
+near-optimal codes suffices if capacity equals theta.
+
+G318's path criterion is sharp for the minimum fiber up to the
+threshold. We replaced the coarser total-size comparison by
+G319's type optimization, verifying it directly with a
+distribution on path edges with uniform marginals on each
+parity. A strict separation of the two rates requires slack
+in the fiber bound. G320 correctly computed the worst retention
+for equal sizes. Its assertion that capacity always lies below
+the fixed-list threshold fails already at L one. We restricted
+the repair optimality statement to the range where the initial
+balanced construction attains the unrestricted projection bound.
+
+G322's overlap witness rules out disjoint expansion. G323 found
+a switched pentagon class of size nine after closure. We replayed
+the same four switches for seven and found 28 words. G324 caught
+the need to delete a second line in the proposed general formula.
+G325 verified a greedy disjoint-pool argument. The exact binary
+translate decoder removes its packing loss, and a separate
+terminal map avoids reserving words. Last difference proves
+the coloring, first difference proves separation. These tests
+assume no linearity even for a nonlinear input code. The
+construction is specific to the cycle and path pair. It does
+not equate capacity with theta on any calibration graph.
+
+Replay from this campaign with
+`python3 -I -B -W error checks/list_crossing.py` and
+`python3 -I -B -W error checks/triangular_colors.py`.
+The second test checks all colors in its finite cases. The
+arbitrary-length proof is in [triangular colors](../phase1_moves/TRIANGULAR_COLORS.md).
+
+## G330 · Independent review
+
+G317C proposed pinning interior vertices to weight one in the scalar energy relaxation, which survives because isolated vertices have unit row sum and zero cross terms. G321 independently recovered the sizes 9 and 28 on five and seven. G327 established the single-tree and two-tree recurrences for parity trees, though its finite-test inference of C5 asymptotic branch alternation is rejected because small-length ratios can exceed the putative target without forcing eventual alternation. G328 constructed the balanced-sign ordered-tree coloring controlling Lovász energy, and the coordinator strengthened this to exact row restrictions under deletions of arbitrary word entries and repeated random labels in the triangular architecture.
+
+G329 verified the fixed default count. We checked that all free blocks are bounded jointly by one application of theta. The gain bound vanishes for growing near-record bases. It does not eliminate gains from other assignments.
