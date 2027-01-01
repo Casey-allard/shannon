@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Fast Move 116: Opus Thm A `n_1 >= 5` completion on $C_5^{\boxtimes 4} \boxtimes G_{27}$, global-cardinality `T_c / bar_eta -> H_2^{fiber}`, and `d >= 6` non-`baseR5` collective cavities / `m = 2`-lookahead renewal |
 | Builds on | [`move115`](../2027-01-01_move115-tunneling-h2fiber-wittcarry-opusa/README.md), [`move114`](../2027-01-01_move114-wake-anticonc-krein4-nonperfect-renewal/README.md), [`calibration_suite.py`](../../../scripts/calibration_suite.py) |
