@@ -493,8 +493,10 @@ Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE5_SYNTHESIS.m
 
 ---
 
-## Archived Key Verified Benchmarks (Moved from `WORKING_STATE.md` on 2026-12-31 / 2027-01-01 at Moves 110–113)
+## Archived Key Verified Benchmarks (Moved from `WORKING_STATE.md` on 2026-12-31 / 2027-01-01 at Moves 110–114)
 
+- **[M110](../research/08_open_exploration/2026-12-31_move110-split-octonion-action-wake/README.md):** `T1`: `O'`/$G_{2(2)}$/$J_3(\mathbb{O}')$/Gram-cone closed (`2e_7` leak, $I_3$ rk 2, assoc. non-PSD $\Delta(\mathcal{G})$ left); 8D $Q^+(7,7)/\mathbb{F}_7\le 2401$, $H(7)\le 2451$, $E_8$ $16m^4$, $SO(4,4)\le 10^4$; $C_7\hookrightarrow C_8$ PSD-dom/WH/3pt closed; `T2`: `KKT-PSD`, `RG`/`PSD-RG_s`/2pt $T-V$ killed (`M=147`), $A_3(6)=A_3(8)=2$, Split-Wake `V_wake+Delta_dec` (`0` on $C_5^{2m},P_{13}^2,P_{17}^2$), $C_9^3$ kills odd-$k$ $\psi\neq 1$.
+- **[M109](../research/08_open_exploration/2026-12-31_move109-direct-breakthrough-strike/README.md):** `T1`: `(1-t)g*+t*d0` killed $\forall t<1$ (`Q3-A/B/C`), `g_ext`/`f#` pass $2^k$-clq & `L3`; `T2`: `C_5 G_27=13`, `C_5^2 G_27<=32`, `C_5^2 G_27^2<=215`, `(2,1)`/`Class U` open, `K1'(F_p)`/`Z,F_2`/Krein $k=4$ killed; `T3`: `C_7 C_5^2=15`, `C_7^2 C_5^2<=52`, `73->1,066` & `234->10,981`, `T5` kills `(3R/7)^k`.
 - **[M108](../research/08_open_exploration/2026-12-31_move108-direct-end-to-end-theta-c7/README.md):** `A`: Opus Thm A, $H_\approx\ge R_{\mathrm{sub}}$ (`=H_f`), `CAT(0)`->$\vartheta'$, Krein $\Omega(1.103^k)$ killed; `B`: Cube-Face $\le 6/7$, Conserv. $\ge .0978$ ($C_5$:0), `B2-A`/`Lem F` killed; `C`: $C_5^2$ $k=2$ gluing (`166->5,517`).
 - **[M106](../research/08_open_exploration/2026-12-31_move106-3pt-b56-stage37-gln/README.md):** `3pt`/`4pt` collapse `Track M` to $\vartheta_7$; `B56` $P\circ BB^\top=\mathrm{diag}(2^{b-w})$, `F_7` $b\le 16$, `w6_sq_f49` `49,729v`; `S3` Class #1, `IsSquare<4` closed all $\mathbb{F}$, `gln` indexed.
 - **[M105](../research/08_open_exploration/2026-12-31_move105-multilayer-3pt-b56-unpinned/README.md):** Fluids `<3.27`; `3pt` drifts (`Q_7^2:3.2, C_5^3:10.96`); `B56` $\mathbb{F}_q$; $C_5^{2m}$ `S_{2col}`/$v_{1,2}\equiv 1$; `525v` $S_{\mathrm{unpin}}\subset Q_H^8$, $L_2\iff\mathrm{B56}(\mathbb{F}_{49})$, `DEEPEST_HOLE` $a\le r_T$ killed.

@@ -1,0 +1,20 @@
+# Move 114 Track 1 Run Summary (`S1 <-> S6` Upper)
+
+- **Campaign:** `2027-01-01_move114-wake-anticonc-krein4-nonperfect-renewal`
+- **Track Report:** [`phase1_moves/TRACK1_WAKE_ANTICONC_FRACTION_S1_S6.md`](../phase1_moves/TRACK1_WAKE_ANTICONC_FRACTION_S1_S6.md)
+- **Standalone Verifier:** [`checks/check_track1_wake_anticonc.py`](../checks/check_track1_wake_anticonc.py)
+- **Curated JSON:** [`data/track1_wake_anticonc.json`](../data/track1_wake_anticonc.json) (`PASS`, `74,955` bytes, `allow_nan=False`, `N <= 500` dense cap)
+- **Corridor Status:** Unchanged (`3.258858884021` Ocean `< Theta(C_7) <= 3.3176672073940954` $\vartheta(C_7)$).
+
+## Tool & Council Execution
+- **Prior-Art Queries:** `atlas_query.py --open-seams`, `atlas_query.py --search` (`"wake fiber-KL anti-concentration rational fraction graph"`, `"wake"`, `"hypercontract"`, `"fraction"`, `"cumulant"`), and `archive_search.py` (`"u1-wake Delta_dec psi_{u1} E_{7/3}"`, `"E_{p/q} E_{7/3} fraction graph"`, `"anti-concentration reverse hypercontractivity fiber"`, `"f_sharp g_unip4"`, `"Bucket 187"`).
+- **Cross-Family `agy` Council:** Completed 1 isolated `mktemp -d` round (`gemini-4-neon-low` $\times$ `claude-opus-5-5-low`, exit `0`; temp dirs deleted immediately after reading, zero raw transcripts in Git). Council verified Proofs `M114.T1.1`/`M114.T1.2`, isolated the exact Dual Total Correlation (`DTC`) identity for `M114.T1.5`, and sharpened the two-sided $E_{7k/(3k)}$ and continuum $T_{7/3}$ proofs for `M114.T1.6`.
+- **Verifier Run:** `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error .../checks/check_track1_wake_anticonc.py` $\to$ `PASS` (exit `0`, zero warnings).
+
+## Key Verified Claims & Metrics
+1. **`M114.T1.1` (`proved (written proof, independently reviewed)`):** $\mathbb{E}_{q_{u_1}}[\psi_{u_1}] = \mathbb{E}_{\pi_{\mathrm{IS}}}[\lambda_1^{w_1}\lambda_2^{w_2}] \le 1$, $H_2^{\mathrm{fiber}} \le \min(\Delta_{\mathrm{dec}}, g_n)$, and $g_n > 0 \implies H_2^{\mathrm{fiber}} \ge c(g_n) > 0$, establishing $\liminf g_n > 0 \iff \liminf \Delta_{\mathrm{dec}} > 0 \iff \liminf H_2^{\mathrm{fiber}} > 0$.
+2. **`M114.T1.2` (`proved (written proof, independently reviewed)`):** Galois conjugate $\sigma(u_1) \approx 2.24698 > 1$ proves $\{\psi_{u_1} = 1\} = I_n$ and $q_{u_1}(\psi_{u_1}=1) = p_0^n \to 0$ exponentially for all Boolean $\{0,1\}$ sets $I_n \subseteq C_7^{\boxtimes n}$.
+3. **`M114.T1.3` (`refuted`):** Fixed-threshold anti-concentration fails on `f_sharp` ($q(\psi \le 0.95) = 0.999931$ at $n=5$ with $\Delta_{\mathrm{dec}} = 0.147405/n \to 0$); $L^p \to L^2$ ($p>1$) hypercontractivity ($p_{\mathrm{crit}} \in [1.0369, 1.3151]$) fails against $p_0^{-n}$ and `g_unip4`; Galois norm gives only $5.494^{-2n}$. Product `I_3^a x I_10^b` preserves $H_2^{\mathrm{fiber}} \ge 0.026515$.
+4. **`M114.T1.4` (`computer-assisted (exact arithmetic)`):** `I_3..d6_1109` maintain $\Delta_{\mathrm{dec}} \in [0.016901, 0.066684]$, $H_2^{\mathrm{fiber}} \in [0.015789, 0.040291]$, $q(\psi \le 0.95) \in [0.1753, 0.5922]$; tight controls `C5_2`, `C5_4_KF`, `P13_2`, `P17_2` vanish identically (`0.0`).
+5. **`M114.T1.5` (`proved (written proof, independently reviewed)`):** Exact `DTC` identity $\mathrm{SliceLoss} = \Delta_{\mathrm{dec}} + \frac{1}{n}\mathrm{DTC}(X \mid Y)$ (`0.3054 = 0.0169 + 0.2885` on `I_367`; `0.2846 = 0.0260 + 0.2586` on `d6_1109`; `0.2660 = 0 + 0.2660` on `C5_2`, `C5_4_KF`).
+6. **`M114.T1.6` (`proved (written proof, independently reviewed)`):** Proves $\vartheta(E_{7k/(3k)}) = k\vartheta_7$ and $\vartheta_{\mathrm{cont}}(\mathbb{R}/(7/3)\mathbb{Z}) = \vartheta_7/3$; tracks $(7k-2)/(3k-1) \downarrow 7/3$ descending monotonically for $k \ge 2$ (`1.119615` at $12/5 \to 1.106169$ at $1118/479$, after `1.118034` at $5/2$) and $(7k+2)/(3k+1) \uparrow 7/3$ (`1.090022` at $9/4$, overshoot `1.106720` at $142/61$, decay `1.106342` at $1122/481$); exact $\alpha_2(E_{9/4}) = 18$, $\alpha_2(E_{12/5}) = 29$.
