@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Does `Sym^m(V_+)+Galois` scale linearly across `m = 2..10` and what is the exact `m = 4` $N_+$ dual certificate, can higher powers of $P^* = C_5[359,19,8,8,348]$ (`k = 4..12`) climb toward Ocean (`367.5597`) or does weighted `TH'`/`TH'_3`/`N_+` tighten below `367.5886`, and how does exact rare-spacer fixed-type capacity $C_k(C_5; p)$ compare to Marton's $\lambda(C_5, p_{\mathrm{opt}}) = 0.141752$? |
 | Builds on | Step 19 `r3_pentagon_reduction_digest.md`, Move 138 (`REPORT_M138_SCHUR_WEYL_DUAL_NPLUS_C7_TH3_AND_H7_QUOTIENTS.md`) |
@@ -10,7 +10,7 @@
 
 ## Current decision
 
-**Status:** `active` (all three Move 139 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
+**Status:** `closed` (all three Move 139 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
 
 - **What became provable / measured:**
   - `m = 4` `N_+ + TH' + Galois` dual audit certified **`primal = dual = 0.403046` (`gap = 2.05e-8, stat = 2.61e-6, me = +9.42e-11`)**, `u_1 = 460/1,750` active, `u_2 = 0/1,765` active. Parity ablation shows **`r = 2` and `r = 4` must act jointly** (`0.313 → 0.365` / `0.368 → 0.403`). Exact collapsed `Sym^m(V_+) + Galois` (+ `PairCap`, slack everywhere) peaks at `m = 6` (`0.3392`) and decays `O(1/m)` (`m = 10: 0.2214`).
@@ -41,4 +41,4 @@
 
 ## Closing summary
 
-Move 139 remains `active` as the latest session anchor; Move 138 was marked `closed`. The corridor is unchanged. Rare-spacer pruning jumped $(P^*)^{\boxtimes 4}$ to **`367.1529`**, while `m = 4` `N_+` dual audit proved `100%` upper-cut dominance and `r = 2, 4` cross-parity synergy.
+Move 139 is `closed`, superseded by Move 140. The corridor is unchanged. Rare-spacer pruning jumped $(P^*)^{\boxtimes 4}$ to **`367.1529`**, while `m = 4` `N_+` dual audit proved `100%` upper-cut dominance and `r = 2, 4` cross-parity synergy.
