@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed (succeeded by [`move129`](../2027-01-01_move129-entangled-2block-collapse-psi-integrality-and-d6-unfreezing/README.md)) |
 | Started | 2027-01-01 |
 | Question | Can asymmetric or complete product Legendre-Lovasz / 2^n-clique-ray hierarchies beat Lovasz theta asymptotically on C_7, C_9, C_11, C_13? |
 | Builds on | [`move127`](../2027-01-01_move127-gap-anatomy-block-ll-psi-kleinian-7adic-c9/README.md), [`move126`](../2027-01-01_move126-weighted-lovasz-curvature-legendre-hierarchy-and-signed-tiling/README.md), Move 109 `Q3-B` ([`TRACK1_CONSERVATION_REALIZABILITY.md`](../2026-12-31_move109-direct-breakthrough-strike/phase1_moves/TRACK1_CONSERVATION_REALIZABILITY.md)) |
