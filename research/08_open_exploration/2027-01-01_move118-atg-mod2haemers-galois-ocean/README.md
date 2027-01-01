@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Strategic reset from *Arithmetic tensor geometry*: mod-$2^q$ Haemers & clique 3-tensors, additive Galois $\sigma_3$ / Cut-MI / `Band` consistency, and two-phase $\mathbb{R}^5$/$\mathbb{R}^{81}$ `Ocean` hull |
 | Builds on | [`move117`](../2027-01-01_move117-opusa-685-k3excl-sep16/README.md), [`OCEAN_HULL.md`](../2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md), [`calibration_suite.py`](../../../scripts/calibration_suite.py) |
