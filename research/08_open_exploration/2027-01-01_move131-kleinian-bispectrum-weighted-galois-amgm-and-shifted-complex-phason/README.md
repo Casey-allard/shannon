@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Can the exact Kleinian integer bispectrum B_QR(k) in Z[(1+i*sqrt(7))/2], the exact convex Galois geometric-mean cone inside CLQ_n(C_7), and shifted multi-multiplier 2D complex phason tori Z[i]/(alpha) and Z[omega]/(alpha) break the n=4 upper collapse or improve d=4,6 packings? |
 | Builds on | [`move130`](../2027-01-01_move130-complex-bispectrum-phason-resonances-and-galois-3class-quantization/README.md), [`gen14_proposal.md`](../../../04_specialized_attacks/upper_attack_v6/gen14/wild/gen14_proposal.md) (`Thm W22.2'/W22.3'`), [`DIVISIBLE_PACKETS.md`](../2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/DIVISIBLE_PACKETS.md) |
