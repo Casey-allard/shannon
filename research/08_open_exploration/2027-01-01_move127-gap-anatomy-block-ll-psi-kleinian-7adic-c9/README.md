@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed (succeeded by [`move128`](../2027-01-01_move128-asymmetric-convexity-reduction-and-2n-clique-ray-hierarchy/README.md)) |
 | Started | 2027-01-01 |
 | Question | What controls the 1.77% $\Theta(C_7)$ gap across non-product 2-block cuts and $\Psi_I$ flattening, Kleinian base-$\omega$ / $7$-adic Frostman ultrametric structure, and Galois-silent $C_9$ vs. Galois-obstructed $C_7..C_{13}$ gap scaling? |
 | Builds on | [`move126`](../2027-01-01_move126-weighted-lovasz-curvature-legendre-hierarchy-and-signed-tiling/README.md) |
