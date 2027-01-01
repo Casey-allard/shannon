@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed (followed by [`move127`](../2027-01-01_move127-gap-anatomy-block-ll-psi-kleinian-7adic-c9/README.md)) |
 | Started | 2027-01-01 |
 | Question | What exact laws govern the weighted-Lovász curvature spectrum $c_2(C_p, k)$, the heterogeneous Legendre–Lovász hierarchy $\mathrm{LL}_n(G)$, and the Lovász signed-tiling wavefunction $\Psi_I$ across all odd cycles $C_p$ and $\Theta(C_7)$? |
 | Builds on | [`move125`](../2027-01-01_move125-complete-c5-cp-cq-and-quadratic-epq-uniqueness/README.md), [`move117`](../2027-01-01_move117-opusa-685-k3excl-sep16/README.md), [`move118`](../2027-01-01_move118-atg-mod2haemers-galois-ocean/README.md) |
