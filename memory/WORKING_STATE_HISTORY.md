@@ -489,3 +489,12 @@ Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE5_SYNTHESIS.m
 **Phase 5 erratum (red-team5 addendum, 00:20):** P1 is ALSO false at .62 via the n=3 33-code branch (.028978109 < block .029098808); the earlier "P1 value holds at .62 / LC may extend to 1/φ" was block-branch-only and is withdrawn. P1 fails on (.595688,1]. At .60 code-branch Φ₃=3.18, Θ₃=.097, CS=2.67; Δ₃(.60)=.132092 ⇒ P3 Θ≤3.31075 / interval 3.31040.
 
 
+
+
+---
+
+## Archived Key Verified Benchmarks (Moved from `WORKING_STATE.md` on 2026-12-31 at Move 110)
+
+- **[M102–103](../research/08_open_exploration/2026-12-31_move103-s1-s3-s4-cross-seam-push/README.md):** `HARD_PHASES` $s<.4583$, `F_1` `Las2/3` (`1.17`), `Track M` `DNN` collapse, `--blind` `||S_1||_{2->p}<=1`, `B131` I–III closed, $S_9$, `G113` $d\ge 9$, `D(Z_7)=7`, `Chunk 6`.
+- **[M96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md):** Endpoint inf 0; M86 weighted rows; B52 no bounded-factor interior; [Mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md).
+- **M92–95 / M50–91:** `M95` `k=505` ($G_{27}^3$), `35.24` ($C_7^3$); `M94` `C_5^4` `2330/2330` `v_{1,2}=1`; `M93` `C_5^6 min=3`; `M92` `1+2+4=7`; `M91` `COP_49`; `M90` `rho_{1,1}<=3.19`; `M88` `CP_7`; `M86` `Phi_n`; `M81` $\mathbb{Q}(c)$; `M67` `K_n^Gal`; `Thm 54–64`; `T4-KILL-1`.
