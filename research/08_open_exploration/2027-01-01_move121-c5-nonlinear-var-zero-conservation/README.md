@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Resolve Conjecture 120.3 on $C_5^{\boxtimes 2k}$ via exact nonlinear conservation laws, complete zero-truncation census of ALL `25,144` `25`-ISs of $C_5^{\boxtimes 4}$, finite-$\eta$ higher-cumulant audit on `[4,2]_5`/`[6,3]_5`, and sub-maximum phase transitions under `exp(eta * phi)` and exact $Q_t$-supporting Marton dual weights $u^*(t)$ |
 | Builds on | [`move120`](../2027-01-01_move120-c5-qt-smooth-peak-vs-kink/README.md), [`move94`](../2026-12-27_move94-wiles-cubic-galois-tensor-s0123-sandwich-and-c5-4-switched-census/README.md) (`p1_nonfib_sols=0`, `864` fibered orbits, `2,330` switched `25`-ISs) |
