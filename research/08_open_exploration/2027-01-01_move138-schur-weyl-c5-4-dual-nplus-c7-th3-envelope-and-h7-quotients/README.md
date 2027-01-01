@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Does exact Schur–Weyl $\mathrm{TH}'$/$N_+$ + Galois on $C_5^{\boxtimes 4}$ certify optimal dual bounds closing toward `0.48`, how tight is the Schur–Weyl $\mathrm{TH}$/$\mathrm{TH}'$/$\vartheta'_3$/$N_+$ $R_d(X)$ upper envelope on $C_7^{\boxtimes 2,3}$, and do exhaustive $C_7^{\boxtimes 5}/H_7$ (`14` orbits) or full-support $C_7^{\boxtimes 6}/H_7$ quotients beat `367` or `1,120`? |
 | Builds on | Move 121 (`THEOREM_NOTE_M121_NONLINEAR_C5.md`), Move 135 (`Q_H^2/H_7`), Move 137 (`REPORT_M137_TH_C5_4_SIZE_BIASED_POTENTIAL_AND_LU1SQ_KLEINIAN.md`) |
@@ -10,7 +10,7 @@
 
 ## Current decision
 
-**Status:** `active` (all three Move 138 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
+**Status:** `closed` (all three Move 138 tracks passed single-threaded under `-W error`, zero warnings; superseded by Move 139; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
 
 - **What became provable / measured:**
   - On $C_5^{\boxtimes 4}$, exact Schur–Weyl (`16` blocks `<= 20`, `1.21s` `max_sum = 25.000000 optimal`) certifies `TH'+Galois >= 0.364607` (`dual gap = 1.07e-8, stat = 1.33e-6, dual_min_eig = 4.69e-9`), and **`N_+ + TH' + Galois` jumps to `0.403046` (`0.10076/m`, `84.0%` of true `0.480000`, `2.52×` degree-2 SDP!)** in `6.18s`.
