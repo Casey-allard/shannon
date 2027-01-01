@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Both cross-cycle tracks requested by user: (1) Cross-cycle obstruction scaling across `C_5, C_7, C_9, C_{11}, C_{13}` (`C_7` and `C_{11}` primary, `C_5` strictly control) — Galois umbrellas, Galois Non-Tiling, `d = 2` potential residuals, cyclic-residue packing rates; (2) 8-graph circular-clique sandwich `E_{11/5} ≤ E_{7/3} ≤ C_5 ≤ E_{11/4} ≤ C_7 ≤ E_{11/3} ≤ C_9 ≤ C_{11}`, co-homomorphisms, and mixed strong products |
 | Builds on | [`move121`](../2027-01-01_move121-c5-nonlinear-var-zero-conservation/README.md), [`move83`](../2026-12-26_move83-wiles-m82ceil-copositive-kkt-1rescue-c7n10-and-3shell-eb2-c7n8/PROOF_NOTE_M83.md), [`move119`](../2027-01-01_move119-copsd-umbrella-coupled-ideal-weighted-c5/README.md) |
