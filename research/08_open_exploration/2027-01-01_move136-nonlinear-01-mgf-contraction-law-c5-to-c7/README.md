@@ -4,7 +4,7 @@
 
 ## Current decision
 
-**Status:** `active` (Move 136 completed all three tracks; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
+**Status:** `closed` (Move 136 completed all three tracks; superseded by Move 137; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
 
 - **Broken assumption / scope:** Moves beyond linear-code `Conjecture 120.3` (`M120/M121`) and linear-in-$|F(k)|^2$ `S1` relaxations (`M117`'s `p_mix`) by proving exact nonlinear Joint MGF / zero-free tilted / weight-2 contraction laws (`Thm 136.1`), testing the `CLARABEL` contraction + pairwise-nonnegativity SDP (`m = 2, 4, 6`), porting `2n : n` conservation & Product-Test MGF to `C_7` (`I_3..d7`), and auditing adversarial `C_5^6` fiber switching + exact $\{0,1\}$ anti-mixture coherence.
 - **What changes next:** On $C_5$, degree-2 contraction + pairwise nonnegativity collapses to `Var(Z_0) = 0` at `m = 6`, proving that `Conjecture 120.3` (`min/m >= 0.12` across all tested codes & `39` nonlinear switches) requires Galois/zero-free tilted exactness `(2/sqrt(5))^m` or $\ge 3$-wise constraints. On $C_7$, `I_367` flattens `G_{12}` (`0.0273`) and `B_{12,3}` (`0.0995`), so separating real $\{0,1\}$ codes from `p_mix` must exploit autocorrelation integrality / `{0,1}` coherence (`L^1 = 0.57–0.71`) and `m_{u_1} != 1`.
