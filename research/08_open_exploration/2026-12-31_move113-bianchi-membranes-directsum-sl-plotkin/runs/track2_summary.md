@@ -1,0 +1,16 @@
+# Move 113 Track 2 Run Summary (`S1 <-> S6` Upper)
+
+- **Verifier:** [`checks/check_track2_directsum_sl_wake.py`](../checks/check_track2_directsum_sl_wake.py)
+- **Certificate JSON:** [`data/track2_directsum_sl_wake.json`](../data/track2_directsum_sl_wake.json) (`status: "PASS"`, `allow_nan=False`)
+- **Full Mathematical Note:** [`phase1_moves/TRACK2_DIRECTSUM_SL_WAKE_S1_S6.md`](../phase1_moves/TRACK2_DIRECTSUM_SL_WAKE_S1_S6.md)
+- **Execution Hygiene:** Single-threaded (`OMP/OPENBLAS/VECLIB/MKL/NUMEXPR=1`, `CUDA_VISIBLE_DEVICES=""`, `python3 -B -W error`), `N <= 500` dense cap enforced, zero `sympy`/`ortools`/`multiprocessing`, `0%` `wick` CPU.
+- **Cross-Family `agy` Council:** Round 1 + Round 2 completed in isolated `mktemp -d` dirs (cleaned after reading; zero raw transcripts in Git) using `gemini-4-neon-low` $\times$ `claude-opus-5-5-low` (after higher-tier `240s` print timeouts).
+
+## Key Verified Outcomes (`M113.T2.1`–`M113.T2.7`)
+- **`M113.T2.1` (`proved (written proof, independently reviewed)`):** Edge-orthogonal $u_a \in \mathbb{R}^{d_G}$ ($d_{C_q}=3, d_{P_{13}}=7, d_{P_{17}}=9$) satisfies $u_a^\top e_1 = \sqrt{\vartheta_G/|V|}$ and lives in Fourier modes $\{0, \pm\frac{q-1}{2}\}$ killed by $K_{u_1}$ (after centering), forcing $\mathrm{off}_{C_0}(Y_{u_1}) \equiv 0$ for all $C_7$ codes vs `0.003129` on `I_10` under $d=5$ $v_a$.
+- **`M113.T2.2` (`proved (written proof, independently reviewed)`):** Direct-sum I-MMSE, Eldan SDE, $t \to 0$ Taylor cumulant law, subspace-repaired Moore–Penrose Loewner ODE on $W = \operatorname{im}(C_0)$, and finite-$T$ Gaussian-deficit identity (`2D` GH on `I_3` `immse=1.098853` vs `ln 3=1.098612`, Loewner err `2.94e-5`, deficit err `7.61e-5`).
+- **`M113.T2.3` (`refuted`):** Tight codes `C5_2`, `C5_4_KF`, `P13_2`, `P17_2` have $C_0 = C_{\mathrm{unif}}^{\oplus n}$ yet larger $\|\mathcal{T}_3(0)\|_F^2/n$ (`0.0760–0.1267`) and Riccati variance integral (`0.3146–0.6141`) than `I_367` (`0.001226`, `0.213463`), while `I_10..I_367` decays `0.0557 -> 0.0012` ($t=0$ isotropy).
+- **`M113.T2.4` (`proved (written proof, independently reviewed)`):** Lovász-anchored $Y$-space Relative Fisher identity $V_{\mathrm{wake}} = \frac{1}{2n}\int_0^\infty \mathbb{E}_{P_t}[\|m_t^P - m_t^Q\|_2^2]\,dt \ge 0$ pointwise $\forall t \ge 0$, vanishing identically iff $q_{u_1} \equiv \mathrm{Unif}$, tensor-invariant on $I_{10}^{\boxtimes L}$, truncatable to $[t_1, t_2]$ (empirically `f_sharp` `V_wake < 2e-5` at `n=4`; `7.1%` of `I_367`).
+- **`M113.T2.5` (`proved (written proof, independently reviewed)`):** Conditional $X \mid Y$ SL & Polchinski chain-rule integral equivalence + discrete fiber-KL anchor $\Delta_{\mathrm{dec}} = -\frac{1}{n}\mathbb{E}_{q_{u_1}}[\ln\psi_{u_1}(Y)] \ge 0$ (`0.0` on tight codes; `92.9%` of `I_367`; `0.268766` on `T_MDS`).
+- **`M113.T2.6` (`refuted`):** `I_3` has $\mathbb{E}[\|\mathcal{T}_3(X \mid Y)\|_F^2] = 0$ identically while $\Delta_{\mathrm{dec}} = 0.066684 > 0$; `C5_2` vs `C5_4_KF` MMSE curves cross on $t \in [1, 2]$; Polchinski steps cancel asymmetrically on `C5_2`.
+- **`M113.T2.7` (`conjecture`):** Uniform all-$n$ lower bound on truncated $Y$-Fisher + discrete fiber-KL equivocation on optimal $\{0,1\}$ codes $I_n \subseteq C_7^{\boxtimes n}$ is sufficient for $\Theta(C_7) < \vartheta_7$.
