@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed (succeeded by [`move130`](../2027-01-01_move130-complex-bispectrum-phason-resonances-and-galois-3class-quantization/README.md)) |
 | Started | 2027-01-01 |
 | Question | Do entangled multi-block weighted-Lovasz cuts or {0,1} Psi_I splitting separate Theta(C_7) from vt(C_7), and can unfreezing d6_M1120 / balanced 6D LNS push alpha(C_7^6) past 1,120 toward 1,210? |
 | Builds on | [`move128`](../2027-01-01_move128-asymmetric-convexity-reduction-and-2n-clique-ray-hierarchy/README.md), [`move116`](../2027-01-01_move116-opusa-n1-h2fiber-global-d6cavities/README.md), [`move117`](../2027-01-01_move117-opusa-685-k3excl-sep16/README.md) |
