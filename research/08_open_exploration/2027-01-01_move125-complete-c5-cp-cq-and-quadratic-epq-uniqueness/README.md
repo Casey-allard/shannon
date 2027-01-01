@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed (followed by [`move126`](../2027-01-01_move126-weighted-lovasz-curvature-legendre-hierarchy-and-signed-tiling/README.md)) |
 | Started | 2027-01-01 |
 | Question | Prove the complete all-$(p,q)$ formula for $\alpha(C_5 \boxtimes C_p \boxtimes C_q)$, linear-subgroup uniqueness & infinite two-parameter slack rigidity for $E_{(q^2+1)/q}^{\boxtimes 2}$, and exact all-$p$ laws for $C_5^{\boxtimes 3} \boxtimes C_p$ and $C_5 \boxtimes E_{11/3} \boxtimes C_p$ |
 | Builds on | [`move124`](../2027-01-01_move124-odd-cycle-slack-invariant-and-all-p-phase-laws/README.md) |
