@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Fast Move 117: close unique `[6,85]` on $C_5^{\boxtimes 4} \boxtimes G_{27}$ via Fourier–Lovász excess integrality, inject physical $k_j=\pm 3$ edge exclusion beyond `(C1)-(C5)`, and build multi-gate non-`baseR5` `SEP16` renewal from `d6_M1120` |
 | Builds on | [`move116`](../2027-01-01_move116-opusa-n1-h2fiber-global-d6cavities/README.md), [`calibration_suite.py`](../../../scripts/calibration_suite.py) |
