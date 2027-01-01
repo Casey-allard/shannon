@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Study the infinite quadratic linear-subgroup family $E_{(q^2+1)/q} \le_{\mathrm{cohom}} C_{2q+1}$ (extending $C_5 = E_{5/2}$ through $E_{10/3} \le C_7$, $E_{17/4} \le C_9$, $E_{26/5} \le C_{11}$), test whether `E_{11/3}` / `E_{10/3}` stay flat at `d = 3`, exhibit the explicit `C_9^3` off-$I$ tiling witness, resolve `C_5^2 × C_{11}`, `C_5 × C_7 × C_9`, `C_5 × C_7 × C_{11}` exactly, and measure Marton curvature scaling across `C_5..C_{13}` |
 | Builds on | [`move122`](../2027-01-01_move122-odd-cycles-c5-c7-c11-obstruction-sandwich/README.md) |
@@ -62,4 +62,4 @@ CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_
 
 ## Closing summary
 
-*(Active — awaiting Move 124 `C_5 × C_7 × C_p` `+2` witness anatomy and higher odd-cycle generalization.)*
+*(Closed 2027-01-01 — superseded by [`move124`](../2027-01-01_move124-odd-cycle-slack-invariant-and-all-p-phase-laws/README.md), which resolved `C_5^2 ⊠ C_p` and `C_5 ⊠ C_7 ⊠ C_p` for **all** odd $p \ge 3$ via the exact odd-cycle compatibility slack invariant $\sigma_{\mathrm{odd}}(G)$.)*
