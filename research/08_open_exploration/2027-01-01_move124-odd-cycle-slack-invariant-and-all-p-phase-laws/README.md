@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Compute exact odd-cycle compatibility slack $\sigma_{\mathrm{odd}}(G)$ and all-$p$ phase laws $\alpha(G \boxtimes C_p)$ across odd cycles, circular cliques, $C_5^{\boxtimes 2}$, $C_5 \boxtimes C_7$, $C_7^{\boxtimes 2}$, $C_5 \boxtimes E_{11/4}$, $C_5 \boxtimes E_{10/3}$, and $G_{27} / \overline{G_{27}}$ |
 | Builds on | [`move123`](../2027-01-01_move123-quadratic-bridge-and-odd-cycle-d3-synergy/README.md) |
@@ -64,4 +64,4 @@ CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_
 
 ## Closing summary
 
-*(Active — awaiting Move 125 generalization of odd-girth / slack transitions across `C_7 ⊠ C_9, C_7 ⊠ C_{11}, E_{p/q}` and growing-dimension compatibility slack.)*
+*(Closed 2027-01-01 — superseded by [`move125`](../2027-01-01_move125-complete-c5-cp-cq-and-quadratic-epq-uniqueness/README.md), which completed $\alpha(C_5 \boxtimes C_p \boxtimes C_q)$ for all odd $p, q \ge 3$ and extended slack rigidity to $E_{(q^2+1)/q}^{\boxtimes 2}$.)*
