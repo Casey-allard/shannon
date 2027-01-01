@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Can maximal-clique HiGHS MILP and `Z_k` cyclic orbits push `P*` and `P_R` powers (`k = 4..7`) toward Ocean (`367.5597`), how tightly does $S_3$-reduced `N_+ + TH'` pinch weighted pentagons at `k = 3`, and do `r in {0,2,4}` (and `mult == 1` `Sym` blocks) carry the full `m = 4` `Conjecture 120.3` jump? |
 | Builds on | Step 19 `r3_dual_prover.md`, Move 139 (`REPORT_M139_SYM_C5_SCALING_PSTAR_AND_RARE_SPACER_CAPACITY.md`) |
@@ -10,7 +10,7 @@
 
 ## Current decision
 
-**Status:** `active` (all three Move 140 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
+**Status:** `closed` (all three Move 140 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
 
 - **What became provable / measured:**
   - **New exact `k = 4` weighted-pentagon records (Track 1, `highspy` maximal-$2^k$-clique MILP):**
@@ -44,4 +44,4 @@
 
 ## Closing summary
 
-Move 140 remains `active` as the latest session anchor; Move 139 was marked `closed`. The corridor is unchanged. Track 1 advanced `k = 4` weighted pentagons to **`367.1566`** (`P*`, `|IS|=21`) and **`367.1653`** (`P_R`, `kOptimal` on `sp<=2`), while proving `Z_k`-cyclic symmetry kills the gain. Track 2 showed `N_+ + TH'` kills `97.4%` (`P*`) / `97.1%` (`P_R`) of the `k = 3` gap to $\alpha_w$ with shrinking per-letter gap to $\vartheta_w$. Track 3 refuted the even-parity reduction at `m = 4` (`r in {1, 3}` are essential; `u_2 = 0` everywhere).
+Move 140 is `closed`, superseded by Move 141. The corridor is unchanged. Track 1 advanced `k = 4` weighted pentagons to **`367.1566`** (`P*`, `|IS|=21`) and **`367.1653`** (`P_R`, `kOptimal` on `sp<=2`), while proving `Z_k`-cyclic symmetry kills the gain. Track 2 showed `N_+ + TH'` kills `97.4%` (`P*`) / `97.1%` (`P_R`) of the `k = 3` gap to $\alpha_w$ with shrinking per-letter gap to $\vartheta_w$. Track 3 refuted the even-parity reduction at `m = 4` (`r in {1, 3}` are essential; `u_2 = 0` everywhere).
