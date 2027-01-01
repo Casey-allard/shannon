@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Does Track M at proportional rank (6,3) beat Fekete/alpha*vt^3, how does S1's global-minimizer entropy floor Delta_n(s) scale across n=1..5 and s in (u1,1), and can cubic-unit Z[2cos(2pi/7)] phason tori or exact 2^6-clique cavity-MILP LNS break d=6 basin lock past 1,120? |
 | Builds on | [`move131`](../2027-01-01_move131-kleinian-bispectrum-weighted-galois-amgm-and-shifted-complex-phason/README.md), [`trackm_simplex.py`](../2026-12-19_psd-signrank-and-trackm-nondnn/checks/trackm_simplex.py), [`06_A2_conv9_blueprint.md`](../2026-12-24_convocation9-post-move37-review-board-and-blackboard/memos/06_A2_conv9_blueprint.md), [`PROOF_NOTE_M91.md`](../2026-12-26_move91-wiles-fiber-gram-bridge-exact-qc-fluid-k1-and-gm-u1-face/PROOF_NOTE_M91.md) |
