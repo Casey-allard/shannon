@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Multi-barrier quantum tunneling (r in [2, r_0]) <-> H_2^fiber floor, Alex H^2(N(C); Z/2Z) 30->33 cohomology + nonlinear Witt-carry sweep, and Opus Thm A mixed-size completion on C5^4 x G27 |
 | Builds on | [`move114`](../2027-01-01_move114-wake-anticonc-krein4-nonperfect-renewal/README.md), [`move113`](../2026-12-31_move113-bianchi-membranes-directsum-sl-plotkin/README.md), [`move112`](../2026-12-31_move112-open-lemma-t2-classu-m2-tunneling7/README.md), [`move111`](../2026-12-31_move111-constructive-repair-hn-tunneling/README.md), [`stage18/round1/geometry_r1.md`](../../05_exact_theta_stages/stage18_geometry/round1/geometry_r1.md), [`stage37/02_CROSS_POLLINATION_AND_ANOMALIES.md`](../../05_exact_theta_stages/stage37_first_principles_reset/internal_archaeology/02_CROSS_POLLINATION_AND_ANOMALIES.md), [`OBSTRUCTION_MATRIX.json`](../../../docs/OBSTRUCTION_MATRIX.json), [`calibration_suite.py`](../../../scripts/calibration_suite.py) |
