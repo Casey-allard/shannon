@@ -495,6 +495,10 @@ Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE5_SYNTHESIS.m
 
 ## Archived Key Verified Benchmarks (Moved from `WORKING_STATE.md` on 2026-12-31 at Move 110)
 
+- **[M104](../research/08_open_exploration/2026-12-31_move104-continuous-trackm-posterior-extraction/README.md):** `Track M` autocorr LP collapses, `C_5^4` KF `-16/625`; `POSTERIOR` $E_z\leftrightarrow L_{1/2}$ ($G_{27}$ `>=.0362`), `B_z` killed vs $C_5$ $z_5$; `B56` $\chi\le 7^{s/2}+1$, Control 3 $\chi_f\le L_1 L_2$.
+- **Classical `alpha(C_7^d)`:** `1:3 · 2:10 · 3:33 · 4:>=108 · 5:>=367 · 6:>=1,120 · 7:>=3,686 · 8:>=12,143 (3.239968) · 9:>=39,684 · 10:>=134,753` (Lean d6: 1,109).
+- **Quantum (`B49`, `S5` CLOSED):** `alpha*(C_7^2)=10`, `alpha*(C_7^3)<=35`; `vt_3^{S_3}(C_7^d)>=0.591009*vt^d` (`S5(a)`).
+- **Quotients:** `Q_H` (`49v`, `vt=5.216755`, `alpha^2=21`, **one-way** $\Theta(Q_H)=\vartheta(Q_H)\implies\Theta(C_7)=\vartheta(C_7)$); `H_8<=H_9<=H_12b<=H_12<=C_7` (`3.301694, 3.313539, 3.314723`).
 - **[M102–103](../research/08_open_exploration/2026-12-31_move103-s1-s3-s4-cross-seam-push/README.md):** `HARD_PHASES` $s<.4583$, `F_1` `Las2/3` (`1.17`), `Track M` `DNN` collapse, `--blind` `||S_1||_{2->p}<=1`, `B131` I–III closed, $S_9$, `G113` $d\ge 9$, `D(Z_7)=7`, `Chunk 6`.
 - **[M96](../research/08_open_exploration/2026-12-27_move96-tilted-activity/README.md):** Endpoint inf 0; M86 weighted rows; B52 no bounded-factor interior; [Mixed pairs](../research/08_open_exploration/2026-12-27_move96-tilted-activity/MIXED_PAIRS.md).
 - **M92–95 / M50–91:** `M95` `k=505` ($G_{27}^3$), `35.24` ($C_7^3$); `M94` `C_5^4` `2330/2330` `v_{1,2}=1`; `M93` `C_5^6 min=3`; `M92` `1+2+4=7`; `M91` `COP_49`; `M90` `rho_{1,1}<=3.19`; `M88` `CP_7`; `M86` `Phi_n`; `M81` $\mathbb{Q}(c)$; `M67` `K_n^Gal`; `Thm 54–64`; `T4-KILL-1`.

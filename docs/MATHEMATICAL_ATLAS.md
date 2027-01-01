@@ -1,7 +1,7 @@
 # Mathematical Atlas — $\Theta(C_7)$ Concept-Indexed Knowledge Graph
 
-**Updated** 2026-12-28
-**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **179 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
+**Updated** 2026-12-31
+**Purpose:** Single concept-indexed map of the entire repository organized by **mathematical domain** (not chronology), covering all **182 obstruction buckets**, certified Lean 4 theorems, exact-$\mathbb{Q}$ certificates, and verified finite benchmarks.
 **Machine-readable twin:** [`docs/OBSTRUCTION_MATRIX.json`](OBSTRUCTION_MATRIX.json) (query with `python3 -B scripts/atlas_query.py`).  
 **What to invent next:** [`docs/SYNTHESIS_PLAYBOOK.md`](SYNTHESIS_PLAYBOOK.md) (4 open seams + cross-angle synthesis matrix).
 **Live state:** [`memory/WORKING_STATE.md`](../memory/WORKING_STATE.md).
@@ -260,7 +260,7 @@ Sources: [`MASTER_OBSTRUCTION_MAP_2026-12-20.md`](../research/01_spectral_and_up
   - **37:** Bare-axiom poset non-pinning, $\overline{\mathrm{Pet}}$ pinch (`1+sqrt(5)=3.236068`), and $P_6 \Leftrightarrow \overline{K_3}$ kills of `P2-W04`, `P2-W22` (`201/61>3`), and `p2_w11` (`3.2661>3`).
   - **43:** `14`-diagonal polar collapse on $C_7\boxtimes\overline{C_7}$ (all `11,907` non-diag max IS are redundant), `H_8` pinch (`3.301694`), and `H3(0.005,0.70)` blind-spot kill.
   - **47:** Clique-space $W$-matrix duals (`W>=0`, `F1/F2`, `eq/ge_psd`, `eq/ge_op`), `C_Schur(G)=n`, and linear $P_\lambda$ perturbation $b_7(\varepsilon;\lambda)$ (fails $C_7\boxtimes\overline{C_7}$ at $\lambda=0.02$ for all $\varepsilon>0$ and $C_7^2$ for $\varepsilon \ge 0.20$). Source: [`chunk27/CHUNK27_SYNTHESIS.md`](../research/08_open_exploration/2026-12-21_dual-frontier-axioms-agy/chunk27/CHUNK27_SYNTHESIS.md).
-- **Open:** Seam [`S3`](SYNTHESIS_PLAYBOOK.md#s3--global-non-psd--non-positive-map--non-rank-vrana-spectral-point) (and Track W in [`S6`](SYNTHESIS_PLAYBOOK.md#s6--proportional-rank-mixed-kernel-track-m--weighted-c_5-track-w-strictness)).
+- **Open:** Seam [`S3`](SYNTHESIS_PLAYBOOK.md#s3--global-non-psd--non-positive-map--non-rank-vrana-spectral-point) (and Track W in [`S6`](SYNTHESIS_PLAYBOOK.md#s6--proportional-rank-mixed-kernel-track-m--weighted-c_5-track-w-strictness)). **Bucket 181 (Move 111)** closes all $m=1$ `Class U` 4-tensors on $C_5$ (all formats/$\theta$, $\ge 2.256616$) & uniform $C_7$ ($\ge 3.414214$), $m=2$ $C_5^{\boxtimes 2}$ ($\ge 5.242641$), signed Voice `D_m B`, associative oblique idempotents ($\Phi_{\mathrm{idem},\mathbb{F}}(C_{2k+1}) = k+1/2$), and graded $(\mathcal{G}\times\mathbb{R})$ HB separation, narrowing `S3` to `[10.6569, 11.0069)` on $C_7^{\boxtimes 2}$ (28 BLUE edges) & `[6.6569, 9)` on $G_{27}$ (`9 K_3`). Source: [`TRACK3_S3_ASSOCIATIVE_NONPSD.md`](../research/08_open_exploration/2026-12-31_move111-constructive-repair-hn-tunneling/phase1_moves/TRACK3_S3_ASSOCIATIVE_NONPSD.md).
 
 ---
 
@@ -283,7 +283,7 @@ Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-1
   - **42:** Integer-$M$ edge-shell KL, $S_3$ bispectrum KL, and entropy-defect duals `A–E` fail `(3/7)^d` or odd-$d$ `C_5`.
   - **45:** `TRMI(1/8)`, Gibbs-CE, cap-$\varphi_s$, wildcard Fourier-width, SDPI (`1.0437 > 0.7419`), 4-type graph, and linear `F_2` recurrence killed.
   - **50:** Exact `B_0=0, Q_d=0` box-positivity local L-BFGS-B LB drops `0.3502 -> 0.2291 -> 0.0603 -> 0.0259` ($d=2..5$), but assumes exact $|I|=\vartheta^d$ (impossible by `CubicBounds.lean`).
-- **Open:** Seam [`S1`](SYNTHESIS_PLAYBOOK.md#s1--all-n-u_1-face-entropy-gap--surviving-r_phi-positivity) (and `m3(3/5)` finite bench in [`2026-12-18_m3-global-certificate`](../research/08_open_exploration/2026-12-18_m3-global-certificate/README.md)).
+- **Open:** Seam [`S1`](SYNTHESIS_PLAYBOOK.md#s1--all-n-u_1-face-entropy-gap--surviving-r_phi-positivity) (and `m3(3/5)` finite bench in [`2026-12-18_m3-global-certificate`](../research/08_open_exploration/2026-12-18_m3-global-certificate/README.md)). **Bucket 182 (Move 111)** certifies `Thms P1.1–P1.4` (`2N_2+2N_1` fix), proves $k$-axis Partial-Locking Rigidity & 9-ring $O(1/n)$ stability, proves Theorem 0 (`-J_s^box=1/m_n(s)`) & `C_7^3 s=29/50 >= 35.558634`, refutes $s>0.5740$ barrier-thickening, `T_MDS` slices, $\mathbb{Z}_7^{\mathbb{N}}$ Baire lift & fixed-$b$ fibers, and isolates **`Open Lemma T2`** on $(u_1(C_7), s_2]$. Sources: [`TRACK1_HN_TUNNELING_REPAIR.md`](../research/08_open_exploration/2026-12-31_move111-constructive-repair-hn-tunneling/phase1_moves/TRACK1_HN_TUNNELING_REPAIR.md), [`TRACK2_SPLIT_WAKE_JSBOX_EXTERIOR_KKT.md`](../research/08_open_exploration/2026-12-31_move111-constructive-repair-hn-tunneling/phase1_moves/TRACK2_SPLIT_WAKE_JSBOX_EXTERIOR_KKT.md).
 
 ---
 
@@ -328,7 +328,7 @@ Sources: [`2026-12-18_c1-sp-stress-test`](../research/08_open_exploration/2026-1
 
 ## Domain VIII — Stat-Mech, Cluster Expansions & Topological Barriers
 
-- **Closed buckets:** **1** (volume/nonnegative packing $\to \bar\chi_f$), **5** (Krein space null-cone blow-up), **7** (Shannon/Zhang–Yeung/Ingleton LP $\to 3.5$), **28** (catalytic Haemers, UPB bound entanglement, signed tropical rank $\mathrm{rk}_{\mathbb{T}\mathbb{S}}(I_4) \le 3$, Lee–Yang real-rootedness), **34** (KP/Dob/FP/Shearer, Pirogov–Sinai neutral flips $5^d-3^d$, Bethe/Kikuchi/TRW/GTZ, Bethe–Hessian), **40** (`p2_w12` odd power-sum closure for **all $k \ge 1$** + continuous-torus $(\mathbb{R}/3.5\mathbb{Z})^d$ discrete-embedding lock).
+- **Closed buckets:** **1** (volume/nonnegative packing $\to \bar\chi_f$), **5** (Krein space null-cone blow-up), **7** (Shannon/Zhang–Yeung/Ingleton LP $\to 3.5$), **28** (catalytic Haemers, UPB bound entanglement, signed tropical rank $\mathrm{rk}_{\mathbb{T}\mathbb{S}}(I_4) \le 3$, Lee–Yang real-rootedness), **34** (KP/Dob/FP/Shearer, Pirogov–Sinai neutral flips $5^d-3^d$, Bethe/Kikuchi/TRW/GTZ, Bethe–Hessian), **40** (`p2_w12` odd power-sum closure for **all $k \ge 1$** + continuous-torus $(\mathbb{R}/3.5\mathbb{Z})^d$ discrete-embedding lock), **180** (OpenAI Family 158 `χ(ℝ²)=7` `a2bbc6fd` Hadwiger–Nelson archival baseline & direct ZFC/Bonnet–Myers/Cartesian-container non-transfer, [`HN_CHI7_INGESTION_INDEX.md`](../research/08_open_exploration/2026-12-31_move111-constructive-repair-hn-tunneling/phase1_moves/HN_CHI7_INGESTION_INDEX.md)).
 - **Multilinear biclique separation (Lean).** [Stage21C2Records](../ShannonC7/Stage21C2Records.lean) proves `p7_multilinear_biclique_separation`. Broader topological index claims require separate arguments.
 
 ---
