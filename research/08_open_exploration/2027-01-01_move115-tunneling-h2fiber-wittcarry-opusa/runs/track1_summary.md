@@ -1,0 +1,10 @@
+# Move 115 Track 1 Run Summary (`S1 <-> S6` Upper)
+
+- **Script:** `checks/check_track1_tunneling_h2fiber.py`
+- **Output:** `data/track1_tunneling_h2fiber.json` (`status: "PASS"`, `196,697` bytes, `allow_nan=False`, single-threaded `python3 -B -W error`, dense `float64` cap `dim <= 500, size <= 250_000`)
+- **Cross-Family `agy` Council:** 2 isolated `mktemp -d` rounds (`gemini-4-neon-low` x `claude-opus-5-5-low`; R1 hit `90s` print timeout with partial truncation after algebraic verification of Claims A & B; R2 completed cleanly on both models in `1m14s`, sharpening the minimal PSD Loewner majorant `M + (1-2u_1^2)I = 2(I + u_1 A)` and confirming complete phase-constraint decoupling).
+- **Verified Claims:**
+  - `M115.T1.1` (`proved (written proof, independently reviewed)`): Physical-space expansion $e^{-n H_2^{\mathrm{fiber}}} = \sum_{c=0}^n T_c(I_n)$ kills $c \le \alpha n$ exponentially for $\alpha < \alpha^* = 0.01108921$ ($T_0 = 0.76588682^n$, $T_1 \le 5.505 n \cdot 0.94790492^{n-1}$, $T_k \le \binom{n}{k} 0.48427053^k 0.94790492^{n-k}$).
+  - `M115.T1.2` (`proved (written proof, independently reviewed)`): $\frac{1}{n}\mathbb{E}_{\pi_{\mathrm{IS}}}[w_1+w_2] = \bar{\eta}$ couples Fourier active weight to $\sum_{r \ge 2}((2u_1)^r - 2u_1)\bar{q}(r)$ ($\ge 0.0978347$), defeating `f_sharp` and `g_unip4` while vanishing (`0.0 = 0.0`) on `C5_2`, `C5_4_KF`, `P13_2`, `P17_2`.
+  - `M115.T1.3` (`computer-assisted (exact arithmetic)`): Exact $(w_1, w_2)$, $T_c$, $r \in [2, r_0(\delta)]$, weak-wall, and `DTC/n` census across `I_3..d6_1109` ($T_{\ge 2}: 0.0000 \to 0.1912$, $r \ge 2$ share $0 \to 60.14\%$, $H_2^{\mathrm{fiber}} \in [0.015789, 0.040291]$) + all controls + A3 Calibration Gauntlet `PASS`.
+  - `M115.T1.4` (`refuted`): Complete decoupling of consecutive-barrier phase constraints in $r \in [2, r_0(\delta)]$ from $H_2^{\mathrm{fiber}} \ge c > 0$, $\pi_{\mathrm{IS}}(B(\delta n)) \le e^{-c'n}$, and `SliceLoss - DTC/n` without global cardinality/entropy assumptions (`T_MDS`, `PTS32_GLOBAL_LIFT`, `I10_sq`, `{0,2,4}^{(1-\lambda)n} \times I_{10}^m`, `Shallow Trap A`, `bundle_1089`, first-moment counterexample).

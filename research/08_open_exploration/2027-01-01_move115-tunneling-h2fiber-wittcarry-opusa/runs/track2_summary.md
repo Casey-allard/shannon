@@ -1,0 +1,10 @@
+# Move 115 Track 2 Run Summary (`S1` / `S4`)
+
+- **Script:** [`checks/check_track2_cohomology_wittcarry.py`](../checks/check_track2_cohomology_wittcarry.py)
+- **Certificate:** [`data/track2_cohomology_wittcarry.json`](../data/track2_cohomology_wittcarry.json) (`status: "PASS"`)
+- **Dossier:** [`phase1_moves/TRACK2_COHOMOLOGY_WITTCARRY_S1_S4.md`](../phase1_moves/TRACK2_COHOMOLOGY_WITTCARRY_S1_S4.md)
+- **Execution:** Strictly single-threaded (`python3 -B -W error`), `if not __debug__` enforced, `dim <= 500` & `size <= 250_000` dense `float64` caps, zero `sympy`/`ortools`/`multiprocessing`, `allow_nan=False`.
+- **Headline Outcomes (`M115.T2.1`–`M115.T2.6`):**
+  - **Part 2a (`M115.T2.1`–`M115.T2.3`):** `freeRank` $\Delta r / d$ and $\dim H^2(N(C); \mathbb{Z}/2\mathbb{Z}) / d$ are **refuted** as rate-level $\Theta(C_7)$ invariants. $\mathcal{K}_3(S)$ collapses all covering packings to $\mathbb{T}^d$ Betti numbers; $\mathcal{K}_2(S)$ fails same-size monotonicity (`M=30` gives `b2 in {0,1}` and `b1 in {4,6,11}`, `M=32` gives `b2 in {1,2}`), fails $C_5$ calibration (`C5_2: 0` vs `C5_4_KF: 18.0`), diverges as $\Omega(k)$ under Künneth tensor powers, and collapses to zero torus excess (`b2 - C(5,2) = 0`) on `I_367`; $(U_3(j), \chi_j)$ has $b_2(\text{3cub}) = 0$ for all $d \le 4$ $C_7$ benchmarks and strictly smaller $H^2$ on desaturated `I_367` (`25`) and `d6_1109` (`619`) than product baselines (`106`, `1652`).
+  - **Part 2b (`M115.T2.4`–`M115.T2.6`):** Exact integer Universal Snapping proves $\alpha(E_{7m/(2m)}^{\boxtimes d}) = \alpha(C_7^{\boxtimes d})$ identically. Composite cyclic & nonlinear Witt-carry ($6w_i \bmod m, \lfloor 6w_i/m \rfloor$) sweep across $d = 3..6$ produces verified witnesses of sizes `31` ($m=31$), `105` ($m=105$), `315` ($m=105$ Witt-carry block), and `1050` ($m=210$ Witt-carry block), all with desaturation deficits $\ge 0.128794$ bits/symbol (`> 0.10298804` Ocean, `> 0.07718574` $\vartheta_7$), yielding zero beats against `{33, 108, 367, 1198}`.
+- **A3 Calibration:** `PASS` across all `calibration_suite.py` controls.
