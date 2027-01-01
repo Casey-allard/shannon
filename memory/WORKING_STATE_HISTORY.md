@@ -4,6 +4,10 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
 
 ---
 
+## 2027-01-01 — Archived from `WORKING_STATE.md`
+
+- **[M126](../research/08_open_exploration/2027-01-01_move126-weighted-lovasz-curvature-legendre-hierarchy-and-signed-tiling/README.md):** `Thm 126.1` Shift-Max, exact $c_2(C_p,k)$ (`20/20`, `9.1e-5`, $p^2 c_2(1)\to\pi^2/4$), & $w_1^*(C_p)=1/2$; `Thm 126.2` $\mathrm{LL}_n(G)$ kills `p_mix`/`p_3comp` (`1.1059^n`), kills `B_2` (`1.1448`), `LL_2(C_7)<=10.9367` (root `3.3071`), `B_3` flat barrier (`LL_{3,4}=vt_7^{3,4}`); `Thm 126.3` $\Psi_I=\mathbf{1}_I*\phi_1^{\otimes d}$ (`C5` flat, `I_3..I_367` excess `1.147->1.437`, neg at $d\ge 4$); `Thm 126.4` $2A_I^2\le A_I+A_3$ (`0` viol.).
+
 ## 4. Current Active Thread
 
 - **2026-12-15 — direction reset after Step 19 round 5 (user correction):**

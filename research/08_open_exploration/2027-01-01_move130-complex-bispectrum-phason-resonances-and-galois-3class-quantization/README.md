@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Can complex phase closure (Sayre bispectrum), 2D complex phason resonances (Z[i] / Z[omega]), or cyclotomic Z[zeta_7] Galois 3-class quantization break the Lovasz theta barrier or beat d=4/d=6 packings? |
 | Builds on | [`move129`](../2027-01-01_move129-entangled-2block-collapse-psi-integrality-and-d6-unfreezing/README.md), Stage 28 chiral bispectrum, Move 100 [`HIDDEN_OCTAVE.md`](../2026-12-28_move100-cross-disciplinary-blackboard/phase1_moves/HIDDEN_OCTAVE.md) |
