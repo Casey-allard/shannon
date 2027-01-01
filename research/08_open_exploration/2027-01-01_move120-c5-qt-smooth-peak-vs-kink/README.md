@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Single theorem-first question: smooth $O(t^2)$ peak vs. linear $O(|t|)$ kink of $C(C_5, Q_t)$ on the $\sigma$-antisymmetric line $Q_t = \frac{1}{5}(1, 1+t, 1-t, 1-t, 1+t)$ and exact $\sigma$-invariant law $C(C_5, P_a) = \lambda(C_5, P_a) = \frac{1}{2}H(P_a)$ |
 | Builds on | [`move119`](../2027-01-01_move119-copsd-umbrella-coupled-ideal-weighted-c5/README.md), Marton (1993), Tuncel–Nayak–Koulgi–Rose (2009), Charpenay–Le Treust–Roumy (2023/2025) |
