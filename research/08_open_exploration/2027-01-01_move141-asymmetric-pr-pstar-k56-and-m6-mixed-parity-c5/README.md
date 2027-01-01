@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Can asymmetric weighted-BLS + maximal-clique LNS-MILP push `P_R` and `P*` at `k = 4, 5, 6` past `367.17+`, what rates do explicit arbitrary-`k` adaptive-background layered families achieve, and does the first-ever `m = 6` mixed-parity `Z_2^6 \rtimes S_6` Schur–Weyl SDP climb past `Sym^6(V_+) = 0.3392` toward linear scaling on `Conjecture 120.3`? |
 | Builds on | Move 140 (`REPORT_M140_PSTAR_CLIQUE_CPSAT_S3_NPLUS_AND_CROSS_PARITY_C5.md`), Move 139 dual certificate |
@@ -10,7 +10,7 @@
 
 ## Current decision
 
-**Status:** `active` (all three Move 141 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
+**Status:** `closed` (all three Move 141 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
 
 - **What became provable / measured:**
   - **New `P_R k = 4` records (Track 1):** `sp <= 3` **proven optimal (`18.09s`)** at **`12,619,994,177`** (`eff = 367.169729`, `|IS|=19`); full `625`v **`12,620,017,857`** (`eff = 367.169887`, `c7 = 3.25816754`, `|IS|=21`). Asymmetric `k = 5, 6` reached `367.1360` / `367.1568` (`P_R`) and `367.1010` / `367.1473` (`P*`).
@@ -35,4 +35,4 @@
 
 ## Closing summary
 
-Move 141 remains `active` as the latest session anchor; Move 140 was marked `closed`. The corridor is unchanged. Track 1 pushed `P_R k = 4` to **`367.1699`**, Track 2 explained the `0^k`-anchored finite-`k` turnover and `max_p C_GV == alpha_1` collapse, and Track 3 achieved the **first-ever `OPTIMAL` `m = 6` mixed-parity `Z_2^6 \rtimes S_6` Schur–Weyl SDP (`TH+Gal = 0.3998`, `TH'+Gal = 0.4516`, `+33.1%` above `Sym^6`)**.
+Move 141 is `closed`, superseded by Move 142. The corridor is unchanged. Track 1 pushed `P_R k = 4` to **`367.1699`**, Track 2 explained the `0^k`-anchored finite-`k` turnover and `max_p C_GV == alpha_1` collapse, and Track 3 achieved the **first-ever `OPTIMAL` `m = 6` mixed-parity `Z_2^6 \rtimes S_6` Schur–Weyl SDP (`TH+Gal = 0.3998`, `TH'+Gal = 0.4516`, `+33.1%` above `Sym^6`)**.
