@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | active |
+| Status | closed |
 | Started | 2027-01-01 |
 | Question | Does symmetry-reduced $\mathrm{TH}$/$\mathrm{TH}'(C_5^{\boxtimes 4})$ preserve $\operatorname{Var}(Z_0)/m = 0.12$ where degree-2 SDP and 1-copy weighted-$\vartheta$ MGF LP collapse, does $C_7$'s scale-invariant size-biased potential $R_d(I)=\mathbb{E}_\nu[m_{u_1}]$ + $L^4$/integrality separate real codes from `p_mix`, and does $\max \sum m_{u_1}(w)^2$ BLS or untested Kleinian base-$\omega$ packing break $C_7^{\boxtimes 4}$ (`108`) / $C_7^{\boxtimes 6}$ (`> 1,120`)? |
 | Builds on | Move 121 (`THEOREM_NOTE_M121_NONLINEAR_C5.md`), Move 130 (`REPORT_M130_COMPLEX_PHASE_PHASON_AND_GALOIS_QUANTIZATION.md`), Move 133 (`Thm 133.1`), Move 134 (`C_9` `3u_1^2+u_1^3=1`), Move 136 (`REPORT_M136_NONLINEAR_01_MGF_CONTRACTION_C5_TO_C7.md`) |
@@ -10,7 +10,7 @@
 
 ## Current decision
 
-**Status:** `active` (all three Move 137 tracks passed single-threaded under `-W error`, zero warnings; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
+**Status:** `closed` (all three Move 137 tracks passed single-threaded under `-W error`, zero warnings; superseded by Move 138; corridor unchanged at `3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
 
 - **What became provable / measured:**
   - On $C_5^{\boxtimes 4}$ (`m = 4`), imposing the exact Galois face $M_5^{\otimes 4} d = \mathbf{1}, \tau(M_5)^{\otimes 4} d = \mathbf{1}$ nearly **doubles** `TH(C_5^4)`'s lower bound (`0.1711 -> 0.3317`), and adding Schrijver $X \ge 0$ (`TH'`) lifts it strictly further to **`0.3641` (`0.0910/m`, `2.28×` degree-2 SDP!)** — while 1-copy $\vartheta$/$\vartheta'$ Hessian (`2.2180 > 1.6`) and `+33 WTheta` MGF LP still decay $O(1/m)$.
