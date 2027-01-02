@@ -1,0 +1,125 @@
+# Socratic First-Principles Notebook — $\Theta(C_7)$
+
+_Created 2027-01-01. Living reference notebook for foundational questions about the exact Shannon capacity of $C_7$._
+
+## How to Use This Notebook
+
+1. **Read before pitching new mechanisms.** Check which foundational assumptions are already proved, which are finite-$d$ diagnostics, and which remain genuinely open.
+2. **Tag every substantive claim explicitly:**
+   - `[Proved]` — rigorous theorem (cite repo file or standard theorem).
+   - `[Empirical / Finite-d]` — measured on finite $d$; not an asymptotic proof.
+   - `[Open]` — well-posed question with no proof or refutation yet.
+   - `[Unknown]` — structural blind spot where we do not yet have a candidate mechanism.
+3. **Zero hype.** Never label diagnostics, intermediate benchmarks, or sub-corridor records as "breakthroughs." Only update an entry's status with an explicit proof, counterexample, or verified certificate.
+4. **Certified corridor snapshot (unchanged):**
+   $$3.258858884021 \;<\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} = 3.3176672073940954$$
+   - Lean 4 lower bound: `3.258840066218353` ([`ShannonC7/Main.lean`](../ShannonC7/Main.lean), 74 files, 20,010 theorems, `0 sorry`).
+   - `d = 700` `C23` lower checkpoint: `3.2588407547461085`.
+   - Interpolated Ocean lower bound: [`3.258858884021`](../research/08_open_exploration/2026-12-30_move101-gemini-moonshots/phase1_moves/OCEAN_HULL.md).
+   - Both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain **`[Open]`**.
+
+---
+
+## 1. Ground-Truth Setup (Plain English, Zero Jargon)
+
+- **The packing problem `[Proved]`:** Pack as many non-overlapping axis-aligned unit cubes $[0,1)^n$ as possible into an $n$-dimensional wrap-around box $(\mathbb{R}/3.5\mathbb{Z})^n$ (`ContinuousTorusAndCatalytic.lean`). The maximum count is $M_n = \alpha(C_7^{\boxtimes n})$, and we want
+  $$\Theta(C_7) = \lim_{n \to \infty} M_n^{1/n}.$$
+- **What Lovász's bound $\vartheta(C_7) \approx 3.317667$ actually measures `[Proved]`:** Lovász assigns a 1D smooth shadow $\phi_1$ to each cube along each coordinate ($\phi_1 * \phi_1 = \delta_0 + u_1 \delta_{\pm 1}$, where $u_1 = \vartheta(C_7)/7 = \frac{\cos(\pi/7)}{1+\cos(\pi/7)} \approx 0.474$). Using the product shadow $\Psi_I = \mathbf{1}_I * \phi_1^{\otimes n}$ for any independent set $I \subset \mathbb{Z}_7^n$, the exact leftover friction is (`Move 126`, verified to `< 1e-10` in [Move 142](../research/08_open_exploration/2027-01-01_move142-gap-anatomy-fourier-realspace-g27-and-binary-leakage/REPORT_M142_GAP_ANATOMY_FOURIER_REALSPACE_G27_AND_BINARY_LEAKAGE.md)):
+  $$V_n(I) := \frac{\vartheta(C_7)^n}{|I|} - 1 = e^{n g_n} - 1 = \frac{\mathrm{Var}_u(\Psi_I(u))}{\big(\mathbb{E}_u[\Psi_I(u)]\big)^2}.$$
+  Equivalently:
+  - $\Theta(C_7) = \vartheta(C_7) \iff \min_I V_n(I) = e^{o(n)}$ (**subexponential** ripple variance — friction dilutes to $0$ per dimension).
+  - $\Theta(C_7) < \vartheta(C_7) \iff \min_I V_n(I) \ge e^{cn} - 1$ for some constant $c > 0$ (**exponential** ripple variance — friction compounds across dimensions).
+- **Why $C_7$ never tiles at any finite $n$ (unlike $C_5$) `[Proved]`:**
+  - On $C_5$, $\vartheta(C_5) = \sqrt{5}$ has only the negative conjugate $-\sqrt{5}$, and $5$ unit squares tile $(\mathbb{R}/2.5\mathbb{Z})^2$ exactly ($V_2 = 0$).
+  - On $C_7$, $\vartheta(C_7)$ is the largest root of $x^3 + 7x^2 - 49x + 49 = 0$, which has a **second positive Galois conjugate** $\theta'' \approx 1.27413 \in (0, \vartheta)$ (and third root $\theta' \approx -11.5918$; Dirichlet unit rank $2$). Three exact consequences are already proved in this repo:
+    1. `NonPerronBarrier` / `Move 122`: $V_n > 0$ for every finite $n$ (no finite-power packing hits $\vartheta(C_7)^n$).
+    2. [`seat_psiC` Theorem A](../research/06_socratic_steps/socratic_step20_theorists/seat_psiC.md): **No finite dissection, gluing identity, or signed polynomial recursion $P(C_7) \le Q(C_7)$ in $\mathbb{N}[C_7]$ can certify $\Theta(C_7) \ge \vartheta(C_7)$.** Using Jensen convexity at $s = \theta''/\vartheta \approx 0.38404 \in (0,1)$, exact $\vartheta$-tight cuts cannot move $\vartheta$-mass from low dimensions into higher dimensions.
+    3. [`seat_psiC` Theorem C](../research/06_socratic_steps/socratic_step20_theorists/seat_psiC.md): **Every bounded-complexity construction** (finite alphabet + finite-range gluing, including periodic tilings, finite-state transfer matrices, and 1D Fibonacci/Sturmian quasicrystals along the dimension axis) is maximized by a periodic rule and stops with a **uniform strict gap below $\vartheta(C_7)$**.
+- **The finite-dimension ambiguity `[Empirical / Finite-d, Move 142]`:**
+  - Observed $V_d$ on $C_7$ for $d = 1..5$: `0.10589, 0.10069, 0.10658, 0.12178, 0.09521`.
+  - Because $e^{0.0179 \cdot 5} - 1 = 0.0936$ sits right on top of a flat constant $\approx 0.10$, dimensions $d = 1..5$ cannot distinguish $V_n = O(1)$ from $V_n = 1.018^n - 1$.
+  - Inside $V_d$, however, the structure shifts sharply: the fraction of `Within I^c` variance explained by nearest-neighbor blocking multiplicity $m(u)$ collapses `1.000 (d=1) → 0.585 (d=2) → 0.273 (d=3) → 0.140 (d=4) → 0.086 (d=5, I_367) → 0.065 (d=6, M1120)`. By $d = 5$, **`91.4%`** of the ripple variance on $I^c$ is **long-range signed $\pm 2 / \pm 3$ interference** at fixed $m(u)$, living in diffuse high-weight (`wt/d = 0.821`) `n_2 >= 1` (`90.9%`) Fourier modes (`N_eff = 421.6`, `13.5%` of `3,124` active modes).
+  - By contrast, in [Move 142](../research/08_open_exploration/2027-01-01_move142-gap-anatomy-fourier-realspace-g27-and-binary-leakage/REPORT_M142_GAP_ANATOMY_FOURIER_REALSPACE_G27_AND_BINARY_LEAKAGE.md), Galois-silent $C_9$ drains `V_d: 0.090 → 0.056 → 0.023` with `R^2_mult = 1.000, N_eff_frac = 0.006` on its linear `81`-IS, while Galois-obstructed $C_{11}$ mirrors $C_7$ (`V_d: 0.077 → 0.075 → 0.093`, `R^2_mult = 0.190, N_eff_frac = 0.322`).
+
+---
+
+## 2. Foundational Question A — How Can Non-Tiling Friction Dilute to Zero Without Ever Tiling?
+
+**Question:** If $V_n > 0$ at every finite $n$ AND every bounded-complexity construction stops strictly below $\vartheta(C_7)$, what known mathematical mechanisms still let per-dimension friction go to $0$ as $n \to \infty$?
+
+### Precedent A1 — Global $O(1)$-Bit / $o(n)$-Bit Boundary Defects (`K_2 ⊔ C_5`) `[Proved]`
+- Consider $G = K_2 \sqcup C_5$. By additivity of $\vartheta$ and $\alpha(K_2)=1, \Theta(C_5)=\sqrt{5}$, its capacity is $\Theta(G) = \vartheta(G) = 1 + \sqrt{5}$.
+- Yet **no finite power $n \ge 1$ attains $(1+\sqrt{5})^n$**: expanding $G^{\boxtimes n} = \bigsqcup_{k=0}^n \binom{n}{k} K_2^{\boxtimes(n-k)} \boxtimes C_5^{\boxtimes k}$, every odd-$k$ term satisfies $\alpha(C_5^{\boxtimes k}) < 5^{k/2}$ (since $5^{k/2}$ is irrational), while every even-$k$ term tiles cleanly with $5^{k/2}$.
+- Summing just the even-$k$ layers gives
+  $$\alpha(G^{\boxtimes n}) \ge \sum_{k\text{ even}} \binom{n}{k} 5^{k/2} = \frac{(1+\sqrt{5})^n + (1-\sqrt{5})^n}{2}.$$
+  Therefore $V_n = \frac{(1+\sqrt{5})^n}{\alpha(G^{\boxtimes n})} - 1 \le 1 + o(1) = O(1)$ (in fact strictly smaller once odd-$k$ terms are included), so the per-dimension gap dilutes as $O(1/n) \to 0$.
+- **Lesson:** Finite non-attainment does **not** force exponential loss whenever the defect is a global $O(1)$-bit or $o(n)$-bit constraint (like parity, the $O(\sqrt{n})$ typical-shell boundary in Shannon's noisy-channel theorem, or Behrend/Salem–Spencer progression-free shells of density $e^{-O(\sqrt{\log N})}$) rather than an extensive $\Omega(n)$-bit bulk constraint.
+
+### Precedent A2 — Unattainable Asymptotic Limits Requiring Unbounded Complexity `[Proved]`
+- **Coppersmith–Winograd (1982) / Strassen laser method:** The matrix multiplication exponent $\omega$ is not attained by any single finite algorithm, yet is approached by sequences of constructions with growing complexity (larger base tensors + Behrend outer packing).
+- **Alon–Lubetzky (2006):** There exist graphs whose root capacities $\alpha(G^{\boxtimes n})^{1/n}$ climb arbitrarily slowly and stay flat over arbitrarily long finite horizons before jumping closer to $\Theta(G)$.
+- **Exact $C_7$ equivalent (`seat_psiC` Theorem A + Zuiddam duality) `[Proved]`:**
+  $$\Theta(C_7) = \vartheta(C_7) \iff 49\cdot C_7 \lesssim C_7^{\boxtimes 3} \sqcup 7\cdot C_7^{\boxtimes 2} \sqcup 49\cdot K_1$$
+  in the asymptotic cohomomorphism preorder — while the exact finite relation is proved false.
+
+### Standard Shortcuts That Do Not Work on $C_7$ `[Proved]`
+- **Transfer through a fixed intermediate graph $H$ (`seat_psiC` Theorem B.3):** Every spectral point $f$ (including $\bar{\chi}_f(C_7) = 3.5$) enforces $f(H) \le \Theta(H)^{\ln 3.5 / \ln \vartheta} = \Theta(H)^{1.04461}$. This rules out $C_5$ and $\overline{C_7}$, and existing 5D intermediates (`baseR5`, `G_710`) already lose $\ge 96\%$ of the excess inside $\vartheta(H)$.
+- **Fixed-alphabet quasicrystals along the dimension axis (`seat_psiC` Theorem C):** Any bounded alphabet with finite-range gluing is beaten by a periodic word and hits a uniform gap below $\vartheta(C_7)$.
+- **Standard Rödl nibble:** The unit-cube packing hypergraph on $\mathbb{Z}_7^n$ is $2^n$-uniform with codegree/degree $= 1/2$ (both nibble hypotheses fail) and targets the LP bound $3.5^n$, not $\vartheta(C_7)^n$.
+
+### What Question A Reduces To on $C_7$ `[Open]` / `[Unknown]`
+- To dilute friction to $0$, packings in $(\mathbb{R}/3.5\mathbb{Z})^n$ must **pool** the $n$ per-coordinate $0.5$ slacks across all $n$ dimensions simultaneously — using **unbounded complexity** and **non-local coupling** — so that the total ripple variance $V_n$ stays $e^{o(n)}$ despite `91%+` long-range signed interference.
+- `[Unknown]` Through $d = 5$, slack pooling empirically works (`V_1..V_5 ≈ 0.10`). We do **not** know whether any growing-complexity renormalization/dissection map can keep $V_n = e^{o(n)}$ for $n \ge 6 \to \infty$, or whether pooling hits a finite correlation-length wall.
+
+---
+
+## 3. Foundational Question B — What Mechanisms Force Non-Tiling Friction to Compound Exponentially ($\Theta < \vartheta$)?
+
+**Question:** What mathematical mechanisms force a finite defect to multiply exponentially across dimensions ($V_n \ge e^{cn} - 1$), and which survive on $C_7$?
+
+### Mechanism B1 — Algebraic Dimension / Rank / Submodular Bottleneck `[Proved — FAILS on C_7]`
+- **How it compounds:** If every independent set maps to linearly independent vectors in a space of dimension $r < \vartheta(G)$, tensor powers multiply the dimension strictly to $r^n$, forcing $V_n \ge (\vartheta/r)^n - 1$.
+- **Concrete example:** Haemers' $G_{27}$ ($\overline{\text{Schläfli}}$) has $\vartheta = 9$, $\mathrm{minrank}_{\mathbb{F}_2} = 7$, $\alpha(G_{27}^d) = 6^d$ on tested $d = 1..3$ (`V_d = 0.500, 1.250, 2.375`, `R^2_mult = 1.000` in Move 142), and asymptotically $V_n \ge (9/7)^n - 1$.
+- **Why it fails on $C_7$ (`Bucket 16`, `StructuralBounds.lean`):** Every field minrank, fractional Haemers bound, slice rank, partition rank, projective rank, von Neumann quasitrace, and crossing sum evaluates to $\ge 3.5 > 3.31767$ on $C_7$.
+
+### Mechanism B2 — Geometric Curvature / Continuous Harmonic Analysis `[Proved — FAILS on C_7]`
+- **How it compounds:** For spheres in $\mathbb{R}^n$, 2-point positive-definite harmonic analysis detects curved kissing defects and yields an exponential gap below the volume bound (Kabatiansky–Levenshtein, Blichfeldt, Cohn–Elkies).
+- **Why it fails on $C_7$ (`Buckets 38–39`, `CE-TORUS`):** Unit cubes have flat faces. On $(\mathbb{R}/3.5\mathbb{Z})^n$, continuous non-binary waves (`p_mix`, `B_4^{ent}`) satisfy 2-point/3-point Cohn–Elkies, PSD, positive-map, and fixed-level Lasserre constraints at **exact $V_n = 0$ ($\vartheta(C_7)^n$)**. Therefore, **any compounding mechanism on $C_7$ MUST use $\{0,1\}$ atomicity / integrality**, not just positive-definiteness.
+
+### Mechanism B3 — Thermodynamic / Free-Energy Phase Transition (`Seam S1`) `[Open — ALIVE on C_7]`
+- **How it compounds:** Soften non-overlap into the simplex quadratic form
+  $$m_n(s) = \min_{p \in \Delta(V)} p^T (I + s A)^{\otimes n} p, \qquad s \in (u_1, 1).$$
+  Any independent set of size $M_n$ achieves $H(p) + \ln m_n(s) = 0$. If every global minimizer $p \in \Delta$ is forced to satisfy a uniform per-coordinate excess
+  $$\Delta_n(s) = \frac{H(p) + \ln m_n(s)}{n} \ge c > 0$$
+  for all $n$ on one closed interval in $(u_1, 1)$, that excess compounds linearly in the exponent and proves $\Theta(C_7) \le e^{-c}\vartheta(C_7) < \vartheta(C_7)$.
+- **Why it survives B1 & B2:** It enforces **pointwise nonnegativity $p \ge 0$ + simplex normalization + entropy**, rather than PSD relaxations or algebraic rank.
+- **Missing step `[Unknown]`:** Ruling out delocalized/mixture minimizers so $\inf_n \Delta_n(s) > 0$ holds uniformly as $n \to \infty$.
+
+### Mechanism B4 — Extensive Combinatorial Frustration / Finite Correlation Length `[Open — ALIVE on C_7]`
+- **How it compounds:** If you stop coupling coordinates at any finite block size $d$, a block remainder $V_d \approx 10\%$ immediately compounds as $(1 + V_d)^{n/d}$. Avoiding compounding requires **global phase coherence across all $n$ coordinates**. If $\{0,1\}$ edge-freeness + the positive Galois conjugate $\theta'' = 1.27413$ imposes a finite correlation length $d_*$ (or forces quantitative stability of `seat_psiC` Lemma A3 / `n_2 >= 1` Fourier uncertainty), independent regions each pay their own non-tiling tax, forcing $V_n \ge e^{cn} - 1$.
+- **Sharp empirical caveat `[Empirical / Finite-d, Move 142 Track 3]`:** Relaxing strict edge-freeness while keeping $\{0,1\}$ values of size $\lfloor \vartheta^d \rfloor$ (`V_free`) actually **lowers** $V$ on $C_7$ (`d=5, M=401` with `124` internal edges gives `0.09020 < 0.09521` on `I_367`). So $\{0,1\}$-ness *without* strict $0$-edge independence has not yet exhibited a growing floor through $d = 5$ (whereas on $C_9$ at $d = 3, M = 82$, `V_free` rises `0.02330 → 0.03463`).
+
+### Mandatory Calibration Gate (`W32.3` Complement-Sacrifice) `[Proved]`
+- Any upper-bound functional $\Phi$ proving $\Theta(C_7) < \vartheta(C_7)$ while remaining tight on $C_5$ ($\Phi(C_5) = \sqrt{5}$) **must** sacrifice tightness on $\overline{C_7}$:
+  $$\Phi(\overline{C_7}) \in (2.109916264,\; \sqrt{5} \approx 2.236067977].$$
+  See [`docs/OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md).
+
+---
+
+## 4. The Unified Socratic Fork & Open-Question Ledger
+
+> **The single unifying question:** Through $d = 5$, coupling coordinates pools all $d$ half-unit slacks into one $\sim 10\%$ remainder ($V_d \approx 0.10$). As $n \to \infty$, can a $\{0,1\}$ packing keep pooling slack across all $n$ dimensions simultaneously ($V_n = e^{o(n)}$), or does $\{0,1\}$ edge-freeness + the positive Galois conjugate $\theta'' = 1.27413$ impose a finite correlation length / extensive frustration ($V_n \ge e^{cn}$)?
+
+| ID | Foundational Question | What It Decides | Status | Known Anchor / Pitfall |
+| :--- | :--- | :--- | :--- | :--- |
+| **Q1** | In [`seat_psiC`](../research/06_socratic_steps/socratic_step20_theorists/seat_psiC.md) Lemma A3, exact $\vartheta$-tightness at $\theta'' = 1.27413$ forces $P = Q$. What is its **exact quantitative stability** when $V_n > 0$ — and where does a naive stability bound break? | Pinpoints whether Galois obstruction can force $V_n \ge e^{cn}$, or exposes the exact slack channel Branch A must use | `[Open]` | Must *not* trivially prove $V_n \ge e^{cn}$ from one line without using $\{0,1\}$; check calibration on $C_5$ (no positive conjugate) |
+| **Q2** | Currently $V_1..V_5 \approx 0.10$ while `d6_M1120` sits at $V_6 = 0.191$ (`wt/d = 0.740`). Does the true $\alpha(C_7^{\boxtimes 6})$ reach $\sim 1{,}210\text{–}1{,}220$ ($V_6 \approx 0.09\text{–}0.10$, beating Ocean `1,198`), or is $V_6$ genuinely forced higher? | Tests whether slack pooling continues past $d = 5$ or bends upward | `[Open]` (diagnostic, **not** a proof) | Past heuristics were blind to `91.4%` of `Within I^c` (`R^2_mult = 0.086`); `S_401` (`V = 0.0902`) shows a flatter `d = 5` seed exists |
+| **Q3** | Galois-silent $C_9$ drains `V_d: 0.090 → 0.056 → 0.023` (`R^2_mult = 1.000, N_eff_frac = 0.006`), while $C_7, C_{11}$ stay diffuse (`R^2_mult <= 0.19, N_eff_frac >= 0.135`). What lets $9 = 3^2$ pack $81 = 3^4$ so cleanly, and does $C_9$ achieve $\Theta(C_9) = \vartheta(C_9)$? | Tests whether Galois silence actually separates draining vs. diffuse odd cycles | `[Open]` | Do not generalize a finite $d = 3$ linear packing (`81` in $C_9^3$) to all $n$ without an asymptotic theorem |
+| **Q4** | In Mechanism B3 (`Seam S1`), what is the physical structure of global minimizers of $m_n(s) = \min_{p \in \Delta} p^T (I + s A)^{\otimes n} p$ on $C_7$ for fixed $s \in (u_1, 1)$ as $n$ grows — clustered (finite correlation length, $\Delta_n \ge c > 0$) or delocalized ($\Delta_n \to 0$)? | Determines whether the only surviving nonnegative-simplex upper-bound route has a genuine asymptotic floor | `[Open]` | `B45` and `M86` defeat naive fixed-slack tests; must control global minimizers, not just local KKT points |
+| **Q5** | **Does mathematics know even one graph $G$ where $\Theta(G) < \min\!\big(\vartheta(G),\; \min_{\mathbb{F}} \mathcal{H}_f^{\mathbb{F}}(G)\big)$** — i.e., a strict gap below $\vartheta(G)$ proved *without* a field minrank / Haemers / submodular rank bound? | Reveals whether proving $\Theta(C_7) < \vartheta(C_7)$ needs a genuinely new proof paradigm in combinatorics (not just a cleverer variant of existing tools) | `[Open]` | Every known $C_7$ rank/submodular bound is $\ge 3.5$ (`Bucket 16`), and `W32.3` forces any tight-$C_5$ upper bound to relax $\overline{C_7}$ |
+
+---
+
+## 5. Log of Socratic Updates
+
+- **2027-01-01:** Notebook initialized after stripping away hype from prior diagnostic summaries. Established the ground-truth formulation (`V_n = Var(Psi_I)/mu^2`), documented Question A (Precedents A1–A2 + `seat_psiC` Thms A/B/C) and Question B (Mechanisms B1–B4 + `W32.3` gate), and logged open questions Q1–Q5. Certified corridor unchanged (`3.258858884021 < Theta(C_7) <= 3.3176672073940954`).
