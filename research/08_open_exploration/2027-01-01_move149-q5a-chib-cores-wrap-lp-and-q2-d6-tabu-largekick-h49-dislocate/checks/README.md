@@ -1,0 +1,5 @@
+# Move 149 Checks
+
+- `check_track1_q5a_chib_cores_and_wrap_lp.py` — Exact `D_10` hitting set, `1/2`-vertex deletions, `H_min^(14/3)`/`H_min^(19/4)` critical cores (warm-start `ChiFSolver`), `K_4`-pinned exact `chi_b(S_k)` and `chi_{3,4}(H_min)` MILPs, true-boundary warm-start via Move 148's `ff_noncirc_warmstart.c`, and global-wrap `DFZ+capR` `Aut(C_7^2)`-orbit LP.
+- `d6_v2_bls.c` — Single-threaded C99 `beatty2d_sa` + `fast_bls` engine adding tabu-respecting two-pass refill (`rm=1`), non-greedy dislocation bursts (`orig_s[]` tracking, `NEW` before `OLD`), wide single kicks (`km=3`), and simultaneous `2×` random-center kicks (`km=4`, `km=5`). Compile transiently into `scratch/` and delete before commit.
+- `check_track2_q2_d6_h49_dislocate_and_tabu_largekick.py` — `d=4` calibration, `10` exact `HiGHS` `m=2`-cluster ball cavities on `H_49` (`1,078`), `4 × 45s` non-greedy dislocation bursts, `4 × 90s` `M147_7x192` + `2 × 60s` `M146_7x191` + `60s` warm polish, and `25` anisotropic 3D/4D tubular slab-cavity `HiGHS` MILPs.
