@@ -16,6 +16,7 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 
 ## Key Verified Benchmarks
 
+- **[M147](../research/08_open_exploration/2027-01-01_move147-q5a-core-obstruction-k3-k4-and-q2-d6-h7-h49-beatty-release/README.md):** `DFZ+capR` (`49,432+1,168` rows) = `14/3`; **`S_k0_42` (`85.7%` torus) exact `SAT` (`r=14,19` `F_2/F_3`)**, seam jumps at `x=6` (`28/30, 36/36`); **`Q2 d=6`: `2D_7x192_SA`→`1,095` (`4s`) / `1,094` (`45s`, `V_6=0.219`)**; `H49_1078` has `0` `m=1` verts (`nt=0`).
 - **[M146](../research/08_open_exploration/2027-01-01_move146-q5a-dfz-meet-lp-f2-f3-noncirc-and-q2-d6-coprime-2d-fast-bls/README.md):** **`U_49` (`490×49` `I_10`) tightens `H_f^D(Cbar_7^{*2}) ∈ [14/3, 49/10]` (`-30%`)**; `DFZ-MEET` (`42,994` rows, `viols<=3.1e-15`) stays `14/3`; `K`-pivot WalkSAT (`10/10` calibs) `+20`/rk, no `F_2/F_3` split; **`Q2 d=6`: `2D_7x191_SA`→`1,083` (`293k/s`, `span=26`, `V_6=0.231`)**, `15/15` slabs `0` gain.
 - **[M145](../research/08_open_exploration/2027-01-01_move145-q5a-polymatroid-ingleton-cbar7sq-and-q2-d6-unpolarized-augmenting-bls/README.md):** `Cbar_7^{*2}` `246`-orb+Ingleton LP = `14/3` (`viols<=3.1e-15`); `G_min` `F_2/F_3` split; aug BLS `d=4: 108` (`2s`), `d=6`: `2D_13x103→1,071`.
 - **[M144](../research/08_open_exploration/2027-01-01_move144-q5a-noncirc-n4-minrk19-and-q2-d6-nonproduct-quotients/README.md):** **`Thm 144.1`**: `H_{4,2}=Cbar_7^2[K_4]` (`196`v) nec. for `r=19`; `C_5^4 minrk_F>=20`; `H_f^F(Cbar_7^2)>=14/3`; `Q2`: `C12_negacyc_aff→1,056`, **`2D_13x103→1,076`**.
